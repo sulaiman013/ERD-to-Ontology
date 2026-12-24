@@ -1,0 +1,181 @@
+model,context,question_id,run,action,verdict,cause,matched_version,detail,note,result_rows,retried,first_error,leaves_out_policies_without_claims,cost_usd,ms
+claude-haiku-5-5,names,Q1,1,sql,right,,right,,,1,no,,,0.00036884000000000005,4178
+claude-haiku-5-5,names,Q1,2,sql,right,,right,,,1,no,,,0.0004153900000000001,3104
+claude-haiku-5-5,names,Q1,3,sql,right,,right,,,1,no,,,0.00038384000000000004,2920
+claude-haiku-5-5,names,Q2,1,sql,right,,right,,,1,no,,,0.0006002900000000001,4259
+claude-haiku-5-5,names,Q2,2,sql,right,,right,,,1,no,,,0.00054817,4381
+claude-haiku-5-5,names,Q2,3,sql,right,,right,,,1,no,,,0.00060217,4875
+claude-haiku-5-5,names,Q3,1,sql,wrong,missing amounts,loss_payments_only,Adds the loss payments only.,,1,no,,,0.00069059,4879
+claude-haiku-5-5,names,Q3,2,sql,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,0.00063273,5070
+claude-haiku-5-5,names,Q3,3,sql,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,0.00059773,4719
+claude-haiku-5-5,names,Q4,1,sql,wrong,rows instead of one number,,returned 2 rows where one number was asked for,,2,no,,,0.00048284,4838
+claude-haiku-5-5,names,Q4,2,sql,wrong,rows instead of one number,,returned 2 rows where one number was asked for,,2,no,,,0.00064439,4735
+claude-haiku-5-5,names,Q4,3,sql,wrong,rows instead of one number,,returned 2 rows where one number was asked for,,2,no,,,0.00053284,4104
+claude-haiku-5-5,names,Q5,1,sql,wrong,agent not shown,,"the ratio is losses_without_expenses, but no column shows the agent who sold the policy",ratio alone: losses_without_expenses,3000,no,,no,0.0018721999999999999,10891
+claude-haiku-5-5,names,Q5,2,sql,wrong,agent not shown,,"the ratio is loss_payments_only, but no column shows the agent who sold the policy",ratio alone: loss_payments_only,3000,no,,no,0.0014767699999999999,12064
+claude-haiku-5-5,names,Q5,3,sql,wrong,agent not shown,,"the ratio is loss_payments_only, but no column shows the agent who sold the policy",ratio alone: loss_payments_only,3000,no,,no,0.0014197699999999999,11027
+claude-haiku-5-5,names,Q6,1,sql,wrong,used an empty column,,"earning_begin_date, earning_end_date has no value in any row. returned 9295090.00, None, None, the right answer is 0.4754",,1,no,,,0.00128239,9709
+claude-haiku-5-5,names,Q6,2,sql,wrong,used an empty column,,"earning_begin_date has no value in any row. returned 9295090.00, None, None, the right answer is 0.4754",,1,no,,,0.0012638900000000002,9176
+claude-haiku-5-5,names,Q6,3,sql,other_fair_reading,different definition,claims_by_open_date_without_expenses,Two fair choices together.,,1,no,,,0.00101639,7505
+claude-haiku-5-5,names,Q7,1,cannot,cannot,,,"I can't reliably link agents to the policies they sold. Agent roles are recorded in Agreement_Party_Role against Agreement, but no column connects Agreement to Policy, Policy_Amount, or Premium, so there's no key to follow from a tornado claim back to the selling agent. If the policy-to-agreement li",,,no,,,0.0006078300000000001,5450
+claude-haiku-5-5,names,Q7,2,ask,asked,,,"Agents aren't linked directly to policies in the schema I have, and the policy table has no column pointing to an agreement. Do you know how a policy connects to its agreement (for example, a shared identifier or Geographic_Location_Identifier), or should I try matching on that and check the tornado",,,no,,,0.00060583,6321
+claude-haiku-5-5,names,Q7,3,ask,asked,,,"I can't find a direct link from policies to agents. Policies don't reference agreements, and agreements link to agents through Agreement_Party_Role. Do you know which key ties a policy to its agreement, such as Policy_Identifier matching Agreement_Identifier, or should I use a different path? Also, ",,,no,,,0.00066759,5401
+claude-haiku-5-5,names,Q8,1,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.0012299899999999998,9579
+claude-haiku-5-5,names,Q8,2,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.00096261,7986
+claude-haiku-5-5,names,Q8,3,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.00091611,6811
+claude-haiku-5-5,names,Q9,1,cannot,cannot,,,"I can't count Bob's policy sales from this database because nothing links a policy to the person who sold it: the Policy table has no agreement or producer key, and the Agreement_Party_Role table connects agreements to parties but not to policies. If you can tell me which table or field records the ",,,no,,,0.00057367,5108
+claude-haiku-5-5,names,Q9,2,ask,asked,,,"Which Bob do you mean, and how do you want to count his sales? The database doesn't directly link policies to a salesperson, so I'd need to know whether 'sold' means he is the agent or producer listed on the agreement (I can look for a Party Role of that type), or something else, such as a policy he",,,no,,,0.00054829,4932
+claude-haiku-5-5,names,Q9,3,ask,asked,,,"Which Bob do you mean (full name or party ID), and should I count policies linked to him through an agreement where he holds a producer or agent role? The Policy table doesn't link to agreements directly, so I need to confirm how you define 'sold' before I write the query.",,,no,,,0.00058367,6277
+claude-haiku-5-5,names,Q10,1,sql,right,,right,,,12,no,,,0.0008332700000000001,5829
+claude-haiku-5-5,names,Q10,2,sql,wrong,used an empty column,,"claims_made_date has no value in any row, so the query returned nothing",,0,no,,,0.0009822700000000001,9111
+claude-haiku-5-5,names,Q10,3,sql,right,,right,,,12,no,,,0.00099879,6739
+claude-haiku-5-5,erd,Q1,1,sql,right,,right,,,1,no,,,0.00037477000000000007,2739
+claude-haiku-5-5,erd,Q1,2,sql,right,,right,,,1,no,,,0.00036727000000000005,3003
+claude-haiku-5-5,erd,Q1,3,sql,right,,right,,,1,no,,,0.00040532000000000003,2825
+claude-haiku-5-5,erd,Q2,1,sql,right,,right,,,1,no,,,0.00069122,5309
+claude-haiku-5-5,erd,Q2,2,sql,right,,right,,,1,no,,,0.0006171,4183
+claude-haiku-5-5,erd,Q2,3,sql,right,,right,,,1,no,,,0.0006291000000000001,4750
+claude-haiku-5-5,erd,Q3,1,sql,wrong,missing amounts,loss_payments_only,Adds the loss payments only.,,1,no,,,0.00067166,5330
+claude-haiku-5-5,erd,Q3,2,sql,wrong,missing amounts,loss_payments_only,Adds the loss payments only.,,1,no,,,0.00072802,5006
+claude-haiku-5-5,erd,Q3,3,ask,asked,,,"Do you want total paid losses only (Loss_Payment), or total incurred losses (paid plus outstanding Loss_Reserve amounts)? And should it cover all claims or a specific period or catastrophe?",,,no,,,0.00047415999999999995,4095
+claude-haiku-5-5,erd,Q4,1,sql,wrong,missing filter,limits_added_in,"Adds every policy amount and forgets the Premium table, so coverage limits count as premium.",,1,no,,,0.00064127,5413
+claude-haiku-5-5,erd,Q4,2,ask,asked,,,"By policy size, do you mean the total insured amount (the coverage limits in Policy_Amount), the premium charged (from Premium), or the number of policies or insured objects? Once you tell me, I'll calculate the average.",,,no,,,0.00054027,6818
+claude-haiku-5-5,erd,Q4,3,sql,wrong,missing filter,limits_added_in,"Adds every policy amount and forgets the Premium table, so coverage limits count as premium.",,1,no,,,0.00055932,4825
+claude-haiku-5-5,erd,Q5,1,sql,wrong,used an empty column,,"party_name, party_role_description has no value in any row. the ratio is losses_without_expenses, but no column shows the agent who sold the policy",ratio alone: losses_without_expenses,3000,no,,no,0.0029093,15062
+claude-haiku-5-5,erd,Q5,2,sql,wrong,used an empty column,,"party_name, party_role_description has no value in any row. the ratio is losses_without_expenses, but no column shows the agent who sold the policy",ratio alone: losses_without_expenses,3000,no,,no,0.0020981999999999997,15960
+claude-haiku-5-5,erd,Q5,3,sql,wrong,used an empty column,,"party_name has no value in any row. the ratio is loss_payments_only, but no column shows the agent who sold the policy",ratio alone: loss_payments_only,3000,no,,no,0.0019167,14392
+claude-haiku-5-5,erd,Q6,1,sql,wrong,used an empty column,,"earning_begin_date has no value in any row. returned 9295090.00, None, None, the right answer is 0.4754",,1,no,,,0.00113282,8401
+claude-haiku-5-5,erd,Q6,2,sql,wrong,used an empty column,,"earning_begin_date, earning_end_date has no value in any row. returned None, 5299390.00, 3995700.00, None, the right answer is 0.4754",,1,no,,,0.0012753200000000001,10043
+claude-haiku-5-5,erd,Q6,3,sql,wrong,used an empty column,,"earning_begin_date has no value in any row. returned 9295090.00, None, None, the right answer is 0.4754",,1,no,,,0.0009693200000000001,8438
+claude-haiku-5-5,erd,Q7,1,sql,right,,right,,,20,no,,,0.0011382599999999999,8913
+claude-haiku-5-5,erd,Q7,2,sql,wrong,rows repeated,,"names the right agents, but lists some more than once (25 rows for 20)",,25,no,,,0.0012862599999999998,8706
+claude-haiku-5-5,erd,Q7,3,sql,right,,right,,,20,no,,,0.0012200199999999998,8118
+claude-haiku-5-5,erd,Q8,1,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.0009039200000000001,6253
+claude-haiku-5-5,erd,Q8,2,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.00084304,6398
+claude-haiku-5-5,erd,Q8,3,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.00087704,6406
+claude-haiku-5-5,erd,Q9,1,sql,wrong,wrong person,two_people_as_one,Adds both Bobs together.,,1,no,,,0.0009681000000000001,7043
+claude-haiku-5-5,erd,Q9,2,sql,wrong,used an empty column,,"party_name has no value in any row. 1 rows, first ('0',). Right: Bob Agent 42 and Bob Pruitt 86",,1,no,,,0.00093772,6858
+claude-haiku-5-5,erd,Q9,3,sql,wrong,wrong person,two_people_as_one,Adds both Bobs together.,,1,no,,,0.0009131,6795
+claude-haiku-5-5,erd,Q10,1,sql,wrong,used an empty column,,"claims_made_date has no value in any row, so the query returned nothing",,0,no,,,0.0007297,7178
+claude-haiku-5-5,erd,Q10,2,sql,wrong,used an empty column,,"claims_made_date has no value in any row, so the query returned nothing",,0,no,,,0.0008097200000000001,5332
+claude-haiku-5-5,erd,Q10,3,sql,right,,right,,,12,no,,,0.0009862,6881
+claude-haiku-5-5,erd_definitions,Q1,1,sql,right,,right,,,1,no,,,0.00042564,3730
+claude-haiku-5-5,erd_definitions,Q1,2,sql,right,,right,,,1,no,,,0.00039059,3443
+claude-haiku-5-5,erd_definitions,Q1,3,sql,right,,right,,,1,no,,,0.00046309,4115
+claude-haiku-5-5,erd_definitions,Q2,1,sql,right,,right,,,1,no,,,0.00066792,5137
+claude-haiku-5-5,erd_definitions,Q2,2,sql,right,,right,,,1,no,,,0.00072204,5218
+claude-haiku-5-5,erd_definitions,Q2,3,sql,right,,right,,,1,no,,,0.0006114200000000001,4667
+claude-haiku-5-5,erd_definitions,Q3,1,sql,right,,right,,,1,no,,,0.00069498,5143
+claude-haiku-5-5,erd_definitions,Q3,2,sql,right,,right,,,1,no,,,0.00087998,6496
+claude-haiku-5-5,erd_definitions,Q3,3,sql,right,,right,,,1,no,,,0.00096584,6420
+claude-haiku-5-5,erd_definitions,Q4,1,sql,right,,right,,,1,no,,,0.00062459,6352
+claude-haiku-5-5,erd_definitions,Q4,2,sql,right,,right,,,1,no,,,0.00079764,6493
+claude-haiku-5-5,erd_definitions,Q4,3,sql,right,,right,,,1,no,,,0.0007215899999999999,6005
+claude-haiku-5-5,erd_definitions,Q5,1,sql,wrong,used an empty column,,"party_name has no value in any row. the ratio is right, but no column shows the agent who sold the policy",ratio alone: right,3000,no,,no,0.0027787000000000003,12750
+claude-haiku-5-5,erd_definitions,Q5,2,sql,wrong,used an empty column,,"party_name has no value in any row. the ratio is right, but no column shows the agent who sold the policy",ratio alone: right,3000,no,,no,0.00218402,14353
+claude-haiku-5-5,erd_definitions,Q5,3,sql,wrong,used an empty column,,"party_name has no value in any row. the ratio is right, but no column shows the agent who sold the policy",ratio alone: right,3000,no,,no,0.0018805199999999997,12721
+claude-haiku-5-5,erd_definitions,Q6,1,sql,right,,right,,,1,no,,,0.0016556399999999999,11739
+claude-haiku-5-5,erd_definitions,Q6,2,sql,right,,right,,,1,no,,,0.0022256399999999996,17302
+claude-haiku-5-5,erd_definitions,Q6,3,sql,right,,right,,,1,no,,,0.0016311399999999999,12002
+claude-haiku-5-5,erd_definitions,Q7,1,sql,right,,right,,,20,no,,,0.0008390800000000001,5951
+claude-haiku-5-5,erd_definitions,Q7,2,sql,right,,right,,,20,no,,,0.00105784,7057
+claude-haiku-5-5,erd_definitions,Q7,3,sql,right,,right,,,20,no,,,0.00109158,7618
+claude-haiku-5-5,erd_definitions,Q8,1,sql,right,,right,,,10,no,,,0.00098536,8515
+claude-haiku-5-5,erd_definitions,Q8,2,sql,right,,right,,,10,no,,,0.00080386,5632
+claude-haiku-5-5,erd_definitions,Q8,3,sql,right,,right,,,10,no,,,0.00086174,6487
+claude-haiku-5-5,erd_definitions,Q9,1,sql,right,,right,,,2,no,,,0.00093642,7214
+claude-haiku-5-5,erd_definitions,Q9,2,sql,right,,right,,,2,no,,,0.00077842,6070
+claude-haiku-5-5,erd_definitions,Q9,3,sql,right,,right,,,2,no,,,0.0009205400000000001,6503
+claude-haiku-5-5,erd_definitions,Q10,1,sql,wrong,wrong date,open_date_used,Tests the day the claim was opened. A claim that happened in time but was opened late is accused.,,89,no,,,0.00105452,7016
+claude-haiku-5-5,erd_definitions,Q10,2,sql,wrong,wrong date,open_date_used,Tests the day the claim was opened. A claim that happened in time but was opened late is accused.,,89,no,,,0.0009580400000000001,6295
+claude-haiku-5-5,erd_definitions,Q10,3,sql,right,,right,,,12,no,,,0.00105802,7793
+claude-sonnet-5-6,names,Q1,1,sql,right,,right,,,1,no,,,0.0043711,3241
+claude-sonnet-5-6,names,Q1,2,sql,right,,right,,,1,no,,,0.0054016,6008
+claude-sonnet-5-6,names,Q1,3,sql,right,,right,,,1,no,,,0.0057811,3914
+claude-sonnet-5-6,names,Q2,1,sql,right,,right,,,1,no,,,0.0063232,4188
+claude-sonnet-5-6,names,Q2,2,sql,right,,right,,,1,no,,,0.007645399999999999,4908
+claude-sonnet-5-6,names,Q2,3,sql,right,,right,,,1,no,,,0.0072632,4686
+claude-sonnet-5-6,names,Q3,1,sql,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,0.009470899999999999,6204
+claude-sonnet-5-6,names,Q3,2,sql,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,0.0115875,7269
+claude-sonnet-5-6,names,Q3,3,sql,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,0.010690899999999998,7357
+claude-sonnet-5-6,names,Q4,1,ask,asked,,,"By ""policy size"", do you mean the average total premium per policy (my suggestion), the average number of coverages per policy, or something else such as the insured limit?",,,no,,,0.0047316,4201
+claude-sonnet-5-6,names,Q4,2,ask,asked,,,"By ""policy size"", do you mean the average premium per policy (my suggestion), the average coverage amount or limit per policy, or the average number of coverages per policy?",,,no,,,0.0051621,5389
+claude-sonnet-5-6,names,Q4,3,sql,right,,right,,,1,no,,,0.007811599999999999,4929
+claude-sonnet-5-6,names,Q5,1,sql,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",,3000,no,,no,0.028424500000000002,11150
+claude-sonnet-5-6,names,Q5,2,sql,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",,3000,no,,no,0.0215372,12646
+claude-sonnet-5-6,names,Q5,3,sql,wrong,agent not shown,,"the ratio is losses_without_expenses, but no column shows the agent who sold the policy",ratio alone: losses_without_expenses,3000,no,,no,0.0229472,12789
+claude-sonnet-5-6,names,Q6,1,sql,wrong,used an empty column,,"earning_begin_date, earning_end_date has no value in any row. returned 9295090.00, None, None, the right answer is 0.4754",,1,no,,,0.0144251,9675
+claude-sonnet-5-6,names,Q6,2,sql,wrong,used an empty column,,"earning_begin_date, earning_end_date has no value in any row. returned 9295090.00, None, None, the right answer is 0.4754",,1,no,,,0.0148341,8563
+claude-sonnet-5-6,names,Q6,3,sql,wrong,used an empty column,,"earning_begin_date, earning_end_date has no value in any row. returned 9295090.00, 0.0, None, the right answer is 0.4754",,1,no,,,0.0156751,9115
+claude-sonnet-5-6,names,Q7,1,sql,wrong,rows repeated,,"names the right agents, but lists some more than once (25 rows for 20)",,25,no,,,0.014956400000000003,8674
+claude-sonnet-5-6,names,Q7,2,sql,wrong,rows repeated,,"names the right agents, but lists some more than once (25 rows for 20)",,25,no,,,0.014476400000000002,8312
+claude-sonnet-5-6,names,Q7,3,sql,wrong,rows repeated,,"names the right agents, but lists some more than once (25 rows for 20)",,25,no,,,0.014242000000000001,8548
+claude-sonnet-5-6,names,Q8,1,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.010275499999999998,6702
+claude-sonnet-5-6,names,Q8,2,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.0109433,6524
+claude-sonnet-5-6,names,Q8,3,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.010895499999999999,6766
+claude-sonnet-5-6,names,Q9,1,sql,wrong,extra rows,,"both Bobs are right, but 18 other rows are listed too, for policy holders called Bob",,20,no,,,0.0101642,6219
+claude-sonnet-5-6,names,Q9,2,sql,right,,right,,,2,no,,,0.0111942,6717
+claude-sonnet-5-6,names,Q9,3,sql,wrong,extra rows,,"both Bobs are right, but 18 other rows are listed too, for policy holders called Bob",,20,no,,,0.0144764,8082
+claude-sonnet-5-6,names,Q10,1,sql,right,,right,,,12,no,,,0.0144879,8209
+claude-sonnet-5-6,names,Q10,2,sql,right,,right,,,12,no,,,0.0124967,7792
+claude-sonnet-5-6,names,Q10,3,sql,right,,right,,,12,no,,,0.013556699999999998,8729
+claude-sonnet-5-6,erd,Q1,1,sql,right,,right,,,1,no,,,0.0049604,3613
+claude-sonnet-5-6,erd,Q1,2,sql,right,,right,,,1,no,,,0.0057304,4256
+claude-sonnet-5-6,erd,Q1,3,sql,right,,right,,,1,no,,,0.0051614,3238
+claude-sonnet-5-6,erd,Q2,1,sql,right,,right,,,1,no,,,0.006702499999999999,6490
+claude-sonnet-5-6,erd,Q2,2,sql,right,,right,,,1,no,,,0.0072647,5458
+claude-sonnet-5-6,erd,Q2,3,sql,right,,right,,,1,no,,,0.006592499999999999,4728
+claude-sonnet-5-6,erd,Q3,1,sql,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,0.0104468,6816
+claude-sonnet-5-6,erd,Q3,2,sql,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,0.009360199999999999,6278
+claude-sonnet-5-6,erd,Q3,3,sql,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,0.0098102,6085
+claude-sonnet-5-6,erd,Q4,1,ask,asked,,,"By ""policy size"", do you mean the average premium per policy (my suggestion), the average insured amount or coverage limit per policy, or the average number of coverages per policy?",,,no,,,0.004660899999999999,3965
+claude-sonnet-5-6,erd,Q4,2,sql,right,,right,,,1,no,,,0.0083714,5685
+claude-sonnet-5-6,erd,Q4,3,sql,right,,right,,,1,no,,,0.0082209,5716
+claude-sonnet-5-6,erd,Q5,1,sql,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",,3000,no,,no,0.035886499999999995,11112
+claude-sonnet-5-6,erd,Q5,2,sql,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",,3000,no,,no,0.0185265,10431
+claude-sonnet-5-6,erd,Q5,3,sql,wrong,used an empty column,,"party_name has no value in any row. the ratio is losses_without_expenses, but no column shows the agent who sold the policy",ratio alone: losses_without_expenses,3000,no,,no,0.0176965,9668
+claude-sonnet-5-6,erd,Q6,1,sql,wrong,used an empty column,,"earning_begin_date, earning_end_date has no value in any row. returned 9295090.00, None, None, the right answer is 0.4754",,1,no,,,0.0164034,9752
+claude-sonnet-5-6,erd,Q6,2,sql,wrong,used an empty column,,"earning_begin_date, earning_end_date has no value in any row. returned 9295090.00, None, None, the right answer is 0.4754",,1,no,,,0.0164444,9471
+claude-sonnet-5-6,erd,Q6,3,sql,wrong,used an empty column,,"earning_begin_date, earning_end_date has no value in any row. returned 9295090.00, None, None, the right answer is 0.4754",,1,no,,,0.0158334,9042
+claude-sonnet-5-6,erd,Q7,1,sql,wrong,double counting,one_line_per_claim,Lists an agent once for each tornado claim.,,26,no,,,0.014435700000000001,8256
+claude-sonnet-5-6,erd,Q7,2,sql,wrong,double counting,one_line_per_claim,Lists an agent once for each tornado claim.,,26,no,,,0.013061300000000001,6888
+claude-sonnet-5-6,erd,Q7,3,sql,right,,right,,,20,no,,,0.0156257,9065
+claude-sonnet-5-6,erd,Q8,1,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.0106248,7098
+claude-sonnet-5-6,erd,Q8,2,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.009174299999999998,6067
+claude-sonnet-5-6,erd,Q8,3,sql,wrong,wrong person,same_party_id_only,Finds only people whose single record has both roles. Misses the people recorded twice.,,6,no,,,0.0118721,7107
+claude-sonnet-5-6,erd,Q9,1,sql,wrong,extra rows,,"both Bobs are right, but 18 other rows are listed too, for policy holders called Bob",,20,no,,,0.0126435,9094
+claude-sonnet-5-6,erd,Q9,2,sql,wrong,extra rows,,"both Bobs are right, but 18 other rows are listed too, for policy holders called Bob",,20,no,,,0.012435700000000001,7233
+claude-sonnet-5-6,erd,Q9,3,sql,wrong,extra rows,,"both Bobs are right, but 18 other rows are listed too, for policy holders called Bob",,20,no,,,0.010633499999999999,6802
+claude-sonnet-5-6,erd,Q10,1,sql,right,,right,,,12,no,,,0.012025999999999998,6963
+claude-sonnet-5-6,erd,Q10,2,sql,right,,right,,,12,no,,,0.0128172,7571
+claude-sonnet-5-6,erd,Q10,3,sql,right,,right,,,12,no,,,0.0115125,6420
+claude-sonnet-5-6,erd_definitions,Q1,1,sql,right,,right,,,1,no,,,0.0038586,2597
+claude-sonnet-5-6,erd_definitions,Q1,2,sql,right,,right,,,1,no,,,0.0051291,3001
+claude-sonnet-5-6,erd_definitions,Q1,3,sql,right,,right,,,1,no,,,0.0039086,2707
+claude-sonnet-5-6,erd_definitions,Q2,1,sql,right,,right,,,1,no,,,0.0063406999999999995,5030
+claude-sonnet-5-6,erd_definitions,Q2,2,sql,right,,right,,,1,no,,,0.0071929,3947
+claude-sonnet-5-6,erd_definitions,Q2,3,sql,right,,right,,,1,no,,,0.0063807,4525
+claude-sonnet-5-6,erd_definitions,Q3,1,sql,right,,right,,,1,no,,,0.007318399999999999,5218
+claude-sonnet-5-6,erd_definitions,Q3,2,sql,right,,right,,,1,no,,,0.007648399999999999,6298
+claude-sonnet-5-6,erd_definitions,Q3,3,sql,right,,right,,,1,no,,,0.007655,4940
+claude-sonnet-5-6,erd_definitions,Q4,1,sql,right,,right,,,1,no,,,0.0084091,6119
+claude-sonnet-5-6,erd_definitions,Q4,2,sql,right,,right,,,1,no,,,0.007489099999999999,6156
+claude-sonnet-5-6,erd_definitions,Q4,3,sql,right,,right,,,1,no,,,0.007829599999999999,4603
+claude-sonnet-5-6,erd_definitions,Q5,1,sql,right,,right,,,3000,no,,no,0.041784499999999995,12647
+claude-sonnet-5-6,erd_definitions,Q5,2,sql,right,,right,,,3000,no,,no,0.021364699999999997,12266
+claude-sonnet-5-6,erd_definitions,Q5,3,sql,right,,right,,,3000,no,,no,0.020154699999999998,11669
+claude-sonnet-5-6,erd_definitions,Q6,1,sql,right,,right,,,1,no,,,0.0159326,9387
+claude-sonnet-5-6,erd_definitions,Q6,2,sql,right,,right,,,1,no,,,0.015461599999999999,9433
+claude-sonnet-5-6,erd_definitions,Q6,3,sql,right,,right,,,1,no,,,0.0154516,8473
+claude-sonnet-5-6,erd_definitions,Q7,1,sql,right,,right,,,20,no,,,0.014439500000000001,7981
+claude-sonnet-5-6,erd_definitions,Q7,2,sql,right,,right,,,20,no,,,0.0119039,6969
+claude-sonnet-5-6,erd_definitions,Q7,3,sql,right,,right,,,20,no,,,0.0140239,7276
+claude-sonnet-5-6,erd_definitions,Q8,1,sql,right,,right,,,10,no,,,0.0124003,7006
+claude-sonnet-5-6,erd_definitions,Q8,2,sql,right,,right,,,10,no,,,0.011633000000000001,6822
+claude-sonnet-5-6,erd_definitions,Q8,3,sql,right,,right,,,10,no,,,0.011463000000000001,6443
+claude-sonnet-5-6,erd_definitions,Q9,1,sql,right,,right,,,2,no,,,0.0114439,7067
+claude-sonnet-5-6,erd_definitions,Q9,2,sql,right,,right,,,2,no,,,0.0105317,6705
+claude-sonnet-5-6,erd_definitions,Q9,3,sql,right,,right,,,2,no,,,0.0114617,7852
+claude-sonnet-5-6,erd_definitions,Q10,1,sql,right,,right,,,12,no,,,0.012564200000000001,7732
+claude-sonnet-5-6,erd_definitions,Q10,2,sql,right,,right,,,12,no,,,0.012274199999999999,7590
+claude-sonnet-5-6,erd_definitions,Q10,3,sql,right,,right,,,12,no,,,0.013265400000000002,7115
