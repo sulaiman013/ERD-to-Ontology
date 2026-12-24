@@ -2,7 +2,7 @@
 
 "What is our loss ratio?" A chatbot on your company data answers that in seconds. But the question has several right answers, and the data cannot say which one your company means. Somebody has to write that down.
 
-This repository tests **where to write it down**: a page of text, a database diagram, a Power BI semantic model, a semantic layer in your own code, or an ontology. Same made-up insurance company, real AI models, new questions in every part, and every answer saved.
+This repository tests **where to write it down**: a page of text, a database diagram, a Power BI semantic model, a semantic layer in your own code, or an ontology. Same made-up insurance company, real AI models, harder questions from Part 3 on, and every answer saved.
 
 It is the code behind a blog series on [sulaimanahmed.dev](https://sulaimanahmed.dev/blog).
 
@@ -28,7 +28,7 @@ Do not compare the parts with each other: the questions get harder and the model
 
 ## Set it up
 
-You need Python 3.13. It was built on Windows, and Power BI Desktop only exists there. Parts 1, the layer of Part 3 and the ontology of Part 4 do not need Power BI.
+You need Python 3.13. It was built on Windows, and Power BI Desktop only exists there. Part 1, the layer of Part 3 and the ontology of Part 4 do not need it.
 
 ```
 git clone https://github.com/sulaiman013/ERD-to-Ontology
