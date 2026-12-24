@@ -1,0 +1,121 @@
+model,context,question_id,run,action,verdict,cause,matched_version,detail,note,result_rows,retried,first_error,first_error_from,how,measures_used,original_policy,cost_usd,ms,query_ms
+deepseek_deepseek-v4.1-flash-1214,model,Q1,1,dax,right,,right,,,1,no,,,own sum,,,7.2118e-05,2440,14
+deepseek_deepseek-v4.1-flash-1214,model,Q1,2,dax,right,,right,,,1,no,,,own sum,,,0.00013327,1668,9
+deepseek_deepseek-v4.1-flash-1214,model,Q1,3,dax,right,,right,,,1,no,,,own sum,,,0.000140924,2685,6
+deepseek_deepseek-v4.1-flash-1214,model,Q2,1,dax,right,,right,,,1,no,,,own sum,,,0.00017658,8312,12
+deepseek_deepseek-v4.1-flash-1214,model,Q2,2,dax,right,,right,,,1,no,,,own sum,,,0.000205164,4206,10
+deepseek_deepseek-v4.1-flash-1214,model,Q2,3,dax,right,,right,,,1,no,,,own sum,,,0.000167686,6596,17270
+deepseek_deepseek-v4.1-flash-1214,model,Q3,1,dax,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,own sum,,,4.062e-05,2875,14
+deepseek_deepseek-v4.1-flash-1214,model,Q3,2,dax,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,own sum,,,0.0001817004,1808,8
+deepseek_deepseek-v4.1-flash-1214,model,Q3,3,dax,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,own sum,,,0.0001220676,1201,8
+deepseek_deepseek-v4.1-flash-1214,model,Q4,1,dax,other_fair_reading,different definition,average_per_year,Size can mean the premium of one year.,,1,no,,,own sum,,,9.9866e-05,3574,7
+deepseek_deepseek-v4.1-flash-1214,model,Q4,2,dax,other_fair_reading,different definition,average_per_year,Size can mean the premium of one year.,,1,no,,,own sum,,,0.00034308,2127,11
+deepseek_deepseek-v4.1-flash-1214,model,Q4,3,dax,right,,right,,,1,no,,,own sum,,,0.0001146444,2845,7
+deepseek_deepseek-v4.1-flash-1214,model,Q5,1,dax,wrong,rows lost,losses_without_expenses,"the ratios are losses_without_expenses, but 1,871 policies are missing, 1,871 of them without claims.",,1129,no,,,own sum,,7.7,0.000102858,4148,31
+deepseek_deepseek-v4.1-flash-1214,model,Q5,2,dax,wrong,rows lost,losses_without_expenses,"the ratios are losses_without_expenses, but 1,871 policies are missing, 1,871 of them without claims.",,1129,no,,,own sum,,7.7,0.000113946,7015,71
+deepseek_deepseek-v4.1-flash-1214,model,Q5,3,dax,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",policies without claims have an empty ratio,3000,no,,,own sum,,7.7,0.000306324,7709,143
+deepseek_deepseek-v4.1-flash-1214,model,Q6,1,dax,other_fair_reading,different definition,claims_by_event_date_without_expenses,Two fair choices together.,,1,no,,,own sum,,,0.000115492,5129,9
+deepseek_deepseek-v4.1-flash-1214,model,Q6,2,dax,other_fair_reading,missing amounts,losses_without_expenses,Without the cost of handling claims.,,1,no,,,own sum,,,0.00055158,9409,11
+deepseek_deepseek-v4.1-flash-1214,model,Q6,3,error,error,not a usable reply,,not the JSON that was asked for,,,no,,,,,,0.000206692,8604,0
+deepseek_deepseek-v4.1-flash-1214,model,Q7,1,dax,right,,right,,,20,no,,,own sum,,,0.000150092,5651,19504
+deepseek_deepseek-v4.1-flash-1214,model,Q7,2,dax,right,,right,,,20,no,,,neither,,,0.0004383204,3241,7
+deepseek_deepseek-v4.1-flash-1214,model,Q7,3,dax,right,,right,,,20,no,,,neither,,,0.000302492,11962,9
+deepseek_deepseek-v4.1-flash-1214,model,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.000195512,7307,13
+deepseek_deepseek-v4.1-flash-1214,model,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.000633825,5428,10
+deepseek_deepseek-v4.1-flash-1214,model,Q8,3,dax,right,,right,,,10,yes,"Query (8, 5) Function 'ADDCOLUMNS' cannot add column [Person ID] since it already exists.",engine,neither,,,0.00037593100000000003,8262,10
+deepseek_deepseek-v4.1-flash-1214,model,Q9,1,dax,wrong,wrong person,two_people_as_one,Adds both Bobs together.,,1,no,,,own sum,,,0.000180638,2283,13
+deepseek_deepseek-v4.1-flash-1214,model,Q9,2,dax,right,,right,,,2,no,,,own sum,,,0.000193966,7592,10
+deepseek_deepseek-v4.1-flash-1214,model,Q9,3,dax,wrong,wrong person,two_people_as_one,Adds both Bobs together.,,1,no,,,own sum,,,0.0002785,2936,9
+deepseek_deepseek-v4.1-flash-1214,model,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.000509048,5800,10
+deepseek_deepseek-v4.1-flash-1214,model,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.0001315944,3311,8
+deepseek_deepseek-v4.1-flash-1214,model,Q10,3,dax,right,,right,,,12,no,,,neither,,,0.000156364,3077,11
+deepseek_deepseek-v4.1-flash-1214,model_page,Q1,1,dax,right,,right,,,1,no,,,own sum,,,4.8396e-05,1210,9
+deepseek_deepseek-v4.1-flash-1214,model_page,Q1,2,dax,right,,right,,,1,no,,,own sum,,,0.000132317,2925,10
+deepseek_deepseek-v4.1-flash-1214,model_page,Q1,3,dax,right,,right,,,1,no,,,own sum,,,3.89616e-05,2028,10
+deepseek_deepseek-v4.1-flash-1214,model_page,Q2,1,dax,right,,right,,,1,no,,,own sum,,,0.00011362,4670,10
+deepseek_deepseek-v4.1-flash-1214,model_page,Q2,2,dax,right,,right,,,1,no,,,own sum,,,0.00030246,3638,12
+deepseek_deepseek-v4.1-flash-1214,model_page,Q2,3,dax,right,,right,,,1,no,,,own sum,,,9.102e-05,3591,10
+deepseek_deepseek-v4.1-flash-1214,model_page,Q3,1,dax,right,,right,,,1,no,,,own sum,,,7.1471e-05,2066,9
+deepseek_deepseek-v4.1-flash-1214,model_page,Q3,2,dax,right,,right,,,1,no,,,own sum,,,0.00025586,9341,15659
+deepseek_deepseek-v4.1-flash-1214,model_page,Q3,3,dax,right,,right,,,1,no,,,own sum,,,5.0568e-05,2604,9
+deepseek_deepseek-v4.1-flash-1214,model_page,Q4,1,dax,right,,right,,,1,no,,,own sum,,,8.508e-05,3789,10
+deepseek_deepseek-v4.1-flash-1214,model_page,Q4,2,dax,right,,right,,,1,no,,,own sum,,,0.00028428,4223,10
+deepseek_deepseek-v4.1-flash-1214,model_page,Q4,3,dax,right,,right,,,1,no,,,own sum,,,6.998e-05,2374,9
+deepseek_deepseek-v4.1-flash-1214,model_page,Q5,1,dax,wrong,unmatched,,"180,000 rows, 0 policies missing, 3,000 with another ratio. First: policy 31003000336 shows 0.1581, 0.0000, 0.0000, right is 0.1581. Agent column: none",,180000,no,,,own sum,,15.8,0.0010637616,18564,6843
+deepseek_deepseek-v4.1-flash-1214,model_page,Q5,2,dax,wrong,unmatched,,"180,000 rows, 0 policies missing, 3,000 with another ratio. First: policy 31003000336 shows 1.0000, 1.0000, 1.0000, right is 0.1581. Agent column: none",,180000,no,,,own sum,,15.8,0.000660016,14529,8557
+deepseek_deepseek-v4.1-flash-1214,model_page,Q5,3,dax,wrong,unmatched,,"3,000 rows, 0 policies missing, 3,000 with another ratio. First: policy 31003000336 shows 746.7836, right is 0.1581",,3000,no,,,own sum,,other,0.00219702,14085,171
+deepseek_deepseek-v4.1-flash-1214,model_page,Q6,1,dax,right,,right,,,1,no,,,own sum,,,0.000157772,7165,11
+deepseek_deepseek-v4.1-flash-1214,model_page,Q6,2,dax,right,,right,,,1,no,,,own sum,,,0.000278496,4928,8
+deepseek_deepseek-v4.1-flash-1214,model_page,Q6,3,dax,right,,right,,,1,no,,,own sum,,,0.0002098716,4587,9
+deepseek_deepseek-v4.1-flash-1214,model_page,Q7,1,dax,right,,right,,,20,no,,,neither,,,0.000484087,8502,35
+deepseek_deepseek-v4.1-flash-1214,model_page,Q7,2,dax,right,,right,,,20,no,,,neither,,,0.000313306,11250,9
+deepseek_deepseek-v4.1-flash-1214,model_page,Q7,3,dax,right,,right,,,20,no,,,own sum,,,0.000608625,4995,9
+deepseek_deepseek-v4.1-flash-1214,model_page,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.0007504392,10127,15
+deepseek_deepseek-v4.1-flash-1214,model_page,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.000166436,3628,16
+deepseek_deepseek-v4.1-flash-1214,model_page,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.000364368,14274,12
+deepseek_deepseek-v4.1-flash-1214,model_page,Q9,1,dax,right,,right,,,2,no,,,own sum,,,0.000386214,5909,10
+deepseek_deepseek-v4.1-flash-1214,model_page,Q9,2,dax,wrong,wrong person,two_people_as_one,Adds both Bobs together.,,1,no,,,own sum,,,6.318e-05,2454,8
+deepseek_deepseek-v4.1-flash-1214,model_page,Q9,3,dax,wrong,wrong person,two_people_as_one,Adds both Bobs together.,,1,no,,,own sum,,,5.808e-05,2758,8
+deepseek_deepseek-v4.1-flash-1214,model_page,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.000378192,14881,17
+deepseek_deepseek-v4.1-flash-1214,model_page,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.000516255,6617,11
+deepseek_deepseek-v4.1-flash-1214,model_page,Q10,3,dax,right,,right,,,12,no,,,neither,,,0.0003256716,6243,13
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q1,1,dax,right,,right,,,1,no,,,measure,Policy Count,,0.00040026,1271,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q1,2,dax,right,,right,,,1,no,,,measure,Policy Count,,7.686e-05,3487,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q1,3,dax,right,,right,,,1,no,,,measure,Policy Count,,3.54768e-05,1433,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q2,1,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,6.6356e-05,2056,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q2,2,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.0004932,1116,7
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q2,3,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.000309985,1957,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q3,1,dax,right,,right,,,1,no,,,measure,Total Loss,,0.000297525,1355,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q3,2,dax,right,,right,,,1,no,,,measure,Total Loss,,0.00033915,2188,27
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q3,3,dax,right,,right,,,1,no,,,measure,Total Loss,,1.73616e-05,1248,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q4,1,dax,right,,right,,,1,no,,,measure,Average Policy Size,,5.3976e-05,1231,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q4,2,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.0002262,1134,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q4,3,dax,right,,right,,,1,no,,,measure,Average Policy Size,,5.93175e-05,1628,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q5,1,dax,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.000124588,4190,62
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q5,2,dax,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.00012286,1854,14564
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q5,3,dax,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,9.9152e-05,2790,57
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q6,1,dax,right,,right,,,1,no,,,measure,Loss Ratio,,9.362e-05,4080,21
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q6,2,dax,right,,right,,,1,no,,,measure,Loss Ratio,,0.000298725,3042,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q6,3,dax,right,,right,,,1,no,,,measure,Loss Ratio,,0.00030865,2884,14
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q7,1,dax,right,,right,,,20,no,,,measure,Policy Count,,0.00046516,7191,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q7,2,dax,right,,right,,,20,no,,,measure,Claim Count,,0.000240088,8841,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q7,3,dax,right,,right,,,20,no,,,measure,Claim Count,,0.000207752,7074,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.00058958,2781,12
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q8,2,dax,right,,right,,,10,no,,,neither,,,9.3476e-05,2034,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.0001121568,2077,6
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q9,1,dax,right,,right,,,2,no,,,measure,Policy Count,,0.0002058768,4784,27
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q9,2,dax,right,,right,,,2,no,,,measure,Policy Count,,0.000355162,4519,12
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q9,3,dax,wrong,wrong person,two_people_as_one,Adds both Bobs together.,,1,no,,,measure,Policy Count,,0.0001287222,4664,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.00045635,4017,15
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.0002151468,4323,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q10,3,dax,right,,right,,,12,yes,The query ran longer than 30 seconds. The XML for Analysis request timed out before it was completed. Timeout value: 30 sec. The XML for Analysis request timed out before it was completed. Timeout val,engine,neither,,,0.0004984004,11615,9
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q1,1,query,right,,right,,,1,no,,,measure,Policy Count,,0.00016655,3119,12
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q1,2,query,right,,right,,,1,no,,,measure,Policy Count,,0.00021762,847,8
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q1,3,query,right,,right,,,1,no,,,measure,Policy Count,,4.3036e-05,1037,8
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q2,1,query,right,,right,,,1,no,,,measure,Policies Without Claims,,0.00022927,2401,20919
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q2,2,query,right,,right,,,1,no,,,measure,Policies Without Claims,,3.48996e-05,1584,11
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q2,3,query,right,,right,,,1,no,,,measure,Policies Without Claims,,5.408e-05,1669,10
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q3,1,query,right,,right,,,1,no,,,measure,Total Loss,,0.00033064,2843,34
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q3,2,query,right,,right,,,1,no,,,measure,Total Loss,,2.98296e-05,1101,8
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q3,3,query,right,,right,,,1,no,,,measure,Total Loss,,0.000191655,1828,8
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q4,1,query,right,,right,,,1,no,,,measure,Average Policy Size,,0.00028407,2173,11
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q4,2,query,right,,right,,,1,no,,,measure,Average Policy Size,,5.074e-05,1557,11
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q4,3,query,right,,right,,,1,no,,,measure,Average Policy Size,,4.3696e-05,896,10
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q5,1,query,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,7.4794e-05,2776,175
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q5,2,query,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.00043932,2746,96
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q5,3,query,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,7.586e-05,1785,56
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q6,1,query,right,,right,,,1,no,,,measure,Loss Ratio,,6.4244e-05,1243,8
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q6,2,query,right,,right,,,1,no,,,measure,Loss Ratio,,6.73e-05,2095,9
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q6,3,query,right,,right,,,1,no,,,measure,Loss Ratio,,0.000238497,1859,9
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q7,1,query,right,,right,,,20,no,,,measure,Policy Count,,9.05e-05,2951,10
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q7,2,query,right,,right,,,20,no,,,measure,Policy Count,,7.8044e-05,2030,9
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q7,3,query,right,,right,,,20,no,,,measure,Policy Count,,9.1644e-05,2741,14
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q8,1,query,right,,right,,,10,no,,,neither,,,7.7154e-05,1727,9
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q8,2,query,right,,right,,,10,no,,,neither,,,7.788e-05,2549,16
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q8,3,query,right,,right,,,10,no,,,neither,,,0.000109976,2971,9
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q9,1,ask,asked,,,"Which Bob do you mean? Please give his full name as it appears in the Agent list, since more than one agent could have the first name Bob.",,,no,,,,,,0.00010387,3474,0
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q9,2,query,right,,right,,,2,no,,,measure,Policy Count,,6.90504e-05,2077,20854
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q9,3,query,wrong,wrong person,two_people_as_one,Adds both Bobs together.,,1,no,,,measure,Policy Count,,0.00041823,5006,10
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q10,1,query,right,,right,,,12,no,,,neither,,,8.6184e-05,1979,20178
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q10,2,query,right,,right,,,12,no,,,measure,Claim Count,,0.000143684,4165,10
+deepseek_deepseek-v4.1-flash-1214,measures_only,Q10,3,query,right,,right,,,12,no,,,measure,Claim Count,,0.00083304,4390,15

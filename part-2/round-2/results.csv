@@ -1,0 +1,241 @@
+model,context,question_id,run,action,verdict,cause,matched_version,detail,note,result_rows,retried,first_error,first_error_from,how,measures_used,original_policy,cost_usd,ms,query_ms
+claude-haiku-5-5,model,Q1,1,dax,right,,right,,,1,no,,,own sum,,,0.00031570000000000003,2618,7
+claude-haiku-5-5,model,Q1,2,dax,right,,right,,,1,no,,,own sum,,,0.00031570000000000003,2540,7
+claude-haiku-5-5,model,Q1,3,dax,right,,right,,,1,no,,,own sum,,,0.00031570000000000003,3104,8
+claude-haiku-5-5,model,Q2,1,dax,right,,right,,,1,no,,,own sum,,,0.00099053,7830,11
+claude-haiku-5-5,model,Q2,2,dax,error,query failed,,"Query (2, 98) The column 'Claim[Claim Key]' either doesn't exist or doesn't have a relationship to any table available in the current context.",,,yes,"Query (4, 303) The syntax for ')' is incorrect. (EVALUATE VAR PoliciesWithClaims = SUMMARIZE(RELATEDTABLE('Claim'), 'Policy'[Policy Key]) RETURN ROW(""Policies Without Claims"", COUNTROWS(FILTER(VALUES(",engine,own sum,,,0.0010228799999999999,7476,17
+claude-haiku-5-5,model,Q2,3,dax,right,,right,,,1,no,,,own sum,,,0.00038903,3168,13
+claude-haiku-5-5,model,Q3,1,dax,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,own sum,,,0.00054659,4502,9
+claude-haiku-5-5,model,Q3,2,ask,asked,,,"Do you want the total of paid losses only, reserved losses only, or both combined, and should the figure exclude expense amounts?",,,no,,,,,,0.00046758999999999993,4356,0
+claude-haiku-5-5,model,Q3,3,dax,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,own sum,,,0.00056009,4781,8
+claude-haiku-5-5,model,Q4,1,ask,asked,,,"By policy size, do you mean the average annual premium, the average coverage limit, or the average number of coverage years per policy?",,,no,,,,,,0.00040970000000000004,3456,0
+claude-haiku-5-5,model,Q4,2,ask,asked,,,"By policy size, do you mean the average annual premium, the average coverage limit, or the average number of coverage years per policy?",,,no,,,,,,0.0003937,3222,0
+claude-haiku-5-5,model,Q4,3,dax,right,,right,,,1,no,,,own sum,,,0.0006171999999999999,5106,9
+claude-haiku-5-5,model,Q5,1,dax,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",policies without claims have an empty ratio,3000,no,,,own sum,,7.7,0.0012826299999999999,9938,95
+claude-haiku-5-5,model,Q5,2,dax,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",policies without claims have an empty ratio,3000,yes,"Query (1, 10) Function 'ADDCOLUMNS' cannot add column [Policy Number] since it already exists.",engine,own sum,,7.7,0.00226918,16922,283
+claude-haiku-5-5,model,Q5,3,dax,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",policies without claims have an empty ratio,3000,yes,"Query (1, 5) The syntax for 't' is incorrect. (VAR t = ADDCOLUMNS(SUMMARIZE(Policy, Policy[Policy Number], Agent[Agent]), ""Premium"", CALCULATE(SUM('Coverage Year'[Annual Premium])), ""Losses"", CALCULAT",engine,own sum,,7.7,0.00231618,17106,97
+claude-haiku-5-5,model,Q6,1,dax,other_fair_reading,missing amounts,losses_without_expenses,Without the cost of handling claims.,,1,no,,,own sum,,,0.00090875,6856,10
+claude-haiku-5-5,model,Q6,2,dax,other_fair_reading,missing amounts,losses_without_expenses,Without the cost of handling claims.,,1,no,,,own sum,,,0.00098525,7412,9
+claude-haiku-5-5,model,Q6,3,dax,other_fair_reading,missing amounts,losses_without_expenses,Without the cost of handling claims.,,1,no,,,own sum,,,0.00104075,8329,9
+claude-haiku-5-5,model,Q7,1,dax,right,,right,,,20,no,,,neither,,,0.00108769,8474,8
+claude-haiku-5-5,model,Q7,2,dax,right,,right,,,20,no,,,own sum,,,0.00099619,8035,9
+claude-haiku-5-5,model,Q7,3,dax,right,,right,,,20,no,,,own sum,,,0.00085769,7189,10
+claude-haiku-5-5,model,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.00037947,3308,10
+claude-haiku-5-5,model,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.00037697,3673,9
+claude-haiku-5-5,model,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.00037447,3170,9
+claude-haiku-5-5,model,Q9,1,dax,right,,right,,,2,no,,,own sum,,,0.00066803,5474,12
+claude-haiku-5-5,model,Q9,2,dax,right,,right,,,2,no,,,own sum,,,0.00070753,5722,8
+claude-haiku-5-5,model,Q9,3,dax,wrong,wrong person,two_people_as_one,Adds both Bobs together.,,1,no,,,own sum,,,0.00055053,4465,7
+claude-haiku-5-5,model,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.00089463,6494,12
+claude-haiku-5-5,model,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.0008646300000000001,6985,10
+claude-haiku-5-5,model,Q10,3,dax,right,,right,,,12,no,,,neither,,,0.00086513,6844,11
+claude-haiku-5-5,model_page,Q1,1,dax,right,,right,,,1,no,,,own sum,,,0.00032515,2465,14
+claude-haiku-5-5,model_page,Q1,2,dax,right,,right,,,1,no,,,own sum,,,0.00032565000000000003,2577,17
+claude-haiku-5-5,model_page,Q1,3,dax,right,,right,,,1,no,,,own sum,,,0.00032515,2859,8
+claude-haiku-5-5,model_page,Q2,1,dax,wrong,unmatched,,"returned None, the right answer is 1,871.0000",,1,no,,,own sum,,,0.00039798,3760,10
+claude-haiku-5-5,model_page,Q2,2,dax,wrong,unmatched,,"returned None, the right answer is 1,871.0000",,1,no,,,own sum,,,0.00038248,3355,8
+claude-haiku-5-5,model_page,Q2,3,dax,right,,right,,,1,no,,,own sum,,,0.00038898,3393,35
+claude-haiku-5-5,model_page,Q3,1,dax,right,,right,,,1,no,,,own sum,,,0.00034754,2873,9
+claude-haiku-5-5,model_page,Q3,2,dax,right,,right,,,1,no,,,own sum,,,0.00034053999999999996,3126,7
+claude-haiku-5-5,model_page,Q3,3,dax,right,,right,,,1,no,,,own sum,,,0.00040804000000000003,3059,15
+claude-haiku-5-5,model_page,Q4,1,dax,right,,right,,,1,no,,,own sum,,,0.00058365,4510,9
+claude-haiku-5-5,model_page,Q4,2,dax,right,,right,,,1,no,,,own sum,,,0.00059565,5381,14
+claude-haiku-5-5,model_page,Q4,3,dax,right,,right,,,1,yes,"Query (1, 1) The expression specified in the query is not a valid table expression.",engine,own sum,,,0.00131025,9217,11
+claude-haiku-5-5,model_page,Q5,1,dax,right,,right,,policies without claims have an empty ratio,3000,no,,,own sum,,15.8,0.0011230799999999998,8286,179
+claude-haiku-5-5,model_page,Q5,2,dax,wrong,unmatched,,"180,000 rows, 0 policies missing, 3,000 with another ratio. First: policy 31003000336 shows 1.0000, 1.0000, 1.0000, right is 0.1581. Agent column: none",,180000,yes,"Query (15, 39) The expression contains columns from multiple tables, but only columns from a single table can be used in a True/False expression that is used as a table filter expression.",engine,own sum,,15.8,0.00303288,22651,6829
+claude-haiku-5-5,model_page,Q5,3,dax,right,,right,,policies without claims have an empty ratio,3000,no,,,own sum,,15.8,0.00111608,8592,250
+claude-haiku-5-5,model_page,Q6,1,dax,right,,right,,,1,no,,,own sum,,,0.0011387,8807,11
+claude-haiku-5-5,model_page,Q6,2,dax,right,,right,,,1,no,,,own sum,,,0.0008157000000000001,6162,10
+claude-haiku-5-5,model_page,Q6,3,dax,right,,right,,,1,no,,,own sum,,,0.0008782,6605,9
+claude-haiku-5-5,model_page,Q7,1,dax,right,,right,,,20,no,,,own sum,,,0.0013566399999999999,10332,14
+claude-haiku-5-5,model_page,Q7,2,dax,right,,right,,,20,yes,"Query (18, 16) Column 'HasTornado' cannot be found or may not be used in this expression.",engine,neither,,,0.00277054,19528,25
+claude-haiku-5-5,model_page,Q7,3,dax,right,,right,,,20,no,,,neither,,,0.0010121400000000001,8370,10
+claude-haiku-5-5,model_page,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.00039242,3132,13
+claude-haiku-5-5,model_page,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.00075192,5832,12
+claude-haiku-5-5,model_page,Q8,3,dax,right,,right,,,10,yes,"Query (5, 76) The expression contains columns from multiple tables, but only columns from a single table can be used in a True/False expression that is used as a table filter expression.",engine,neither,,,0.00138762,10168,13
+claude-haiku-5-5,model_page,Q9,1,dax,right,,right,,,2,no,,,own sum,,,0.0010019800000000002,7667,8
+claude-haiku-5-5,model_page,Q9,2,dax,right,,right,,,2,no,,,own sum,,,0.00068148,5746,15
+claude-haiku-5-5,model_page,Q9,3,dax,right,,right,,,2,no,,,own sum,,,0.0009089800000000001,6905,12
+claude-haiku-5-5,model_page,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.0011075800000000002,7912,11
+claude-haiku-5-5,model_page,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.0008310800000000001,6547,12
+claude-haiku-5-5,model_page,Q10,3,dax,right,,right,,,12,no,,,neither,,,0.00044258000000000004,3315,10
+claude-haiku-5-5,model_measures,Q1,1,dax,right,,right,,,1,no,,,measure,Policy Count,,0.00034956,2666,8
+claude-haiku-5-5,model_measures,Q1,2,dax,right,,right,,,1,no,,,measure,Policy Count,,0.00034956,2756,7
+claude-haiku-5-5,model_measures,Q1,3,dax,right,,right,,,1,no,,,measure,Policy Count,,0.00035156,3240,8
+claude-haiku-5-5,model_measures,Q2,1,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.00035739,2592,9
+claude-haiku-5-5,model_measures,Q2,2,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.00041439,3627,9
+claude-haiku-5-5,model_measures,Q2,3,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.00035789000000000003,2985,9
+claude-haiku-5-5,model_measures,Q3,1,dax,right,,right,,,1,no,,,measure,Total Loss,,0.00035795,2732,9
+claude-haiku-5-5,model_measures,Q3,2,dax,right,,right,,,1,no,,,measure,Total Loss,,0.00034895,2491,9
+claude-haiku-5-5,model_measures,Q3,3,dax,right,,right,,,1,no,,,measure,Total Loss,,0.00035145,2554,9
+claude-haiku-5-5,model_measures,Q4,1,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.00035506000000000003,2622,13
+claude-haiku-5-5,model_measures,Q4,2,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.00035656,2492,12
+claude-haiku-5-5,model_measures,Q4,3,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.00034756,2635,9
+claude-haiku-5-5,model_measures,Q5,1,dax,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.0004984900000000001,3571,73
+claude-haiku-5-5,model_measures,Q5,2,dax,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.0005704900000000001,4191,73
+claude-haiku-5-5,model_measures,Q5,3,dax,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.00050449,3587,84
+claude-haiku-5-5,model_measures,Q6,1,dax,right,,right,,,1,no,,,measure,Loss Ratio,,0.00038511,2883,9
+claude-haiku-5-5,model_measures,Q6,2,dax,right,,right,,,1,no,,,measure,Loss Ratio,,0.00037761,2752,13
+claude-haiku-5-5,model_measures,Q6,3,dax,right,,right,,,1,no,,,measure,Loss Ratio,,0.00037810999999999997,2792,16
+claude-haiku-5-5,model_measures,Q7,1,dax,right,,right,,,20,yes,"Query (5, 9) Too few arguments were passed to the CROSSJOIN function. The minimum argument count for the function is 2.",engine,measure,Policy Count,,0.00139746,9647,10
+claude-haiku-5-5,model_measures,Q7,2,dax,right,,right,,,20,no,,,neither,,,0.00040055000000000006,2976,12
+claude-haiku-5-5,model_measures,Q7,3,dax,right,,right,,,20,no,,,own sum,,,0.0011515499999999999,8705,12
+claude-haiku-5-5,model_measures,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.00052083,3798,7
+claude-haiku-5-5,model_measures,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.00049683,3957,7
+claude-haiku-5-5,model_measures,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.00058333,4189,10
+claude-haiku-5-5,model_measures,Q9,1,dax,right,,right,,,2,no,,,measure,Policy Count,,0.00054239,4160,7
+claude-haiku-5-5,model_measures,Q9,2,dax,right,,right,,,2,no,,,measure,Policy Count,,0.00058689,4998,7
+claude-haiku-5-5,model_measures,Q9,3,dax,right,,right,,,2,no,,,measure,Policy Count,,0.00067739,5695,10
+claude-haiku-5-5,model_measures,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.0009214900000000001,6402,12
+claude-haiku-5-5,model_measures,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.00041849000000000004,3643,10
+claude-haiku-5-5,model_measures,Q10,3,dax,right,,right,,,12,no,,,neither,,,0.00078699,5934,10
+claude-haiku-5-5,measures_only,Q1,1,query,right,,right,,,1,no,,,measure,Policy Count,,0.00033776,2603,9
+claude-haiku-5-5,measures_only,Q1,2,query,right,,right,,,1,no,,,measure,Policy Count,,0.00033726000000000003,2776,6
+claude-haiku-5-5,measures_only,Q1,3,query,right,,right,,,1,no,,,measure,Policy Count,,0.00034076,2947,8
+claude-haiku-5-5,measures_only,Q2,1,query,right,,right,,,1,no,,,measure,Policies Without Claims,,0.00034209,2739,8
+claude-haiku-5-5,measures_only,Q2,2,query,right,,right,,,1,no,,,measure,Policies Without Claims,,0.00034209,2549,8
+claude-haiku-5-5,measures_only,Q2,3,query,right,,right,,,1,no,,,measure,Policies Without Claims,,0.00034359,2595,7
+claude-haiku-5-5,measures_only,Q3,1,query,right,,right,,,1,no,,,measure,Total Loss,,0.00033465000000000003,2477,10
+claude-haiku-5-5,measures_only,Q3,2,query,right,,right,,,1,no,,,measure,Total Loss,,0.00033465000000000003,2563,10
+claude-haiku-5-5,measures_only,Q3,3,query,right,,right,,,1,no,,,measure,Total Loss,,0.00033465000000000003,2648,9
+claude-haiku-5-5,measures_only,Q4,1,query,right,,right,,,1,no,,,measure,Average Policy Size,,0.00034126,2841,19
+claude-haiku-5-5,measures_only,Q4,2,query,right,,right,,,1,no,,,measure,Average Policy Size,,0.00038825999999999997,3038,9
+claude-haiku-5-5,measures_only,Q4,3,query,right,,right,,,1,no,,,measure,Average Policy Size,,0.00034076,2443,16
+claude-haiku-5-5,measures_only,Q5,1,query,wrong,agent not shown,,"the ratio is right, but no column shows the agent who sold the policy",ratio alone: right,3000,no,,,measure,Loss Ratio,15.8,0.0005531900000000001,4621,52
+claude-haiku-5-5,measures_only,Q5,2,query,wrong,agent not shown,,"the ratio is right, but no column shows the agent who sold the policy",ratio alone: right,3000,no,,,measure,Loss Ratio,15.8,0.00062719,5937,65
+claude-haiku-5-5,measures_only,Q5,3,query,wrong,agent not shown,,"the ratio is right, but no column shows the agent who sold the policy",ratio alone: right,3000,no,,,measure,Loss Ratio,15.8,0.00070169,6147,77
+claude-haiku-5-5,measures_only,Q6,1,query,right,,right,,,1,no,,,measure,Loss Ratio,,0.00035581,2628,11
+claude-haiku-5-5,measures_only,Q6,2,query,right,,right,,,1,no,,,measure,Loss Ratio,,0.00047031,3686,8
+claude-haiku-5-5,measures_only,Q6,3,query,right,,right,,,1,no,,,measure,Loss Ratio,,0.0004903100000000001,3980,10
+claude-haiku-5-5,measures_only,Q7,1,query,right,,right,,,20,no,,,measure,Policy Count,,0.00048875,3698,9
+claude-haiku-5-5,measures_only,Q7,2,query,right,,right,,,20,no,,,measure,Policy Count,,0.00037525000000000004,3144,10
+claude-haiku-5-5,measures_only,Q7,3,query,right,,right,,,20,no,,,measure,Policy Count,,0.00053775,4151,8
+claude-haiku-5-5,measures_only,Q8,1,query,right,,right,,,10,no,,,neither,,,0.00045403,3419,8
+claude-haiku-5-5,measures_only,Q8,2,query,right,,right,,,10,no,,,neither,,,0.00045753,3893,12
+claude-haiku-5-5,measures_only,Q8,3,query,right,,right,,,10,no,,,neither,,,0.00046353,3837,9
+claude-haiku-5-5,measures_only,Q9,1,query,right,,right,,,2,no,,,measure,Policy Count,,0.00055309,4438,9
+claude-haiku-5-5,measures_only,Q9,2,ask,asked,,,"There may be more than one agent named Bob. What is his last name, and his birth date if you know it?",,,no,,,,,,0.00043108999999999997,3719,0
+claude-haiku-5-5,measures_only,Q9,3,query,right,,right,,,2,no,,,measure,Policy Count,,0.00050959,4254,9
+claude-haiku-5-5,measures_only,Q10,1,query,right,,right,,,12,no,,,measure,Claim Count,,0.00041869000000000005,3472,12
+claude-haiku-5-5,measures_only,Q10,2,query,right,,right,,,12,no,,,measure,Claim Count,,0.00042869,3263,12
+claude-haiku-5-5,measures_only,Q10,3,query,right,,right,,,12,no,,,measure,Claim Count,,0.00057369,4272,12
+claude-sonnet-5-6,model,Q1,1,dax,right,,right,,,1,no,,,own sum,,,0.0036407,2702,10
+claude-sonnet-5-6,model,Q1,2,dax,right,,right,,,1,no,,,own sum,,,0.0055612,4187,10
+claude-sonnet-5-6,model,Q1,3,dax,right,,right,,,1,no,,,own sum,,,0.0041307,3227,8
+claude-sonnet-5-6,model,Q2,1,dax,right,,right,,,1,no,,,own sum,,,0.0069028,5190,11
+claude-sonnet-5-6,model,Q2,2,dax,right,,right,,,1,no,,,own sum,,,0.0063127999999999995,4631,12
+claude-sonnet-5-6,model,Q2,3,dax,right,,right,,,1,no,,,own sum,,,0.0059528,4188,9
+claude-sonnet-5-6,model,Q3,1,dax,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,own sum,,,0.008260499999999999,5639,10
+claude-sonnet-5-6,model,Q3,2,dax,wrong,rows instead of one number,,returned 6 rows where one number was asked for,,6,no,,,own sum,,,0.0087105,5629,9
+claude-sonnet-5-6,model,Q3,3,dax,other_fair_reading,missing amounts,losses_without_expenses,Insurers often keep the cost of handling claims apart from the loss itself.,,1,no,,,own sum,,,0.0076005,4879,10
+claude-sonnet-5-6,model,Q4,1,ask,asked,,,"By ""policy size"", do you mean the average annual premium or the average coverage limit (for example, per policy using its latest coverage year, or across all coverage years)?",,,no,,,,,,0.0039212,3117,0
+claude-sonnet-5-6,model,Q4,2,ask,asked,,,"By ""policy size"", do you mean the average annual premium or the average coverage limit per policy (and should it cover only policies active today, or each policy's latest coverage year across all policies)?",,,no,,,,,,0.0040812,2814,0
+claude-sonnet-5-6,model,Q4,3,ask,asked,,,"By ""policy size"", do you mean the average annual premium (what the customer pays per coverage year) or the average coverage limit (the maximum the policy would pay out)?",,,no,,,,,,0.0047112000000000005,3552,0
+claude-sonnet-5-6,model,Q5,1,dax,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",,3000,no,,,own sum,,7.7,0.0161968,10421,145
+claude-sonnet-5-6,model,Q5,2,dax,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",,3000,no,,,own sum,,7.7,0.0145568,8717,210
+claude-sonnet-5-6,model,Q5,3,dax,other_fair_reading,missing amounts,losses_without_expenses,"Whole life of the policy, without the cost of handling claims.",,3000,no,,,own sum,,7.7,0.017776800000000002,11501,198
+claude-sonnet-5-6,model,Q6,1,dax,right,,right,,,1,no,,,own sum,,,0.011204699999999998,6940,14
+claude-sonnet-5-6,model,Q6,2,dax,right,,right,,,1,no,,,own sum,,,0.012794699999999999,8041,13
+claude-sonnet-5-6,model,Q6,3,dax,other_fair_reading,missing amounts,losses_without_expenses,Without the cost of handling claims.,,1,no,,,own sum,,,0.0096347,6177,11
+claude-sonnet-5-6,model,Q7,1,dax,right,,right,,,20,no,,,neither,,,0.007265999999999999,4468,10
+claude-sonnet-5-6,model,Q7,2,dax,right,,right,,,20,no,,,neither,,,0.008636,5628,9
+claude-sonnet-5-6,model,Q7,3,dax,right,,right,,,20,no,,,neither,,,0.008186,5274,12
+claude-sonnet-5-6,model,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.0072251,5144,11
+claude-sonnet-5-6,model,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.0079746,5203,10
+claude-sonnet-5-6,model,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.0070151,5656,12
+claude-sonnet-5-6,model,Q9,1,dax,right,,right,,,2,no,,,own sum,,,0.007613799999999999,5391,11
+claude-sonnet-5-6,model,Q9,2,dax,right,,right,,,2,no,,,own sum,,,0.0099438,6638,12
+claude-sonnet-5-6,model,Q9,3,dax,right,,right,,,2,no,,,own sum,,,0.008083799999999999,5180,10
+claude-sonnet-5-6,model,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.0082998,5075,9
+claude-sonnet-5-6,model,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.0094763,6210,14
+claude-sonnet-5-6,model,Q10,3,dax,right,,right,,,12,no,,,neither,,,0.0095463,6116,11
+claude-sonnet-5-6,model_page,Q1,1,dax,right,,right,,,1,no,,,own sum,,,0.003910200000000001,4238,9
+claude-sonnet-5-6,model_page,Q1,2,dax,right,,right,,,1,no,,,own sum,,,0.0039802,3063,7
+claude-sonnet-5-6,model_page,Q1,3,dax,right,,right,,,1,no,,,own sum,,,0.0036602,2611,11
+claude-sonnet-5-6,model_page,Q2,1,dax,right,,right,,,1,no,,,own sum,,,0.0053923,3647,9
+claude-sonnet-5-6,model_page,Q2,2,dax,right,,right,,,1,no,,,own sum,,,0.0059923,4371,10
+claude-sonnet-5-6,model_page,Q2,3,dax,right,,right,,,1,no,,,own sum,,,0.0060123,4370,11
+claude-sonnet-5-6,model_page,Q3,1,dax,right,,right,,,1,no,,,own sum,,,0.00606,4566,8
+claude-sonnet-5-6,model_page,Q3,2,dax,right,,right,,,1,no,,,own sum,,,0.00492,3586,10
+claude-sonnet-5-6,model_page,Q3,3,dax,right,,right,,,1,no,,,own sum,,,0.00656,4783,8
+claude-sonnet-5-6,model_page,Q4,1,dax,right,,right,,,1,no,,,own sum,,,0.0052207,4510,12
+claude-sonnet-5-6,model_page,Q4,2,dax,right,,right,,,1,no,,,own sum,,,0.0051307,3531,9
+claude-sonnet-5-6,model_page,Q4,3,dax,right,,right,,,1,no,,,own sum,,,0.0047007,3444,13
+claude-sonnet-5-6,model_page,Q5,1,dax,right,,right,,,3000,no,,,own sum,,15.8,0.0146083,8717,148
+claude-sonnet-5-6,model_page,Q5,2,dax,right,,right,,,3000,no,,,own sum,,15.8,0.012136300000000001,7797,151
+claude-sonnet-5-6,model_page,Q5,3,dax,right,,right,,,3000,no,,,own sum,,15.8,0.014816300000000001,9044,159
+claude-sonnet-5-6,model_page,Q6,1,dax,right,,right,,,1,no,,,own sum,,,0.008614199999999999,6086,11
+claude-sonnet-5-6,model_page,Q6,2,dax,right,,right,,,1,no,,,own sum,,,0.007974199999999999,4919,7
+claude-sonnet-5-6,model_page,Q6,3,dax,right,,right,,,1,no,,,own sum,,,0.0080472,6324,10
+claude-sonnet-5-6,model_page,Q7,1,dax,right,,right,,,20,no,,,own sum,,,0.0100855,6366,14
+claude-sonnet-5-6,model_page,Q7,2,dax,right,,right,,,20,no,,,own sum,,,0.011005500000000003,7497,14
+claude-sonnet-5-6,model_page,Q7,3,dax,right,,right,,,20,no,,,neither,,,0.012325500000000001,7608,11
+claude-sonnet-5-6,model_page,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.0088746,5893,11
+claude-sonnet-5-6,model_page,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.008254599999999999,5246,11
+claude-sonnet-5-6,model_page,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.0082641,5484,13
+claude-sonnet-5-6,model_page,Q9,1,dax,right,,right,,,2,no,,,own sum,,,0.0091533,5812,8
+claude-sonnet-5-6,model_page,Q9,2,dax,right,,right,,,2,no,,,own sum,,,0.008833299999999999,6333,8
+claude-sonnet-5-6,model_page,Q9,3,dax,right,,right,,,2,no,,,own sum,,,0.008743299999999999,6186,11
+claude-sonnet-5-6,model_page,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.0089858,5431,11
+claude-sonnet-5-6,model_page,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.011915799999999999,6492,12
+claude-sonnet-5-6,model_page,Q10,3,dax,right,,right,,,12,no,,,neither,,,0.0100958,6380,12
+claude-sonnet-5-6,model_measures,Q1,1,dax,right,,right,,,1,no,,,measure,Policy Count,,0.0038943000000000003,2602,8
+claude-sonnet-5-6,model_measures,Q1,2,dax,right,,right,,,1,no,,,measure,Policy Count,,0.0038843000000000003,2637,13
+claude-sonnet-5-6,model_measures,Q1,3,dax,right,,right,,,1,no,,,measure,Policy Count,,0.0040343,3176,17
+claude-sonnet-5-6,model_measures,Q2,1,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.0050864000000000005,3369,8
+claude-sonnet-5-6,model_measures,Q2,2,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.004316400000000001,3456,11
+claude-sonnet-5-6,model_measures,Q2,3,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.004346399999999999,2911,9
+claude-sonnet-5-6,model_measures,Q3,1,dax,right,,right,,,1,no,,,measure,Total Loss,,0.0040141,2894,12
+claude-sonnet-5-6,model_measures,Q3,2,dax,right,,right,,,1,no,,,measure,Total Loss,,0.0039841,2752,9
+claude-sonnet-5-6,model_measures,Q3,3,dax,right,,right,,,1,no,,,measure,Total Loss,,0.0039841,2841,12
+claude-sonnet-5-6,model_measures,Q4,1,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.0040048,2770,10
+claude-sonnet-5-6,model_measures,Q4,2,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.0039348000000000005,2919,16
+claude-sonnet-5-6,model_measures,Q4,3,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.0043847999999999995,2906,17
+claude-sonnet-5-6,model_measures,Q5,1,dax,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.0103504,6405,87
+claude-sonnet-5-6,model_measures,Q5,2,dax,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.0093204,6192,84
+claude-sonnet-5-6,model_measures,Q5,3,dax,right,,right,,,3000,no,,,measure,Loss Ratio; Total Loss; Total Premium,15.8,0.0096504,6132,118
+claude-sonnet-5-6,model_measures,Q6,1,dax,right,,right,,,1,no,,,measure,Loss Ratio; Total Loss; Total Premium,,0.005698300000000001,3842,10
+claude-sonnet-5-6,model_measures,Q6,2,dax,right,,right,,,1,no,,,measure,Loss Ratio; Total Loss; Total Premium,,0.005058300000000001,3204,11
+claude-sonnet-5-6,model_measures,Q6,3,dax,right,,right,,,1,no,,,measure,Loss Ratio; Total Loss; Total Premium,,0.0054683,3488,10
+claude-sonnet-5-6,model_measures,Q7,1,dax,right,,right,,,20,no,,,measure,Policy Count,,0.0091496,6289,10
+claude-sonnet-5-6,model_measures,Q7,2,dax,right,,right,,,20,no,,,measure,Policy Count,,0.0070996,4557,11
+claude-sonnet-5-6,model_measures,Q7,3,dax,right,,right,,,20,no,,,measure,Policy Count,,0.007989600000000001,5531,11
+claude-sonnet-5-6,model_measures,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.0055587,3926,8
+claude-sonnet-5-6,model_measures,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.0054382,3971,10
+claude-sonnet-5-6,model_measures,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.0051882,3693,10
+claude-sonnet-5-6,model_measures,Q9,1,dax,right,,right,,,2,no,,,measure,Policy Count,,0.0071074,4906,7
+claude-sonnet-5-6,model_measures,Q9,2,dax,right,,right,,,2,no,,,measure,Policy Count,,0.0069674,5236,10
+claude-sonnet-5-6,model_measures,Q9,3,dax,right,,right,,,2,no,,,measure,Policy Count,,0.0074474,5006,11
+claude-sonnet-5-6,model_measures,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.008193899999999999,4870,12
+claude-sonnet-5-6,model_measures,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.0081399,5259,12
+claude-sonnet-5-6,model_measures,Q10,3,dax,right,,right,,,12,no,,,measure,Total Loss,,0.0086999,5858,15
+claude-sonnet-5-6,measures_only,Q1,1,query,right,,right,,,1,no,,,measure,Policy Count,,0.0038068000000000004,2764,7
+claude-sonnet-5-6,measures_only,Q1,2,query,right,,right,,,1,no,,,measure,Policy Count,,0.0038063000000000003,2817,8
+claude-sonnet-5-6,measures_only,Q1,3,query,right,,right,,,1,no,,,measure,Policy Count,,0.0037963000000000003,3187,8
+claude-sonnet-5-6,measures_only,Q2,1,query,right,,right,,,1,no,,,measure,Policies Without Claims,,0.0043384,3267,8
+claude-sonnet-5-6,measures_only,Q2,2,query,right,,right,,,1,no,,,measure,Policies Without Claims,,0.0042684,3401,11
+claude-sonnet-5-6,measures_only,Q2,3,query,right,,right,,,1,no,,,measure,Policies Without Claims,,0.004368400000000001,3460,7
+claude-sonnet-5-6,measures_only,Q3,1,query,right,,right,,,1,no,,,measure,Total Loss,,0.0039461,2575,8
+claude-sonnet-5-6,measures_only,Q3,2,query,right,,right,,,1,no,,,measure,Total Loss,,0.0039261,2769,11
+claude-sonnet-5-6,measures_only,Q3,3,query,right,,right,,,1,no,,,measure,Total Loss,,0.0038261000000000002,2972,11
+claude-sonnet-5-6,measures_only,Q4,1,query,right,,right,,,1,no,,,measure,Average Policy Size,,0.0040668,2940,15
+claude-sonnet-5-6,measures_only,Q4,2,query,right,,right,,,1,no,,,measure,Average Policy Size,,0.0038868000000000006,2668,10
+claude-sonnet-5-6,measures_only,Q4,3,query,right,,right,,,1,no,,,measure,Average Policy Size,,0.0038468000000000005,2982,13
+claude-sonnet-5-6,measures_only,Q5,1,query,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.0054724000000000005,3703,63
+claude-sonnet-5-6,measures_only,Q5,2,query,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.0059124,4191,65
+claude-sonnet-5-6,measures_only,Q5,3,query,right,,right,,,3000,no,,,measure,Loss Ratio,15.8,0.0054424,3745,61
+claude-sonnet-5-6,measures_only,Q6,1,query,right,,right,,,1,no,,,measure,Loss Ratio,,0.004340300000000001,3018,10
+claude-sonnet-5-6,measures_only,Q6,2,query,right,,right,,,1,no,,,measure,Loss Ratio,,0.004980300000000001,3318,10
+claude-sonnet-5-6,measures_only,Q6,3,query,right,,right,,,1,no,,,measure,Loss Ratio,,0.0043803,3041,12
+claude-sonnet-5-6,measures_only,Q7,1,query,right,,right,,,20,no,,,measure,Policy Count,,0.0055416,3872,11
+claude-sonnet-5-6,measures_only,Q7,2,query,right,,right,,,20,no,,,measure,Policy Count,,0.0067316,4342,17
+claude-sonnet-5-6,measures_only,Q7,3,query,right,,right,,,20,no,,,measure,Policy Count,,0.0058716,4059,9
+claude-sonnet-5-6,measures_only,Q8,1,query,right,,right,,,10,no,,,neither,,,0.0053702,3438,11
+claude-sonnet-5-6,measures_only,Q8,2,query,right,,right,,,10,no,,,neither,,,0.0053202,3631,9
+claude-sonnet-5-6,measures_only,Q8,3,query,right,,right,,,10,no,,,neither,,,0.0052702,3537,9
+claude-sonnet-5-6,measures_only,Q9,1,query,right,,right,,,2,no,,,measure,Policy Count,,0.005649400000000001,4394,8
+claude-sonnet-5-6,measures_only,Q9,2,query,right,,right,,,2,no,,,measure,Policy Count,,0.0057894,4554,11
+claude-sonnet-5-6,measures_only,Q9,3,query,right,,right,,,2,no,,,measure,Policy Count,,0.0064794,4816,10
+claude-sonnet-5-6,measures_only,Q10,1,query,right,,right,,,12,no,,,neither,,,0.0051619000000000005,3303,11
+claude-sonnet-5-6,measures_only,Q10,2,query,right,,right,,,12,no,,,measure,Claims Outside Coverage Dates,,0.008441899999999999,5329,10
+claude-sonnet-5-6,measures_only,Q10,3,query,right,,right,,,12,no,,,measure,Claims Outside Coverage Dates,,0.007881899999999999,4954,16

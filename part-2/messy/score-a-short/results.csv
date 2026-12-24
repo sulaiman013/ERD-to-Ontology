@@ -1,0 +1,31 @@
+model,context,question_id,run,action,verdict,cause,matched_version,detail,note,result_rows,retried,first_error,first_error_from,how,measures_used,original_policy,cost_usd,ms,query_ms
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q1,1,dax,right,,right,,,1,no,,,measure,Policy Count,,0.000334422,3514,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q1,2,dax,right,,right,,,1,no,,,measure,Policy Count,,7.28826e-05,1178,6
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q1,3,dax,right,,right,,,1,no,,,measure,Policy Count,,3.57e-05,1305,7
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q2,1,dax,right,,right,,,1,no,,,measure,Policies Without Claims; Policy Count,,7.4205e-05,2023,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q2,2,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,5.1826e-05,1218,7
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q2,3,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.00034674,2563,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q3,1,dax,right,,right,,,1,no,,,measure,Total Loss,,4.9816e-05,1854,7
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q3,2,dax,right,,right,,,1,no,,,measure,Total Loss,,0.0002066925,6280,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q3,3,dax,right,,right,,,1,no,,,measure,Total Loss,,0.00035253,1906,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q4,1,dax,right,,right,,,1,no,,,measure,Average Policy Size,,5.8836e-05,3091,23
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q4,2,dax,right,,right,,,1,no,,,measure,Average Policy Size,,6.2468e-05,1775,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q4,3,dax,right,,right,,,1,no,,,measure,Average Policy Size,,6.1036e-05,2290,12
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q5,1,dax,wrong,unmatched,,no column names the policy in 60 rows,,60,no,,,measure,Loss Ratio,policy not shown,0.0001194408,2204,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q5,2,dax,wrong,unmatched,,no column names the policy in 60 rows,,60,no,,,measure,Loss Ratio,policy not shown,0.0004337775,2860,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q5,3,dax,wrong,unmatched,,no column names the policy in 60 rows,,60,no,,,measure,Loss Ratio; Total Loss; Total Premium,policy not shown,0.0002523744,2034,14
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q6,1,dax,right,,right,,,1,no,,,measure,Loss Ratio,,0.000317325,2113,17
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q6,2,dax,right,,right,,,1,no,,,measure,Loss Ratio,,0.000335025,1623,7
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q6,3,dax,right,,right,,,1,no,,,measure,Loss Ratio,,9.0528e-05,1940,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q7,1,dax,right,,right,,,20,no,,,measure,Claim Count,,0.000223568,4529,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q7,2,dax,right,,right,,,20,no,,,measure,Claim Count,,0.0001575575,2642,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q7,3,dax,right,,right,,,20,no,,,measure,Claim Count; Total Loss,,0.0009504,7797,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q8,1,dax,wrong,unmatched,,"1 rows, but no column names the people",,1,no,,,own sum,,,0.000635145,3905,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.0001058664,3440,7
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.000349722,4245,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q9,1,dax,right,,right,,,2,no,,,measure,Policy Count,,0.0001849668,3200,7
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q9,2,dax,right,,right,,,2,no,,,measure,Policy Count,,0.000115768,3760,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q9,3,dax,right,,right,,,2,no,,,measure,Policy Count,,0.000470118,3877,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q10,1,dax,wrong,unmatched,,"1 rows, right has 12. Missing 12 claims, first 12312736, 12312946, 12313058. Extra 1, first 12312712.",,1,no,,,measure,Claims Outside Coverage Dates,,5.74308e-05,1707,12
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q10,2,dax,wrong,unmatched,,"1 rows, right has 12. Missing 12 claims, first 12312736, 12312946, 12313058. Extra 1, first 12312712.",,1,no,,,measure,Claims Outside Coverage Dates,,7.9088e-05,4514,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q10,3,dax,wrong,unmatched,,"1 rows, right has 12. Missing 12 claims, first 12312736, 12312946, 12313058. Extra 1, first 12312712.",,1,no,,,measure,Claims Outside Coverage Dates,,0.00035721,3039,9

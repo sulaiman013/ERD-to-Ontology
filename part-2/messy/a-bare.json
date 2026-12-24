@@ -1,0 +1,42 @@
+[
+ {
+  "id": "Q1",
+  "question": "policy count"
+ },
+ {
+  "id": "Q2",
+  "question": "no-claim policies"
+ },
+ {
+  "id": "Q3",
+  "question": "total loss"
+ },
+ {
+  "id": "Q4",
+  "question": "avg size"
+ },
+ {
+  "id": "Q5",
+  "question": "loss ratio/agent"
+ },
+ {
+  "id": "Q6",
+  "question": "LR 2022"
+ },
+ {
+  "id": "Q7",
+  "question": "tornado agents"
+ },
+ {
+  "id": "Q8",
+  "question": "agent holders"
+ },
+ {
+  "id": "Q9",
+  "question": "bob policies"
+ },
+ {
+  "id": "Q10",
+  "question": "date mismatches"
+ }
+]

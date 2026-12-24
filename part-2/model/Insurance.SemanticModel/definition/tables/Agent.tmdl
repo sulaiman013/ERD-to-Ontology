@@ -1,0 +1,77 @@
+/// The people who sold a policy, one row for each person. A person who was entered twice under different numbers (same first name, last name and birth date) appears once.
+table Agent
+	lineageTag: 5d525fea-f5d1-576c-b4ed-a02f336443c1
+
+	/// The person who sold the policy. First name and last name, one row for each person. When two different people share both names, the birth date is added, for example Ann Lee (born 1970-01-31).
+	column Agent
+		dataType: string
+		lineageTag: b59f6890-b2ed-54f1-8654-daf57dec6f61
+		summarizeBy: none
+		sourceColumn: Agent
+
+		annotation SummarizationSetBy = User
+
+	/// First name. People who share a first name are different people, so do not group by this column alone.
+	column 'First Name'
+		dataType: string
+		lineageTag: c2d08747-15f5-5f19-9c5d-952f0bdf06aa
+		summarizeBy: none
+		sourceColumn: First Name
+
+		annotation SummarizationSetBy = User
+
+	/// Last name.
+	column 'Last Name'
+		dataType: string
+		lineageTag: 59928d14-4d45-5e9e-82e3-454fd6923895
+		summarizeBy: none
+		sourceColumn: Last Name
+
+		annotation SummarizationSetBy = User
+
+	/// Date of birth. It is empty for one person who has no birth date in the source.
+	column 'Birth Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 049d7408-4673-583c-b29f-295ee3d21aa2
+		summarizeBy: none
+		sourceColumn: Birth Date
+
+		annotation SummarizationSetBy = User
+
+	/// Number of the person. The same number in the Agent and Policy Holder tables means the same person. Records with the same first name, last name and birth date were entered twice and share one number.
+	column 'Person ID'
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 047bcc78-0adb-5545-9173-c7f39f8abc3c
+		summarizeBy: none
+		sourceColumn: Person ID
+
+		annotation SummarizationSetBy = User
+
+	/// Yes if this person also bought at least one policy as a policy holder. No if not.
+	column 'Is Also Policy Holder'
+		dataType: string
+		lineageTag: 9364ace5-574d-54e3-82da-529778fb3aa6
+		summarizeBy: none
+		sourceColumn: Is Also Policy Holder
+
+		annotation SummarizationSetBy = User
+
+	partition Agent = m
+		mode: import
+		source =
+				let
+				    // Only people with the role AG, one row for each person.
+				    InRole = Table.Distinct(Table.SelectColumns(Table.SelectRows(#"Policy Roles", each [Party_Role_Code] = "AG"), {"Person ID"})),
+				    OtherRole = List.Buffer(List.Distinct(Table.SelectRows(#"Policy Roles", each [Party_Role_Code] = "PH")[Person ID])),
+				    JoinPeople = Table.NestedJoin(InRole, {"Person ID"}, People, {"Person ID"}, "Person", JoinKind.Inner),
+				    Expanded = Table.ExpandTableColumn(JoinPeople, "Person", {"Display Name", "First Name", "Last Name", "Birth Date"}),
+				    AddOther = Table.AddColumn(Expanded, "Is Also Policy Holder", each if List.Contains(OtherRole, [Person ID]) then "Yes" else "No", type text),
+				    Renamed = Table.RenameColumns(AddOther, {{"Display Name", "Agent"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

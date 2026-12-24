@@ -1,0 +1,31 @@
+model,context,question_id,run,action,verdict,cause,matched_version,detail,note,result_rows,retried,first_error,first_error_from,how,measures_used,original_policy,cost_usd,ms,query_ms
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q1,1,dax,right,,right,,,1,no,,,measure,Policy Count,,0.000296625,2720,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q1,2,dax,right,,right,,,1,no,,,measure,Policy Count,,5.6136e-05,1135,7
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q1,3,dax,right,,right,,,1,no,,,measure,Policy Count,,0.00023346,1977,6
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q2,1,dax,right,,right,,,1,no,,,measure,Policies Without Claims; Policy Count,,0.00037557,3212,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q2,2,dax,right,,right,,,1,no,,,measure,Policies Without Claims; Policy Count,,9.01026e-05,1332,7
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q2,3,dax,right,,right,,,1,no,,,measure,Policies With Claims; Policies Without Claims; Policy Count,,7.40472e-05,18302,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q3,1,dax,right,,right,,,1,no,,,measure,Total Loss,,8.19126e-05,1258,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q3,2,dax,right,,right,,,1,no,,,measure,Total Loss,,6.4628e-05,3855,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q3,3,dax,right,,right,,,1,no,,,measure,Total Loss,,5.2396e-05,1048,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q4,1,dax,right,,right,,,1,no,,,measure,Average Policy Size,,6.0728e-05,3211,28
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q4,2,dax,right,,right,,,1,no,,,measure,Average Policy Size,,3.718e-05,1237,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q4,3,dax,right,,right,,,1,no,,,measure,Average Policy Size,,7.4248e-05,1376,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q5,1,dax,wrong,unmatched,,no column names the policy in 60 rows,,60,no,,,measure,Loss Ratio; Total Loss; Total Premium,policy not shown,9.1176e-05,1610,14
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q5,2,dax,wrong,unmatched,,no column names the policy in 60 rows,,60,no,,,measure,Loss Ratio; Total Loss; Total Premium,policy not shown,9.42468e-05,2194,21
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q5,3,dax,wrong,unmatched,,no column names the policy in 60 rows,,60,no,,,measure,Loss Ratio; Total Loss; Total Premium,policy not shown,0.000100636,2254,14
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q6,1,dax,right,,right,,,1,no,,,measure,Loss Ratio,,6.1327e-05,5085,10
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q6,2,dax,right,,right,,,1,no,,,measure,Loss Ratio,,0.000125438,1997,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q6,3,dax,right,,right,,,1,no,,,measure,Loss Ratio; Total Loss; Total Premium,,0.00036909,2423,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q7,1,dax,right,,right,,,20,no,,,measure,Claim Count; Policy Count; Total Loss,,0.00017650126,1772,13
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q7,2,dax,right,,right,,,20,no,,,measure,Claim Count; Policy Count,,0.000241216,18537,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q7,3,dax,right,,right,,,20,no,,,measure,Claim Count; Policy Count; Total Loss,,0.000244524,4489,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q8,1,dax,right,,right,,,10,no,,,measure,Policy Count,,9.7348e-05,5344,13
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.0001314375,2916,8
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.000108248,2987,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q9,1,ask,asked,,,"Do you mean policies bought by a policy holder named Bob, or policies sold by an agent named Bob? And should I list the policies themselves or give a count/total premium?",,,no,,,,,,6.97344e-05,3184,0
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q9,2,ask,asked,,,"Do you mean policies sold by an agent named Bob, or policies bought by a policy holder named Bob (and if several people share the name, should I combine all of them or list them separately)?",,,no,,,,,,9.9507e-05,1987,0
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q9,3,ask,asked,,,"Do you mean policies bought by a policy holder named Bob, or policies sold by an agent named Bob? And should I match the first name Bob only, or also names containing Bob?",,,no,,,,,,7.7396e-05,1690,0
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q10,1,dax,wrong,unmatched,,"9 rows, right has 12. Missing 12 claims, first 12312736, 12312946, 12313058. Extra 9, first 12314716, 12314717, 12314717.",,9,no,,,measure,Claim Count; Claims Outside Coverage Dates,,0.000227164,7036,9
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q10,2,dax,wrong,unmatched,,"9 rows, right has 12. Missing 12 claims, first 12312736, 12312946, 12313058. Extra 9, first 12314716, 12314717, 12314717.",,9,no,,,measure,Claim Count; Claims Outside Coverage Dates,,0.000124964,5215,11
+deepseek_deepseek-v4.1-flash-1214,model_measures,Q10,3,dax,wrong,unmatched,,"49 rows, right has 12. Missing 12 claims, first 12312736, 12312946, 12313058. Extra 49, first 12314715, 12314715, 12314715.",,49,no,,,measure,Claim Count; Claims Outside Coverage Dates,,0.00065376,3387,16

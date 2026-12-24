@@ -1,0 +1,61 @@
+model,context,question_id,run,action,verdict,cause,matched_version,detail,note,result_rows,retried,first_error,first_error_from,how,measures_used,original_policy,cost_usd,ms,query_ms
+claude-opus-5-6,model,Q1,1,dax,right,,right,,,1,no,,,own sum,,,0.022123700000000003,3900,9
+claude-opus-5-6,model,Q1,2,dax,right,,right,,,1,no,,,own sum,,,0.0069061999999999995,3471,7
+claude-opus-5-6,model,Q1,3,dax,right,,right,,,1,no,,,own sum,,,0.007045699999999999,3327,7
+claude-opus-5-6,model,Q2,1,dax,right,,right,,,1,no,,,own sum,,,0.0077081,3853,9
+claude-opus-5-6,model,Q2,2,dax,right,,right,,,1,no,,,own sum,,,0.0082281,3790,9
+claude-opus-5-6,model,Q2,3,dax,right,,right,,,1,no,,,own sum,,,0.009232500000000001,3578,8
+claude-opus-5-6,model,Q3,1,dax,wrong,rows instead of one number,,returned 7 rows where one number was asked for,,7,no,,,own sum,,,0.019145400000000003,7469,9
+claude-opus-5-6,model,Q3,2,dax,wrong,rows instead of one number,,returned 7 rows where one number was asked for,,7,no,,,own sum,,,0.019925400000000003,7796,10
+claude-opus-5-6,model,Q3,3,dax,wrong,rows instead of one number,,returned 3 rows where one number was asked for,,3,no,,,own sum,,,0.0150254,6231,61
+claude-opus-5-6,model,Q4,1,dax,right,,right,,,1,no,,,own sum,,,0.0148262,6264,8
+claude-opus-5-6,model,Q4,2,dax,right,,right,,,1,no,,,own sum,,,0.0165662,7115,11
+claude-opus-5-6,model,Q4,3,dax,right,,right,,,1,no,,,own sum,,,0.0180262,7573,11
+claude-opus-5-6,model,Q5,1,dax,right,,right,,,3000,no,,,measure and own sum,Total Premium,15.8,0.038552499999999996,10184,268
+claude-opus-5-6,model,Q5,2,dax,right,,right,,,3000,no,,,own sum,,15.8,0.0250731,9551,126
+claude-opus-5-6,model,Q5,3,dax,right,,right,,,3000,no,,,own sum,,15.8,0.0225131,8329,166
+claude-opus-5-6,model,Q6,1,dax,right,,right,,,1,no,,,own sum,,,0.024150200000000004,9349,15
+claude-opus-5-6,model,Q6,2,dax,wrong,rows instead of one number,,returned 3 rows where one number was asked for,,3,no,,,own sum,,,0.0268902,11982,17
+claude-opus-5-6,model,Q6,3,dax,wrong,rows instead of one number,,returned 3 rows where one number was asked for,,3,no,,,own sum,,,0.0234502,9346,12
+claude-opus-5-6,model,Q7,1,dax,right,,right,,,20,no,,,own sum,,,0.016891899999999998,6509,11
+claude-opus-5-6,model,Q7,2,dax,right,,right,,,20,no,,,own sum,,,0.021531900000000003,8513,13
+claude-opus-5-6,model,Q7,3,dax,right,,right,,,20,no,,,own sum,,,0.012471900000000001,4976,74
+claude-opus-5-6,model,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.014545899999999999,5140,14
+claude-opus-5-6,model,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.014590299999999997,5894,10
+claude-opus-5-6,model,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.0118508,5661,10
+claude-opus-5-6,model,Q9,1,dax,right,,right,,,2,no,,,own sum,,,0.0158491,6674,12
+claude-opus-5-6,model,Q9,2,dax,right,,right,,,2,no,,,own sum,,,0.014709099999999998,5917,9
+claude-opus-5-6,model,Q9,3,dax,right,,right,,,2,no,,,own sum,,,0.015549099999999998,6321,10
+claude-opus-5-6,model,Q10,1,dax,right,,right,,,12,no,,,neither,,,0.021532600000000002,8182,9
+claude-opus-5-6,model,Q10,2,dax,right,,right,,,12,no,,,neither,,,0.0202326,7989,12
+claude-opus-5-6,model,Q10,3,dax,right,,right,,,12,no,,,neither,,,0.0192326,8333,49
+claude-opus-5-6,model_measures,Q1,1,dax,right,,right,,,1,no,,,measure,Policy Count,,0.0496717,4044,9
+claude-opus-5-6,model_measures,Q1,2,dax,right,,right,,,1,no,,,measure,Policy Count,,0.0076533999999999994,2842,7
+claude-opus-5-6,model_measures,Q1,3,dax,right,,right,,,1,no,,,measure,Policy Count,,0.0076529,2698,7
+claude-opus-5-6,model_measures,Q2,1,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.009379700000000001,2913,8
+claude-opus-5-6,model_measures,Q2,2,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.0078353,3404,8
+claude-opus-5-6,model_measures,Q2,3,dax,right,,right,,,1,no,,,measure,Policies Without Claims,,0.0078153,3234,8
+claude-opus-5-6,model_measures,Q3,1,dax,right,,right,,,1,no,,,measure,Total Loss,,0.0079326,2833,8
+claude-opus-5-6,model_measures,Q3,2,dax,right,,right,,,1,no,,,measure,Total Loss,,0.0078526,2906,8
+claude-opus-5-6,model_measures,Q3,3,dax,right,,right,,,1,no,,,measure,Total Loss,,0.0093658,3091,13
+claude-opus-5-6,model_measures,Q4,1,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.0077734,3045,10
+claude-opus-5-6,model_measures,Q4,2,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.0093344,3777,20
+claude-opus-5-6,model_measures,Q4,3,dax,right,,right,,,1,no,,,measure,Average Policy Size,,0.007793399999999999,2805,10
+claude-opus-5-6,model_measures,Q5,1,dax,right,,right,,,3000,no,,,measure,Loss Ratio; Total Loss; Total Premium,15.8,0.052440499999999994,5304,267
+claude-opus-5-6,model_measures,Q5,2,dax,right,,right,,,3000,no,,,measure,Loss Ratio; Total Loss; Total Premium,15.8,0.0107603,4611,137
+claude-opus-5-6,model_measures,Q5,3,dax,right,,right,,,3000,no,,,measure,Loss Ratio; Total Loss; Total Premium,15.8,0.0107603,3816,122
+claude-opus-5-6,model_measures,Q6,1,dax,right,,right,,,1,no,,,measure,Loss Ratio; Total Loss; Total Premium,,0.0115374,4311,30
+claude-opus-5-6,model_measures,Q6,2,dax,right,,right,,,1,no,,,measure,Loss Ratio; Total Loss; Total Premium,,0.009016900000000001,3849,9
+claude-opus-5-6,model_measures,Q6,3,dax,right,,right,,,1,no,,,measure,Loss Ratio; Total Loss; Total Premium,,0.0099374,3950,9
+claude-opus-5-6,model_measures,Q7,1,dax,right,,right,,,20,no,,,measure,Claim Count; Policies With Claims,,0.0114191,4376,10
+claude-opus-5-6,model_measures,Q7,2,dax,right,,right,,,20,no,,,measure,Claim Count; Policies With Claims,,0.0111391,3815,12
+claude-opus-5-6,model_measures,Q7,3,dax,right,,right,,,20,no,,,measure,Claim Count; Policies With Claims,,0.0114191,4913,16
+claude-opus-5-6,model_measures,Q8,1,dax,right,,right,,,10,no,,,neither,,,0.0102575,3802,8
+claude-opus-5-6,model_measures,Q8,2,dax,right,,right,,,10,no,,,neither,,,0.0100775,4336,8
+claude-opus-5-6,model_measures,Q8,3,dax,right,,right,,,10,no,,,neither,,,0.011853599999999999,4536,13
+claude-opus-5-6,model_measures,Q9,1,dax,right,,right,,,2,no,,,measure,Policy Count,,0.0104963,4047,10
+claude-opus-5-6,model_measures,Q9,2,dax,right,,right,,,2,no,,,measure,Policy Count,,0.0105563,4128,8
+claude-opus-5-6,model_measures,Q9,3,dax,right,,right,,,2,no,,,measure,Policy Count,,0.0120407,4293,13
+claude-opus-5-6,model_measures,Q10,1,dax,right,,right,,,12,no,,,measure,Total Loss,,0.0155398,5849,12
+claude-opus-5-6,model_measures,Q10,2,dax,right,,right,,,12,no,,,measure,Total Loss,,0.013699799999999998,4869,10
+claude-opus-5-6,model_measures,Q10,3,dax,right,,right,,,12,no,,,measure,Total Loss,,0.0166422,5231,28

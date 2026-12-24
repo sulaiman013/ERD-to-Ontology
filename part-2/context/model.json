@@ -1,0 +1,705 @@
+{
+  "tables": [
+    {
+      "name": "Policy",
+      "description": "One row for each insurance policy a customer bought from us. A renewed policy is still the same policy, so it has one row. Policies that have ended are included.",
+      "hidden": false,
+      "columns": [
+        {
+          "name": "Policy Key",
+          "type": "Integer",
+          "description": "Internal number of the policy. It links coverage years to their policy.",
+          "hidden": true
+        },
+        {
+          "name": "Policy Number",
+          "type": "Text",
+          "description": "The policy number on the contract. It is unique for each policy and does not change when the policy is renewed.",
+          "hidden": false
+        },
+        {
+          "name": "Policy Start Date",
+          "type": "Date",
+          "description": "First day of cover of the policy. This is the first day of its first coverage year.",
+          "hidden": false
+        },
+        {
+          "name": "Policy End Date",
+          "type": "Date",
+          "description": "Last day of cover of the policy. This is the last day of its last coverage year.",
+          "hidden": false
+        },
+        {
+          "name": "Number of Coverage Years",
+          "type": "Integer",
+          "description": "How many coverage years the policy has over its whole life. A policy that was never renewed has 1.",
+          "hidden": false
+        },
+        {
+          "name": "Has Claims",
+          "type": "Text",
+          "description": "Yes if at least one claim was ever recorded against the policy, over its whole life. No if there are none.",
+          "hidden": false
+        },
+        {
+          "name": "Policy Holder Key",
+          "type": "Integer",
+          "description": "Internal link to the person who bought the policy.",
+          "hidden": true
+        },
+        {
+          "name": "Agent Key",
+          "type": "Integer",
+          "description": "Internal link to the person who sold the policy.",
+          "hidden": true
+        },
+        {
+          "name": "Location Key",
+          "type": "Integer",
+          "description": "Internal link to the place of the insured property.",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "name": "Policy Holder",
+      "description": "The people who bought a policy, one row for each person. A person who was entered twice under different numbers (same first name, last name and birth date) appears once.",
+      "hidden": false,
+      "columns": [
+        {
+          "name": "Policy Holder",
+          "type": "Text",
+          "description": "The person who bought the policy. First name and last name, one row for each person. When two different people share both names, the birth date is added, for example Ann Lee (born 1970-01-31).",
+          "hidden": false
+        },
+        {
+          "name": "First Name",
+          "type": "Text",
+          "description": "First name. People who share a first name are different people, so do not group by this column alone.",
+          "hidden": false
+        },
+        {
+          "name": "Last Name",
+          "type": "Text",
+          "description": "Last name.",
+          "hidden": false
+        },
+        {
+          "name": "Birth Date",
+          "type": "Date",
+          "description": "Date of birth. It is empty for one person who has no birth date in the source.",
+          "hidden": false
+        },
+        {
+          "name": "Person ID",
+          "type": "Integer",
+          "description": "Number of the person. The same number in the Agent and Policy Holder tables means the same person. Records with the same first name, last name and birth date were entered twice and share one number.",
+          "hidden": false
+        },
+        {
+          "name": "Is Also Agent",
+          "type": "Text",
+          "description": "Yes if this person also sold at least one policy as an agent. No if not.",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "name": "Agent",
+      "description": "The people who sold a policy, one row for each person. A person who was entered twice under different numbers (same first name, last name and birth date) appears once.",
+      "hidden": false,
+      "columns": [
+        {
+          "name": "Agent",
+          "type": "Text",
+          "description": "The person who sold the policy. First name and last name, one row for each person. When two different people share both names, the birth date is added, for example Ann Lee (born 1970-01-31).",
+          "hidden": false
+        },
+        {
+          "name": "First Name",
+          "type": "Text",
+          "description": "First name. People who share a first name are different people, so do not group by this column alone.",
+          "hidden": false
+        },
+        {
+          "name": "Last Name",
+          "type": "Text",
+          "description": "Last name.",
+          "hidden": false
+        },
+        {
+          "name": "Birth Date",
+          "type": "Date",
+          "description": "Date of birth. It is empty for one person who has no birth date in the source.",
+          "hidden": false
+        },
+        {
+          "name": "Person ID",
+          "type": "Integer",
+          "description": "Number of the person. The same number in the Agent and Policy Holder tables means the same person. Records with the same first name, last name and birth date were entered twice and share one number.",
+          "hidden": false
+        },
+        {
+          "name": "Is Also Policy Holder",
+          "type": "Text",
+          "description": "Yes if this person also bought at least one policy as a policy holder. No if not.",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "name": "Insured Location",
+      "description": "Where the insured property is. It filters policies, their coverage years and their claims. Some places are a city, some are a street address in a city.",
+      "hidden": false,
+      "columns": [
+        {
+          "name": "Location Key",
+          "type": "Integer",
+          "description": "Internal number of the place.",
+          "hidden": true
+        },
+        {
+          "name": "City",
+          "type": "Text",
+          "description": "City of the insured property.",
+          "hidden": false
+        },
+        {
+          "name": "State",
+          "type": "Text",
+          "description": "Full name of the US state, for example Texas.",
+          "hidden": false
+        },
+        {
+          "name": "State Code",
+          "type": "Text",
+          "description": "Two letter code of the US state, for example TX.",
+          "hidden": false
+        },
+        {
+          "name": "Street Address",
+          "type": "Text",
+          "description": "Street address of the insured property. It is empty when only the city is known, which is the case for almost all policies.",
+          "hidden": false
+        },
+        {
+          "name": "Postal Code",
+          "type": "Text",
+          "description": "Postal code that goes with the street address. It is empty when only the city is known.",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "name": "Coverage Year",
+      "description": "One row for each year of cover within a policy. Each coverage year has its own first day, last day and premium. A policy has one or more of them, and each renewal adds one.",
+      "hidden": false,
+      "columns": [
+        {
+          "name": "Coverage Year Key",
+          "type": "Integer",
+          "description": "Internal number of the coverage year. It links claims to the coverage year they are recorded against.",
+          "hidden": true
+        },
+        {
+          "name": "Policy Key",
+          "type": "Integer",
+          "description": "Internal link to the policy this coverage year belongs to.",
+          "hidden": true
+        },
+        {
+          "name": "Coverage Year",
+          "type": "Integer",
+          "description": "The calendar year the coverage year starts in. A coverage year that runs from June 2019 to May 2020 is 2019.",
+          "hidden": false
+        },
+        {
+          "name": "Coverage Start Date",
+          "type": "Date",
+          "description": "First day of the coverage year. This day is covered.",
+          "hidden": false
+        },
+        {
+          "name": "Coverage End Date",
+          "type": "Date",
+          "description": "Last day of the coverage year. This day is covered.",
+          "hidden": false
+        },
+        {
+          "name": "Policy Year Number",
+          "type": "Integer",
+          "description": "Which year of its policy this is. 1 is the first year, 2 is the year after the first renewal, and so on.",
+          "hidden": false
+        },
+        {
+          "name": "Annual Premium",
+          "type": "Currency",
+          "description": "What the customer pays for this coverage year. Use the measure Total Premium to add it up.",
+          "hidden": true
+        },
+        {
+          "name": "Coverage Limit",
+          "type": "Currency",
+          "description": "The most we would pay out for this coverage year. This is not premium. Use the measure Total Coverage Limit to add it up.",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "name": "Claim",
+      "description": "One row for each claim, which is a request for us to pay for something that happened. A claim belongs to the coverage year it is recorded against, whatever its own dates are.",
+      "hidden": false,
+      "columns": [
+        {
+          "name": "Claim Key",
+          "type": "Integer",
+          "description": "Internal number of the claim. It links the claim to its amounts.",
+          "hidden": true
+        },
+        {
+          "name": "Coverage Year Key",
+          "type": "Integer",
+          "description": "Internal link to the coverage year the claim is recorded against.",
+          "hidden": true
+        },
+        {
+          "name": "Claim Number",
+          "type": "Text",
+          "description": "The company's own number for the claim. It is unique for each claim.",
+          "hidden": false
+        },
+        {
+          "name": "Catastrophe",
+          "type": "Text",
+          "description": "The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood or Fire. No catastrophe means the claim is not linked to one.",
+          "hidden": false
+        },
+        {
+          "name": "Event Date",
+          "type": "Date",
+          "description": "The day it happened. This is the date that decides whether the claim is inside or outside the coverage dates.",
+          "hidden": false
+        },
+        {
+          "name": "Opened Date",
+          "type": "Date",
+          "description": "The day the claim was opened.",
+          "hidden": false
+        },
+        {
+          "name": "Closed Date",
+          "type": "Date",
+          "description": "The day the claim was closed. It is empty while the claim is still open.",
+          "hidden": false
+        },
+        {
+          "name": "Claim Status",
+          "type": "Text",
+          "description": "Open if the claim has no closed date. Closed if it has one.",
+          "hidden": false
+        },
+        {
+          "name": "Outside Coverage Dates",
+          "type": "Text",
+          "description": "Yes if the event happened before the first day or after the last day of the coverage year the claim is recorded against. No if it happened on or between those days.",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "name": "Claim Amount",
+      "description": "The amounts recorded for each claim, one row for each amount. A claim can have several amounts of the same type, and all of them count. Together they make the total loss.",
+      "hidden": false,
+      "columns": [
+        {
+          "name": "Claim Key",
+          "type": "Integer",
+          "description": "Internal link to the claim this amount belongs to.",
+          "hidden": true
+        },
+        {
+          "name": "Amount Type",
+          "type": "Text",
+          "description": "What the amount is: Loss Payment, Loss Reserve, Expense Payment or Expense Reserve. A reserve is money set aside. Expense is the cost of handling the claim.",
+          "hidden": false
+        },
+        {
+          "name": "Paid or Reserved",
+          "type": "Text",
+          "description": "Paid for the two payment types. Reserved for the two reserve types, which are money set aside.",
+          "hidden": false
+        },
+        {
+          "name": "Loss or Expense",
+          "type": "Text",
+          "description": "Loss for the two loss types. Expense for the two expense types, which are the cost of handling the claim.",
+          "hidden": false
+        },
+        {
+          "name": "Amount",
+          "type": "Currency",
+          "description": "The amount of money. Use the measure Total Loss to add it up.",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "name": "Date",
+      "description": "Calendar with one row for each day. It filters by the first day of the coverage year, so a year here is the coverage year for premium, claims, total loss and loss ratio. Only the measures in the folder Claims by calendar date use the dates of the claims themselves.",
+      "hidden": false,
+      "columns": [
+        {
+          "name": "Date",
+          "type": "Date",
+          "description": "The day.",
+          "hidden": false
+        },
+        {
+          "name": "Year",
+          "type": "Integer",
+          "description": "Calendar year of the day.",
+          "hidden": false
+        },
+        {
+          "name": "Quarter",
+          "type": "Text",
+          "description": "Quarter of the calendar year, Q1 to Q4.",
+          "hidden": false
+        },
+        {
+          "name": "Month Number",
+          "type": "Integer",
+          "description": "Number of the month, 1 to 12. It puts the month names in order.",
+          "hidden": true
+        },
+        {
+          "name": "Month",
+          "type": "Text",
+          "description": "Name of the month, for example January.",
+          "hidden": false
+        },
+        {
+          "name": "Year Month",
+          "type": "Text",
+          "description": "Year and month together, for example 2019-06.",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "name": "Insurance Measures",
+      "description": "The agreed calculations: premium, policies, claims, losses and loss ratio. Use these instead of adding up columns yourself.",
+      "hidden": false,
+      "columns": [
+        {
+          "name": "Placeholder",
+          "type": "Text",
+          "description": "Empty column. It only holds the measures together in one table.",
+          "hidden": true
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from_table": "Policy",
+      "from_column": "Policy Holder Key",
+      "to_table": "Policy Holder",
+      "to_column": "Person ID",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "Policy",
+      "from_column": "Agent Key",
+      "to_table": "Agent",
+      "to_column": "Person ID",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "Policy",
+      "from_column": "Location Key",
+      "to_table": "Insured Location",
+      "to_column": "Location Key",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "Coverage Year",
+      "from_column": "Policy Key",
+      "to_table": "Policy",
+      "to_column": "Policy Key",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "Coverage Year",
+      "from_column": "Coverage Start Date",
+      "to_table": "Date",
+      "to_column": "Date",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "Claim",
+      "from_column": "Coverage Year Key",
+      "to_table": "Coverage Year",
+      "to_column": "Coverage Year Key",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": true
+    },
+    {
+      "from_table": "Claim",
+      "from_column": "Event Date",
+      "to_table": "Date",
+      "to_column": "Date",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": false
+    },
+    {
+      "from_table": "Claim",
+      "from_column": "Opened Date",
+      "to_table": "Date",
+      "to_column": "Date",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": false
+    },
+    {
+      "from_table": "Claim",
+      "from_column": "Closed Date",
+      "to_table": "Date",
+      "to_column": "Date",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": false
+    },
+    {
+      "from_table": "Claim Amount",
+      "from_column": "Claim Key",
+      "to_table": "Claim",
+      "to_column": "Claim Key",
+      "cardinality": "many to one",
+      "cross_filter_direction": "single",
+      "active": true
+    }
+  ],
+  "measures": [
+    {
+      "name": "Total Premium",
+      "table": "Insurance Measures",
+      "description": "What the customers pay, added up over the coverage years in view. For one policy with no year chosen this is the policy size. It does not include the coverage limit. It is empty when you split or filter by details of a claim, because premium is not charged per claim.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "IF ( NOT [_Claim Detail In View], SUM ( 'Coverage Year'[Annual Premium] ) )"
+    },
+    {
+      "name": "Policy Count",
+      "table": "Insurance Measures",
+      "description": "Number of policies. A renewed policy counts once and ended policies count. For one year it is the number of policies with a coverage year that starts in that year. When you filter by details of a claim it counts the policies that have such a claim, so one policy can count under more than one kind of claim.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "IF ( [_Claim Detail In View], [_Policies With Matching Claims], DISTINCTCOUNT ( 'Coverage Year'[Policy Key] ) )"
+    },
+    {
+      "name": "Coverage Year Count",
+      "table": "Insurance Measures",
+      "description": "Number of coverage years, which are the single years of cover within policies. When you filter by details of a claim it counts the coverage years that have such a claim, so one coverage year can count under more than one kind of claim.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "IF (\n    [_Claim Detail In View],\n    CALCULATE ( DISTINCTCOUNT ( 'Claim'[Coverage Year Key] ), CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH ) ),\n    COUNTROWS ( 'Coverage Year' )\n)"
+    },
+    {
+      "name": "Average Policy Size",
+      "table": "Insurance Measures",
+      "description": "Average premium a policy brings in over its whole life, taken over all policies in view. If you choose a year, it takes the policies with a coverage year in that year and still counts their whole life. It is empty when you filter by details of a claim.",
+      "format": "#,##0.00",
+      "hidden": false,
+      "expression": "VAR _Policies = VALUES ( 'Coverage Year'[Policy Key] )\nVAR _WholeLifePremium =\n    CALCULATE (\n        SUM ( 'Coverage Year'[Annual Premium] ),\n        REMOVEFILTERS ( 'Coverage Year' ),\n        TREATAS ( _Policies, 'Policy'[Policy Key] )\n    )\nRETURN\n    IF ( NOT [_Claim Detail In View], DIVIDE ( _WholeLifePremium, COUNTROWS ( _Policies ) ) )"
+    },
+    {
+      "name": "Average Premium per Coverage Year",
+      "table": "Insurance Measures",
+      "description": "Average premium of a single year of cover. This is not the policy size, which covers the whole life of a policy. It is empty when you filter by details of a claim.",
+      "format": "#,##0.00",
+      "hidden": false,
+      "expression": "IF ( NOT [_Claim Detail In View], DIVIDE ( SUM ( 'Coverage Year'[Annual Premium] ), COUNTROWS ( 'Coverage Year' ) ) )"
+    },
+    {
+      "name": "Total Coverage Limit",
+      "table": "Insurance Measures",
+      "description": "The most we would pay out, added up over the coverage years in view. This is not premium. It is empty when you filter by details of a claim.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "IF ( NOT [_Claim Detail In View], SUM ( 'Coverage Year'[Coverage Limit] ) )"
+    },
+    {
+      "name": "Claim Count",
+      "table": "Insurance Measures",
+      "description": "Number of claims recorded against the coverage years in view. A policy without claims shows zero. If you split by type of amount, a claim counts once under each type it has.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "VAR _Value =\n    [_Matching Claims]\nRETURN\n    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )"
+    },
+    {
+      "name": "Open Claim Count",
+      "table": "Insurance Measures",
+      "description": "Number of claims that have no closed date.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "VAR _Value =\n    CALCULATE ( [_Matching Claims], KEEPFILTERS ( 'Claim'[Claim Status] = \"Open\" ) )\nRETURN\n    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )"
+    },
+    {
+      "name": "Claims Outside Coverage Dates",
+      "table": "Insurance Measures",
+      "description": "Number of claims where the event happened before the first day or after the last day of the coverage year they are recorded against. The first and the last day are both covered.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "VAR _Value =\n    CALCULATE ( [_Matching Claims], KEEPFILTERS ( 'Claim'[Outside Coverage Dates] = \"Yes\" ) )\nRETURN\n    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )"
+    },
+    {
+      "name": "Policies With Claims",
+      "table": "Insurance Measures",
+      "description": "Number of policies with at least one claim recorded against the coverage years in view. A policy with several claims counts once.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "VAR _Value =\n    [_Policies With Matching Claims]\nRETURN\n    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )"
+    },
+    {
+      "name": "Policies Without Claims",
+      "table": "Insurance Measures",
+      "description": "Number of policies with no claim recorded against the coverage years in view. With no year chosen this means no claim in the whole life of the policy. It is empty when you filter by details of a claim.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "IF ( NOT [_Claim Detail In View], DISTINCTCOUNT ( 'Coverage Year'[Policy Key] ) - [_Policies With Matching Claims] )"
+    },
+    {
+      "name": "Claims per Coverage Year",
+      "table": "Insurance Measures",
+      "description": "Number of claims divided by number of coverage years. It shows how often a year of cover leads to a claim. It is empty when you filter by details of a claim.",
+      "format": "0.000",
+      "hidden": false,
+      "expression": "IF ( NOT [_Claim Detail In View], DIVIDE ( [Claim Count], COUNTROWS ( 'Coverage Year' ) ) )"
+    },
+    {
+      "name": "Average Days to Close",
+      "table": "Insurance Measures",
+      "description": "Average number of days from the day a claim was opened to the day it was closed. Claims that are still open are left out.",
+      "format": "#,##0.0",
+      "hidden": false,
+      "expression": "CALCULATE (\n    AVERAGEX ( 'Claim', DATEDIFF ( 'Claim'[Opened Date], 'Claim'[Closed Date], DAY ) ),\n    KEEPFILTERS ( 'Claim'[Claim Status] = \"Closed\" ),\n    CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH )\n)"
+    },
+    {
+      "name": "Total Loss",
+      "table": "Insurance Measures",
+      "description": "Loss payments, loss reserves, expense payments and expense reserves added together, for the claims recorded against the coverage years in view. A missing amount counts as zero. A policy without claims shows zero.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "VAR _Value =\n    SUM ( 'Claim Amount'[Amount] )\nRETURN\n    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )"
+    },
+    {
+      "name": "Loss Payments",
+      "table": "Insurance Measures",
+      "description": "Money paid out for what happened. It is one of the four parts of total loss.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "VAR _Value =\n    CALCULATE ( SUM ( 'Claim Amount'[Amount] ), KEEPFILTERS ( 'Claim Amount'[Amount Type] = \"Loss Payment\" ) )\nRETURN\n    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )"
+    },
+    {
+      "name": "Loss Reserves",
+      "table": "Insurance Measures",
+      "description": "Money set aside to pay for what happened. It is one of the four parts of total loss.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "VAR _Value =\n    CALCULATE ( SUM ( 'Claim Amount'[Amount] ), KEEPFILTERS ( 'Claim Amount'[Amount Type] = \"Loss Reserve\" ) )\nRETURN\n    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )"
+    },
+    {
+      "name": "Expense Payments",
+      "table": "Insurance Measures",
+      "description": "Money paid for handling claims. It is one of the four parts of total loss.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "VAR _Value =\n    CALCULATE ( SUM ( 'Claim Amount'[Amount] ), KEEPFILTERS ( 'Claim Amount'[Amount Type] = \"Expense Payment\" ) )\nRETURN\n    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )"
+    },
+    {
+      "name": "Expense Reserves",
+      "table": "Insurance Measures",
+      "description": "Money set aside for handling claims. It is one of the four parts of total loss.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "VAR _Value =\n    CALCULATE ( SUM ( 'Claim Amount'[Amount] ), KEEPFILTERS ( 'Claim Amount'[Amount Type] = \"Expense Reserve\" ) )\nRETURN\n    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )"
+    },
+    {
+      "name": "Average Loss per Claim",
+      "table": "Insurance Measures",
+      "description": "Total loss divided by the number of claims in view. It is empty where there are no claims.",
+      "format": "#,##0.00",
+      "hidden": false,
+      "expression": "DIVIDE ( [Total Loss], [_Matching Claims] )"
+    },
+    {
+      "name": "Loss Ratio",
+      "table": "Insurance Measures",
+      "description": "Total loss divided by premium for the same coverage years. With no year chosen it covers the whole life of the policies. For a group of policies it is the group's total loss divided by the group's total premium, not the average of the separate ratios. A policy without claims has a loss ratio of zero. It is empty when you split or filter by details of a claim, because premium is not charged per claim.",
+      "format": "0.00%",
+      "hidden": false,
+      "expression": "IF ( NOT [_Claim Detail In View], DIVIDE ( [Total Loss], [Total Premium] ) )"
+    },
+    {
+      "name": "Claims by Event Date",
+      "table": "Insurance Measures",
+      "description": "Number of claims, placed on the calendar by the day the event happened. Use it with the Date table. Everything outside this folder goes by coverage year instead.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "CALCULATE (\n    [_Matching Claims],\n    USERELATIONSHIP ( 'Claim'[Event Date], 'Date'[Date] ),\n    CROSSFILTER ( 'Coverage Year'[Coverage Start Date], 'Date'[Date], NONE )\n)"
+    },
+    {
+      "name": "Claims by Opened Date",
+      "table": "Insurance Measures",
+      "description": "Number of claims, placed on the calendar by the day the claim was opened. Use it with the Date table. Everything outside this folder goes by coverage year instead.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "CALCULATE (\n    [_Matching Claims],\n    USERELATIONSHIP ( 'Claim'[Opened Date], 'Date'[Date] ),\n    CROSSFILTER ( 'Coverage Year'[Coverage Start Date], 'Date'[Date], NONE )\n)"
+    },
+    {
+      "name": "Claims by Closed Date",
+      "table": "Insurance Measures",
+      "description": "Number of closed claims, placed on the calendar by the day the claim was closed. Claims that are still open are left out. Use it with the Date table. Everything outside this folder goes by coverage year instead.",
+      "format": "#,##0",
+      "hidden": false,
+      "expression": "CALCULATE (\n    [_Matching Claims],\n    KEEPFILTERS ( 'Claim'[Claim Status] = \"Closed\" ),\n    USERELATIONSHIP ( 'Claim'[Closed Date], 'Date'[Date] ),\n    CROSSFILTER ( 'Coverage Year'[Coverage Start Date], 'Date'[Date], NONE )\n)"
+    },
+    {
+      "name": "_Claim Detail In View",
+      "table": "Insurance Measures",
+      "description": "Helper. True when the view is split or filtered by a column of Claim or Claim Amount. Premium cannot be split that way, so other measures use this to stay empty instead of repeating a total.",
+      "format": "",
+      "hidden": true,
+      "expression": "ISFILTERED ( 'Claim' ) || ISFILTERED ( 'Claim Amount' )"
+    },
+    {
+      "name": "_Matching Claims",
+      "table": "Insurance Measures",
+      "description": "Helper. Number of claims that match every filter, including filters on the type of amount. Empty when there are none.",
+      "format": "#,##0",
+      "hidden": true,
+      "expression": "CALCULATE ( COUNTROWS ( 'Claim' ), CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH ) )"
+    },
+    {
+      "name": "_Policies With Matching Claims",
+      "table": "Insurance Measures",
+      "description": "Helper. Number of policies that have a claim matching every filter. Empty when there are none.",
+      "format": "#,##0",
+      "hidden": true,
+      "expression": "CALCULATE ( COUNTROWS ( SUMMARIZE ( 'Claim', 'Coverage Year'[Policy Key] ) ), CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH ) )"
+    }
+  ]
+}

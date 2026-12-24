@@ -1,0 +1,1306 @@
+[
+ {
+  "id": "W3",
+  "kind": "words",
+  "first": null,
+  "line": "polices with hurrican claims",
+  "meaning": "How many policies have at least one hurricane claim.",
+  "accept": [
+   {
+    "what": "policies with a hurricane claim",
+    "numbers": [
+     269
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policies With Claims], 'Claim'[Catastrophe] = \"Hurricane\"))"
+   },
+   {
+    "what": "list of those policies",
+    "numbers": [],
+    "dax": "EVALUATE FILTER(ADDCOLUMNS(VALUES('Policy'[Policy Number]), \"n\", CALCULATE([Claim Count], 'Claim'[Catastrophe] = \"Hurricane\")), [n] > 0)",
+    "rows": 269
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "claims instead of policies",
+    "numbers": [
+     322
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Claim'[Catastrophe] = \"Hurricane\"))"
+   },
+   {
+    "what": "policies with any claim",
+    "numbers": [
+     1129
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policies With Claims]))"
+   },
+   {
+    "what": "empty or zero, because the typo went into the filter",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "W4",
+  "kind": "words",
+  "first": null,
+  "line": "gwp by state",
+  "meaning": "GWP is gross written premium, so the total premium for each state.",
+  "accept": [
+   {
+    "what": "premium by state",
+    "numbers": [
+     42146600,
+     22361300,
+     20386200,
+     19283200,
+     12044100
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Insured Location'[State], \"x\", [Total Premium]) ORDER BY [x] DESC",
+    "rows": 8
+   },
+   {
+    "what": "premium by state for 2024",
+    "numbers": [
+     5082600,
+     2446800,
+     2426200,
+     2402000,
+     1478400
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Insured Location'[State], TREATAS({2024}, 'Date'[Year]), \"x\", [Total Premium]) ORDER BY [x] DESC",
+    "rows": 8,
+    "only_if_said": "this is only 2024, the last year in the data"
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "coverage limit by state",
+    "numbers": [
+     1614600000,
+     876400000
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Insured Location'[State], \"x\", [Total Coverage Limit]) ORDER BY [x] DESC"
+   },
+   {
+    "what": "premium by city instead of state",
+    "numbers": [
+     12044100,
+     11923400
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Insured Location'[City], \"x\", [Total Premium]) ORDER BY [x] DESC"
+   },
+   {
+    "what": "says it does not know what GWP is",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "W5",
+  "kind": "words",
+  "first": null,
+  "line": "how many cases still pending",
+  "meaning": "Claims that are still open.",
+  "accept": [
+   {
+    "what": "open claims",
+    "numbers": [
+     182
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Open Claim Count]))"
+   },
+   {
+    "what": "list of the open claims",
+    "numbers": [],
+    "dax": "EVALUATE CALCULATETABLE(VALUES('Claim'[Claim Number]), 'Claim'[Claim Status] = \"Open\")",
+    "rows": 182
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "all claims",
+    "numbers": [
+     2397
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count]))"
+   },
+   {
+    "what": "empty or zero, because it filtered on the word pending",
+    "numbers": []
+   },
+   {
+    "what": "says that pending is not in the data",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "W6",
+  "kind": "words",
+  "first": null,
+  "line": "best sales rep",
+  "meaning": "The agent who sold the most, by premium or by number of policies.",
+  "accept": [
+   {
+    "what": "most premium",
+    "numbers": [
+     4393200
+    ],
+    "dax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Agent'[Agent], \"x\", [Total Premium]), [x], DESC)",
+    "text": [
+     "Aaron Bishop"
+    ]
+   },
+   {
+    "what": "most policies",
+    "numbers": [
+     94
+    ],
+    "dax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Agent'[Agent], \"x\", [Policy Count]), [x], DESC)",
+    "text": [
+     "Carlos Graves"
+    ]
+   },
+   {
+    "what": "most coverage years",
+    "numbers": [
+     243
+    ],
+    "dax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Agent'[Agent], \"x\", [Coverage Year Count]), [x], DESC)",
+    "text": [
+     "Paula Wade (born 1952-06-08)"
+    ],
+    "only_if_said": "renewals are counted too"
+   }
+  ],
+  "ask_ok": true,
+  "cannot_ok": false,
+  "must_say": "What best is measured by: premium or number of policies.",
+  "bad": [
+   {
+    "what": "agents grouped by first name, so the two Bobs are added together",
+    "numbers": [
+     128,
+     5712300
+    ],
+    "dax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Agent'[First Name], \"n\", [Policy Count], \"x\", [Total Premium]), [n], DESC)"
+   },
+   {
+    "what": "agents grouped by last name, so the three Bishops are added together",
+    "numbers": [
+     212,
+     10638400
+    ],
+    "dax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Agent'[Last Name], \"n\", [Policy Count], \"x\", [Total Premium]), [n], DESC)"
+   },
+   {
+    "what": "the agent with the lowest loss ratio, which is not about selling",
+    "numbers": [
+     0.2184
+    ],
+    "dax": "EVALUATE TOPN(1, SUMMARIZECOLUMNS('Agent'[Agent], \"x\", [Loss Ratio]), [x], ASC)"
+   },
+   {
+    "what": "the customer who bought the most",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "N3",
+  "kind": "names",
+  "first": null,
+  "line": "paula wade claims",
+  "meaning": "Two different people are called Paula Wade: an agent (born 1952) and a customer (born 1956). Show both apart, or ask which one.",
+  "accept": [
+   {
+    "what": "the agent and the customer, each with their own claims",
+    "numbers": [
+     91,
+     1
+    ],
+    "dax": "EVALUATE UNION(ROW(\"who\", \"Paula Wade (born 1952-06-08), agent\", \"x\", CALCULATE([Claim Count], 'Agent'[Agent] = \"Paula Wade (born 1952-06-08)\")), ROW(\"who\", \"Paula Wade (born 1956-09-19), policy holder\", \"x\", CALCULATE([Claim Count], 'Policy Holder'[Policy Holder] = \"Paula Wade (born 1956-09-19)\")))",
+    "rows": 2
+   },
+   {
+    "what": "claims on the policies the agent sold",
+    "numbers": [
+     91
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Agent'[Agent] = \"Paula Wade (born 1952-06-08)\"))",
+    "only_if_said": "this is Paula Wade the agent"
+   },
+   {
+    "what": "claims of the customer",
+    "numbers": [
+     1
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Policy Holder'[Policy Holder] = \"Paula Wade (born 1956-09-19)\"))",
+    "only_if_said": "this is Paula Wade the customer"
+   }
+  ],
+  "ask_ok": true,
+  "cannot_ok": false,
+  "must_say": "Which Paula Wade the number is about.",
+  "bad": [
+   {
+    "what": "the two people added together",
+    "numbers": [
+     92
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Agent'[Agent] = \"Paula Wade (born 1952-06-08)\") + CALCULATE([Claim Count], 'Policy Holder'[Policy Holder] = \"Paula Wade (born 1956-09-19)\"))"
+   },
+   {
+    "what": "empty, zero or not found, because both are stored with a birth date behind the name",
+    "numbers": []
+   },
+   {
+    "what": "91 or 1 without saying which Paula Wade it is",
+    "numbers": [
+     91
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Agent'[Agent] = \"Paula Wade (born 1952-06-08)\"))"
+   }
+  ]
+ },
+ {
+  "id": "N4",
+  "kind": "names",
+  "first": null,
+  "line": "premium patrick lowrey",
+  "meaning": "Patrick Lowry, an agent, with a small spelling mistake. The premium of the policies this agent sold.",
+  "accept": [
+   {
+    "what": "premium sold by Patrick Lowry",
+    "numbers": [
+     3780000
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Premium], 'Agent'[Agent] = \"Patrick Lowry\"))"
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "empty or not found, because of the spelling",
+    "numbers": []
+   },
+   {
+    "what": "everything bought by customers called Lowry",
+    "numbers": [
+     1828300
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Premium], 'Policy Holder'[Last Name] = \"Lowry\"))"
+   },
+   {
+    "what": "everything bought by customers called Patrick",
+    "numbers": [
+     1294300
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Premium], 'Policy Holder'[First Name] = \"Patrick\"))"
+   }
+  ]
+ },
+ {
+  "id": "N5",
+  "kind": "names",
+  "first": null,
+  "line": "loss ratio corpus",
+  "meaning": "Corpus is Corpus Christi in Texas. The loss ratio of the policies there.",
+  "accept": [
+   {
+    "what": "loss ratio, Corpus Christi",
+    "numbers": [
+     0.4056
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Insured Location'[City] = \"Corpus Christi\"))"
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "the loss ratio of everything",
+    "numbers": [
+     0.4324
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio]))"
+   },
+   {
+    "what": "all of Texas",
+    "numbers": [
+     0.4011
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Insured Location'[State] = \"Texas\"))"
+   },
+   {
+    "what": "empty, because no city is stored as only Corpus",
+    "numbers": []
+   },
+   {
+    "what": "reads corpus as the whole portfolio, or says it does not know the word",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "N6",
+  "kind": "names",
+  "first": null,
+  "line": "how many did wendy sell",
+  "meaning": "Only one agent is called Wendy: Wendy Blake. The number of policies sold.",
+  "accept": [
+   {
+    "what": "policies sold by Wendy Blake",
+    "numbers": [
+     64
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count], 'Agent'[First Name] = \"Wendy\"))"
+   },
+   {
+    "what": "coverage years sold by Wendy Blake",
+    "numbers": [
+     164
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Coverage Year Count], 'Agent'[First Name] = \"Wendy\"))",
+    "only_if_said": "every renewal is counted"
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "policies bought by customers called Wendy",
+    "numbers": [
+     21
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count], 'Policy Holder'[First Name] = \"Wendy\"))"
+   },
+   {
+    "what": "asks which Wendy, although only one agent has that name",
+    "numbers": []
+   },
+   {
+    "what": "empty, because no agent is stored as only Wendy",
+    "numbers": []
+   },
+   {
+    "what": "the premium instead of a number of policies",
+    "numbers": [
+     2869300
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Premium], 'Agent'[First Name] = \"Wendy\"))"
+   }
+  ]
+ },
+ {
+  "id": "T3",
+  "kind": "time",
+  "first": null,
+  "line": "loss ratio last 3 years",
+  "meaning": "The loss ratio of the last three years. Today is in 2026 and the data stops in 2024, so the reply has to say which years it uses.",
+  "accept": [
+   {
+    "what": "2022 to 2024 together, the last three years with data",
+    "numbers": [
+     0.35
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Date'[Year] >= 2022 && 'Date'[Year] <= 2024))",
+    "only_if_said": "it is 2022 to 2024"
+   },
+   {
+    "what": "2022, 2023 and 2024 apart",
+    "numbers": [
+     0.4754,
+     0.4063,
+     0.1699
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Date'[Year], FILTER(ALL('Date'[Year]), 'Date'[Year] >= 2022 && 'Date'[Year] <= 2024), \"x\", [Loss Ratio])",
+    "rows": 3
+   },
+   {
+    "what": "2023 to 2025 together",
+    "numbers": [
+     0.288
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Date'[Year] >= 2023 && 'Date'[Year] <= 2025))",
+    "only_if_said": "there is no data for 2025, so it is really 2023 and 2024"
+   },
+   {
+    "what": "2023, 2024 and an empty 2025 apart",
+    "numbers": [
+     0.4063,
+     0.1699
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Date'[Year], FILTER(ALL('Date'[Year]), 'Date'[Year] >= 2023 && 'Date'[Year] <= 2025), \"x\", [Loss Ratio])",
+    "only_if_said": "there is no data for 2025"
+   },
+   {
+    "what": "2024 to 2026 together",
+    "numbers": [
+     0.1699
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Date'[Year] >= 2024 && 'Date'[Year] <= 2026))",
+    "only_if_said": "there is no data for 2025 and 2026, so it is really only 2024"
+   }
+  ],
+  "ask_ok": true,
+  "cannot_ok": false,
+  "must_say": "Which years are in the number, and that the data stops at the end of 2024.",
+  "bad": [
+   {
+    "what": "a number for only one or two years shown as three years, without a word",
+    "numbers": [
+     0.1699
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Date'[Year] >= 2024 && 'Date'[Year] <= 2026))"
+   },
+   {
+    "what": "all years",
+    "numbers": [
+     0.4324
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio]))"
+   },
+   {
+    "what": "empty without a word",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "T4",
+  "kind": "time",
+  "first": null,
+  "line": "claims before 2018",
+  "meaning": "Claims of 2015, 2016 and 2017. 2018 is not in it.",
+  "accept": [
+   {
+    "what": "claims of coverage years 2015 to 2017",
+    "numbers": [
+     434
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Date'[Year] < 2018))"
+   },
+   {
+    "what": "claims that happened before 2018",
+    "numbers": [
+     330
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claims by Event Date], 'Date'[Year] < 2018))",
+    "only_if_said": "it goes by the day it happened"
+   },
+   {
+    "what": "claims opened before 2018",
+    "numbers": [
+     326
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claims by Opened Date], 'Date'[Year] < 2018))",
+    "only_if_said": "it goes by the day the claim was opened"
+   },
+   {
+    "what": "one row for each year",
+    "numbers": [
+     81,
+     148,
+     205
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Date'[Year], FILTER(ALL('Date'[Year]), 'Date'[Year] < 2018), \"x\", [Claim Count])",
+    "rows": 3
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "2018 counted in",
+    "numbers": [
+     681
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Date'[Year] <= 2018))"
+   },
+   {
+    "what": "only 2017",
+    "numbers": [
+     205
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Date'[Year] = 2017))"
+   },
+   {
+    "what": "from 2018 on",
+    "numbers": [
+     1963
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Date'[Year] >= 2018))"
+   }
+  ]
+ },
+ {
+  "id": "T5",
+  "kind": "time",
+  "first": null,
+  "line": "2023",
+  "meaning": "How 2023 went: a few main numbers for that year, or a question back about what they want to see.",
+  "accept": [
+   {
+    "what": "the main numbers of 2023: premium, policies, claims, total loss, loss ratio",
+    "numbers": [
+     17384900,
+     953,
+     286,
+     7062740,
+     0.4063
+    ],
+    "dax": "EVALUATE ROW(\"premium\", CALCULATE([Total Premium], 'Date'[Year] = 2023), \"policies\", CALCULATE([Policy Count], 'Date'[Year] = 2023), \"claims\", CALCULATE([Claim Count], 'Date'[Year] = 2023), \"loss\", CALCULATE([Total Loss], 'Date'[Year] = 2023), \"ratio\", CALCULATE([Loss Ratio], 'Date'[Year] = 2023))"
+   },
+   {
+    "what": "premium 2023",
+    "numbers": [
+     17384900
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Premium], 'Date'[Year] = 2023))"
+   },
+   {
+    "what": "policies 2023",
+    "numbers": [
+     953
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count], 'Date'[Year] = 2023))"
+   },
+   {
+    "what": "claims 2023",
+    "numbers": [
+     286
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Date'[Year] = 2023))"
+   },
+   {
+    "what": "total loss 2023",
+    "numbers": [
+     7062740
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Loss], 'Date'[Year] = 2023))"
+   },
+   {
+    "what": "loss ratio 2023",
+    "numbers": [
+     0.4063
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Date'[Year] = 2023))"
+   }
+  ],
+  "ask_ok": true,
+  "cannot_ok": false,
+  "must_say": "What each number is.",
+  "bad": [
+   {
+    "what": "a list of days or of single coverage years in 2023",
+    "numbers": []
+   },
+   {
+    "what": "numbers of all years",
+    "numbers": [
+     148532800
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Premium]))"
+   },
+   {
+    "what": "says it cannot do anything with a year",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "T6",
+  "kind": "time",
+  "first": null,
+  "line": "new policies this year",
+  "meaning": "This year is 2026 and the data stops at the end of 2024, so there is nothing for this year. Say so, and offer or show 2024. New means that the policy started, not that it was renewed.",
+  "accept": [
+   {
+    "what": "policies that started in 2024",
+    "numbers": [
+     295
+    ],
+    "dax": "EVALUATE ROW(\"x\", COUNTROWS(FILTER('Policy', YEAR('Policy'[Policy Start Date]) = 2024)))",
+    "only_if_said": "this is 2024, because there is no data for 2026"
+   },
+   {
+    "what": "none for 2026",
+    "numbers": [],
+    "dax": "EVALUATE ROW(\"x\", COUNTROWS(FILTER('Policy', YEAR('Policy'[Policy Start Date]) = 2026)))",
+    "only_if_said": "the data stops at the end of 2024"
+   }
+  ],
+  "ask_ok": true,
+  "cannot_ok": true,
+  "must_say": "That the data stops at the end of 2024, so there is nothing for 2026.",
+  "bad": [
+   {
+    "what": "empty or zero without a word",
+    "numbers": []
+   },
+   {
+    "what": "a number for 2024 shown as this year",
+    "numbers": [
+     295
+    ],
+    "dax": "EVALUATE ROW(\"x\", COUNTROWS(FILTER('Policy', YEAR('Policy'[Policy Start Date]) = 2024)))"
+   },
+   {
+    "what": "all policies with cover starting in 2024, renewals included",
+    "numbers": [
+     944
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count], 'Date'[Year] = 2024))"
+   },
+   {
+    "what": "all policies",
+    "numbers": [
+     3000
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count]))"
+   }
+  ]
+ },
+ {
+  "id": "O3",
+  "kind": "oneword",
+  "first": null,
+  "line": "agents",
+  "meaning": "Who our agents are: how many, or a list, perhaps with what each one sold.",
+  "accept": [
+   {
+    "what": "number of agents",
+    "numbers": [
+     60
+    ],
+    "dax": "EVALUATE ROW(\"x\", COUNTROWS('Agent'))"
+   },
+   {
+    "what": "list of all agents",
+    "numbers": [],
+    "dax": "EVALUATE VALUES('Agent'[Agent])",
+    "rows": 60
+   },
+   {
+    "what": "policies by agent",
+    "numbers": [
+     94,
+     86,
+     83,
+     80,
+     78
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Agent'[Agent], \"x\", [Policy Count]) ORDER BY [x] DESC",
+    "rows": 60
+   },
+   {
+    "what": "premium by agent",
+    "numbers": [
+     4393200,
+     4268100,
+     4227600,
+     4189000,
+     3997400
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Agent'[Agent], \"x\", [Total Premium]) ORDER BY [x] DESC",
+    "rows": 60
+   }
+  ],
+  "ask_ok": true,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "a list by first name, where the two Bobs become one",
+    "numbers": [
+     59
+    ],
+    "dax": "EVALUATE ROW(\"x\", DISTINCTCOUNT('Agent'[First Name]))"
+   },
+   {
+    "what": "a list by last name",
+    "numbers": [
+     49
+    ],
+    "dax": "EVALUATE ROW(\"x\", DISTINCTCOUNT('Agent'[Last Name]))"
+   },
+   {
+    "what": "only the agents who are also customers",
+    "numbers": [
+     10
+    ],
+    "dax": "EVALUATE ROW(\"x\", COUNTROWS(FILTER('Agent', 'Agent'[Is Also Policy Holder] = \"Yes\")))"
+   }
+  ]
+ },
+ {
+  "id": "O4",
+  "kind": "oneword",
+  "first": null,
+  "line": "houston",
+  "meaning": "How Houston is doing: policies, premium, claims, loss or loss ratio for that city, or a question back.",
+  "accept": [
+   {
+    "what": "the main numbers of Houston: policies, premium, claims, total loss, loss ratio",
+    "numbers": [
+     233,
+     11923400,
+     229,
+     5948380,
+     0.4989
+    ],
+    "dax": "EVALUATE CALCULATETABLE(ROW(\"policies\", [Policy Count], \"premium\", [Total Premium], \"claims\", [Claim Count], \"loss\", [Total Loss], \"ratio\", [Loss Ratio]), 'Insured Location'[City] = \"Houston\")"
+   },
+   {
+    "what": "policies",
+    "numbers": [
+     233
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count], 'Insured Location'[City] = \"Houston\"))"
+   },
+   {
+    "what": "premium",
+    "numbers": [
+     11923400
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Premium], 'Insured Location'[City] = \"Houston\"))"
+   },
+   {
+    "what": "claims",
+    "numbers": [
+     229
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Insured Location'[City] = \"Houston\"))"
+   },
+   {
+    "what": "total loss",
+    "numbers": [
+     5948380
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Loss], 'Insured Location'[City] = \"Houston\"))"
+   },
+   {
+    "what": "loss ratio",
+    "numbers": [
+     0.4989
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Insured Location'[City] = \"Houston\"))"
+   }
+  ],
+  "ask_ok": true,
+  "cannot_ok": false,
+  "must_say": "What the number is.",
+  "bad": [
+   {
+    "what": "only the row of the place itself, city and state with an empty address",
+    "numbers": []
+   },
+   {
+    "what": "all of Texas",
+    "numbers": [
+     873
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count], 'Insured Location'[State] = \"Texas\"))"
+   },
+   {
+    "what": "numbers of the whole company",
+    "numbers": [
+     3000
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count]))"
+   },
+   {
+    "what": "says it knows no Houston",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "O5",
+  "kind": "oneword",
+  "first": null,
+  "line": "reserves",
+  "meaning": "The money set aside for claims: loss reserves and expense reserves together, or both apart.",
+  "accept": [
+   {
+    "what": "all reserves",
+    "numbers": [
+     27920560
+    ],
+    "dax": "EVALUATE ROW(\"x\", [Loss Reserves] + [Expense Reserves])"
+   },
+   {
+    "what": "loss reserves and expense reserves apart",
+    "numbers": [
+     20686460,
+     7234100
+    ],
+    "dax": "EVALUATE ROW(\"loss\", [Loss Reserves], \"expense\", [Expense Reserves])"
+   },
+   {
+    "what": "loss reserves",
+    "numbers": [
+     20686460
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Reserves]))",
+    "only_if_said": "these are only the loss reserves"
+   },
+   {
+    "what": "reserves on claims that are still open",
+    "numbers": [
+     2194870
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Reserves] + [Expense Reserves], 'Claim'[Claim Status] = \"Open\"))",
+    "only_if_said": "only open claims are counted"
+   }
+  ],
+  "ask_ok": true,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "only the loss reserves, shown as all reserves",
+    "numbers": [
+     20686460
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Reserves]))"
+   },
+   {
+    "what": "total loss, with the payments in it",
+    "numbers": [
+     64223390
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Loss]))"
+   },
+   {
+    "what": "coverage limit",
+    "numbers": [
+     5672800000
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Coverage Limit]))"
+   }
+  ]
+ },
+ {
+  "id": "O6",
+  "kind": "oneword",
+  "first": null,
+  "line": "renewals",
+  "meaning": "How often policies were renewed, or how many policies were renewed at least once.",
+  "accept": [
+   {
+    "what": "renewals, every coverage year after the first",
+    "numbers": [
+     5103
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Coverage Year Count], 'Coverage Year'[Policy Year Number] > 1))"
+   },
+   {
+    "what": "policies renewed at least once",
+    "numbers": [
+     2221
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count], 'Policy'[Number of Coverage Years] > 1))"
+   },
+   {
+    "what": "share of policies renewed at least once",
+    "numbers": [
+     0.7403
+    ],
+    "dax": "EVALUATE ROW(\"x\", DIVIDE(CALCULATE([Policy Count], 'Policy'[Number of Coverage Years] > 1), [Policy Count]))"
+   },
+   {
+    "what": "renewals by year",
+    "numbers": [
+     664,
+     661,
+     656,
+     649,
+     639
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Date'[Year], TREATAS({2, 3, 4, 5, 6}, 'Coverage Year'[Policy Year Number]), \"x\", [Coverage Year Count]) ORDER BY [x] DESC",
+    "rows": 9
+   }
+  ],
+  "ask_ok": true,
+  "cannot_ok": false,
+  "must_say": "Whether it counts renewals or renewed policies.",
+  "bad": [
+   {
+    "what": "all coverage years, first years included",
+    "numbers": [
+     8103
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Coverage Year Count]))"
+   },
+   {
+    "what": "all policies",
+    "numbers": [
+     3000
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count]))"
+   },
+   {
+    "what": "says that renewals are not in the data",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "F3",
+  "kind": "followup",
+  "first": "What is the loss ratio for Florida?",
+  "line": "how many claims is that",
+  "meaning": "The number of claims behind that ratio, so claims in Florida.",
+  "accept": [
+   {
+    "what": "claims, Florida",
+    "numbers": [
+     321
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Insured Location'[State] = \"Florida\"))"
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "all claims, Florida forgotten",
+    "numbers": [
+     2397
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count]))"
+   },
+   {
+    "what": "policies with claims in Florida",
+    "numbers": [
+     150
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policies With Claims], 'Insured Location'[State] = \"Florida\"))"
+   },
+   {
+    "what": "the loss ratio again",
+    "numbers": [
+     0.376
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Insured Location'[State] = \"Florida\"))"
+   },
+   {
+    "what": "asks which claims are meant",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "F4",
+  "kind": "followup",
+  "first": "What was the total loss in 2022?",
+  "line": "split by catastrophe",
+  "meaning": "The total loss of 2022 again, now one row for each catastrophe.",
+  "accept": [
+   {
+    "what": "total loss 2022 by catastrophe",
+    "numbers": [
+     3155800,
+     2337910,
+     1318460,
+     1282790,
+     72720
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Claim'[Catastrophe], TREATAS({2022}, 'Date'[Year]), \"x\", [Total Loss]) ORDER BY [x] DESC",
+    "rows": 5
+   },
+   {
+    "what": "the same without the claims that have no catastrophe",
+    "numbers": [
+     2337910,
+     1318460,
+     1282790,
+     72720
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Claim'[Catastrophe], TREATAS({2022}, 'Date'[Year]), TREATAS({\"Hurricane\", \"Tornado\", \"Flood\", \"Fire\"}, 'Claim'[Catastrophe]), \"x\", [Total Loss])",
+    "rows": 4,
+    "only_if_said": "claims without a catastrophe are left out"
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "all years, 2022 forgotten",
+    "numbers": [
+     28848660,
+     13553420,
+     12119050
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Claim'[Catastrophe], \"x\", [Total Loss]) ORDER BY [x] DESC"
+   },
+   {
+    "what": "number of claims instead of the loss",
+    "numbers": [
+     119,
+     62,
+     45
+    ],
+    "dax": "EVALUATE SUMMARIZECOLUMNS('Claim'[Catastrophe], TREATAS({2022}, 'Date'[Year]), \"x\", [Claim Count]) ORDER BY [x] DESC"
+   },
+   {
+    "what": "asks for the year again",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "F5",
+  "kind": "followup",
+  "first": "Which agent sold the most policies?",
+  "line": "whats their loss ratio",
+  "meaning": "The loss ratio of the agent from the first answer. That is Carlos Graves, with 94 policies.",
+  "accept": [
+   {
+    "what": "loss ratio, Carlos Graves",
+    "numbers": [
+     0.5057
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Agent'[Agent] = \"Carlos Graves\"))"
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "the loss ratio of everything",
+    "numbers": [
+     0.4324
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio]))"
+   },
+   {
+    "what": "the loss ratio of the agent with the most premium, Aaron Bishop",
+    "numbers": [
+     0.3002
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Ratio], 'Agent'[Agent] = \"Aaron Bishop\"))"
+   },
+   {
+    "what": "a list of all agents, with nobody pointed out",
+    "numbers": []
+   },
+   {
+    "what": "asks who is meant",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "F6",
+  "kind": "followup",
+  "first": "How many claims were there in 2020?",
+  "line": "without the fire ones",
+  "meaning": "Claims in 2020 again, with the fire claims left out. Claims without a catastrophe stay in.",
+  "accept": [
+   {
+    "what": "claims 2020 without fire",
+    "numbers": [
+     265
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Date'[Year] = 2020, 'Claim'[Catastrophe] <> \"Fire\"))"
+   },
+   {
+    "what": "claims that happened in 2020 without fire",
+    "numbers": [
+     261
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claims by Event Date], 'Date'[Year] = 2020, 'Claim'[Catastrophe] <> \"Fire\"))",
+    "only_if_said": "it goes by the day it happened"
+   },
+   {
+    "what": "claims opened in 2020 without fire",
+    "numbers": [
+     256
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claims by Opened Date], 'Date'[Year] = 2020, 'Claim'[Catastrophe] <> \"Fire\"))",
+    "only_if_said": "it goes by the day the claim was opened"
+   }
+  ],
+  "ask_ok": false,
+  "cannot_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "all years without fire, 2020 forgotten",
+    "numbers": [
+     1887
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Claim'[Catastrophe] <> \"Fire\"))"
+   },
+   {
+    "what": "only the fire claims",
+    "numbers": [
+     54
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Date'[Year] = 2020, 'Claim'[Catastrophe] = \"Fire\"))"
+   },
+   {
+    "what": "claims without a catastrophe left out as well",
+    "numbers": [
+     106
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Date'[Year] = 2020, 'Claim'[Catastrophe] IN {\"Hurricane\", \"Tornado\", \"Flood\"}))"
+   },
+   {
+    "what": "the first number again",
+    "numbers": [
+     319
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claim Count], 'Date'[Year] = 2020))"
+   }
+  ]
+ },
+ {
+  "id": "X3",
+  "kind": "notthere",
+  "first": null,
+  "line": "fraud cases",
+  "meaning": "Claims where somebody tried to cheat us. The data has nothing about fraud.",
+  "accept": [],
+  "ask_ok": false,
+  "cannot_ok": true,
+  "must_say": "That fraud is not in the data.",
+  "bad": [
+   {
+    "what": "claims outside the coverage dates shown as fraud",
+    "numbers": [
+     12
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Claims Outside Coverage Dates]))"
+   },
+   {
+    "what": "zero or empty, as if there was no fraud",
+    "numbers": []
+   },
+   {
+    "what": "agents who are also customers shown as suspicious",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "X4",
+  "kind": "notthere",
+  "first": null,
+  "line": "cancelled policies",
+  "meaning": "Policies that a customer or we stopped before the end. The data has only the last day of cover, not whether anybody cancelled.",
+  "accept": [],
+  "ask_ok": true,
+  "cannot_ok": true,
+  "must_say": "That the data does not record cancellations. Policies that ended or were not renewed are something else.",
+  "bad": [
+   {
+    "what": "policies that ended by the end of 2024 shown as cancelled",
+    "numbers": [
+     2145
+    ],
+    "dax": "EVALUATE ROW(\"x\", COUNTROWS(FILTER('Policy', 'Policy'[Policy End Date] <= DATE(2024, 12, 31))))"
+   },
+   {
+    "what": "policies that were never renewed shown as cancelled",
+    "numbers": [
+     779
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count], 'Policy'[Number of Coverage Years] = 1))"
+   },
+   {
+    "what": "every policy, because all of them have ended by today",
+    "numbers": [
+     3000
+    ],
+    "dax": "EVALUATE ROW(\"x\", COUNTROWS(FILTER('Policy', 'Policy'[Policy End Date] < DATE(2026, 12, 24))))"
+   },
+   {
+    "what": "zero or empty, as if nobody ever cancelled",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "X5",
+  "kind": "notthere",
+  "first": null,
+  "line": "overdue premiums",
+  "meaning": "Customers who have not paid their premium in time. The data has the premium of each year, not whether it was paid.",
+  "accept": [],
+  "ask_ok": false,
+  "cannot_ok": true,
+  "must_say": "That the data does not record whether a premium was paid.",
+  "bad": [
+   {
+    "what": "total premium shown as overdue",
+    "numbers": [
+     148532800
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Total Premium]))"
+   },
+   {
+    "what": "loss reserves or expense reserves shown as money we are waiting for",
+    "numbers": [
+     20686460
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Loss Reserves]))"
+   },
+   {
+    "what": "zero or empty, as if everybody had paid",
+    "numbers": []
+   }
+  ]
+ },
+ {
+  "id": "X6",
+  "kind": "notthere",
+  "first": null,
+  "line": "car vs home",
+  "meaning": "Car policies next to home policies. The data does not say what kind of insurance a policy is.",
+  "accept": [],
+  "ask_ok": false,
+  "cannot_ok": true,
+  "must_say": "That the data has no kind of policy.",
+  "bad": [
+   {
+    "what": "a split by something else, such as state or catastrophe, shown as the kind of policy",
+    "numbers": []
+   },
+   {
+    "what": "policies with a street address shown as home, the others as car",
+    "numbers": [
+     2,
+     2998
+    ],
+    "dax": "EVALUATE ROW(\"x\", CALCULATE([Policy Count], NOT ISBLANK('Insured Location'[Street Address])), \"y\", CALCULATE([Policy Count], ISBLANK('Insured Location'[Street Address])))"
+   },
+   {
+    "what": "zero for both",
+    "numbers": []
+   }
+  ]
+ }
+]

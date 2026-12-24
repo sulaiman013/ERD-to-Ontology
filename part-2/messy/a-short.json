@@ -1,0 +1,42 @@
+[
+ {
+  "id": "Q1",
+  "question": "how many policies?"
+ },
+ {
+  "id": "Q2",
+  "question": "policies with no claims"
+ },
+ {
+  "id": "Q3",
+  "question": "our total loss?"
+ },
+ {
+  "id": "Q4",
+  "question": "avg policy size?"
+ },
+ {
+  "id": "Q5",
+  "question": "policy loss ratio by agent"
+ },
+ {
+  "id": "Q6",
+  "question": "loss ratio 2022?"
+ },
+ {
+  "id": "Q7",
+  "question": "agents tornado claims"
+ },
+ {
+  "id": "Q8",
+  "question": "agents also policyholders"
+ },
+ {
+  "id": "Q9",
+  "question": "policies Bob sold"
+ },
+ {
+  "id": "Q10",
+  "question": "claims outside coverage dates"
+ }
+]

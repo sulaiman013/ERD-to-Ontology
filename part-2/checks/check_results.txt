@@ -1,0 +1,580 @@
+=== 1. Row counts and base totals against the CSV files
+  Policy rows: model 3,000 | CSV 3,000 | ok
+  Coverage Year rows: model 8,103 | CSV 8,103 | ok
+  Coverage Year premium: model 148,532,800.0 | CSV 148,532,800 | ok
+  Coverage Year limit: model 5,672,800,000.0 | CSV 5,672,800,000 | ok
+  Claim rows: model 2,397 | CSV 2,397 | ok
+  Claim Amount rows: model 9,222 | CSV 9,222 | ok
+  Claim Amount total: model 64,223,390.0 | CSV 64,223,390 | ok
+  Insured Location rows: model 22 | CSV 22 | ok
+  Policy Holder rows (people): model 2,349 | CSV 2,349 | ok
+  Agent rows (people): model 60 | CSV 60 | ok
+  People in either role: model 2,399 | CSV 2,399 | ok
+  People in both roles: model 10 | CSV 10 | ok
+  Agents flagged as holders: model 10 | CSV 10 | ok
+  Holders flagged as agents: model 10 | CSV 10 | ok
+  Different agent names: model 60 | CSV 60 | ok
+  Different holder names: model 2,349 | CSV 2,349 | ok
+  Sum of policy year numbers: model 18,159 | CSV 18,159 | ok
+  Sum of coverage years per policy: model 8,103 | CSV 8,103 | ok
+  Sum of all event dates: model 5,215,538 | CSV 5,215,538 | ok
+
+=== 2. Every measure against SQL
+Grand total: 1 groups, 23 numbers compared, 0 different
+  Total Premium
+    all: model 148,532,800 | SQL 148,532,800
+  Policy Count
+    all: model 3,000 | SQL 3,000
+  Coverage Year Count
+    all: model 8,103 | SQL 8,103
+  Average Policy Size
+    all: model 49,510.9333 | SQL 49,510.9333
+  Average Premium per Coverage Year
+    all: model 18,330.5936 | SQL 18,330.5936
+  Total Coverage Limit
+    all: model 5,672,800,000 | SQL 5,672,800,000
+  Claim Count
+    all: model 2,397 | SQL 2,397
+  Open Claim Count
+    all: model 182 | SQL 182
+  Claims Outside Coverage Dates
+    all: model 12 | SQL 12
+  Policies With Claims
+    all: model 1,129 | SQL 1,129
+  Average Days to Close
+    all: model 121.7165 | SQL 121.7165
+  Total Loss
+    all: model 64,223,390 | SQL 64,223,390
+  Loss Payments
+    all: model 28,485,320 | SQL 28,485,320
+  Loss Reserves
+    all: model 20,686,460 | SQL 20,686,460
+  Expense Payments
+    all: model 7,817,510 | SQL 7,817,510
+  Expense Reserves
+    all: model 7,234,100 | SQL 7,234,100
+  Average Loss per Claim
+    all: model 26,793.2374 | SQL 26,793.2374
+  Policies Without Claims
+    all: model 1,871 | SQL 1,871
+  Claims per Coverage Year
+    all: model 0.2958 | SQL 0.2958
+  Loss Ratio
+    all: model 0.4324 | SQL 0.4324
+  Claims by Event Date
+    all: model 2,397 | SQL 2,397
+  Claims by Opened Date
+    all: model 2,397 | SQL 2,397
+  Claims by Closed Date
+    all: model 2,215 | SQL 2,215
+By coverage year (Date[Year]): 10 groups, 230 numbers compared, 0 different
+  Total Premium
+    2015: model 4,921,800 | SQL 4,921,800
+    2016: model 9,979,600 | SQL 9,979,600
+    2017: model 13,362,700 | SQL 13,362,700
+    2018: model 15,863,300 | SQL 15,863,300
+    2019: model 16,858,000 | SQL 16,858,000
+    2020: model 17,770,500 | SQL 17,770,500
+    2021: model 17,819,800 | SQL 17,819,800
+    2022: model 17,182,000 | SQL 17,182,000
+    2023: model 17,384,900 | SQL 17,384,900
+    2024: model 17,390,200 | SQL 17,390,200
+  Policy Count
+    2015: model 287 | SQL 287
+    2016: model 552 | SQL 552
+    2017: model 717 | SQL 717
+    2018: model 858 | SQL 858
+    2019: model 920 | SQL 920
+    2020: model 958 | SQL 958
+    2021: model 975 | SQL 975
+    2022: model 939 | SQL 939
+    2023: model 953 | SQL 953
+    2024: model 944 | SQL 944
+  Coverage Year Count
+    2015: model 287 | SQL 287
+    2016: model 552 | SQL 552
+    2017: model 717 | SQL 717
+    2018: model 858 | SQL 858
+    2019: model 920 | SQL 920
+    2020: model 958 | SQL 958
+    2021: model 975 | SQL 975
+    2022: model 939 | SQL 939
+    2023: model 953 | SQL 953
+    2024: model 944 | SQL 944
+  Average Policy Size
+    2015: model 59,772.8223 | SQL 59,772.8223
+    2016: model 62,636.0507 | SQL 62,636.0507
+    2017: model 68,620.6416 | SQL 68,620.6416
+    2018: model 70,739.1608 | SQL 70,739.1608
+    2019: model 72,828.1522 | SQL 72,828.1522
+    2020: model 73,913.3612 | SQL 73,913.3612
+    2021: model 69,582.0513 | SQL 69,582.0513
+    2022: model 65,741.4271 | SQL 65,741.4271
+    2023: model 56,497.9014 | SQL 56,497.9014
+    2024: model 44,542.7966 | SQL 44,542.7966
+  Average Premium per Coverage Year
+    2015: model 17,149.1289 | SQL 17,149.1289
+    2016: model 18,078.9855 | SQL 18,078.9855
+    2017: model 18,636.9596 | SQL 18,636.9596
+    2018: model 18,488.6946 | SQL 18,488.6946
+    2019: model 18,323.913 | SQL 18,323.913
+    2020: model 18,549.5825 | SQL 18,549.5825
+    2021: model 18,276.7179 | SQL 18,276.7179
+    2022: model 18,298.1896 | SQL 18,298.1896
+    2023: model 18,242.2875 | SQL 18,242.2875
+    2024: model 18,421.822 | SQL 18,421.822
+  Total Coverage Limit
+    2015: model 200,000,000 | SQL 200,000,000
+    2016: model 394,200,000 | SQL 394,200,000
+    2017: model 504,800,000 | SQL 504,800,000
+    2018: model 604,000,000 | SQL 604,000,000
+    2019: model 646,400,000 | SQL 646,400,000
+    2020: model 676,800,000 | SQL 676,800,000
+    2021: model 684,400,000 | SQL 684,400,000
+    2022: model 646,800,000 | SQL 646,800,000
+    2023: model 659,200,000 | SQL 659,200,000
+    2024: model 656,200,000 | SQL 656,200,000
+  Claim Count
+    2015: model 81 | SQL 81
+    2016: model 148 | SQL 148
+    2017: model 205 | SQL 205
+    2018: model 247 | SQL 247
+    2019: model 288 | SQL 288
+    2020: model 319 | SQL 319
+    2021: model 398 | SQL 398
+    2022: model 267 | SQL 267
+    2023: model 286 | SQL 286
+    2024: model 158 | SQL 158
+  Open Claim Count
+    2015: model 1 | SQL 1
+    2016: model 3 | SQL 3
+    2017: model 5 | SQL 5
+    2018: model 7 | SQL 7
+    2019: model 13 | SQL 13
+    2020: model 7 | SQL 7
+    2021: model 16 | SQL 16
+    2022: model 5 | SQL 5
+    2023: model 37 | SQL 37
+    2024: model 88 | SQL 88
+  Claims Outside Coverage Dates
+    2015: model 0 | SQL 0
+    2016: model 2 | SQL 2
+    2017: model 4 | SQL 4
+    2018: model 0 | SQL 0
+    2019: model 0 | SQL 0
+    2020: model 3 | SQL 3
+    2021: model 1 | SQL 1
+    2022: model 1 | SQL 1
+    2023: model 1 | SQL 1
+    2024: model 0 | SQL 0
+  Policies With Claims
+    2015: model 64 | SQL 64
+    2016: model 119 | SQL 119
+    2017: model 155 | SQL 155
+    2018: model 171 | SQL 171
+    2019: model 215 | SQL 215
+    2020: model 232 | SQL 232
+    2021: model 278 | SQL 278
+    2022: model 202 | SQL 202
+    2023: model 204 | SQL 204
+    2024: model 125 | SQL 125
+  Average Days to Close
+    2015: model 137.75 | SQL 137.75
+    2016: model 124.2552 | SQL 124.2552
+    2017: model 118.365 | SQL 118.365
+    2018: model 121.1333 | SQL 121.1333
+    2019: model 128.1964 | SQL 128.1964
+    2020: model 121.2051 | SQL 121.2051
+    2021: model 123.8141 | SQL 123.8141
+    2022: model 118.4733 | SQL 118.4733
+    2023: model 118.1928 | SQL 118.1928
+    2024: model 99.7571 | SQL 99.7571
+  Total Loss
+    2015: model 2,026,880 | SQL 2,026,880
+    2016: model 3,448,440 | SQL 3,448,440
+    2017: model 5,576,780 | SQL 5,576,780
+    2018: model 5,911,090 | SQL 5,911,090
+    2019: model 7,563,600 | SQL 7,563,600
+    2020: model 8,344,470 | SQL 8,344,470
+    2021: model 13,167,510 | SQL 13,167,510
+    2022: model 8,167,680 | SQL 8,167,680
+    2023: model 7,062,740 | SQL 7,062,740
+    2024: model 2,954,200 | SQL 2,954,200
+  Loss Payments
+    2015: model 852,550 | SQL 852,550
+    2016: model 1,554,140 | SQL 1,554,140
+    2017: model 2,522,280 | SQL 2,522,280
+    2018: model 2,623,900 | SQL 2,623,900
+    2019: model 3,464,680 | SQL 3,464,680
+    2020: model 3,956,980 | SQL 3,956,980
+    2021: model 5,686,080 | SQL 5,686,080
+    2022: model 3,771,020 | SQL 3,771,020
+    2023: model 3,073,310 | SQL 3,073,310
+    2024: model 980,380 | SQL 980,380
+  Loss Reserves
+    2015: model 671,000 | SQL 671,000
+    2016: model 1,094,440 | SQL 1,094,440
+    2017: model 1,759,810 | SQL 1,759,810
+    2018: model 1,885,020 | SQL 1,885,020
+    2019: model 2,338,180 | SQL 2,338,180
+    2020: model 2,517,070 | SQL 2,517,070
+    2021: model 4,338,600 | SQL 4,338,600
+    2022: model 2,489,240 | SQL 2,489,240
+    2023: model 2,333,130 | SQL 2,333,130
+    2024: model 1,259,970 | SQL 1,259,970
+  Expense Payments
+    2015: model 274,110 | SQL 274,110
+    2016: model 427,140 | SQL 427,140
+    2017: model 686,320 | SQL 686,320
+    2018: model 743,420 | SQL 743,420
+    2019: model 933,400 | SQL 933,400
+    2020: model 995,620 | SQL 995,620
+    2021: model 1,654,570 | SQL 1,654,570
+    2022: model 1,001,760 | SQL 1,001,760
+    2023: model 821,470 | SQL 821,470
+    2024: model 279,700 | SQL 279,700
+  Expense Reserves
+    2015: model 229,220 | SQL 229,220
+    2016: model 372,720 | SQL 372,720
+    2017: model 608,370 | SQL 608,370
+    2018: model 658,750 | SQL 658,750
+    2019: model 827,340 | SQL 827,340
+    2020: model 874,800 | SQL 874,800
+    2021: model 1,488,260 | SQL 1,488,260
+    2022: model 905,660 | SQL 905,660
+    2023: model 834,830 | SQL 834,830
+    2024: model 434,150 | SQL 434,150
+  Average Loss per Claim
+    2015: model 25,023.2099 | SQL 25,023.2099
+    2016: model 23,300.2703 | SQL 23,300.2703
+    2017: model 27,203.8049 | SQL 27,203.8049
+    2018: model 23,931.5385 | SQL 23,931.5385
+    2019: model 26,262.5 | SQL 26,262.5
+    2020: model 26,158.2132 | SQL 26,158.2132
+    2021: model 33,084.196 | SQL 33,084.196
+    2022: model 30,590.5618 | SQL 30,590.5618
+    2023: model 24,694.8951 | SQL 24,694.8951
+    2024: model 18,697.4684 | SQL 18,697.4684
+  Policies Without Claims
+    2015: model 223 | SQL 223
+    2016: model 433 | SQL 433
+    2017: model 562 | SQL 562
+    2018: model 687 | SQL 687
+    2019: model 705 | SQL 705
+    2020: model 726 | SQL 726
+    2021: model 697 | SQL 697
+    2022: model 737 | SQL 737
+    2023: model 749 | SQL 749
+    2024: model 819 | SQL 819
+  Claims per Coverage Year
+    2015: model 0.2822 | SQL 0.2822
+    2016: model 0.2681 | SQL 0.2681
+    2017: model 0.2859 | SQL 0.2859
+    2018: model 0.2879 | SQL 0.2879
+    2019: model 0.313 | SQL 0.313
+    2020: model 0.333 | SQL 0.333
+    2021: model 0.4082 | SQL 0.4082
+    2022: model 0.2843 | SQL 0.2843
+    2023: model 0.3001 | SQL 0.3001
+    2024: model 0.1674 | SQL 0.1674
+  Loss Ratio
+    2015: model 0.4118 | SQL 0.4118
+    2016: model 0.3455 | SQL 0.3455
+    2017: model 0.4173 | SQL 0.4173
+    2018: model 0.3726 | SQL 0.3726
+    2019: model 0.4487 | SQL 0.4487
+    2020: model 0.4696 | SQL 0.4696
+    2021: model 0.7389 | SQL 0.7389
+    2022: model 0.4754 | SQL 0.4754
+    2023: model 0.4063 | SQL 0.4063
+    2024: model 0.1699 | SQL 0.1699
+  Claims by Event Date
+    2015: model 44 | SQL 44
+    2016: model 111 | SQL 111
+    2017: model 175 | SQL 175
+    2018: model 232 | SQL 232
+    2019: model 270 | SQL 270
+    2020: model 318 | SQL 318
+    2021: model 382 | SQL 382
+    2022: model 296 | SQL 296
+    2023: model 278 | SQL 278
+    2024: model 291 | SQL 291
+  Claims by Opened Date
+    2015: model 43 | SQL 43
+    2016: model 108 | SQL 108
+    2017: model 175 | SQL 175
+    2018: model 230 | SQL 230
+    2019: model 268 | SQL 268
+    2020: model 312 | SQL 312
+    2021: model 347 | SQL 347
+    2022: model 330 | SQL 330
+    2023: model 282 | SQL 282
+    2024: model 302 | SQL 302
+  Claims by Closed Date
+    2015: model 19 | SQL 19
+    2016: model 87 | SQL 87
+    2017: model 144 | SQL 144
+    2018: model 215 | SQL 215
+    2019: model 248 | SQL 248
+    2020: model 294 | SQL 294
+    2021: model 303 | SQL 303
+    2022: model 368 | SQL 368
+    2023: model 258 | SQL 258
+    2024: model 279 | SQL 279
+By state: 8 groups, 184 numbers compared, 0 different
+  Total Premium
+    AL: model 10,619,800 | SQL 10,619,800
+    AR: model 10,626,000 | SQL 10,626,000
+    FL: model 20,386,200 | SQL 20,386,200
+    KS: model 11,065,600 | SQL 11,065,600
+    LA: model 19,283,200 | SQL 19,283,200
+    MS: model 12,044,100 | SQL 12,044,100
+    OK: model 22,361,300 | SQL 22,361,300
+    TX: model 42,146,600 | SQL 42,146,600
+  Policy Count
+    AL: model 211 | SQL 211
+    AR: model 213 | SQL 213
+    FL: model 408 | SQL 408
+    KS: model 219 | SQL 219
+    LA: model 401 | SQL 401
+    MS: model 232 | SQL 232
+    OK: model 443 | SQL 443
+    TX: model 873 | SQL 873
+  Coverage Year Count
+    AL: model 567 | SQL 567
+    AR: model 577 | SQL 577
+    FL: model 1,125 | SQL 1,125
+    KS: model 590 | SQL 590
+    LA: model 1,037 | SQL 1,037
+    MS: model 648 | SQL 648
+    OK: model 1,242 | SQL 1,242
+    TX: model 2,317 | SQL 2,317
+  Average Policy Size
+    AL: model 50,330.8057 | SQL 50,330.8057
+    AR: model 49,887.3239 | SQL 49,887.3239
+    FL: model 49,966.1765 | SQL 49,966.1765
+    KS: model 50,527.8539 | SQL 50,527.8539
+    LA: model 48,087.7805 | SQL 48,087.7805
+    MS: model 51,914.2241 | SQL 51,914.2241
+    OK: model 50,476.9752 | SQL 50,476.9752
+    TX: model 48,277.8923 | SQL 48,277.8923
+  Average Premium per Coverage Year
+    AL: model 18,729.806 | SQL 18,729.806
+    AR: model 18,415.9445 | SQL 18,415.9445
+    FL: model 18,121.0667 | SQL 18,121.0667
+    KS: model 18,755.2542 | SQL 18,755.2542
+    LA: model 18,595.1784 | SQL 18,595.1784
+    MS: model 18,586.5741 | SQL 18,586.5741
+    OK: model 18,004.2673 | SQL 18,004.2673
+    TX: model 18,190.1597 | SQL 18,190.1597
+  Total Coverage Limit
+    AL: model 382,600,000 | SQL 382,600,000
+    AR: model 393,600,000 | SQL 393,600,000
+    FL: model 808,800,000 | SQL 808,800,000
+    KS: model 416,600,000 | SQL 416,600,000
+    LA: model 727,800,000 | SQL 727,800,000
+    MS: model 452,400,000 | SQL 452,400,000
+    OK: model 876,400,000 | SQL 876,400,000
+    TX: model 1,614,600,000 | SQL 1,614,600,000
+  Claim Count
+    AL: model 194 | SQL 194
+    AR: model 185 | SQL 185
+    FL: model 321 | SQL 321
+    KS: model 169 | SQL 169
+    LA: model 364 | SQL 364
+    MS: model 146 | SQL 146
+    OK: model 381 | SQL 381
+    TX: model 637 | SQL 637
+  Open Claim Count
+    AL: model 13 | SQL 13
+    AR: model 13 | SQL 13
+    FL: model 21 | SQL 21
+    KS: model 15 | SQL 15
+    LA: model 28 | SQL 28
+    MS: model 12 | SQL 12
+    OK: model 36 | SQL 36
+    TX: model 44 | SQL 44
+  Claims Outside Coverage Dates
+    AL: model 2 | SQL 2
+    AR: model 1 | SQL 1
+    FL: model 2 | SQL 2
+    KS: model 1 | SQL 1
+    LA: model 1 | SQL 1
+    MS: model 0 | SQL 0
+    OK: model 1 | SQL 1
+    TX: model 4 | SQL 4
+  Policies With Claims
+    AL: model 85 | SQL 85
+    AR: model 77 | SQL 77
+    FL: model 150 | SQL 150
+    KS: model 87 | SQL 87
+    LA: model 151 | SQL 151
+    MS: model 79 | SQL 79
+    OK: model 181 | SQL 181
+    TX: model 319 | SQL 319
+  Average Days to Close
+    AL: model 117.3757 | SQL 117.3757
+    AR: model 133.2849 | SQL 133.2849
+    FL: model 115.3933 | SQL 115.3933
+    KS: model 116.2792 | SQL 116.2792
+    LA: model 122.2321 | SQL 122.2321
+    MS: model 138.5896 | SQL 138.5896
+    OK: model 118.5971 | SQL 118.5971
+    TX: model 122.0067 | SQL 122.0067
+  Total Loss
+    AL: model 5,339,620 | SQL 5,339,620
+    AR: model 4,794,050 | SQL 4,794,050
+    FL: model 7,665,120 | SQL 7,665,120
+    KS: model 4,177,730 | SQL 4,177,730
+    LA: model 10,701,190 | SQL 10,701,190
+    MS: model 4,085,890 | SQL 4,085,890
+    OK: model 10,554,310 | SQL 10,554,310
+    TX: model 16,905,480 | SQL 16,905,480
+  Loss Payments
+    AL: model 2,393,110 | SQL 2,393,110
+    AR: model 2,155,150 | SQL 2,155,150
+    FL: model 3,366,190 | SQL 3,366,190
+    KS: model 1,726,100 | SQL 1,726,100
+    LA: model 4,755,170 | SQL 4,755,170
+    MS: model 1,892,880 | SQL 1,892,880
+    OK: model 4,707,910 | SQL 4,707,910
+    TX: model 7,488,810 | SQL 7,488,810
+  Loss Reserves
+    AL: model 1,693,200 | SQL 1,693,200
+    AR: model 1,526,870 | SQL 1,526,870
+    FL: model 2,483,160 | SQL 2,483,160
+    KS: model 1,421,170 | SQL 1,421,170
+    LA: model 3,434,890 | SQL 3,434,890
+    MS: model 1,267,720 | SQL 1,267,720
+    OK: model 3,379,900 | SQL 3,379,900
+    TX: model 5,479,550 | SQL 5,479,550
+  Expense Payments
+    AL: model 651,270 | SQL 651,270
+    AR: model 579,190 | SQL 579,190
+    FL: model 945,650 | SQL 945,650
+    KS: model 526,970 | SQL 526,970
+    LA: model 1,325,630 | SQL 1,325,630
+    MS: model 468,140 | SQL 468,140
+    OK: model 1,272,670 | SQL 1,272,670
+    TX: model 2,047,990 | SQL 2,047,990
+  Expense Reserves
+    AL: model 602,040 | SQL 602,040
+    AR: model 532,840 | SQL 532,840
+    FL: model 870,120 | SQL 870,120
+    KS: model 503,490 | SQL 503,490
+    LA: model 1,185,500 | SQL 1,185,500
+    MS: model 457,150 | SQL 457,150
+    OK: model 1,193,830 | SQL 1,193,830
+    TX: model 1,889,130 | SQL 1,889,130
+  Average Loss per Claim
+    AL: model 27,523.8144 | SQL 27,523.8144
+    AR: model 25,913.7838 | SQL 25,913.7838
+    FL: model 23,878.8785 | SQL 23,878.8785
+    KS: model 24,720.2959 | SQL 24,720.2959
+    LA: model 29,398.8736 | SQL 29,398.8736
+    MS: model 27,985.5479 | SQL 27,985.5479
+    OK: model 27,701.601 | SQL 27,701.601
+    TX: model 26,539.2151 | SQL 26,539.2151
+  Policies Without Claims
+    AL: model 126 | SQL 126
+    AR: model 136 | SQL 136
+    FL: model 258 | SQL 258
+    KS: model 132 | SQL 132
+    LA: model 250 | SQL 250
+    MS: model 153 | SQL 153
+    OK: model 262 | SQL 262
+    TX: model 554 | SQL 554
+  Claims per Coverage Year
+    AL: model 0.3422 | SQL 0.3422
+    AR: model 0.3206 | SQL 0.3206
+    FL: model 0.2853 | SQL 0.2853
+    KS: model 0.2864 | SQL 0.2864
+    LA: model 0.351 | SQL 0.351
+    MS: model 0.2253 | SQL 0.2253
+    OK: model 0.3068 | SQL 0.3068
+    TX: model 0.2749 | SQL 0.2749
+  Loss Ratio
+    AL: model 0.5028 | SQL 0.5028
+    AR: model 0.4512 | SQL 0.4512
+    FL: model 0.376 | SQL 0.376
+    KS: model 0.3775 | SQL 0.3775
+    LA: model 0.5549 | SQL 0.5549
+    MS: model 0.3392 | SQL 0.3392
+    OK: model 0.472 | SQL 0.472
+    TX: model 0.4011 | SQL 0.4011
+  Claims by Event Date
+    AL: model 194 | SQL 194
+    AR: model 185 | SQL 185
+    FL: model 321 | SQL 321
+    KS: model 169 | SQL 169
+    LA: model 364 | SQL 364
+    MS: model 146 | SQL 146
+    OK: model 381 | SQL 381
+    TX: model 637 | SQL 637
+  Claims by Opened Date
+    AL: model 194 | SQL 194
+    AR: model 185 | SQL 185
+    FL: model 321 | SQL 321
+    KS: model 169 | SQL 169
+    LA: model 364 | SQL 364
+    MS: model 146 | SQL 146
+    OK: model 381 | SQL 381
+    TX: model 637 | SQL 637
+  Claims by Closed Date
+    AL: model 181 | SQL 181
+    AR: model 172 | SQL 172
+    FL: model 300 | SQL 300
+    KS: model 154 | SQL 154
+    LA: model 336 | SQL 336
+    MS: model 134 | SQL 134
+    OK: model 345 | SQL 345
+    TX: model 593 | SQL 593
+By agent: 60 groups, 1380 numbers compared, 0 different
+By policy holder: 2349 groups, 54027 numbers compared, 0 different
+By policy: 3000 groups, 69000 numbers compared, 0 different
+By policy year number: 6 groups, 138 numbers compared, 0 different
+
+=== 3. Splits by details of a claim: claim measures match SQL, premium measures are empty
+By Catastrophe: 5 groups, 115 numbers compared, 0 different
+By Claim Status: 2 groups, 46 numbers compared, 0 different
+By Outside Coverage Dates: 2 groups, 46 numbers compared, 0 different
+  Loss Reserve: model 20,686,460 from 2,397 claims | SQL 20,686,460 from 2,397 | ok
+  Expense Payment: model 7,817,510 from 2,259 claims | SQL 7,817,510 from 2,259 | ok
+  Loss Payment: model 28,485,320 from 2,087 claims | SQL 28,485,320 from 2,087 | ok
+  Expense Reserve: model 7,234,100 from 2,397 claims | SQL 7,234,100 from 2,397 | ok
+
+=== 4. Relationships: keys without a match, and one side unique
+  Policy[Policy Holder Key] to Policy Holder[Person ID] active: missing 0, empty 0, duplicates on the one side 0 | ok
+  Policy[Agent Key] to Agent[Person ID] active: missing 0, empty 0, duplicates on the one side 0 | ok
+  Policy[Location Key] to Insured Location[Location Key] active: missing 0, empty 0, duplicates on the one side 0 | ok
+  Coverage Year[Policy Key] to Policy[Policy Key] active: missing 0, empty 0, duplicates on the one side 0 | ok
+  Coverage Year[Coverage Start Date] to Date[Date] active: missing 0, empty 0, duplicates on the one side 0 | ok
+  Claim[Coverage Year Key] to Coverage Year[Coverage Year Key] active: missing 0, empty 0, duplicates on the one side 0 | ok
+  Claim[Event Date] to Date[Date] inactive: missing 0, empty 0, duplicates on the one side 0 | ok
+  Claim[Opened Date] to Date[Date] inactive: missing 0, empty 0, duplicates on the one side 0 | ok
+  Claim[Closed Date] to Date[Date] inactive: missing 0, empty 182, duplicates on the one side 0 | ok
+  Claim Amount[Claim Key] to Claim[Claim Key] active: missing 0, empty 0, duplicates on the one side 0 | ok
+
+=== 5. Does any measure repeat its total across the values of a visible column?
+  Claim Count by Claim Amount[Amount Type]: 2 of 4 values show the grand total: ['Loss Reserve', 'Expense Reserve']
+  Open Claim Count by Claim Amount[Amount Type]: 2 of 4 values show the grand total: ['Loss Reserve', 'Expense Reserve']
+  Claims Outside Coverage Dates by Claim Amount[Amount Type]: 3 of 4 values show the grand total: ['Loss Reserve', 'Expense Reserve', 'Expense Payment']
+  Policies With Claims by Claim Amount[Amount Type]: 2 of 4 values show the grand total: ['Loss Reserve', 'Expense Reserve']
+  Average Days to Close by Claim Amount[Amount Type]: 3 of 4 values show the grand total: ['Loss Reserve', 'Expense Reserve', 'Expense Payment']
+  Claims by Event Date by Claim Amount[Amount Type]: 2 of 4 values show the grand total: ['Loss Reserve', 'Expense Reserve']
+  Claims by Opened Date by Claim Amount[Amount Type]: 2 of 4 values show the grand total: ['Loss Reserve', 'Expense Reserve']
+  Claims by Closed Date by Claim Amount[Amount Type]: 3 of 4 values show the grand total: ['Loss Reserve', 'Expense Reserve', 'Expense Payment']
+  Claims Outside Coverage Dates by Claim Amount[Paid or Reserved]: 2 of 2 values show the grand total: ['Reserved', 'Paid']
+  Average Days to Close by Claim Amount[Paid or Reserved]: 2 of 2 values show the grand total: ['Reserved', 'Paid']
+  Claims by Closed Date by Claim Amount[Paid or Reserved]: 2 of 2 values show the grand total: ['Reserved', 'Paid']
+  Claim Count by Claim Amount[Loss or Expense]: 2 of 2 values show the grand total: ['Loss', 'Expense']
+  Open Claim Count by Claim Amount[Loss or Expense]: 2 of 2 values show the grand total: ['Loss', 'Expense']
+  Claims Outside Coverage Dates by Claim Amount[Loss or Expense]: 2 of 2 values show the grand total: ['Loss', 'Expense']
+  Policies With Claims by Claim Amount[Loss or Expense]: 2 of 2 values show the grand total: ['Loss', 'Expense']
+  Average Days to Close by Claim Amount[Loss or Expense]: 2 of 2 values show the grand total: ['Loss', 'Expense']
+  Claims by Event Date by Claim Amount[Loss or Expense]: 2 of 2 values show the grand total: ['Loss', 'Expense']
+  Claims by Opened Date by Claim Amount[Loss or Expense]: 2 of 2 values show the grand total: ['Loss', 'Expense']
+  Claims by Closed Date by Claim Amount[Loss or Expense]: 2 of 2 values show the grand total: ['Loss', 'Expense']
+  943 measure and column pairs tested
+
+=== Result: ALL MATCH

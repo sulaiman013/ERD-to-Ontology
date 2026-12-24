@@ -1,0 +1,12 @@
+{
+  "Q1": {"short": "total policies we got", "bare": "policy count"},
+  "Q2": {"short": "policys with no claims", "bare": "claimless"},
+  "Q3": {"short": "whats total loss rn", "bare": "losses"},
+  "Q4": {"short": "avg size of a policy", "bare": "avg policy"},
+  "Q5": {"short": "LR per pol + agent", "bare": "LR breakdown"},
+  "Q6": {"short": "2022 loss ratio pls", "bare": "LR 22"},
+  "Q7": {"short": "who sold tornado claim pols", "bare": "tornado agents"},
+  "Q8": {"short": "agents who also hold policies", "bare": "agent holders"},
+  "Q9": {"short": "how many did bob sell", "bare": "bobs count"},
+  "Q10": {"short": "claims outside coverage dates", "bare": "out-of-dates"}
+}

@@ -1,0 +1,42 @@
+{
+ "Q1": {
+  "short": "how many policies?",
+  "bare": "policy count"
+ },
+ "Q2": {
+  "short": "policies with no claims",
+  "bare": "no-claim policies"
+ },
+ "Q3": {
+  "short": "our total loss?",
+  "bare": "total loss"
+ },
+ "Q4": {
+  "short": "avg policy size?",
+  "bare": "avg size"
+ },
+ "Q5": {
+  "short": "policy loss ratio by agent",
+  "bare": "loss ratio/agent"
+ },
+ "Q6": {
+  "short": "loss ratio 2022?",
+  "bare": "LR 2022"
+ },
+ "Q7": {
+  "short": "agents tornado claims",
+  "bare": "tornado agents"
+ },
+ "Q8": {
+  "short": "agents also policyholders",
+  "bare": "agent holders"
+ },
+ "Q9": {
+  "short": "policies Bob sold",
+  "bare": "bob policies"
+ },
+ "Q10": {
+  "short": "claims outside coverage dates",
+  "bare": "date mismatches"
+ }
+}

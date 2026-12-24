@@ -1,0 +1,119 @@
+/// One row for each year of cover within a policy. Each coverage year has its own first day, last day and premium. A policy has one or more of them, and each renewal adds one.
+table 'Coverage Year'
+	lineageTag: 6bd89945-d02f-5770-9308-bfbee9ab4a8d
+
+	/// Internal number of the coverage year. It links claims to the coverage year they are recorded against.
+	column 'Coverage Year Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 1da91ea9-ca47-5a4c-8985-5bd6435debaa
+		summarizeBy: none
+		sourceColumn: Coverage Year Key
+
+		annotation SummarizationSetBy = User
+
+	/// Internal link to the policy this coverage year belongs to.
+	column 'Policy Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7c6eff03-0a8d-585a-9bc5-d4550d3cd3b1
+		summarizeBy: none
+		sourceColumn: Policy Key
+
+		annotation SummarizationSetBy = User
+
+	/// The calendar year the coverage year starts in. A coverage year that runs from June 2019 to May 2020 is 2019.
+	column 'Coverage Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c036327-40bf-5b74-bfd7-a1d36b8a47df
+		summarizeBy: none
+		sourceColumn: Coverage Year
+
+		annotation SummarizationSetBy = User
+
+	/// First day of the coverage year. This day is covered.
+	column 'Coverage Start Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8785c7bb-7687-57be-b70e-a1f36ffb398d
+		summarizeBy: none
+		sourceColumn: Coverage Start Date
+
+		annotation SummarizationSetBy = User
+
+	/// Last day of the coverage year. This day is covered.
+	column 'Coverage End Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0894daad-93f8-5df8-9a39-afcc38bc8141
+		summarizeBy: none
+		sourceColumn: Coverage End Date
+
+		annotation SummarizationSetBy = User
+
+	/// Which year of its policy this is. 1 is the first year, 2 is the year after the first renewal, and so on.
+	column 'Policy Year Number' =
+			VAR _Start = 'Coverage Year'[Coverage Start Date]
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            CALCULATETABLE ( 'Coverage Year', ALLEXCEPT ( 'Coverage Year', 'Coverage Year'[Policy Key] ) ),
+			            'Coverage Year'[Coverage Start Date] <= _Start
+			        )
+			    )
+		dataType: int64
+		formatString: 0
+		lineageTag: 49f4c948-c1aa-552a-90ca-a0a702533e79
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// What the customer pays for this coverage year. Use the measure Total Premium to add it up.
+	column 'Annual Premium'
+		dataType: decimal
+		isHidden
+		formatString: #,##0
+		lineageTag: 0ca04392-b60a-542b-87a9-4da457474c05
+		summarizeBy: sum
+		sourceColumn: Annual Premium
+
+		annotation SummarizationSetBy = User
+
+	/// The most we would pay out for this coverage year. This is not premium. Use the measure Total Coverage Limit to add it up.
+	column 'Coverage Limit'
+		dataType: decimal
+		isHidden
+		formatString: #,##0
+		lineageTag: ba3bb9b6-bbe0-58ac-a861-2b8d9f17c90a
+		summarizeBy: sum
+		sourceColumn: Coverage Limit
+
+		annotation SummarizationSetBy = User
+
+	partition 'Coverage Year' = m
+		mode: import
+		source =
+				let
+				    Details = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Policy_Coverage_Detail"), {"Policy_Coverage_Detail_Identifier", "Policy_Identifier", "Effective_Date", "Expiration_Date"}), {{"Policy_Coverage_Detail_Identifier", Int64.Type}, {"Policy_Identifier", Int64.Type}, {"Effective_Date", type date}, {"Expiration_Date", type date}}, "en-US"),
+				    AddYear = Table.AddColumn(Details, "Coverage Year", each Date.Year([Effective_Date]), Int64.Type),
+				    Amounts = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Policy_Amount"), {"Policy_Amount_Identifier", "Policy_Coverage_Detail_Identifier", "Policy_Amount"}), {{"Policy_Amount_Identifier", Int64.Type}, {"Policy_Coverage_Detail_Identifier", Int64.Type}, {"Policy_Amount", Currency.Type}}, "en-US"),
+				    // An amount is premium only when the Premium table lists it. The other amount is the most we would pay out.
+				    PremiumIds = Table.TransformColumnTypes(#"Read Source"("Premium"), {{"Policy_Amount_Identifier", Int64.Type}}, "en-US"),
+				    PremiumRows = Table.NestedJoin(Amounts, {"Policy_Amount_Identifier"}, PremiumIds, {"Policy_Amount_Identifier"}, "Match", JoinKind.LeftSemi),
+				    PremiumPerYear = Table.Group(PremiumRows, {"Policy_Coverage_Detail_Identifier"}, {{"Annual Premium", each List.Sum([Policy_Amount]), Currency.Type}}),
+				    LimitRows = Table.NestedJoin(Amounts, {"Policy_Amount_Identifier"}, PremiumIds, {"Policy_Amount_Identifier"}, "Match", JoinKind.LeftAnti),
+				    LimitPerYear = Table.Group(LimitRows, {"Policy_Coverage_Detail_Identifier"}, {{"Coverage Limit", each List.Sum([Policy_Amount]), Currency.Type}}),
+				    JoinPremium = Table.NestedJoin(AddYear, {"Policy_Coverage_Detail_Identifier"}, PremiumPerYear, {"Policy_Coverage_Detail_Identifier"}, "P", JoinKind.LeftOuter),
+				    AddPremium = Table.ExpandTableColumn(JoinPremium, "P", {"Annual Premium"}),
+				    JoinLimit = Table.NestedJoin(AddPremium, {"Policy_Coverage_Detail_Identifier"}, LimitPerYear, {"Policy_Coverage_Detail_Identifier"}, "L", JoinKind.LeftOuter),
+				    AddLimit = Table.ExpandTableColumn(JoinLimit, "L", {"Coverage Limit"}),
+				    Renamed = Table.RenameColumns(AddLimit, {{"Policy_Coverage_Detail_Identifier", "Coverage Year Key"}, {"Policy_Identifier", "Policy Key"}, {"Effective_Date", "Coverage Start Date"}, {"Expiration_Date", "Coverage End Date"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+
