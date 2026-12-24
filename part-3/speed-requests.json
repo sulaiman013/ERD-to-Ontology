@@ -1,0 +1,328 @@
+[
+ {
+  "id": "s1",
+  "from": "H1",
+  "ask": "The five agents with the most premium, and their loss ratio",
+  "layer": {
+   "metrics": [
+    "total_premium",
+    "loss_ratio"
+   ],
+   "group_by": [
+    "agent"
+   ],
+   "order": [
+    {
+     "field": "total_premium",
+     "direction": "desc"
+    }
+   ],
+   "limit": 5
+  },
+  "powerbi": {
+   "measures": [
+    "Total Premium",
+    "Loss Ratio"
+   ],
+   "group_by": [
+    "Agent[Agent]"
+   ],
+   "order": [
+    {
+     "field": "Total Premium",
+     "direction": "desc"
+    }
+   ],
+   "limit": 5
+  }
+ },
+ {
+  "id": "s2",
+  "from": "H2",
+  "ask": "Premium of policies with and without claims",
+  "layer": {
+   "metrics": [
+    "total_premium"
+   ],
+   "group_by": [
+    "has_claims"
+   ]
+  },
+  "powerbi": {
+   "measures": [
+    "Total Premium"
+   ],
+   "group_by": [
+    "Policy[Has Claims]"
+   ]
+  }
+ },
+ {
+  "id": "s3",
+  "from": "H3",
+  "ask": "Loss ratio of each state in 2022 and 2023",
+  "layer": {
+   "metrics": [
+    "loss_ratio"
+   ],
+   "group_by": [
+    "state",
+    "year"
+   ],
+   "filters": [
+    {
+     "field": "year",
+     "operator": "in",
+     "value": [
+      2022,
+      2023
+     ]
+    }
+   ]
+  },
+  "powerbi": {
+   "measures": [
+    "Loss Ratio"
+   ],
+   "group_by": [
+    "Insured Location[State]",
+    "Date[Year]"
+   ],
+   "filters": [
+    {
+     "field": "Date[Year]",
+     "operator": "in",
+     "value": [
+      2022,
+      2023
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "s4",
+  "from": "H3",
+  "ask": "Loss ratio of each year",
+  "layer": {
+   "metrics": [
+    "loss_ratio"
+   ],
+   "group_by": [
+    "year"
+   ]
+  },
+  "powerbi": {
+   "measures": [
+    "Loss Ratio"
+   ],
+   "group_by": [
+    "Date[Year]"
+   ]
+  }
+ },
+ {
+  "id": "s5",
+  "from": "M1",
+  "ask": "The three agents with the most premium in 2024",
+  "layer": {
+   "metrics": [
+    "total_premium"
+   ],
+   "group_by": [
+    "agent"
+   ],
+   "filters": [
+    {
+     "field": "year",
+     "operator": "=",
+     "value": 2024
+    }
+   ],
+   "order": [
+    {
+     "field": "total_premium",
+     "direction": "desc"
+    }
+   ],
+   "limit": 3
+  },
+  "powerbi": {
+   "measures": [
+    "Total Premium"
+   ],
+   "group_by": [
+    "Agent[Agent]"
+   ],
+   "filters": [
+    {
+     "field": "Date[Year]",
+     "operator": "=",
+     "value": 2024
+    }
+   ],
+   "order": [
+    {
+     "field": "Total Premium",
+     "direction": "desc"
+    }
+   ],
+   "limit": 3
+  }
+ },
+ {
+  "id": "s6",
+  "from": "M2",
+  "ask": "Five numbers for Tampa",
+  "layer": {
+   "metrics": [
+    "policy_count",
+    "total_premium",
+    "claim_count",
+    "total_loss",
+    "loss_ratio"
+   ],
+   "filters": [
+    {
+     "field": "city",
+     "operator": "=",
+     "value": "Tampa"
+    }
+   ]
+  },
+  "powerbi": {
+   "measures": [
+    "Policy Count",
+    "Total Premium",
+    "Claim Count",
+    "Total Loss",
+    "Loss Ratio"
+   ],
+   "filters": [
+    {
+     "field": "Insured Location[City]",
+     "operator": "=",
+     "value": "Tampa"
+    }
+   ]
+  }
+ },
+ {
+  "id": "s7",
+  "from": "M2",
+  "ask": "The same five for Tampa in 2024",
+  "layer": {
+   "metrics": [
+    "policy_count",
+    "total_premium",
+    "claim_count",
+    "total_loss",
+    "loss_ratio"
+   ],
+   "filters": [
+    {
+     "field": "city",
+     "operator": "=",
+     "value": "Tampa"
+    },
+    {
+     "field": "year",
+     "operator": "=",
+     "value": 2024
+    }
+   ]
+  },
+  "powerbi": {
+   "measures": [
+    "Policy Count",
+    "Total Premium",
+    "Claim Count",
+    "Total Loss",
+    "Loss Ratio"
+   ],
+   "filters": [
+    {
+     "field": "Insured Location[City]",
+     "operator": "=",
+     "value": "Tampa"
+    },
+    {
+     "field": "Date[Year]",
+     "operator": "=",
+     "value": 2024
+    }
+   ]
+  }
+ },
+ {
+  "id": "s8",
+  "from": "T1",
+  "ask": "Total loss by kind of catastrophe",
+  "layer": {
+   "metrics": [
+    "total_loss"
+   ],
+   "group_by": [
+    "catastrophe"
+   ]
+  },
+  "powerbi": {
+   "measures": [
+    "Total Loss"
+   ],
+   "group_by": [
+    "Claim[Catastrophe]"
+   ]
+  }
+ },
+ {
+  "id": "s9",
+  "from": "T1",
+  "ask": "Policies that had such a claim, by kind of catastrophe",
+  "layer": {
+   "metrics": [
+    "policy_count"
+   ],
+   "group_by": [
+    "catastrophe"
+   ]
+  },
+  "powerbi": {
+   "measures": [
+    "Policy Count"
+   ],
+   "group_by": [
+    "Claim[Catastrophe]"
+   ]
+  }
+ },
+ {
+  "id": "s10",
+  "from": "T2",
+  "ask": "Loss ratio in 2024",
+  "layer": {
+   "metrics": [
+    "loss_ratio"
+   ],
+   "filters": [
+    {
+     "field": "year",
+     "operator": "=",
+     "value": 2024
+    }
+   ]
+  },
+  "powerbi": {
+   "measures": [
+    "Loss Ratio"
+   ],
+   "filters": [
+    {
+     "field": "Date[Year]",
+     "operator": "=",
+     "value": 2024
+    }
+   ]
+  }
+ }
+]
