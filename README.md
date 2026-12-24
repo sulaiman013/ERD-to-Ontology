@@ -12,7 +12,7 @@ It is the code behind a blog series on [sulaimanahmed.dev](https://sulaimanahmed
 | [1](part-1) | The ERD, then one page of definitions | right answers: names only 38%, ERD 40%, ERD + page 93% | [read](https://sulaimanahmed.dev/blog/what-an-erd-can-tell-a-chatbot) |
 | [2](part-2) | A Power BI model with measures and descriptions | a cheap model got 29 of 30, a frontier model 30 of 30, at about 50 times the cost | [read](https://sulaimanahmed.dev/blog/what-a-semantic-model-adds) |
 | [3](part-3) | A semantic layer in two files | 47% at first, 82% with a small calculator. Power BI with one check for empty results: 79% | [read](https://sulaimanahmed.dev/blog/build-your-own-semantic-layer) |
-| [4](part-4) | An ontology | page 75%, Power BI 73%, ontology 71%: a draw. The same data without the meaning: 36% | follows |
+| [4](part-4) | An ontology | page 75%, Power BI 73%, ontology 71%: a draw. The same data without the meaning: 36% | [read](https://sulaimanahmed.dev/blog/what-an-ontology-adds) |
 
 Do not compare the parts with each other: the questions get harder and the models change.
 

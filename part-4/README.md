@@ -39,3 +39,5 @@ python runner.py --models haiku --round 1 --runs 2
 ```
 
 `questions/SEALED.json` holds the 28 questions with the accepted answers.
+
+The post: https://sulaimanahmed.dev/blog/what-an-ontology-adds
