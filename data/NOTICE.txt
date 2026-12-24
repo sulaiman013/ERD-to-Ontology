@@ -1,0 +1,12 @@
+This folder holds a synthetic extension of the "Chat with your Data" benchmark,
+ACME Insurance, by data.world: https://github.com/datadotworld/cwd-benchmark-data
+The original is under the Apache License 2.0 (see LICENSE-upstream.txt).
+
+Changes made to the original:
+- The two original policies, their two claims and all their amounts are kept as they were.
+- All other policies, claims, people, places and amounts are invented by a script with a fixed seed.
+- The key column of Agreement.csv was named Agreement_Type_Code by mistake. It is Agreement_Identifier here.
+- Agreement_Party_Role.Effective_Date was empty although it is part of the key. It holds the policy start date here.
+- Tables that no pilot question needs were left out (see README.md).
+
+No person in this data is real.

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Q1",
+    "question": "How many policies do we have?"
+  },
+  {
+    "id": "Q2",
+    "question": "How many policies have never had a claim?"
+  },
+  {
+    "id": "Q3",
+    "question": "What is our total loss?"
+  },
+  {
+    "id": "Q4",
+    "question": "What is the average policy size?"
+  },
+  {
+    "id": "Q5",
+    "question": "What is the loss ratio of each policy, and which agent sold it?"
+  },
+  {
+    "id": "Q6",
+    "question": "What was our loss ratio in 2022?"
+  },
+  {
+    "id": "Q7",
+    "question": "Which agents sold policies that had a tornado claim?"
+  },
+  {
+    "id": "Q8",
+    "question": "Which people are both an agent and a policy holder?"
+  },
+  {
+    "id": "Q9",
+    "question": "How many policies has Bob sold?"
+  },
+  {
+    "id": "Q10",
+    "question": "Which claims happened outside the dates of the coverage they were made against?"
+  }
+]

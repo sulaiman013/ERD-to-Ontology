@@ -1,0 +1,33 @@
+source,child_table,child_columns,parent_table,parent_columns,child_rows,rows_with_a_value,broken_rows,result,note
+upstream DDL,Claim,Catastrophe_Identifier,Catastrophe,Catastrophe_Identifier,2397,1290,0,pass,
+upstream DDL,Claim,Claim_Identifier,Claim,Claim_Identifier,2397,2397,0,pass,
+upstream DDL,Claim,Insurable_Object_Identifier,Insurable_Object,Insurable_Object_Identifier,2397,2397,0,pass,
+upstream DDL,Claim,Occurrence_Identifier,Occurrence,Occurrence_Identifier,2397,2397,0,pass,
+upstream DDL,Claim_Amount,Claim_Offer_Identifier,Claim_Offer,Claim_Offer_Identifier,9222,0,0,empty,"Claim_Offer was never published upstream, and the column is empty, as upstream"
+upstream DDL,Claim_Amount,Claim_Identifier,Claim,Claim_Identifier,9222,9222,0,pass,
+upstream DDL,Loss_Payment,Claim_Amount_Identifier,Claim_Payment,Claim_Amount_Identifier,2169,2169,0,pass,"Claim_Payment was never published upstream, so checked against Claim_Amount"
+upstream DDL,Loss_Reserve,Claim_Amount_Identifier,Claim_Reserve,Claim_Amount_Identifier,2397,2397,0,pass,"Claim_Reserve was never published upstream, so checked against Claim_Amount"
+upstream DDL,Expense_Payment,Claim_Amount_Identifier,Claim_Payment,Claim_Amount_Identifier,2259,2259,0,pass,"Claim_Payment was never published upstream, so checked against Claim_Amount"
+upstream DDL,Expense_Reserve,Claim_Amount_Identifier,Claim_Reserve,Claim_Amount_Identifier,2397,2397,0,pass,"Claim_Reserve was never published upstream, so checked against Claim_Amount"
+upstream DDL,Claim_Coverage,Claim_Identifier,Claim,Claim_Identifier,2397,2397,0,pass,
+upstream DDL,Claim_Coverage,Effective_Date+Policy_Coverage_Detail_Identifier,Policy_Coverage_Detail,Effective_Date+Policy_Coverage_Detail_Identifier,2397,2397,0,pass,
+upstream DDL,Policy_Coverage_Detail,Insurable_Object_Identifier,Insurable_Object,Insurable_Object_Identifier,8103,8103,0,pass,
+upstream DDL,Policy_Coverage_Detail,Coverage_Identifier,Coverage,Coverage_Identifier,8103,0,0,empty,"Coverage was never published upstream, and the column is empty, as upstream"
+upstream DDL,Policy_Coverage_Detail,Coverage_Part_Code+Policy_Identifier,Policy_Coverage_Part,Coverage_Part_Code+Policy_Identifier,8103,0,0,empty,"Policy_Coverage_Part was never published upstream, and the column is empty, as upstream"
+upstream DDL,Policy,Geographic_Location_Identifier,Geographic_Location,Geographic_Location_Identifier,3000,2998,0,pass,
+upstream DDL,Policy,Policy_Identifier,Agreement,Agreement_Identifier,3000,3000,0,pass,
+upstream DDL,Policy_Amount,Effective_Date+Policy_Coverage_Detail_Identifier,Policy_Coverage_Detail,Effective_Date+Policy_Coverage_Detail_Identifier,16206,16206,0,pass,
+upstream DDL,Policy_Amount,Policy_Identifier,Policy,Policy_Identifier,16206,16206,0,pass,
+upstream DDL,Policy_Amount,Geographic_Location_Identifier,Geographic_Location,Geographic_Location_Identifier,16206,16194,0,pass,
+upstream DDL,Policy_Amount,Insurable_Object_Identifier,Insurable_Object,Insurable_Object_Identifier,16206,16194,0,pass,
+upstream DDL,Agreement_Party_Role,Agreement_Identifier,Agreement,Agreement_Identifier,6000,6000,0,pass,
+upstream DDL,Agreement_Party_Role,Party_Identifier,Party,Party_Identifier,6000,6000,0,pass,
+upstream DDL,Agreement_Party_Role,Party_Role_Code,Party_Role,Party_Role_Code,6000,6000,0,pass,
+upstream DDL,Premium,Policy_Amount_Identifier,Policy_Amount,Policy_Amount_Identifier,8103,8103,0,pass,
+implied,Policy_Coverage_Detail,Policy_Identifier,Policy,Policy_Identifier,8103,8103,0,pass,
+implied,Person,Person_Identifier,Party,Party_Identifier,2403,2403,0,pass,
+implied,Insurable_Object,Geographic_Location_Identifier,Geographic_Location,Geographic_Location_Identifier,3000,3000,0,pass,
+implied,Occurrence,Geographic_Location_Identifier,Geographic_Location,Geographic_Location_Identifier,2397,2395,0,pass,
+implied,Geographic_Location,Location_Address_Identifier,Location_Address,Location_Address_Identifier,22,8,0,pass,
+implied,Geographic_Location,Physical_Location_Identifier,Physical_Location,Physical_Location_Identifier,22,8,0,pass,
+implied,Physical_Location,Location_Address_Identifier,Location_Address,Location_Address_Identifier,8,8,0,pass,

@@ -1,0 +1,15 @@
+# Python 3.13
+duckdb==1.5.5
+
+pyyaml==6.0.5
+
+# Parts 2 to 4: ask the Power BI model (Windows, Power BI Desktop)
+pythonnet==3.1.0; sys_platform == "win32"
+psutil==7.2.2; sys_platform == "win32"
+
+# Part 4: the ontology
+rdflib==7.6.0
+owlrl==7.6.2
+reasonable==0.4.4
+pyshacl==0.40.2
+pyoxigraph==0.5.14

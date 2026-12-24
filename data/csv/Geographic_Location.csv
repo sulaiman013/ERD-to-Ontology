@@ -1,0 +1,23 @@
+Geographic_Location_Identifier,Parent_Geographic_Location_Identifier,Geographic_Location_Type_Code,Location_Code,Location_Name,Location_Number,State_Code,Location_Address_Identifier,Physical_Location_Identifier
+1,,,,,,TX,1,1
+2,,,,,,TX,2,2
+3,,,,,,TX,3,3
+4,,,,,,TX,4,4
+5,,,,,,TX,5,5
+6,,,,,,TX,6,6
+7,,,,,,TX,7,7
+8,,,,,,TX,8,8
+9,,,,Houston,,TX,,
+10,,,,Dallas,,TX,,
+11,,,,Austin,,TX,,
+12,,,,Corpus Christi,,TX,,
+13,,,,Tulsa,,OK,,
+14,,,,Oklahoma City,,OK,,
+15,,,,New Orleans,,LA,,
+16,,,,Baton Rouge,,LA,,
+17,,,,Tampa,,FL,,
+18,,,,Orlando,,FL,,
+19,,,,Wichita,,KS,,
+20,,,,Little Rock,,AR,,
+21,,,,Jackson,,MS,,
+22,,,,Mobile,,AL,,

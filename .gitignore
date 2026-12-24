@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/*.duckdb
+data/*.duckdb.wal
+part-2/lib/
+part-4/ontology/graph/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+FROZEN*.txt
+runs*/
+answers/
+.env
+*key*.txt

@@ -1,0 +1,87 @@
+# From ERD to Ontology: where does a chatbot get the meaning of a number from?
+
+"What is our loss ratio?" A chatbot on your company data answers that in seconds. But the question has several right answers, and the data cannot say which one your company means. Somebody has to write that down.
+
+This repository tests **where to write it down**: a page of text, a database diagram, a Power BI semantic model, a semantic layer in your own code, or an ontology. Same made-up insurance company, real AI models, new questions in every part, and every answer saved.
+
+It is the code behind a blog series on [sulaimanahmed.dev](https://sulaimanahmed.dev/blog).
+
+| Part | What the chatbot gets | Result | Post |
+|---|---|---|---|
+| 0 | The problem: one policy, one question, four right answers | 7.7 to 68.0 percent, and no error | [read](https://sulaimanahmed.dev/blog/before-you-chat-with-your-data) |
+| [1](part-1) | The ERD, then one page of definitions | right answers: names only 38%, ERD 40%, ERD + page 93% | [read](https://sulaimanahmed.dev/blog/what-an-erd-can-tell-a-chatbot) |
+| [2](part-2) | A Power BI model with measures and descriptions | a cheap model got 29 of 30, a frontier model 30 of 30, at about 50 times the cost | [read](https://sulaimanahmed.dev/blog/what-a-semantic-model-adds) |
+| [3](part-3) | A semantic layer in two files | 47% at first, 82% with a small calculator. Power BI with one check for empty results: 79% | [read](https://sulaimanahmed.dev/blog/build-your-own-semantic-layer) |
+| [4](part-4) | An ontology | page 75%, Power BI 73%, ontology 71%: a draw. The same data without the meaning: 36% | follows |
+
+Do not compare the parts with each other: the questions get harder and the models change.
+
+## What is in here
+
+| Folder | What it holds |
+|---|---|
+| `data/csv` | The insurance company: 22 tables, 3,000 policies, 60 agents, 2,397 claims. No person in it is real |
+| `scripts` | Makes the data from the public benchmark, loads it into DuckDB, works out the answer key in two independent ways |
+| `questions`, `answer_key` | The ten questions of Parts 1 and 2, their right answers, and 55 typical wrong ones, so that a mistake can be traced to its cause |
+| `part-1` to `part-4` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
+| `part-*/raw-answers.zip` | Every single answer, with the query, the rows that came back, the time and the cost |
+
+## Set it up
+
+You need Python 3.13. It was built on Windows, and Power BI Desktop only exists there. Parts 1, the layer of Part 3 and the ontology of Part 4 do not need Power BI.
+
+```
+git clone https://github.com/sulaiman013/ERD-to-Ontology
+cd ERD-to-Ontology
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -I scripts/run_all.py --no-download
+```
+
+The last command takes a few seconds and builds `data/pilot.duckdb`. It must end with the fingerprint `8e21580aace8816c`, then you have exactly the data of the test.
+
+### Try these three without any AI model or key
+
+```
+cd part-3/layer
+python engine.py "{\"metrics\": [\"loss_ratio\"], \"group_by\": [\"year\"]}"
+python engine.py "{\"metrics\": [\"loss_ratio\"], \"group_by\": [\"catastrophe\"]}"
+```
+
+The first one gives you ten loss ratios. The second one says no, and tells you why.
+
+```
+cd part-4/ontology
+python build.py both
+```
+
+This turns the database into 177,944 small facts and lets a machine conclude 79,295 more. It finds two agents who sold a policy to themselves.
+
+### For Power BI (Parts 2 to 4)
+
+1. `python scripts/get_adomd.py` fetches Microsoft's client library from NuGet. It is not part of this repository.
+2. Open `part-2/model/Insurance.pbip` or `part-4/model/Insurance Part 4.pbip` in Power BI Desktop, one at a time.
+3. Change the parameter **Source Folder** to your own `data\csv\` folder, with the backslash at the end, and refresh.
+
+### To ask the AI models yourself
+
+- The Claude models are called through the `claude` command line, with your own account.
+- DeepSeek is called through [OpenRouter](https://openrouter.ai). Put the key in a file outside this folder and set `OPENROUTER_KEY_FILE` to its path.
+- Every runner has a budget and stops when it is reached. Every runner also wants `--freeze` once before the first run: it writes down the fingerprints of all files, so that nothing can be changed quietly in the middle of a test.
+
+Expect other numbers than mine. AI models do not give the same answer twice.
+
+### To score the saved answers again
+
+Unpack `raw-answers.zip` inside its part, then run the scorer named in the README of that part.
+
+## How far you can trust this
+
+It is a pilot, not a benchmark. One tidy, made-up company, 10 to 28 questions per part, one builder for each form. The questions, the layers and the verdicts of Parts 3 and 4 were made with AI models. The judges were not told which setup an answer came from, and a second judge agreed on more than 90 percent. The guesses in the `PREDICTIONS.md` files were written before the runs, and about half of them were wrong. Every `RESULTS.md` ends with what to be careful with.
+
+If you find a mistake, please open an issue.
+
+## Licence
+
+Apache 2.0, like the [public benchmark by data.world](https://github.com/datadotworld/cwd-benchmark-data) that the data is built on. See [NOTICE](NOTICE).

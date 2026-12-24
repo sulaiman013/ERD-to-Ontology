@@ -1,0 +1,6 @@
+From ERD to Ontology
+Copyright 2026 Sulaiman Ahmed
+
+The folder upstream/ holds files of the "Chat with your Data" benchmark, ACME Insurance, by data.world,
+Apache License 2.0: https://github.com/datadotworld/cwd-benchmark-data
+The folder data/ is a synthetic extension of that benchmark. What was changed is listed in data/NOTICE.txt.

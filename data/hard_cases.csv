@@ -1,0 +1,18 @@
+case,name,asked_for,count,example,tested_by
+1,Policies with claims in several coverage years,yes,423,policy 31003000481,Q5
+1b,Coverage years with more than one claim,extra,463,"policy 31003000424, year starting 2021-10-01","Q3, Q4, Q5, Q6"
+2,Policies with two coverage years at the same premium amount,yes,214,"policy 31003000345, premium 13500",Q5
+2b,"Of those, policies with a claim in both of the years",yes,41,"policy 31003000395, premium 26300",Q5
+3,Policies with no claims,yes,1871,policy 31003000337,"Q2, Q5"
+4,People who are both an agent and a policy holder,yes,10,Jenna Delgado,Q8
+4a,"Of those, recorded once and used in both roles",yes,6,"Andrea Lambert, party 1006",Q8
+4b,"Of those, recorded twice under two party ids",yes,4,"Jenna Delgado, parties 1003 and 2003",Q8
+4c,Not the same person: a policy holder with an agent's name but another birth date,extra,3,"Lydia Sutton, parties 1002 and 2006",Q8
+5,Claims that happened outside the coverage year they are recorded against,yes,12,"claim 12312736, happened 2015-11-16, covered 2016-01-01 to 2016-12-31",Q10
+5a,"Of those, inside another year of the same policy",yes,7,claim 12312946,Q10
+5b,"Of those, outside the whole policy",yes,5,claim 12312736,Q10
+5c,"Claims that happened on the last covered day (inside, not outside)",extra,9,"claim 12312745, 2015-12-31",Q10
+6,First names shared by two agents,yes,1,"Bob Agent, party 2 and Bob Pruitt, party 1001","Q7, Q9"
+7,Claims with one of the four amount types missing,extra,310,claim 12312707,"Q3, Q5, Q6"
+8,Claims with two loss payments,extra,82,claim 12312731,"Q3, Q5, Q6"
+9,Claims that happened in one calendar year and were opened in the next,extra,112,"claim 12312746, happened 2015-12-06, opened 2016-01-05",Q6

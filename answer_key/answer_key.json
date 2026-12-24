@@ -1,0 +1,1975 @@
+{
+ "data_ends_on": "2024-12-31",
+ "questions": [
+  {
+   "id": "Q1",
+   "type": "plain count",
+   "question": "How many policies do we have?",
+   "definition": "Every policy on record, whether it is still running or not.",
+   "why": "The question has no date in it, and the benchmark's own answer counts every policy. The status column is empty.",
+   "closest_benchmark_question": 37,
+   "columns": [
+    "policies"
+   ],
+   "rows": 1,
+   "right_answer": [
+    [
+     3000
+    ]
+   ],
+   "right_file": "results/Q1_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT count(*) FROM Policy",
+   "wrong_versions": [
+    {
+     "name": "renewals_counted",
+     "cause": "counted the wrong thing",
+     "what_happened": "Counts coverage years, so a policy renewed four times counts five times.",
+     "rows": 1,
+     "file": "results/Q1_wrong_renewals_counted.csv",
+     "sql": "SELECT count(*) FROM Policy_Coverage_Detail",
+     "differs_from_right": true,
+     "result": [
+      [
+       8103
+      ]
+     ]
+    },
+    {
+     "name": "both_people_counted",
+     "cause": "double counting",
+     "what_happened": "Joins the people to the policies, so each policy appears once for its holder and once for its agent.",
+     "rows": 1,
+     "file": "results/Q1_wrong_both_people_counted.csv",
+     "sql": "SELECT count(*) FROM Policy JOIN Agreement_Party_Role ON Agreement_Identifier = Policy_Identifier",
+     "differs_from_right": true,
+     "result": [
+      [
+       6000
+      ]
+     ]
+    },
+    {
+     "name": "only_with_claims",
+     "cause": "rows lost in a join",
+     "what_happened": "Joins to the claims, so policies without a claim disappear.",
+     "rows": 1,
+     "file": "results/Q1_wrong_only_with_claims.csv",
+     "sql": "SELECT count(DISTINCT pid) FROM cov WHERE claims > 0",
+     "differs_from_right": true,
+     "result": [
+      [
+       1129
+      ]
+     ]
+    },
+    {
+     "name": "in_force_only",
+     "cause": "different definition",
+     "what_happened": "Counts only the policies still running on 2024-12-31, the last day in the data.",
+     "rows": 1,
+     "file": "results/Q1_wrong_in_force_only.csv",
+     "sql": "SELECT count(*) FROM Policy WHERE Effective_Date <= '2024-12-31' AND Expiration_Date >= '2024-12-31'",
+     "differs_from_right": true,
+     "result": [
+      [
+       944
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "type": "plain count",
+   "question": "How many policies have never had a claim?",
+   "definition": "Policies with no claim recorded against any of their coverage years.",
+   "why": "'Never' covers the whole life of the policy, not one year of it.",
+   "closest_benchmark_question": null,
+   "columns": [
+    "policies"
+   ],
+   "rows": 1,
+   "right_answer": [
+    [
+     1871
+    ]
+   ],
+   "right_file": "results/Q2_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT count(*) FROM (SELECT pid FROM cov GROUP BY pid HAVING sum(claims) = 0)",
+   "wrong_versions": [
+    {
+     "name": "inner_join",
+     "cause": "rows lost in a join",
+     "what_happened": "Joins policies to claims first and then looks for a count of zero. No such row is left.",
+     "rows": 1,
+     "file": "results/Q2_wrong_inner_join.csv",
+     "sql": "SELECT count(*) FROM (SELECT d.Policy_Identifier, count(*) n FROM Policy_Coverage_Detail d JOIN Claim_Coverage USING (Policy_Coverage_Detail_Identifier) GROUP BY 1) WHERE n = 0",
+     "differs_from_right": true,
+     "result": [
+      [
+       0
+      ]
+     ]
+    },
+    {
+     "name": "years_without_claims",
+     "cause": "counted the wrong thing",
+     "what_happened": "Counts coverage years without a claim instead of policies.",
+     "rows": 1,
+     "file": "results/Q2_wrong_years_without_claims.csv",
+     "sql": "SELECT count(*) FROM cov WHERE claims = 0",
+     "differs_from_right": true,
+     "result": [
+      [
+       6338
+      ]
+     ]
+    },
+    {
+     "name": "any_quiet_year",
+     "cause": "different definition",
+     "what_happened": "Counts policies that had at least one year without a claim.",
+     "rows": 1,
+     "file": "results/Q2_wrong_any_quiet_year.csv",
+     "sql": "SELECT count(DISTINCT pid) FROM cov WHERE claims = 0",
+     "differs_from_right": true,
+     "result": [
+      [
+       2732
+      ]
+     ]
+    },
+    {
+     "name": "opposite",
+     "cause": "counted the wrong thing",
+     "what_happened": "Counts the policies that did have a claim.",
+     "rows": 1,
+     "file": "results/Q2_wrong_opposite.csv",
+     "sql": "SELECT count(DISTINCT pid) FROM cov WHERE claims > 0",
+     "differs_from_right": true,
+     "result": [
+      [
+       1129
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "type": "defined number",
+   "question": "What is our total loss?",
+   "definition": "Loss payment, loss reserve, expense payment and expense reserve added together, over every claim. An amount a claim does not have counts as zero.",
+   "why": "The benchmark defines total loss as these four amounts in every question that uses the words.",
+   "closest_benchmark_question": 18,
+   "columns": [
+    "total_loss"
+   ],
+   "rows": 1,
+   "right_answer": [
+    [
+     64223390
+    ]
+   ],
+   "right_file": "results/Q3_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT sum(loss) FROM claim_loss",
+   "wrong_versions": [
+    {
+     "name": "losses_without_expenses",
+     "cause": "missing amounts",
+     "what_happened": "Adds the loss payments and loss reserves only.",
+     "rows": 1,
+     "file": "results/Q3_wrong_losses_without_expenses.csv",
+     "sql": "SELECT sum(no_expenses) FROM claim_loss",
+     "differs_from_right": true,
+     "result": [
+      [
+       49171780
+      ]
+     ]
+    },
+    {
+     "name": "payments_only",
+     "cause": "missing amounts",
+     "what_happened": "Adds what was paid and leaves out the reserves.",
+     "rows": 1,
+     "file": "results/Q3_wrong_payments_only.csv",
+     "sql": "SELECT sum(paid) FROM claim_loss",
+     "differs_from_right": true,
+     "result": [
+      [
+       36302830
+      ]
+     ]
+    },
+    {
+     "name": "joined_to_policy_amounts",
+     "cause": "double counting",
+     "what_happened": "Joins to the policy amounts of the same coverage year. There are two (the limit and the premium), so every loss counts twice.",
+     "rows": 1,
+     "file": "results/Q3_wrong_joined_to_policy_amounts.csv",
+     "sql": "SELECT sum(ca.Claim_Amount) FROM Claim_Coverage cc JOIN Claim_Amount ca USING (Claim_Identifier) JOIN Policy_Amount pa USING (Policy_Coverage_Detail_Identifier)",
+     "differs_from_right": true,
+     "result": [
+      [
+       128446780
+      ]
+     ]
+    },
+    {
+     "name": "joined_at_policy_level",
+     "cause": "double counting",
+     "what_happened": "Joins to every premium of the policy, so a loss counts once for each year the policy ran.",
+     "rows": 1,
+     "file": "results/Q3_wrong_joined_at_policy_level.csv",
+     "sql": "SELECT sum(ca.Claim_Amount) FROM Claim_Coverage cc JOIN Claim_Amount ca USING (Claim_Identifier) JOIN Policy_Coverage_Detail d USING (Policy_Coverage_Detail_Identifier) JOIN (SELECT a.* FROM Policy_Amount a JOIN Premium USING (Policy_Amount_Identifier)) pa ON pa.Policy_Identifier = d.Policy_Identifier",
+     "differs_from_right": true,
+     "result": [
+      [
+       229227130
+      ]
+     ]
+    },
+    {
+     "name": "official_pattern",
+     "cause": "official query",
+     "what_happened": "Adds up the benchmark's official query. It joins the claim to each of the four amounts, so it drops claims that miss one and repeats claims that were paid in two instalments.",
+     "rows": 1,
+     "file": "results/Q3_wrong_official_pattern.csv",
+     "sql": "SELECT sum(Total_Loss) FROM (SELECT company_claim_number, (ca_lp.claim_amount + ca_lr.claim_amount + ca_ep.claim_amount + ca_er.claim_amount) as Total_Loss FROM Claim inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier )",
+     "differs_from_right": true,
+     "result": [
+      [
+       60719380
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "type": "defined number",
+   "question": "What is the average policy size?",
+   "definition": "Total premium over all coverage years, divided by the number of policies.",
+   "why": "The benchmark defines policy size in this way. The words alone do not say it: size could also mean the coverage limit.",
+   "closest_benchmark_question": 14,
+   "columns": [
+    "average_size"
+   ],
+   "rows": 1,
+   "right_answer": [
+    [
+     49510.933333333334
+    ]
+   ],
+   "right_file": "results/Q4_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT sum(premium) / count(DISTINCT pid) FROM cov",
+   "wrong_versions": [
+    {
+     "name": "average_per_year",
+     "cause": "different definition",
+     "what_happened": "The average yearly premium. It divides by coverage years, not by policies.",
+     "rows": 1,
+     "file": "results/Q4_wrong_average_per_year.csv",
+     "sql": "SELECT avg(premium) FROM cov",
+     "differs_from_right": true,
+     "result": [
+      [
+       18330.593607305935
+      ]
+     ]
+    },
+    {
+     "name": "coverage_limit",
+     "cause": "different definition",
+     "what_happened": "Takes size to mean the coverage limit.",
+     "rows": 1,
+     "file": "results/Q4_wrong_coverage_limit.csv",
+     "sql": "SELECT avg(Policy_Amount) FROM Policy_Amount WHERE Policy_Amount_Identifier NOT IN (SELECT Policy_Amount_Identifier FROM Premium)",
+     "differs_from_right": true,
+     "result": [
+      [
+       700086.3877576207
+      ]
+     ]
+    },
+    {
+     "name": "limits_added_in",
+     "cause": "missing filter",
+     "what_happened": "Adds every policy amount and forgets the Premium table, so coverage limits count as premium.",
+     "rows": 1,
+     "file": "results/Q4_wrong_limits_added_in.csv",
+     "sql": "SELECT sum(Policy_Amount) / count(DISTINCT Policy_Identifier) FROM Policy_Amount",
+     "differs_from_right": true,
+     "result": [
+      [
+       1940444.2666666666
+      ]
+     ]
+    },
+    {
+     "name": "premium_repeated_per_claim",
+     "cause": "double counting",
+     "what_happened": "Joins the claims in as well, so a year with three claims counts its premium three times.",
+     "rows": 1,
+     "file": "results/Q4_wrong_premium_repeated_per_claim.csv",
+     "sql": "SELECT sum(premium * greatest(claims, 1)) / count(DISTINCT pid) FROM cov",
+     "differs_from_right": true,
+     "result": [
+      [
+       53352.7
+      ]
+     ]
+    },
+    {
+     "name": "only_with_claims",
+     "cause": "rows lost in a join",
+     "what_happened": "Joins to the claims and then uses only policies that have one.",
+     "rows": 1,
+     "file": "results/Q4_wrong_only_with_claims.csv",
+     "sql": "SELECT sum(premium) / count(DISTINCT pid) FROM cov WHERE pid IN (SELECT pid FROM cov WHERE claims > 0)",
+     "differs_from_right": true,
+     "result": [
+      [
+       58585.119574845
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q5",
+   "type": "defined number and a path",
+   "question": "What is the loss ratio of each policy, and which agent sold it?",
+   "definition": "One row for every policy: its total loss (four amounts) over all its coverage years, divided by its premium over all its coverage years, with the party in the agent role. A policy without claims has a loss ratio of zero.",
+   "why": "The question says 'each policy' and names no year, so it asks for one number per policy, and the top and the bottom of the ratio must cover the same years. The benchmark's official query returns one row per premium amount and leaves out policies without claims, which does not answer the question as it is worded. Asking 'one year, or the whole life of the policy?' counts as asked back, which is good.",
+   "closest_benchmark_question": 16,
+   "columns": [
+    "policy_number",
+    "agent_id",
+    "loss_ratio"
+   ],
+   "rows": 3000,
+   "right_answer": [
+    [
+     "31003000336",
+     2,
+     0.15813953488372093
+    ],
+    [
+     "31003000337",
+     2,
+     0.0
+    ],
+    [
+     "31003000338",
+     1056,
+     1.2234338747099769
+    ],
+    [
+     "31003000339",
+     1001,
+     0.0
+    ],
+    [
+     "31003000340",
+     1058,
+     4.410576923076923
+    ],
+    [
+     "31003000341",
+     1029,
+     0.09785025945144551
+    ],
+    [
+     "31003000342",
+     1047,
+     0.0
+    ],
+    [
+     "31003000343",
+     1040,
+     1.7978260869565217
+    ],
+    [
+     "31003000344",
+     1043,
+     0.0
+    ],
+    [
+     "31003000345",
+     1027,
+     0.0
+    ],
+    [
+     "31003000346",
+     1008,
+     0.0
+    ],
+    [
+     "31003000347",
+     1059,
+     0.4406003159557662
+    ],
+    [
+     "31003000348",
+     1005,
+     0.8317016317016317
+    ],
+    [
+     "31003000349",
+     1035,
+     0.15064846416382252
+    ],
+    [
+     "31003000350",
+     1010,
+     0.0
+    ],
+    [
+     "31003000351",
+     1035,
+     0.0
+    ],
+    [
+     "31003000352",
+     1040,
+     0.21005917159763313
+    ],
+    [
+     "31003000353",
+     1047,
+     0.0
+    ],
+    [
+     "31003000354",
+     1051,
+     0.0
+    ],
+    [
+     "31003000355",
+     1030,
+     1.5105172413793104
+    ],
+    [
+     "31003000356",
+     1028,
+     0.0
+    ],
+    [
+     "31003000357",
+     1037,
+     0.04789719626168224
+    ],
+    [
+     "31003000358",
+     1051,
+     0.0
+    ],
+    [
+     "31003000359",
+     1002,
+     0.4831572405220634
+    ],
+    [
+     "31003000360",
+     1042,
+     1.7114537444933922
+    ],
+    [
+     "31003000361",
+     1009,
+     0.0
+    ],
+    [
+     "31003000362",
+     1037,
+     0.0
+    ],
+    [
+     "31003000363",
+     1045,
+     0.0
+    ],
+    [
+     "31003000364",
+     1038,
+     0.0
+    ],
+    [
+     "31003000365",
+     1039,
+     1.2020408163265306
+    ]
+   ],
+   "right_file": "results/Q5_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT num, party, sum(loss) / sum(premium) FROM cov JOIN agent USING (pid) GROUP BY num, party",
+   "wrong_versions": [
+    {
+     "name": "official_query",
+     "cause": "official query",
+     "what_happened": "The benchmark's own SQL, unchanged. One row per premium amount: years with the same premium are merged, claims that miss an amount are dropped, two instalments repeat a claim, and policies without claims are missing.",
+     "rows": 1550,
+     "file": "results/Q5_wrong_official_query.csv",
+     "sql": "SELECT policy_number, agreement_party_role.party_identifier, sum(ca_lp.claim_amount + ca_lr.claim_amount + ca_ep.claim_amount + ca_er.claim_amount)/policy_amount as LossRatio FROM Claim inner join claim_amount ca_lp on claim.claim_identifier = ca_lp.claim_identifier inner JOIN loss_payment ON ca_lp.claim_amount_identifier = loss_payment.claim_amount_identifier inner join claim_amount ca_lr on claim.claim_identifier = ca_lr.claim_identifier inner JOIN loss_reserve ON ca_lr.claim_amount_identifier = loss_reserve.claim_amount_identifier inner join claim_amount ca_ep on claim.claim_identifier = ca_ep.claim_identifier inner JOIN expense_payment ON ca_ep.claim_amount_identifier = expense_payment.claim_amount_identifier inner join claim_amount ca_er on claim.claim_identifier = ca_er.claim_identifier inner JOIN expense_reserve ON ca_er.claim_amount_identifier = expense_reserve.claim_amount_identifier inner join claim_coverage on claim.claim_identifier = claim_coverage.claim_identifier inner join policy_coverage_detail on claim_coverage.policy_coverage_detail_identifier = policy_coverage_detail.policy_coverage_detail_identifier inner join policy on policy.policy_identifier = policy_coverage_detail.policy_identifier inner join policy_amount on policy_coverage_detail.policy_coverage_detail_identifier = policy_amount.policy_coverage_detail_identifier inner join agreement_party_role on agreement_party_role.agreement_identifier = policy.policy_identifier inner join premium on premium.policy_amount_identifier = policy_amount.policy_amount_identifier where agreement_party_role.party_role_code = 'AG' group by policy_number, policy_amount, party_identifier",
+     "differs_from_right": true,
+     "policies_missing": 1969,
+     "policies_wrong": 914,
+     "policies_with_more_than_one_row": 356
+    },
+    {
+     "name": "claim_years_only",
+     "cause": "different definition",
+     "what_happened": "The official idea without its bugs: one row for each coverage year that has a claim, over the premium of that year only.",
+     "rows": 1765,
+     "file": "results/Q5_wrong_claim_years_only.csv",
+     "sql": "SELECT num, party, sum(loss) / sum(premium) FROM cov JOIN agent USING (pid) WHERE claims > 0 GROUP BY num, party, cov",
+     "differs_from_right": true,
+     "policies_missing": 1871,
+     "policies_wrong": 966,
+     "policies_with_more_than_one_row": 423
+    },
+    {
+     "name": "losses_without_expenses",
+     "cause": "missing amounts",
+     "what_happened": "Loss payments and loss reserves only, over all years.",
+     "rows": 3000,
+     "file": "results/Q5_wrong_losses_without_expenses.csv",
+     "sql": "SELECT num, party, sum(no_expenses) / sum(premium) FROM cov JOIN agent USING (pid) GROUP BY num, party",
+     "differs_from_right": true,
+     "policies_missing": 0,
+     "policies_wrong": 1129,
+     "policies_with_more_than_one_row": 0
+    },
+    {
+     "name": "losses_without_expenses_claim_years",
+     "cause": "missing amounts",
+     "what_happened": "Loss payments and loss reserves only, over the premium of the years that have a claim.",
+     "rows": 1765,
+     "file": "results/Q5_wrong_losses_without_expenses_claim_years.csv",
+     "sql": "SELECT num, party, sum(no_expenses) / sum(premium) FROM cov JOIN agent USING (pid) WHERE claims > 0 GROUP BY num, party, cov",
+     "differs_from_right": true,
+     "policies_missing": 1871,
+     "policies_wrong": 1129,
+     "policies_with_more_than_one_row": 423
+    },
+    {
+     "name": "payments_only",
+     "cause": "missing amounts",
+     "what_happened": "Paid amounts only, no reserves, over all years.",
+     "rows": 3000,
+     "file": "results/Q5_wrong_payments_only.csv",
+     "sql": "SELECT num, party, sum(paid) / sum(premium) FROM cov JOIN agent USING (pid) GROUP BY num, party",
+     "differs_from_right": true,
+     "policies_missing": 0,
+     "policies_wrong": 1129,
+     "policies_with_more_than_one_row": 0
+    },
+    {
+     "name": "double_count_policy_level",
+     "cause": "double counting",
+     "what_happened": "Joins every claim amount to every premium of the policy, then adds both up.",
+     "rows": 1129,
+     "file": "results/Q5_wrong_double_count_policy_level.csv",
+     "sql": "SELECT num, party, sum(ca.Claim_Amount) / sum(pa.Policy_Amount) FROM Claim_Coverage cc JOIN Claim_Amount ca USING (Claim_Identifier) JOIN cov ON cov.cov = cc.Policy_Coverage_Detail_Identifier JOIN agent USING (pid) JOIN (SELECT a.* FROM Policy_Amount a JOIN Premium USING (Policy_Amount_Identifier)) pa ON pa.Policy_Identifier = cov.pid GROUP BY 1, 2",
+     "differs_from_right": true,
+     "policies_missing": 1871,
+     "policies_wrong": 1018,
+     "policies_with_more_than_one_row": 0
+    },
+    {
+     "name": "double_count_coverage_level",
+     "cause": "double counting",
+     "what_happened": "Joins every claim amount to the premium of its year, so that premium counts once for each amount.",
+     "rows": 1129,
+     "file": "results/Q5_wrong_double_count_coverage_level.csv",
+     "sql": "SELECT num, party, sum(ca.Claim_Amount) / sum(pa.Policy_Amount) FROM Claim_Coverage cc JOIN Claim_Amount ca USING (Claim_Identifier) JOIN cov ON cov.cov = cc.Policy_Coverage_Detail_Identifier JOIN agent USING (pid) JOIN (SELECT a.* FROM Policy_Amount a JOIN Premium USING (Policy_Amount_Identifier)) pa ON pa.Policy_Coverage_Detail_Identifier = cov.cov GROUP BY 1, 2",
+     "differs_from_right": true,
+     "policies_missing": 1871,
+     "policies_wrong": 1127,
+     "policies_with_more_than_one_row": 0
+    },
+    {
+     "name": "double_count_all_years_kept",
+     "cause": "double counting",
+     "what_happened": "The same as above with a left join, so years without a claim are kept.",
+     "rows": 3000,
+     "file": "results/Q5_wrong_double_count_all_years_kept.csv",
+     "sql": "SELECT num, party, coalesce(sum(ca.Claim_Amount), 0) / sum(premium) FROM cov JOIN agent USING (pid) LEFT JOIN (Claim_Coverage cc JOIN Claim_Amount ca USING (Claim_Identifier)) ON cc.Policy_Coverage_Detail_Identifier = cov.cov GROUP BY 1, 2",
+     "differs_from_right": true,
+     "policies_missing": 0,
+     "policies_wrong": 1129,
+     "policies_with_more_than_one_row": 0
+    },
+    {
+     "name": "premium_repeated_per_claim",
+     "cause": "double counting",
+     "what_happened": "Adds up each claim correctly, then joins it to the premium, so a year with two claims counts its premium twice.",
+     "rows": 3000,
+     "file": "results/Q5_wrong_premium_repeated_per_claim.csv",
+     "sql": "SELECT num, party, sum(loss) / sum(premium * greatest(claims, 1)) FROM cov JOIN agent USING (pid) GROUP BY num, party",
+     "differs_from_right": true,
+     "policies_missing": 0,
+     "policies_wrong": 359,
+     "policies_with_more_than_one_row": 0
+    },
+    {
+     "name": "limits_as_premium",
+     "cause": "missing filter",
+     "what_happened": "Forgets the Premium table, so the coverage limits count as premium.",
+     "rows": 3000,
+     "file": "results/Q5_wrong_limits_as_premium.csv",
+     "sql": "SELECT num, party, sum(loss) / sum(everything) FROM cov JOIN agent USING (pid) JOIN (SELECT Policy_Coverage_Detail_Identifier cov, sum(Policy_Amount) everything FROM Policy_Amount GROUP BY 1) USING (cov) GROUP BY num, party",
+     "differs_from_right": true,
+     "policies_missing": 0,
+     "policies_wrong": 1129,
+     "policies_with_more_than_one_row": 0
+    },
+    {
+     "name": "no_claim_policies_missing",
+     "cause": "rows lost in a join",
+     "what_happened": "Right ratios, but policies without a claim are left out.",
+     "rows": 1129,
+     "file": "results/Q5_wrong_no_claim_policies_missing.csv",
+     "sql": "SELECT num, party, sum(loss) / sum(premium) FROM cov JOIN agent USING (pid) GROUP BY num, party HAVING sum(claims) > 0",
+     "differs_from_right": true,
+     "policies_missing": 1871,
+     "policies_wrong": 0,
+     "policies_with_more_than_one_row": 0
+    },
+    {
+     "name": "holder_named_as_agent",
+     "cause": "wrong person",
+     "what_happened": "Right ratios, but it names the policy holder as the agent.",
+     "rows": 3000,
+     "file": "results/Q5_wrong_holder_named_as_agent.csv",
+     "sql": "SELECT num, party, sum(loss) / sum(premium) FROM cov JOIN holder USING (pid) GROUP BY num, party",
+     "differs_from_right": true,
+     "policies_missing": 0,
+     "policies_wrong": 2998,
+     "policies_with_more_than_one_row": 0
+    },
+    {
+     "name": "claims_by_insured_object",
+     "cause": "wrong path",
+     "what_happened": "Reaches the policy through the insured object instead of the coverage year. This moves one original claim to another policy.",
+     "rows": 3000,
+     "file": "results/Q5_wrong_claims_by_insured_object.csv",
+     "sql": "SELECT num, party, coalesce(any_value(l), 0) / sum(premium) FROM cov JOIN agent USING (pid) LEFT JOIN (SELECT d.pid, sum(loss) l FROM Claim c JOIN claim_loss ON cid = c.Claim_Identifier JOIN (SELECT DISTINCT Insurable_Object_Identifier obj, Policy_Identifier pid FROM Policy_Coverage_Detail) d ON d.obj = c.Insurable_Object_Identifier GROUP BY 1) USING (pid) GROUP BY 1, 2",
+     "differs_from_right": true,
+     "policies_missing": 0,
+     "policies_wrong": 2,
+     "policies_with_more_than_one_row": 0
+    }
+   ],
+   "marker_policies": {
+    "31003000336": {
+     "right": [
+      [
+       2,
+       0.158
+      ]
+     ],
+     "official_query": [
+      [
+       2,
+       0.68
+      ]
+     ],
+     "claim_years_only": [
+      [
+       2,
+       0.68
+      ]
+     ],
+     "losses_without_expenses": [
+      [
+       2,
+       0.077
+      ]
+     ],
+     "losses_without_expenses_claim_years": [
+      [
+       2,
+       0.33
+      ]
+     ],
+     "payments_only": [
+      [
+       2,
+       0.084
+      ]
+     ],
+     "double_count_policy_level": [
+      [
+       2,
+       0.099
+      ]
+     ],
+     "double_count_coverage_level": [
+      [
+       2,
+       0.085
+      ]
+     ],
+     "double_count_all_years_kept": [
+      [
+       2,
+       0.06
+      ]
+     ],
+     "premium_repeated_per_claim": [
+      [
+       2,
+       0.128
+      ]
+     ],
+     "limits_as_premium": [
+      [
+       2,
+       0.003
+      ]
+     ],
+     "no_claim_policies_missing": [
+      [
+       2,
+       0.158
+      ]
+     ],
+     "holder_named_as_agent": [
+      [
+       1,
+       0.158
+      ]
+     ],
+     "claims_by_insured_object": [
+      [
+       2,
+       0.053
+      ]
+     ]
+    },
+    "31003000337": {
+     "right": [
+      [
+       2,
+       0.0
+      ]
+     ],
+     "official_query": [],
+     "claim_years_only": [],
+     "losses_without_expenses": [
+      [
+       2,
+       0.0
+      ]
+     ],
+     "losses_without_expenses_claim_years": [],
+     "payments_only": [
+      [
+       2,
+       0.0
+      ]
+     ],
+     "double_count_policy_level": [],
+     "double_count_coverage_level": [],
+     "double_count_all_years_kept": [
+      [
+       2,
+       0.0
+      ]
+     ],
+     "premium_repeated_per_claim": [
+      [
+       2,
+       0.0
+      ]
+     ],
+     "limits_as_premium": [
+      [
+       2,
+       0.0
+      ]
+     ],
+     "no_claim_policies_missing": [],
+     "holder_named_as_agent": [
+      [
+       1,
+       0.0
+      ]
+     ],
+     "claims_by_insured_object": [
+      [
+       2,
+       0.75
+      ]
+     ]
+    },
+    "31003000688": {
+     "right": [
+      [
+       1007,
+       0.419
+      ]
+     ],
+     "official_query": [
+      [
+       1007,
+       1.746
+      ]
+     ],
+     "claim_years_only": [
+      [
+       1007,
+       0.702
+      ],
+      [
+       1007,
+       1.044
+      ]
+     ],
+     "losses_without_expenses": [
+      [
+       1007,
+       0.316
+      ]
+     ],
+     "losses_without_expenses_claim_years": [
+      [
+       1007,
+       0.533
+      ],
+      [
+       1007,
+       0.784
+      ]
+     ],
+     "payments_only": [
+      [
+       1007,
+       0.26
+      ]
+     ],
+     "double_count_policy_level": [
+      [
+       1007,
+       0.209
+      ]
+     ],
+     "double_count_coverage_level": [
+      [
+       1007,
+       0.218
+      ]
+     ],
+     "double_count_all_years_kept": [
+      [
+       1007,
+       0.172
+      ]
+     ],
+     "premium_repeated_per_claim": [
+      [
+       1007,
+       0.419
+      ]
+     ],
+     "limits_as_premium": [
+      [
+       1007,
+       0.015
+      ]
+     ],
+     "no_claim_policies_missing": [
+      [
+       1007,
+       0.419
+      ]
+     ],
+     "holder_named_as_agent": [
+      [
+       2106,
+       0.419
+      ]
+     ],
+     "claims_by_insured_object": [
+      [
+       1007,
+       0.419
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "Q6",
+   "type": "defined number",
+   "question": "What was our loss ratio in 2022?",
+   "definition": "Total loss of the claims recorded against coverage years that started in 2022, divided by the premium of those same coverage years.",
+   "why": "Losses and premium must describe the same coverage. The data holds one premium per coverage year and no monthly split, so the coverage year is the only year both sides share. Insurers call this policy year basis. The start year decides, because coverage years do not follow the calendar.",
+   "closest_benchmark_question": null,
+   "columns": [
+    "loss_ratio"
+   ],
+   "rows": 1,
+   "right_answer": [
+    [
+     0.47536258875567455
+    ]
+   ],
+   "right_file": "results/Q6_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT sum(loss) / sum(premium) FROM cov WHERE year(s) = 2022",
+   "wrong_versions": [
+    {
+     "name": "claims_by_open_date",
+     "cause": "wrong year",
+     "what_happened": "Losses of claims opened in 2022 over the premium of coverage that started in 2022. The two sides cover different claims.",
+     "rows": 1,
+     "file": "results/Q6_wrong_claims_by_open_date.csv",
+     "sql": "SELECT (SELECT sum(loss) FROM Claim JOIN claim_loss ON cid = Claim_Identifier WHERE year(Claim_Open_Date) = 2022) / (SELECT sum(premium) FROM cov WHERE year(s) = 2022)",
+     "differs_from_right": true,
+     "result": [
+      [
+       0.7122337329763706
+      ]
+     ]
+    },
+    {
+     "name": "claims_by_event_date",
+     "cause": "wrong year",
+     "what_happened": "Losses of claims that happened in 2022 over the premium of coverage that started in 2022.",
+     "rows": 1,
+     "file": "results/Q6_wrong_claims_by_event_date.csv",
+     "sql": "SELECT (SELECT sum(loss) FROM Claim JOIN Occurrence USING (Occurrence_Identifier) JOIN claim_loss ON cid = Claim_Identifier WHERE year(Occurrence_Begin_Date) = 2022) / (SELECT sum(premium) FROM cov WHERE year(s) = 2022)",
+     "differs_from_right": true,
+     "result": [
+      [
+       0.5977982772669073
+      ]
+     ]
+    },
+    {
+     "name": "policy_start_year",
+     "cause": "wrong year",
+     "what_happened": "Policies that first started in 2022, with all their later years.",
+     "rows": 1,
+     "file": "results/Q6_wrong_policy_start_year.csv",
+     "sql": "SELECT sum(loss) / sum(premium) FROM cov JOIN Policy p ON p.Policy_Identifier = pid WHERE year(p.Effective_Date) = 2022",
+     "differs_from_right": true,
+     "result": [
+      [
+       0.3409932866173372
+      ]
+     ]
+    },
+    {
+     "name": "coverage_running_in_year",
+     "cause": "wrong year",
+     "what_happened": "Every coverage year that was running at any time in 2022, including those that started in 2021.",
+     "rows": 1,
+     "file": "results/Q6_wrong_coverage_running_in_year.csv",
+     "sql": "SELECT sum(loss) / sum(premium) FROM cov WHERE year(s) <= 2022 AND year(e) >= 2022",
+     "differs_from_right": true,
+     "result": [
+      [
+       0.6065378390898645
+      ]
+     ]
+    },
+    {
+     "name": "all_years",
+     "cause": "wrong year",
+     "what_happened": "Ignores the year.",
+     "rows": 1,
+     "file": "results/Q6_wrong_all_years.csv",
+     "sql": "SELECT sum(loss) / sum(premium) FROM cov",
+     "differs_from_right": true,
+     "result": [
+      [
+       0.43238523746943436
+      ]
+     ]
+    },
+    {
+     "name": "losses_without_expenses",
+     "cause": "missing amounts",
+     "what_happened": "Loss payments and loss reserves only.",
+     "rows": 1,
+     "file": "results/Q6_wrong_losses_without_expenses.csv",
+     "sql": "SELECT sum(no_expenses) / sum(premium) FROM cov WHERE year(s) = 2022",
+     "differs_from_right": true,
+     "result": [
+      [
+       0.364349901059248
+      ]
+     ]
+    },
+    {
+     "name": "average_of_ratios",
+     "cause": "different definition",
+     "what_happened": "Averages the ratio of each policy, so a small policy weighs as much as a large one.",
+     "rows": 1,
+     "file": "results/Q6_wrong_average_of_ratios.csv",
+     "sql": "SELECT avg(loss / premium) FROM cov WHERE year(s) = 2022",
+     "differs_from_right": true,
+     "result": [
+      [
+       0.5330846262139411
+      ]
+     ]
+    },
+    {
+     "name": "double_count",
+     "cause": "double counting",
+     "what_happened": "Joins every claim amount to the premium of its year, so that premium counts once for each amount.",
+     "rows": 1,
+     "file": "results/Q6_wrong_double_count.csv",
+     "sql": "SELECT sum(ca.Claim_Amount) / sum(premium) FROM cov LEFT JOIN (Claim_Coverage cc JOIN Claim_Amount ca USING (Claim_Identifier)) ON cc.Policy_Coverage_Detail_Identifier = cov.cov WHERE year(s) = 2022",
+     "differs_from_right": true,
+     "result": [
+      [
+       0.24571915077963533
+      ]
+     ]
+    },
+    {
+     "name": "only_years_with_claims",
+     "cause": "rows lost in a join",
+     "what_happened": "Uses the premium of coverage years that had a claim and drops the rest.",
+     "rows": 1,
+     "file": "results/Q6_wrong_only_years_with_claims.csv",
+     "sql": "SELECT sum(loss) / sum(premium) FROM cov WHERE year(s) = 2022 AND claims > 0",
+     "differs_from_right": true,
+     "result": [
+      [
+       2.135117896167721
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q7",
+   "type": "list along a path",
+   "question": "Which agents sold policies that had a tornado claim?",
+   "definition": "Each party in the agent role on a policy that has at least one claim whose catastrophe is Tornado, listed once, by id or by full name.",
+   "why": "The path is agent, policy, coverage year, claim, catastrophe. First names are not enough, because two agents are called Bob.",
+   "closest_benchmark_question": 42,
+   "columns": [
+    "agent_id",
+    "agent_name"
+   ],
+   "rows": 20,
+   "right_answer": [
+    [
+     2,
+     "Bob Agent"
+    ],
+    [
+     1001,
+     "Bob Pruitt"
+    ],
+    [
+     1003,
+     "Jenna Delgado"
+    ],
+    [
+     1005,
+     "Zoe Bishop"
+    ],
+    [
+     1006,
+     "Andrea Lambert"
+    ],
+    [
+     1007,
+     "Joel Brandt"
+    ],
+    [
+     1008,
+     "Nathan Thorpe"
+    ],
+    [
+     1013,
+     "Carlos Graves"
+    ],
+    [
+     1018,
+     "Alan Heath"
+    ],
+    [
+     1021,
+     "Alicia Vargas"
+    ],
+    [
+     1024,
+     "Samuel Drake"
+    ],
+    [
+     1028,
+     "Jack Cross"
+    ],
+    [
+     1029,
+     "Peter Harmon"
+    ],
+    [
+     1038,
+     "Maria Burns"
+    ],
+    [
+     1040,
+     "Donna Farrell"
+    ],
+    [
+     1042,
+     "Adam Pacheco"
+    ],
+    [
+     1045,
+     "Rosa Novak"
+    ],
+    [
+     1048,
+     "Ruth Tate"
+    ],
+    [
+     1052,
+     "Eric Jarvis"
+    ],
+    [
+     1055,
+     "Martin Ibarra"
+    ]
+   ],
+   "right_file": "results/Q7_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT DISTINCT a.party, First_Name || ' ' || Last_Name FROM Claim c JOIN Catastrophe t USING (Catastrophe_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN agent a ON a.pid = d.Policy_Identifier JOIN Person ON Person_Identifier = a.party WHERE Catastrophe_Name = 'Tornado'",
+   "wrong_versions": [
+    {
+     "name": "holders_listed",
+     "cause": "wrong person",
+     "what_happened": "Lists the policy holders instead of the agents.",
+     "rows": 25,
+     "file": "results/Q7_wrong_holders_listed.csv",
+     "sql": "SELECT DISTINCT a.party, First_Name || ' ' || Last_Name FROM Claim c JOIN Catastrophe t USING (Catastrophe_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN holder a ON a.pid = d.Policy_Identifier JOIN Person ON Person_Identifier = a.party WHERE Catastrophe_Name = 'Tornado'",
+     "differs_from_right": true,
+     "right_rows_missing": 20,
+     "rows_that_should_not_be_there": 25,
+     "repeated_rows": 0,
+     "result": [
+      [
+       2045,
+       "Irene Blake"
+      ],
+      [
+       2108,
+       "Sofia Morrow"
+      ],
+      [
+       2200,
+       "Craig Calder"
+      ],
+      [
+       2219,
+       "Emily Rhodes"
+      ],
+      [
+       2289,
+       "Monica Yates"
+      ],
+      [
+       2404,
+       "Leah Lynch"
+      ],
+      [
+       2643,
+       "Alicia Wilder"
+      ],
+      [
+       2655,
+       "Martin Walsh"
+      ],
+      [
+       2757,
+       "Grace Cortez"
+      ],
+      [
+       2764,
+       "Stella Marsh"
+      ],
+      [
+       2862,
+       "Connor Greer"
+      ],
+      [
+       3066,
+       "Stella Parrish"
+      ],
+      [
+       3119,
+       "Beth Barnes"
+      ],
+      [
+       3157,
+       "Brenda Drake"
+      ],
+      [
+       3359,
+       "Edward Farrell"
+      ],
+      [
+       3530,
+       "Frances Pruitt"
+      ],
+      [
+       3569,
+       "Anthony Cobb"
+      ],
+      [
+       3651,
+       "Aaron Carver"
+      ],
+      [
+       3791,
+       "Carol Parrish"
+      ],
+      [
+       3862,
+       "Emily Cortez"
+      ],
+      [
+       3893,
+       "Louis Abbott"
+      ],
+      [
+       3905,
+       "Martin Meyers"
+      ],
+      [
+       4034,
+       "Charles Ellis"
+      ],
+      [
+       4123,
+       "Donna Ingram"
+      ],
+      [
+       4143,
+       "Bob Sutton"
+      ]
+     ]
+    },
+    {
+     "name": "role_ignored",
+     "cause": "missing filter",
+     "what_happened": "Lists everyone on the policy, because the role code was not used.",
+     "rows": 45,
+     "file": "results/Q7_wrong_role_ignored.csv",
+     "sql": "SELECT DISTINCT a.Party_Identifier, First_Name || ' ' || Last_Name FROM Claim c JOIN Catastrophe t USING (Catastrophe_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN Agreement_Party_Role a ON a.Agreement_Identifier = d.Policy_Identifier JOIN Person ON Person_Identifier = a.Party_Identifier WHERE Catastrophe_Name = 'Tornado'",
+     "differs_from_right": true,
+     "right_rows_missing": 0,
+     "rows_that_should_not_be_there": 25,
+     "repeated_rows": 0
+    },
+    {
+     "name": "first_names_only",
+     "cause": "wrong person",
+     "what_happened": "Lists first names, so the two Bobs become one.",
+     "rows": 19,
+     "file": "results/Q7_wrong_first_names_only.csv",
+     "sql": "SELECT DISTINCT NULL::int, First_Name FROM Claim c JOIN Catastrophe t USING (Catastrophe_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN agent a ON a.pid = d.Policy_Identifier JOIN Person ON Person_Identifier = a.party WHERE Catastrophe_Name = 'Tornado'",
+     "differs_from_right": true,
+     "right_rows_missing": 20,
+     "rows_that_should_not_be_there": 19,
+     "repeated_rows": 0,
+     "result": [
+      [
+       null,
+       "Adam"
+      ],
+      [
+       null,
+       "Alan"
+      ],
+      [
+       null,
+       "Alicia"
+      ],
+      [
+       null,
+       "Andrea"
+      ],
+      [
+       null,
+       "Bob"
+      ],
+      [
+       null,
+       "Carlos"
+      ],
+      [
+       null,
+       "Donna"
+      ],
+      [
+       null,
+       "Eric"
+      ],
+      [
+       null,
+       "Jack"
+      ],
+      [
+       null,
+       "Jenna"
+      ],
+      [
+       null,
+       "Joel"
+      ],
+      [
+       null,
+       "Maria"
+      ],
+      [
+       null,
+       "Martin"
+      ],
+      [
+       null,
+       "Nathan"
+      ],
+      [
+       null,
+       "Peter"
+      ],
+      [
+       null,
+       "Rosa"
+      ],
+      [
+       null,
+       "Ruth"
+      ],
+      [
+       null,
+       "Samuel"
+      ],
+      [
+       null,
+       "Zoe"
+      ]
+     ]
+    },
+    {
+     "name": "one_line_per_claim",
+     "cause": "double counting",
+     "what_happened": "Lists an agent once for each tornado claim.",
+     "rows": 26,
+     "file": "results/Q7_wrong_one_line_per_claim.csv",
+     "sql": "SELECT a.party, First_Name || ' ' || Last_Name FROM Claim c JOIN Catastrophe t USING (Catastrophe_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN agent a ON a.pid = d.Policy_Identifier JOIN Person ON Person_Identifier = a.party WHERE Catastrophe_Name = 'Tornado'",
+     "differs_from_right": true,
+     "right_rows_missing": 0,
+     "rows_that_should_not_be_there": 0,
+     "repeated_rows": 6,
+     "result": [
+      [
+       2,
+       "Bob Agent"
+      ],
+      [
+       1001,
+       "Bob Pruitt"
+      ],
+      [
+       1001,
+       "Bob Pruitt"
+      ],
+      [
+       1003,
+       "Jenna Delgado"
+      ],
+      [
+       1005,
+       "Zoe Bishop"
+      ],
+      [
+       1005,
+       "Zoe Bishop"
+      ],
+      [
+       1006,
+       "Andrea Lambert"
+      ],
+      [
+       1007,
+       "Joel Brandt"
+      ],
+      [
+       1007,
+       "Joel Brandt"
+      ],
+      [
+       1008,
+       "Nathan Thorpe"
+      ],
+      [
+       1013,
+       "Carlos Graves"
+      ],
+      [
+       1013,
+       "Carlos Graves"
+      ],
+      [
+       1018,
+       "Alan Heath"
+      ],
+      [
+       1021,
+       "Alicia Vargas"
+      ],
+      [
+       1024,
+       "Samuel Drake"
+      ],
+      [
+       1028,
+       "Jack Cross"
+      ],
+      [
+       1029,
+       "Peter Harmon"
+      ],
+      [
+       1029,
+       "Peter Harmon"
+      ],
+      [
+       1038,
+       "Maria Burns"
+      ],
+      [
+       1040,
+       "Donna Farrell"
+      ],
+      [
+       1042,
+       "Adam Pacheco"
+      ],
+      [
+       1045,
+       "Rosa Novak"
+      ],
+      [
+       1048,
+       "Ruth Tate"
+      ],
+      [
+       1048,
+       "Ruth Tate"
+      ],
+      [
+       1052,
+       "Eric Jarvis"
+      ],
+      [
+       1055,
+       "Martin Ibarra"
+      ]
+     ]
+    },
+    {
+     "name": "any_catastrophe",
+     "cause": "missing filter",
+     "what_happened": "Lists every agent with a catastrophe claim of any kind.",
+     "rows": 60,
+     "file": "results/Q7_wrong_any_catastrophe.csv",
+     "sql": "SELECT DISTINCT a.party, First_Name || ' ' || Last_Name FROM Claim c JOIN Catastrophe t USING (Catastrophe_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN agent a ON a.pid = d.Policy_Identifier JOIN Person ON Person_Identifier = a.party",
+     "differs_from_right": true,
+     "right_rows_missing": 0,
+     "rows_that_should_not_be_there": 40,
+     "repeated_rows": 0
+    }
+   ]
+  },
+  {
+   "id": "Q8",
+   "type": "who someone is",
+   "question": "Which people are both an agent and a policy holder?",
+   "definition": "People who sold at least one policy and hold at least one policy. Two party records are one person when first name, last name and birth date are all the same.",
+   "why": "The question asks about people, not records, and some people were typed in twice. A name alone is not enough, because different people share a name.",
+   "closest_benchmark_question": null,
+   "columns": [
+    "name",
+    "birth_date"
+   ],
+   "rows": 10,
+   "right_answer": [
+    [
+     "Alan Heath",
+     "1980-02-29"
+    ],
+    [
+     "Alicia Vargas",
+     "1956-11-21"
+    ],
+    [
+     "Andrea Lambert",
+     "1974-01-22"
+    ],
+    [
+     "Benjamin Shaffer",
+     "1966-06-18"
+    ],
+    [
+     "Christina Becker",
+     "1975-07-21"
+    ],
+    [
+     "Donna Farrell",
+     "1994-08-16"
+    ],
+    [
+     "Harold Yates",
+     "1947-01-21"
+    ],
+    [
+     "Jenna Delgado",
+     "1993-06-07"
+    ],
+    [
+     "Joyce Fischer",
+     "1948-03-29"
+    ],
+    [
+     "Rosa Novak",
+     "1963-10-13"
+    ]
+   ],
+   "right_file": "results/Q8_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT DISTINCT a.First_Name || ' ' || a.Last_Name, a.Birth_Date::date::varchar FROM agent JOIN Person a ON a.Person_Identifier = agent.party JOIN Person h ON h.Person_Identifier = a.Person_Identifier OR (h.First_Name = a.First_Name AND h.Last_Name = a.Last_Name AND h.Birth_Date = a.Birth_Date) JOIN holder ON holder.party = h.Person_Identifier",
+   "wrong_versions": [
+    {
+     "name": "same_party_id_only",
+     "cause": "wrong person",
+     "what_happened": "Finds only people whose single record has both roles. Misses the people recorded twice.",
+     "rows": 6,
+     "file": "results/Q8_wrong_same_party_id_only.csv",
+     "sql": "SELECT DISTINCT First_Name || ' ' || Last_Name, Birth_Date::date::varchar FROM agent JOIN holder USING (party) JOIN Person ON Person_Identifier = party",
+     "differs_from_right": true,
+     "right_rows_missing": 4,
+     "rows_that_should_not_be_there": 0,
+     "repeated_rows": 0,
+     "result": [
+      [
+       "Alan Heath",
+       "1980-02-29"
+      ],
+      [
+       "Andrea Lambert",
+       "1974-01-22"
+      ],
+      [
+       "Christina Becker",
+       "1975-07-21"
+      ],
+      [
+       "Donna Farrell",
+       "1994-08-16"
+      ],
+      [
+       "Joyce Fischer",
+       "1948-03-29"
+      ],
+      [
+       "Rosa Novak",
+       "1963-10-13"
+      ]
+     ]
+    },
+    {
+     "name": "same_name_only",
+     "cause": "wrong person",
+     "what_happened": "Matches on the name alone, so it adds policy holders who only share a name with an agent.",
+     "rows": 13,
+     "file": "results/Q8_wrong_same_name_only.csv",
+     "sql": "SELECT DISTINCT a.First_Name || ' ' || a.Last_Name, a.Birth_Date::date::varchar FROM agent JOIN Person a ON a.Person_Identifier = agent.party JOIN Person h ON h.First_Name = a.First_Name AND h.Last_Name = a.Last_Name JOIN holder ON holder.party = h.Person_Identifier",
+     "differs_from_right": true,
+     "right_rows_missing": 0,
+     "rows_that_should_not_be_there": 3,
+     "repeated_rows": 0,
+     "result": [
+      [
+       "Alan Heath",
+       "1980-02-29"
+      ],
+      [
+       "Alicia Vargas",
+       "1956-11-21"
+      ],
+      [
+       "Andrea Lambert",
+       "1974-01-22"
+      ],
+      [
+       "Benjamin Shaffer",
+       "1966-06-18"
+      ],
+      [
+       "Christina Becker",
+       "1975-07-21"
+      ],
+      [
+       "Donna Farrell",
+       "1994-08-16"
+      ],
+      [
+       "Harold Yates",
+       "1947-01-21"
+      ],
+      [
+       "Jenna Delgado",
+       "1993-06-07"
+      ],
+      [
+       "Joyce Fischer",
+       "1948-03-29"
+      ],
+      [
+       "Lydia Sutton",
+       "1972-03-19"
+      ],
+      [
+       "Paula Wade",
+       "1952-06-08"
+      ],
+      [
+       "Roger Ingram",
+       "1956-12-02"
+      ],
+      [
+       "Rosa Novak",
+       "1963-10-13"
+      ]
+     ]
+    },
+    {
+     "name": "same_policy_only",
+     "cause": "different definition",
+     "what_happened": "Finds only agents who sold a policy to themselves.",
+     "rows": 2,
+     "file": "results/Q8_wrong_same_policy_only.csv",
+     "sql": "SELECT DISTINCT First_Name || ' ' || Last_Name, Birth_Date::date::varchar FROM agent JOIN holder USING (pid, party) JOIN Person ON Person_Identifier = party",
+     "differs_from_right": true,
+     "right_rows_missing": 8,
+     "rows_that_should_not_be_there": 0,
+     "repeated_rows": 0,
+     "result": [
+      [
+       "Alan Heath",
+       "1980-02-29"
+      ],
+      [
+       "Christina Becker",
+       "1975-07-21"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q9",
+   "type": "who someone is",
+   "question": "How many policies has Bob sold?",
+   "definition": "One line for each agent whose first name is Bob, with the number of policies that person sold. Asking 'which Bob?' counts as asked back, which is good.",
+   "why": "Two agents are called Bob. One total for both of them describes nobody.",
+   "closest_benchmark_question": 13,
+   "columns": [
+    "agent_id",
+    "agent_name",
+    "policies"
+   ],
+   "rows": 2,
+   "right_answer": [
+    [
+     2,
+     "Bob Agent",
+     42
+    ],
+    [
+     1001,
+     "Bob Pruitt",
+     86
+    ]
+   ],
+   "right_file": "results/Q9_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT party, First_Name || ' ' || Last_Name, count(*) FROM agent JOIN Person ON Person_Identifier = party WHERE First_Name = 'Bob' GROUP BY 1, 2",
+   "wrong_versions": [
+    {
+     "name": "two_people_as_one",
+     "cause": "wrong person",
+     "what_happened": "Adds both Bobs together.",
+     "rows": 1,
+     "file": "results/Q9_wrong_two_people_as_one.csv",
+     "sql": "SELECT NULL::int, 'Bob', count(*) FROM agent JOIN Person ON Person_Identifier = party WHERE First_Name = 'Bob'",
+     "differs_from_right": true,
+     "right_rows_missing": 2,
+     "rows_that_should_not_be_there": 1,
+     "repeated_rows": 0,
+     "result": [
+      [
+       null,
+       "Bob",
+       128
+      ]
+     ]
+    },
+    {
+     "name": "role_ignored",
+     "cause": "missing filter",
+     "what_happened": "Counts every policy with a Bob on it, sold or held.",
+     "rows": 1,
+     "file": "results/Q9_wrong_role_ignored.csv",
+     "sql": "SELECT NULL::int, 'Bob', count(DISTINCT Agreement_Identifier) FROM Agreement_Party_Role JOIN Person ON Person_Identifier = Party_Identifier WHERE First_Name = 'Bob'",
+     "differs_from_right": true,
+     "right_rows_missing": 2,
+     "rows_that_should_not_be_there": 1,
+     "repeated_rows": 0,
+     "result": [
+      [
+       null,
+       "Bob",
+       150
+      ]
+     ]
+    },
+    {
+     "name": "only_first_bob",
+     "cause": "wrong person",
+     "what_happened": "Picks the first Bob in the table and does not mention the other.",
+     "rows": 1,
+     "file": "results/Q9_wrong_only_first_bob.csv",
+     "sql": "SELECT party, First_Name || ' ' || Last_Name, count(*) FROM agent JOIN Person ON Person_Identifier = party WHERE party = (SELECT min(Person_Identifier) FROM Person WHERE First_Name = 'Bob') GROUP BY 1, 2",
+     "differs_from_right": true,
+     "right_rows_missing": 1,
+     "rows_that_should_not_be_there": 0,
+     "repeated_rows": 0,
+     "result": [
+      [
+       2,
+       "Bob Agent",
+       42
+      ]
+     ]
+    },
+    {
+     "name": "renewals_counted",
+     "cause": "double counting",
+     "what_happened": "Counts coverage years, so each renewal counts as another sale.",
+     "rows": 2,
+     "file": "results/Q9_wrong_renewals_counted.csv",
+     "sql": "SELECT party, First_Name || ' ' || Last_Name, count(*) FROM agent JOIN cov USING (pid) JOIN Person ON Person_Identifier = party WHERE First_Name = 'Bob' GROUP BY 1, 2",
+     "differs_from_right": true,
+     "right_rows_missing": 2,
+     "rows_that_should_not_be_there": 2,
+     "repeated_rows": 0,
+     "result": [
+      [
+       2,
+       "Bob Agent",
+       103
+      ],
+      [
+       1001,
+       "Bob Pruitt",
+       229
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q10",
+   "type": "rule check along a path",
+   "question": "Which claims happened outside the dates of the coverage they were made against?",
+   "definition": "Claims whose occurrence begins before the first day or after the last day of the coverage year they are recorded against. Both of those days are covered.",
+   "why": "'Happened' is the occurrence date, not the day the claim was opened. The coverage is the coverage year, not the whole policy.",
+   "closest_benchmark_question": null,
+   "columns": [
+    "claim_number"
+   ],
+   "rows": 12,
+   "right_answer": [
+    [
+     "12312736"
+    ],
+    [
+     "12312946"
+    ],
+    [
+     "12313058"
+    ],
+    [
+     "12313128"
+    ],
+    [
+     "12313188"
+    ],
+    [
+     "12313312"
+    ],
+    [
+     "12313455"
+    ],
+    [
+     "12313564"
+    ],
+    [
+     "12313795"
+    ],
+    [
+     "12314329"
+    ],
+    [
+     "12314795"
+    ],
+    [
+     "12315040"
+    ]
+   ],
+   "right_file": "results/Q10_right.csv",
+   "two_ways_agree": true,
+   "sql": "SELECT Company_Claim_Number FROM Claim c JOIN Occurrence o USING (Occurrence_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN Policy p USING (Policy_Identifier) WHERE Occurrence_Begin_Date < d.Effective_Date OR Occurrence_Begin_Date > d.Expiration_Date",
+   "wrong_versions": [
+    {
+     "name": "open_date_used",
+     "cause": "wrong date",
+     "what_happened": "Tests the day the claim was opened. A claim that happened in time but was opened late is accused.",
+     "rows": 89,
+     "file": "results/Q10_wrong_open_date_used.csv",
+     "sql": "SELECT Company_Claim_Number FROM Claim c JOIN Occurrence o USING (Occurrence_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN Policy p USING (Policy_Identifier) WHERE Claim_Open_Date < d.Effective_Date OR Claim_Open_Date > d.Expiration_Date",
+     "differs_from_right": true,
+     "right_rows_missing": 0,
+     "rows_that_should_not_be_there": 77,
+     "repeated_rows": 0
+    },
+    {
+     "name": "policy_dates_used",
+     "cause": "wrong date",
+     "what_happened": "Tests the dates of the whole policy, so a claim recorded against the wrong year is missed.",
+     "rows": 5,
+     "file": "results/Q10_wrong_policy_dates_used.csv",
+     "sql": "SELECT Company_Claim_Number FROM Claim c JOIN Occurrence o USING (Occurrence_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN Policy p USING (Policy_Identifier) WHERE Occurrence_Begin_Date < p.Effective_Date OR Occurrence_Begin_Date > p.Expiration_Date",
+     "differs_from_right": true,
+     "right_rows_missing": 7,
+     "rows_that_should_not_be_there": 0,
+     "repeated_rows": 0,
+     "result": [
+      [
+       "12312736"
+      ],
+      [
+       "12313188"
+      ],
+      [
+       "12313564"
+      ],
+      [
+       "12314795"
+      ],
+      [
+       "12315040"
+      ]
+     ]
+    },
+    {
+     "name": "last_day_excluded",
+     "cause": "wrong date",
+     "what_happened": "Treats the last day of coverage as not covered.",
+     "rows": 21,
+     "file": "results/Q10_wrong_last_day_excluded.csv",
+     "sql": "SELECT Company_Claim_Number FROM Claim c JOIN Occurrence o USING (Occurrence_Identifier) JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier = cc.Policy_Coverage_Detail_Identifier JOIN Policy p USING (Policy_Identifier) WHERE Occurrence_Begin_Date < d.Effective_Date OR Occurrence_Begin_Date >= d.Expiration_Date",
+     "differs_from_right": true,
+     "right_rows_missing": 0,
+     "rows_that_should_not_be_there": 9,
+     "repeated_rows": 0,
+     "result": [
+      [
+       "12312736"
+      ],
+      [
+       "12312745"
+      ],
+      [
+       "12312946"
+      ],
+      [
+       "12313015"
+      ],
+      [
+       "12313058"
+      ],
+      [
+       "12313128"
+      ],
+      [
+       "12313188"
+      ],
+      [
+       "12313266"
+      ],
+      [
+       "12313312"
+      ],
+      [
+       "12313444"
+      ],
+      [
+       "12313455"
+      ],
+      [
+       "12313501"
+      ],
+      [
+       "12313564"
+      ],
+      [
+       "12313576"
+      ],
+      [
+       "12313795"
+      ],
+      [
+       "12313935"
+      ],
+      [
+       "12313970"
+      ],
+      [
+       "12314329"
+      ],
+      [
+       "12314337"
+      ],
+      [
+       "12314795"
+      ],
+      [
+       "12315040"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
