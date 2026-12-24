@@ -1,0 +1,85 @@
+/// Where the insured property is. It filters policies, their coverage years and their claims. Some places are a city, some are a street address in a city.
+table 'Insured Location'
+	lineageTag: a306b729-827d-5b3c-84d2-1ab29b8778e0
+
+	/// Internal number of the place.
+	column 'Location Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: e952bd79-7bce-5bd7-97dc-dbe6581178cf
+		summarizeBy: none
+		sourceColumn: Location Key
+
+		annotation SummarizationSetBy = User
+
+	/// City of the insured property.
+	column City
+		dataType: string
+		lineageTag: ed359bae-7c04-59f2-94d3-85473ef9d120
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = User
+
+	/// Full name of the US state, for example Texas.
+	column State
+		dataType: string
+		lineageTag: 8e89b7dd-8cad-5474-b0f8-e56bc9ca72df
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = User
+
+	/// Two letter code of the US state, for example TX.
+	column 'State Code'
+		dataType: string
+		lineageTag: 1bdb529f-22fd-522d-a354-c674f4fa2195
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State Code
+
+		annotation SummarizationSetBy = User
+
+	/// Street address of the insured property. It is empty when only the city is known, which is the case for almost all policies.
+	column 'Street Address'
+		dataType: string
+		lineageTag: a4e29bbd-80da-5c5d-bf79-b31b56488224
+		dataCategory: Address
+		summarizeBy: none
+		sourceColumn: Street Address
+
+		annotation SummarizationSetBy = User
+
+	/// Postal code that goes with the street address. It is empty when only the city is known.
+	column 'Postal Code'
+		dataType: string
+		lineageTag: 42d7fc5a-4d84-5d10-bbeb-e73488149fb1
+		dataCategory: PostalCode
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = User
+
+	partition 'Insured Location' = m
+		mode: import
+		source =
+				let
+				    Places = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Geographic_Location"), {"Geographic_Location_Identifier", "Location_Name", "State_Code", "Location_Address_Identifier"}), {{"Geographic_Location_Identifier", Int64.Type}, {"Location_Name", type text}, {"State_Code", type text}, {"Location_Address_Identifier", Int64.Type}}, "en-US"),
+				    Addresses = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Location_Address"), {"Location_Address_Identifier", "Line_1_Address", "Municipality_Name", "Postal_Code"}), {{"Location_Address_Identifier", Int64.Type}, {"Line_1_Address", type text}, {"Municipality_Name", type text}, {"Postal_Code", type text}}, "en-US"),
+				    Joined = Table.NestedJoin(Places, {"Location_Address_Identifier"}, Addresses, {"Location_Address_Identifier"}, "Address", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "Address", {"Line_1_Address", "Municipality_Name", "Postal_Code"}),
+				    // A place has either its own name or a street address. The city comes from whichever is filled in.
+				    AddCity = Table.AddColumn(Expanded, "City", each if [Location_Name] <> null then [Location_Name] else [Municipality_Name], type text),
+				    StateNames = [AL = "Alabama", AR = "Arkansas", FL = "Florida", KS = "Kansas", LA = "Louisiana", MS = "Mississippi", OK = "Oklahoma", TX = "Texas"],
+				    AddState = Table.AddColumn(AddCity, "State", each Record.FieldOrDefault(StateNames, [State_Code], [State_Code]), type text),
+				    Kept = Table.SelectColumns(AddState, {"Geographic_Location_Identifier", "City", "State", "State_Code", "Line_1_Address", "Postal_Code"}),
+				    Renamed = Table.RenameColumns(Kept, {{"Geographic_Location_Identifier", "Location Key"}, {"State_Code", "State Code"}, {"Line_1_Address", "Street Address"}, {"Postal_Code", "Postal Code"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,522 @@
+# An ontology for an insurance company, written by hand.
+# It says what the words mean. The data itself comes from the database (build.py).
+#
+# How to read it:
+#
+#   :Storm rdfs:subClassOf :Weather        every storm is weather
+#   :soldByAgent rdfs:range :Agent         whoever a policy was sold by is an agent
+#   :sold owl:inverseOf :soldByAgent       the same relationship, read from the other end
+#   rdfs:comment "..."                     what it means, in one or two plain sentences
+#
+# It started from the public ontology of the benchmark:
+# https://github.com/datadotworld/cwd-benchmark-data (ACME_Insurance/ontology/insurance.ttl)
+
+@prefix :     <https://example.org/insurance/> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/insurance/> a owl:Ontology ;
+    rdfs:label "Insurance ontology" ;
+    rdfs:comment "The last day in the data is 31 December 2024. No sale, renewal, event or claim after that day is in it." ,
+        "Not in the data: costs other than those of claims (so no profit), the day a claim was reported to us, the day it was paid, and why a customer did not renew." .
+
+
+#################################################################
+#  People and their roles
+#################################################################
+
+:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:comment "Somebody of flesh and blood. Agent and policy holder are roles that a person can have, one or both, and several times." ,
+        "Two records with the same first name, last name and birth date are one person, who then has two numbers. People who share only a first name are different people: show each one." ;
+    owl:hasKey ( :firstName :lastName :birthDate ) .
+
+:Agent a owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Agent" ;
+    rdfs:comment "The role of a person who sold a policy. The role code is AG." .
+
+:PolicyHolder a owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "Policy holder" ;
+    rdfs:comment "The role of a person who bought a policy. The role code is PH." .
+
+:Customer a owl:Class ;
+    owl:equivalentClass :PolicyHolder ;
+    rdfs:label "Customer" ;
+    rdfs:comment "Another word for policy holder." .
+
+:personId a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:integer ;
+    rdfs:label "person number" ;
+    rdfs:comment "The number of a person in the database. A person who was entered twice has two." .
+
+:firstName a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "first name" .
+
+:middleName a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "middle name" ;
+    rdfs:comment "Hardly anybody has one here." .
+
+:lastName a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+    rdfs:label "last name" .
+
+:birthDate a owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:date ;
+    rdfs:label "birth date" ;
+    rdfs:comment "Not known for everybody." .
+
+
+#################################################################
+#  Who sold what to whom
+#################################################################
+
+:soldByAgent a owl:ObjectProperty ;
+    rdfs:domain :Policy ;
+    rdfs:range :Agent ;
+    rdfs:label "sold by agent" ;
+    rdfs:comment "The person who sold the policy." .
+
+:sold a owl:ObjectProperty ;
+    owl:inverseOf :soldByAgent ;
+    rdfs:label "sold" ;
+    rdfs:comment "The policies that a person sold." .
+
+:hasPolicyHolder a owl:ObjectProperty ;
+    rdfs:domain :Policy ;
+    rdfs:range :PolicyHolder ;
+    rdfs:label "has policy holder" ;
+    rdfs:comment "The person who bought the policy." .
+
+:bought a owl:ObjectProperty ;
+    owl:inverseOf :hasPolicyHolder ;
+    rdfs:label "bought" ;
+    rdfs:comment "The policies that a person bought." .
+
+:soldPolicyTo a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( :sold :hasPolicyHolder ) ;
+    rdfs:subPropertyOf :standsBehind , :directlyConnectedTo ;
+    rdfs:label "sold a policy to" ;
+    rdfs:comment "From the seller to the buyer: one person sold a policy, and the other is its policy holder." .
+
+:standsBehind a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "stands behind" ;
+    rdfs:comment "A line of sales leads from the first person to the second, from seller to buyer. If A sold to B, and B sold to C, then A stands behind B and behind C." .
+
+:directlyConnectedTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "directly connected to" ;
+    rdfs:comment "One of the two sold the other a policy. The direction does not matter." ,
+        "Two people are connected if one sold the other a policy, or if a line of such sales leads from one to the other. So connected means one or more steps of this: :directlyConnectedTo+" .
+
+
+#################################################################
+#  Policies, coverage years, premium and cover limit
+#################################################################
+
+:Policy a owl:Class ;
+    rdfs:label "Policy" ;
+    rdfs:comment "The insurance a customer buys from us. When it is renewed, it is still the same policy, with one more coverage year. Policies that have ended still count." .
+
+:OwnPolicy a owl:Class ;
+    rdfs:subClassOf :Policy , :ToCheck ;
+    rdfs:label "Own policy" ;
+    rdfs:comment "A policy that a person sold to themselves: the agent and the policy holder are the same person. That is a conflict of interest." .
+
+:PolicyWithoutClaims a owl:Class ;
+    rdfs:subClassOf :Policy ;
+    rdfs:label "Policy without claims" ;
+    rdfs:comment "A policy with no claims recorded against it. It stays in any list. Its total loss and its loss ratio are both zero." .
+
+:CoverageYear a owl:Class ;
+    rdfs:label "Coverage year" ;
+    rdfs:comment "One year of cover within a policy. A policy has one or more. Each has a first day, a last day and its own premium." ,
+        "No coverage year that started in 2024 is final. Most of them run on into 2025, and a claim is often opened later than it happened, so claims for all of 2024 are still missing. Their total loss and loss ratio cannot be compared with earlier years." .
+
+:InsuredObject a owl:Class ;
+    rdfs:label "Insured object" ;
+    rdfs:comment "The thing that a policy insures." .
+
+:Premium a owl:Class ;
+    rdfs:label "Premium" ;
+    rdfs:comment "What the customer pays for a coverage year. The cover limit is stored beside it, but it is not premium." .
+
+:CoverLimit a owl:Class ;
+    rdfs:label "Cover limit" ;
+    rdfs:comment "The most we would pay out on a policy. It is stored again for every coverage year, but it is one promise that is renewed, not a new amount on top. So never add up the years of one policy." ,
+        "For one policy, the limit of its latest coverage year counts. For many policies, name a day and add up the limits of the coverage years that hold on that day, one for each policy." .
+
+:policyNumber a owl:DatatypeProperty ;
+    rdfs:domain :Policy ;
+    rdfs:range xsd:string ;
+    rdfs:label "policy number" .
+
+:policyFirstDay a owl:DatatypeProperty ;
+    rdfs:domain :Policy ;
+    rdfs:range xsd:date ;
+    rdfs:label "first day of the policy" ;
+    rdfs:comment "The first day of its first coverage year." .
+
+:policyLastDay a owl:DatatypeProperty ;
+    rdfs:domain :Policy ;
+    rdfs:range xsd:date ;
+    rdfs:label "last day of the policy" ;
+    rdfs:comment "The last day of its latest coverage year." .
+
+:hasCoverageYear a owl:ObjectProperty ;
+    owl:inverseOf :hasPolicy ;
+    rdfs:label "has coverage year" ;
+    rdfs:comment "The coverage years of a policy." .
+
+:hasPolicy a owl:ObjectProperty ;
+    rdfs:domain :CoverageYear ;
+    rdfs:range :Policy ;
+    rdfs:label "has policy" ;
+    rdfs:comment "The policy that a coverage year is part of." .
+
+:coverageFirstDay a owl:DatatypeProperty ;
+    rdfs:domain :CoverageYear ;
+    rdfs:range xsd:date ;
+    rdfs:label "first day of the coverage year" ;
+    rdfs:comment "This day is covered." .
+
+:coverageLastDay a owl:DatatypeProperty ;
+    rdfs:domain :CoverageYear ;
+    rdfs:range xsd:date ;
+    rdfs:label "last day of the coverage year" ;
+    rdfs:comment "This day is covered too." .
+
+:calendarYear a owl:DatatypeProperty ;
+    rdfs:domain :CoverageYear ;
+    rdfs:range xsd:integer ;
+    rdfs:label "calendar year" ;
+    rdfs:comment "The year that a coverage year is named after: the calendar year it starts in." .
+
+:hasInsuredObject a owl:ObjectProperty ;
+    rdfs:domain :CoverageYear ;
+    rdfs:range :InsuredObject ;
+    rdfs:label "has insured object" ;
+    rdfs:comment "The object that is insured in this coverage year." .
+
+:insures a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( :hasCoverageYear :hasInsuredObject ) ;
+    rdfs:label "insures" ;
+    rdfs:comment "The insured object of a policy: the one in its coverage years." .
+
+:hasPremiumAmount a owl:ObjectProperty ;
+    rdfs:domain :CoverageYear ;
+    rdfs:range :Premium ;
+    rdfs:label "has premium amount" ;
+    rdfs:comment "The premium of a coverage year." .
+
+:premiumAmount a owl:DatatypeProperty ;
+    rdfs:domain :Premium ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "premium amount" .
+
+:hasCoverLimit a owl:ObjectProperty ;
+    rdfs:domain :CoverageYear ;
+    rdfs:range :CoverLimit ;
+    rdfs:label "has cover limit" ;
+    rdfs:comment "The cover limit as it is stored for a coverage year." .
+
+:coverLimitAmount a owl:DatatypeProperty ;
+    rdfs:domain :CoverLimit ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "cover limit amount" .
+
+
+#################################################################
+#  Claims and events
+#################################################################
+
+:Claim a owl:Class ;
+    rdfs:label "Claim" ;
+    rdfs:comment "A request for us to pay for something that happened. It belongs to the coverage year it is recorded against. It does not matter when it happened, was opened or was closed." .
+
+:Event a owl:Class ;
+    rdfs:label "Event" ;
+    rdfs:comment "What happened, on one day. A claim asks us to pay for it." .
+
+:claimNumber a owl:DatatypeProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range xsd:string ;
+    rdfs:label "claim number" .
+
+:claimOpenDate a owl:DatatypeProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range xsd:date ;
+    rdfs:label "claim open date" ;
+    rdfs:comment "The day the claim was opened." .
+
+:claimCloseDate a owl:DatatypeProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range xsd:date ;
+    rdfs:label "claim close date" ;
+    rdfs:comment "The day the claim was closed. Some claims have none." .
+
+:against a owl:ObjectProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range :CoverageYear ;
+    rdfs:label "against" ;
+    rdfs:comment "The coverage year that a claim is recorded against." .
+
+:hasClaim a owl:ObjectProperty ;
+    owl:inverseOf :against ;
+    rdfs:label "has claim" ;
+    rdfs:comment "The claims recorded against a coverage year." .
+
+:hasEvent a owl:ObjectProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range :Event ;
+    rdfs:label "has event" ;
+    rdfs:comment "The event that a claim is about." .
+
+:eventDate a owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label "event date" ;
+    rdfs:comment "The day the event happened. This day decides whether it was inside the coverage year, not the day the claim was opened." .
+
+:involvesInsuredObject a owl:ObjectProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range :InsuredObject ;
+    rdfs:label "involves insured object" ;
+    rdfs:comment "The insured object that a claim names." .
+
+
+#################################################################
+#  The four amounts of a claim
+#################################################################
+
+:ClaimAmount a owl:Class ;
+    rdfs:label "Claim amount" ;
+    rdfs:comment "An amount of money of a claim. There are four kinds. If a claim has several of the same kind, they all count. If a kind is missing, it counts as zero." .
+
+:Reserve a owl:Class ;
+    rdfs:subClassOf :ClaimAmount ;
+    rdfs:label "Reserve" ;
+    rdfs:comment "Money set aside." .
+
+:Expense a owl:Class ;
+    rdfs:subClassOf :ClaimAmount ;
+    rdfs:label "Expense" ;
+    rdfs:comment "The cost of handling a claim." .
+
+:LossPayment a owl:Class ;
+    rdfs:subClassOf :ClaimAmount ;
+    rdfs:label "Loss payment" ;
+    rdfs:comment "Money paid for the loss." .
+
+:LossReserve a owl:Class ;
+    rdfs:subClassOf :Reserve ;
+    rdfs:label "Loss reserve" ;
+    rdfs:comment "Money set aside for the loss." .
+
+:ExpensePayment a owl:Class ;
+    rdfs:subClassOf :Expense ;
+    rdfs:label "Expense payment" ;
+    rdfs:comment "Money paid for handling the claim." .
+
+:ExpenseReserve a owl:Class ;
+    rdfs:subClassOf :Expense , :Reserve ;
+    rdfs:label "Expense reserve" ;
+    rdfs:comment "Money set aside for handling the claim." .
+
+:hasClaimAmount a owl:ObjectProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range :ClaimAmount ;
+    rdfs:label "has claim amount" ;
+    rdfs:comment "Any amount of a claim, of all four kinds." .
+
+:hasLossPayment a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasClaimAmount ;
+    rdfs:range :LossPayment ;
+    rdfs:label "has loss payment" .
+
+:hasLossReserve a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasClaimAmount ;
+    rdfs:range :LossReserve ;
+    rdfs:label "has loss reserve" .
+
+:hasExpensePayment a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasClaimAmount ;
+    rdfs:range :ExpensePayment ;
+    rdfs:label "has expense payment" .
+
+:hasExpenseReserve a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasClaimAmount ;
+    rdfs:range :ExpenseReserve ;
+    rdfs:label "has expense reserve" .
+
+:claimAmount a owl:DatatypeProperty ;
+    rdfs:domain :ClaimAmount ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "claim amount" ;
+    rdfs:comment "How much money it is, for all four kinds." .
+
+:lossPaymentAmount a owl:DatatypeProperty ;
+    rdfs:subPropertyOf :claimAmount ;
+    rdfs:domain :LossPayment ;
+    rdfs:label "loss payment amount" .
+
+:lossReserveAmount a owl:DatatypeProperty ;
+    rdfs:subPropertyOf :claimAmount ;
+    rdfs:domain :LossReserve ;
+    rdfs:label "loss reserve amount" .
+
+:expensePaymentAmount a owl:DatatypeProperty ;
+    rdfs:subPropertyOf :claimAmount ;
+    rdfs:domain :ExpensePayment ;
+    rdfs:label "expense payment amount" .
+
+:expenseReserveAmount a owl:DatatypeProperty ;
+    rdfs:subPropertyOf :claimAmount ;
+    rdfs:domain :ExpenseReserve ;
+    rdfs:label "expense reserve amount" .
+
+
+#################################################################
+#  Catastrophes: a storm is weather, a fire is not
+#################################################################
+
+:Catastrophe a owl:Class ;
+    rdfs:label "Catastrophe" ;
+    rdfs:comment "A disaster of a certain kind. The data has one entry for each kind, not one for each disaster. Many claims have no catastrophe." .
+
+:Weather a owl:Class ;
+    rdfs:subClassOf :Catastrophe ;
+    rdfs:label "Weather" ;
+    rdfs:comment "A storm or a flood." .
+
+:Storm a owl:Class ;
+    rdfs:subClassOf :Weather ;
+    rdfs:label "Storm" ;
+    rdfs:comment "A hurricane or a tornado." .
+
+:Hurricane a owl:Class ;
+    rdfs:subClassOf :Storm ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty :catastropheName ; owl:hasValue "Hurricane" ] ;
+    rdfs:label "Hurricane" ;
+    rdfs:comment "A catastrophe with the name Hurricane." .
+
+:Tornado a owl:Class ;
+    rdfs:subClassOf :Storm ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty :catastropheName ; owl:hasValue "Tornado" ] ;
+    rdfs:label "Tornado" ;
+    rdfs:comment "A catastrophe with the name Tornado." .
+
+:Flood a owl:Class ;
+    rdfs:subClassOf :Weather ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty :catastropheName ; owl:hasValue "Flood" ] ;
+    rdfs:label "Flood" ;
+    rdfs:comment "A catastrophe with the name Flood." .
+
+:Fire a owl:Class ;
+    rdfs:subClassOf :Catastrophe ;
+    owl:disjointWith :Weather ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty :catastropheName ; owl:hasValue "Fire" ] ;
+    rdfs:label "Fire" ;
+    rdfs:comment "A catastrophe with the name Fire. It is not weather." .
+
+:hasCatastrophe a owl:ObjectProperty ;
+    rdfs:domain :Claim ;
+    rdfs:range :Catastrophe ;
+    rdfs:label "has catastrophe" ;
+    rdfs:comment "The catastrophe behind a claim, if there is one." .
+
+:catastropheName a owl:DatatypeProperty ;
+    rdfs:domain :Catastrophe ;
+    rdfs:range xsd:string ;
+    rdfs:label "catastrophe name" .
+
+
+#################################################################
+#  Places
+#################################################################
+
+:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:comment "A city in a state. Cities with the same name in two states are two cities." .
+
+:State a owl:Class ;
+    rdfs:label "State" ;
+    rdfs:comment "A state of the USA, known by its two letters." .
+
+:locatedIn a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "located in" ;
+    rdfs:comment "Where an insured object is, or where an event happened: in a city. What is in a city is also in the state of that city. Not known for every event." .
+
+:cityName a owl:DatatypeProperty ;
+    rdfs:domain :City ;
+    rdfs:range xsd:string ;
+    rdfs:label "city name" .
+
+:stateCode a owl:DatatypeProperty ;
+    rdfs:domain :State ;
+    rdfs:range xsd:string ;
+    rdfs:label "state code" ;
+    rdfs:comment "Two letters, for example TX." .
+
+:streetAddress a owl:DatatypeProperty ;
+    rdfs:domain :InsuredObject ;
+    rdfs:range xsd:string ;
+    rdfs:label "street address" ;
+    rdfs:comment "Known for a few insured objects only." .
+
+:postalCode a owl:DatatypeProperty ;
+    rdfs:domain :InsuredObject ;
+    rdfs:range xsd:string ;
+    rdfs:label "postal code" ;
+    rdfs:comment "Known for a few insured objects only." .
+
+
+#################################################################
+#  What somebody has to look at
+#################################################################
+
+:ToCheck a owl:Class ;
+    rdfs:label "To check" ;
+    rdfs:comment "Something that somebody has to look at: an own policy, or a claim that breaks a rule." .
+
+:ClaimRule a owl:Class ;
+    rdfs:label "Rule for a claim" ;
+    rdfs:comment "Something that must be true for every claim. There are three." .
+
+:breaksRule a owl:ObjectProperty ;
+    rdfs:domain :Claim , :ToCheck ;
+    rdfs:range :ClaimRule ;
+    rdfs:label "breaks rule" ;
+    rdfs:comment "The rule that a claim breaks. Such a claim is probably recorded wrongly. It still counts in every number until it is corrected." .
+
+
+#################################################################
+#  Numbers that have to be calculated
+#  An ontology can say what they mean, but it cannot add or divide.
+#################################################################
+
+:Measure a owl:Class ;
+    rdfs:label "Measure" ;
+    rdfs:comment "A number that is not stored in the graph. Calculate it in the query." .
+
+:TotalLoss a :Measure ;
+    rdfs:label "Total loss" ;
+    rdfs:comment "All claim amounts added together: loss payment, loss reserve, expense payment and expense reserve." .
+
+:LossRatio a :Measure ;
+    rdfs:label "Loss ratio" ;
+    rdfs:comment "Total loss divided by premium, both for the same coverage years. For one policy that is its whole life, unless somebody names a year." ,
+        "For a group of policies it is the total loss of the group divided by the total premium of the group, not the average of the separate ratios." .
+
+:PolicySize a :Measure ;
+    rdfs:label "Policy size" ;
+    rdfs:comment "The premium that a policy brings in over its whole life. The average is taken over all policies." .

@@ -1,0 +1,51 @@
+relationship a71851b8-abaf-5e2e-8e48-6d49ff7bb914
+	fromColumn: Policy.'Policy Holder Key'
+	toColumn: 'Policy Holder'.'Person ID'
+
+relationship 9e80ed3a-a6f2-5324-876d-6207f91cdc88
+	fromColumn: Policy.'Agent Key'
+	toColumn: Agent.'Person ID'
+
+relationship abcf778c-827d-5d2b-9447-3577869438e9
+	fromColumn: Policy.'Location Key'
+	toColumn: 'Insured Location'.'Location Key'
+
+relationship eb1e4e8d-f39c-5a98-a2b7-125e2519ef37
+	fromColumn: 'Coverage Year'.'Policy Key'
+	toColumn: Policy.'Policy Key'
+
+relationship f6bd0813-fc0c-5e7d-97bd-3d628087798e
+	fromColumn: Claim.'Coverage Year Key'
+	toColumn: 'Coverage Year'.'Coverage Year Key'
+
+relationship 6ad1d171-b32f-5f8e-9575-288e36412c59
+	fromColumn: 'Claim Amount'.'Claim Key'
+	toColumn: Claim.'Claim Key'
+
+relationship efc9e959-a394-5b65-99e9-29f72fcbfa51
+	fromColumn: 'Coverage Year'.'Coverage Start Date'
+	toColumn: Date.Date
+
+relationship 1f7d9bd3-c536-5457-9367-7514c99c80c1
+	isActive: false
+	fromColumn: Claim.'Event Date'
+	toColumn: Date.Date
+
+relationship 7bdf2c4f-d1be-5f7c-a1d9-7c64d678e2e3
+	isActive: false
+	fromColumn: Claim.'Opened Date'
+	toColumn: Date.Date
+
+relationship 10655c1b-ac16-5abf-a221-9a0d2ce9a5a2
+	isActive: false
+	fromColumn: Claim.'Closed Date'
+	toColumn: Date.Date
+
+relationship a0b66eb4-53b6-4ed9-a39e-827e9f20a1da
+	fromColumn: 'Line of Sales'.'Agent Key'
+	toColumn: Agent.'Person ID'
+
+relationship e2d434f8-d83d-4304-9938-231eb97928e3
+	fromColumn: 'Line of Sales'.'Policy Holder Key'
+	toColumn: 'Policy Holder'.'Person ID'
+

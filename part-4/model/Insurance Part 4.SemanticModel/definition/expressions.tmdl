@@ -1,0 +1,83 @@
+/// Folder that holds the source CSV files. Change it here if the files move.
+expression 'Source Folder' = "C:\ERD-to-Ontology\data\csv\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e360edd5-843a-5083-8dd9-361dfb00f6ff
+	queryGroup: 'Source Helpers'
+
+	annotation PBI_ResultType = Text
+
+/// Reads one source CSV file by name and turns empty text into empty values.
+expression 'Read Source' =
+		let
+		    Read = (FileName as text) as table =>
+		        let
+		            Raw = Csv.Document(File.Contents(#"Source Folder" & FileName & ".csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		            Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),
+		            Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers))
+		        in
+		            Nulls
+		in
+		    Read
+	lineageTag: c824fe5b-7722-5609-bbb0-b015c55f3f5f
+	queryGroup: 'Source Helpers'
+
+	annotation PBI_ResultType = Function
+
+/// One row for each real person. Records with the same first name, last name and birth date are one person and get the lowest of their numbers.
+expression People =
+		let
+		    Records = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Person"), {"Person_Identifier", "First_Name", "Last_Name", "Birth_Date"}), {{"Person_Identifier", Int64.Type}, {"First_Name", type text}, {"Last_Name", type text}, {"Birth_Date", type date}}, "en-US"),
+		    Persons = Table.Group(Records, {"First_Name", "Last_Name", "Birth_Date"}, {{"Person ID", each List.Min([Person_Identifier]), Int64.Type}, {"Record Numbers", each [Person_Identifier], type list}}),
+		    // Two different people can share a full name. Then the birth date goes into the display name.
+		    NameCounts = Table.Group(Persons, {"First_Name", "Last_Name"}, {{"People With This Name", each Table.RowCount(_), Int64.Type}}),
+		    Joined = Table.NestedJoin(Persons, {"First_Name", "Last_Name"}, NameCounts, {"First_Name", "Last_Name"}, "N", JoinKind.LeftOuter),
+		    Expanded = Table.ExpandTableColumn(Joined, "N", {"People With This Name"}),
+		    AddDisplay = Table.AddColumn(Expanded, "Display Name", each [First_Name] & " " & [Last_Name] & (if [People With This Name] > 1 then " (born " & Date.ToText([Birth_Date], [Format = "yyyy-MM-dd", Culture = "en-US"]) & ")" else ""), type text),
+		    Renamed = Table.RenameColumns(AddDisplay, {{"First_Name", "First Name"}, {"Last_Name", "Last Name"}, {"Birth_Date", "Birth Date"}})
+		in
+		    Renamed
+	lineageTag: f0f732f5-e76b-54bc-9340-f398020e1781
+	queryGroup: 'Source Helpers'
+
+	annotation PBI_ResultType = Table
+
+/// Who has which role on which policy, with the number of the real person instead of the number of the record.
+expression 'Policy Roles' =
+		let
+		    Roles = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Agreement_Party_Role"), {"Agreement_Identifier", "Party_Identifier", "Party_Role_Code"}), {{"Agreement_Identifier", Int64.Type}, {"Party_Identifier", Int64.Type}, {"Party_Role_Code", type text}}, "en-US"),
+		    PersonOfRecord = Table.TransformColumnTypes(Table.ExpandListColumn(Table.SelectColumns(People, {"Person ID", "Record Numbers"}), "Record Numbers"), {{"Record Numbers", Int64.Type}}),
+		    Joined = Table.NestedJoin(Roles, {"Party_Identifier"}, PersonOfRecord, {"Record Numbers"}, "P", JoinKind.LeftOuter),
+		    Expanded = Table.ExpandTableColumn(Joined, "P", {"Person ID"}),
+		    Kept = Table.SelectColumns(Expanded, {"Agreement_Identifier", "Party_Role_Code", "Person ID"})
+		in
+		    Table.Buffer(Kept)
+	lineageTag: 62da46bf-337e-5175-8ad6-c7affc159b74
+	queryGroup: 'Source Helpers'
+
+	annotation PBI_ResultType = Table
+
+/// Which people are connected through sales, in any direction. One row for each person who has a role on a policy. The number of a group is the lowest Person ID in it.
+expression 'Connection Groups' =
+		let
+		    Sellers = Table.RenameColumns(Table.SelectColumns(Table.SelectRows(#"Policy Roles", each [Party_Role_Code] = "AG"), {"Agreement_Identifier", "Person ID"}), {{"Person ID", "Seller"}}),
+		    Buyers = Table.RenameColumns(Table.SelectColumns(Table.SelectRows(#"Policy Roles", each [Party_Role_Code] = "PH"), {"Agreement_Identifier", "Person ID"}), {{"Agreement_Identifier", "Policy"}, {"Person ID", "Buyer"}}),
+		    Sales = Table.Join(Sellers, {"Agreement_Identifier"}, Buyers, {"Policy"}, JoinKind.Inner),
+		    Forward = Table.SelectColumns(Sales, {"Seller", "Buyer"}),
+		    // Every sale counts in both directions, because the direction does not matter for being connected.
+		    Links = Table.Buffer(Table.Distinct(Table.Combine({Table.RenameColumns(Forward, {{"Seller", "Person"}, {"Buyer", "Neighbour"}}), Table.RenameColumns(Forward, {{"Buyer", "Person"}, {"Seller", "Neighbour"}})}))),
+		    Start = Table.AddColumn(Table.RenameColumns(Table.Distinct(Table.SelectColumns(Links, {"Person"})), {{"Person", "Person ID"}}), "Connection Group", each [Person ID], Int64.Type),
+		    // Everybody takes over the lowest number among themselves and their neighbours, again and again, until nothing changes.
+		    Spread = (Groups as table) as table =>
+		        let
+		            FromNeighbours = Table.Group(Table.Join(Links, {"Neighbour"}, Groups, {"Person ID"}, JoinKind.Inner), {"Person"}, {{"Lowest", each List.Min([Connection Group]), Int64.Type}}),
+		            Joined = Table.Join(Groups, {"Person ID"}, FromNeighbours, {"Person"}, JoinKind.Inner),
+		            AddLowest = Table.AddColumn(Joined, "New Group", each List.Min({[Connection Group], [Lowest]}), Int64.Type),
+		            Next = Table.Buffer(Table.RenameColumns(Table.SelectColumns(AddLowest, {"Person ID", "New Group"}), {{"New Group", "Connection Group"}}))
+		        in
+		            if List.Sum(Next[Connection Group]) = List.Sum(Groups[Connection Group]) then Next else @Spread(Next)
+		in
+		    Spread(Table.Buffer(Start))
+	lineageTag: d9725cab-3fb1-4b02-9431-cc842926afbc
+	queryGroup: 'Source Helpers'
+
+	annotation PBI_ResultType = Table
+

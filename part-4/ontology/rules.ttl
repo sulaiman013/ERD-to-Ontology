@@ -1,0 +1,56 @@
+# The three rules for a claim, in SHACL.
+#
+# The ontology says what words mean and lets a machine draw conclusions.
+# These rules do the opposite: they check the facts, and complain.
+#
+# How to read them:
+#   sh:targetClass :Claim              check every claim
+#   sh:path ( :against :hasPolicy )    walk from the claim to its coverage year, then to its policy
+#   sh:equals, sh:lessThanOrEquals     compare what is at the end of that walk
+#   sh:message                         what to tell the person who has to look at it
+
+@prefix :     <https://example.org/insurance/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+:EventInsideCoverageYear a sh:NodeShape , :ClaimRule ;
+    rdfs:label "Rule 1: the event is inside the coverage year" ;
+    rdfs:comment "The event happened within the coverage year that the claim is recorded against. The first and the last day count as within." ;
+    sh:targetClass :Claim ;
+    sh:sparql [
+        sh:message "The event happened on {?day}, but the coverage year of this claim runs from {?first} to {?last}." ;
+        sh:prefixes :prefixes ;
+        sh:select """
+            SELECT $this ?day ?first ?last
+            WHERE {
+                $this :hasEvent ?event ; :against ?year .
+                ?event :eventDate ?day .
+                ?year :coverageFirstDay ?first ; :coverageLastDay ?last .
+                FILTER ( ?day < ?first || ?day > ?last )
+            }""" ] .
+
+:ObjectOfThePolicy a sh:NodeShape , :ClaimRule ;
+    rdfs:label "Rule 2: the claim names the object of its policy" ;
+    rdfs:comment "The insured object that the claim names is the insured object of the policy that the claim is recorded against." ;
+    sh:targetClass :Claim ;
+    sh:property [
+        sh:path ( :against :hasPolicy :insures ) ;
+        sh:equals :involvesInsuredObject ;
+        sh:message "The claim names another insured object than the one its policy insures." ] .
+
+:DaysInOrder a sh:NodeShape , :ClaimRule ;
+    rdfs:label "Rule 3: the days are in order" ;
+    rdfs:comment "The event comes first, then the claim is opened, then it is closed. The same day is fine." ;
+    sh:targetClass :Claim ;
+    sh:property [
+        sh:path ( :hasEvent :eventDate ) ;
+        sh:lessThanOrEquals :claimOpenDate ;
+        sh:message "The claim was opened before the event happened." ] ;
+    sh:property [
+        sh:path :claimOpenDate ;
+        sh:lessThanOrEquals :claimCloseDate ;
+        sh:message "The claim was closed before it was opened." ] .
+
+# The short names that rule 1 uses inside its query.
+:prefixes sh:declare [ sh:prefix "" ; sh:namespace "https://example.org/insurance/"^^xsd:anyURI ] .

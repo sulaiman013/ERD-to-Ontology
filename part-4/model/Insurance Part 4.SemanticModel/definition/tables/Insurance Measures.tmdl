@@ -1,0 +1,417 @@
+/// The agreed calculations: premium, policies, claims, losses and loss ratio. Use these instead of adding up columns yourself. We have no costs other than those of claims, so there is no profit in our data: premium minus total loss is not profit.
+table 'Insurance Measures'
+	lineageTag: ca8d2e51-df00-5aaa-accd-a560319dc603
+
+	/// What the customers pay, added up over the coverage years in view. For one policy with no year chosen this is the policy size. It does not include the coverage limit. It is empty when you split or filter by details of a claim, because premium is not charged per claim.
+	measure 'Total Premium' = IF ( NOT [_Claim Detail In View], SUM ( 'Coverage Year'[Annual Premium] ) )
+		formatString: #,##0
+		displayFolder: 1. Premium and policies
+		lineageTag: 0ca45c60-0cb9-5c1d-88f5-970dee8ff7c5
+
+	/// Number of policies. A renewed policy counts once and ended policies count. For one year it is the number of policies with a coverage year that starts in that year. When you filter by details of a claim it counts the policies that have such a claim, so one policy can count under more than one kind of claim.
+	measure 'Policy Count' = IF ( [_Claim Detail In View], [_Policies With Matching Claims], DISTINCTCOUNT ( 'Coverage Year'[Policy Key] ) )
+		formatString: #,##0
+		displayFolder: 1. Premium and policies
+		lineageTag: bdbace93-027e-5177-98ea-e25093827674
+
+	/// Number of coverage years, which are the single years of cover within policies. When you filter by details of a claim it counts the coverage years that have such a claim, so one coverage year can count under more than one kind of claim.
+	measure 'Coverage Year Count' =
+			IF (
+			    [_Claim Detail In View],
+			    CALCULATE ( DISTINCTCOUNT ( 'Claim'[Coverage Year Key] ), CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH ) ),
+			    COUNTROWS ( 'Coverage Year' )
+			)
+		formatString: #,##0
+		displayFolder: 1. Premium and policies
+		lineageTag: f215470c-29d2-518a-b540-4ad386547dff
+
+	/// Average premium a policy brings in over its whole life, taken over all policies in view. If you choose a year, it takes the policies with a coverage year in that year and still counts their whole life. It is empty when you filter by details of a claim.
+	measure 'Average Policy Size' =
+			VAR _Policies = VALUES ( 'Coverage Year'[Policy Key] )
+			VAR _WholeLifePremium =
+			    CALCULATE (
+			        SUM ( 'Coverage Year'[Annual Premium] ),
+			        REMOVEFILTERS ( 'Coverage Year' ),
+			        TREATAS ( _Policies, 'Policy'[Policy Key] )
+			    )
+			RETURN
+			    IF ( NOT [_Claim Detail In View], DIVIDE ( _WholeLifePremium, COUNTROWS ( _Policies ) ) )
+		formatString: #,##0.00
+		displayFolder: 1. Premium and policies
+		lineageTag: 41a25bdc-0312-5f28-b63d-61f67b6cc14b
+
+	/// Average premium of a single year of cover. This is not the policy size, which covers the whole life of a policy. It is empty when you filter by details of a claim.
+	measure 'Average Premium per Coverage Year' = IF ( NOT [_Claim Detail In View], DIVIDE ( SUM ( 'Coverage Year'[Annual Premium] ), COUNTROWS ( 'Coverage Year' ) ) )
+		formatString: #,##0.00
+		displayFolder: 1. Premium and policies
+		lineageTag: 8887c4b3-f6b0-5263-96dd-62a9cd31708a
+
+	/// The most we would pay out on a policy. It takes the latest coverage year of the policy, or the latest one in view if you choose a year. It never adds up years, because the limit is one promise that is renewed. This is not premium. It works for one policy at a time, so split by Policy Number. It is empty when several policies are in view: then name a day and use Cover Limit on One Day. It is also empty when you filter by details of a claim.
+	measure 'Cover Limit of One Policy' =
+			VAR _LatestStart = MAX ( 'Coverage Year'[Coverage Start Date] )
+			RETURN
+			    IF (
+			        NOT [_Claim Detail In View] && HASONEVALUE ( 'Coverage Year'[Policy Key] ),
+			        CALCULATE ( SUM ( 'Coverage Year'[Cover Limit] ), KEEPFILTERS ( 'Coverage Year'[Coverage Start Date] = _LatestStart ) )
+			    )
+		formatString: #,##0
+		displayFolder: 1. Premium and policies
+		lineageTag: 1958df6f-e92b-4df8-b6ea-623cc47f2925
+
+	/// The most we would pay out on all policies in view, on one day. It adds up the limits of the coverage years that hold on that day, one for each policy. The day is the last day you choose in the Date table, so choose a single 'Date'[Date], or a month or a year for its last day. With no day chosen it is the last day in our data. It is empty for days after that, because renewals are missing there. This is not premium. It is also empty when you filter by details of a claim.
+	measure 'Cover Limit on One Day' =
+			VAR _Day = [_Day In View]
+			RETURN
+			    IF (
+			        NOT [_Claim Detail In View] && NOT ISBLANK ( _Day ),
+			        CALCULATE (
+			            SUM ( 'Coverage Year'[Cover Limit] ),
+			            REMOVEFILTERS ( 'Date' ),
+			            KEEPFILTERS ( 'Coverage Year'[Coverage Start Date] <= _Day ),
+			            KEEPFILTERS ( 'Coverage Year'[Coverage End Date] >= _Day )
+			        )
+			    )
+		formatString: #,##0
+		displayFolder: 1. Premium and policies
+		lineageTag: 27df3a3f-0e74-4171-b4be-42e849bb8c1d
+
+	/// Number of policies with a coverage year that holds on one day. The day is the last day you choose in the Date table, so choose a single 'Date'[Date], or a month or a year for its last day. With no day chosen it is the last day in our data. It is empty for days after that, because renewals are missing there. It is also empty when you filter by details of a claim. For the number of policies in a whole year, use Policy Count.
+	measure 'Policies on One Day' =
+			VAR _Day = [_Day In View]
+			RETURN
+			    IF (
+			        NOT [_Claim Detail In View] && NOT ISBLANK ( _Day ),
+			        CALCULATE (
+			            DISTINCTCOUNT ( 'Coverage Year'[Policy Key] ),
+			            REMOVEFILTERS ( 'Date' ),
+			            KEEPFILTERS ( 'Coverage Year'[Coverage Start Date] <= _Day ),
+			            KEEPFILTERS ( 'Coverage Year'[Coverage End Date] >= _Day )
+			        )
+			    )
+		formatString: #,##0
+		displayFolder: 1. Premium and policies
+		lineageTag: 51cb0ba4-fb87-41fc-9cd9-29ced0a0afbc
+
+	/// Number of own policies: policies that a person sold to themselves, so the agent and the policy holder are the same person. That is a conflict of interest, and somebody has to look at it.
+	measure 'Own Policy Count' =
+			VAR _Value =
+			    CALCULATE ( [Policy Count], KEEPFILTERS ( 'Policy'[Is Own Policy] = "Yes" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 1. Premium and policies
+		lineageTag: 5f247775-3a44-4606-82e7-7ab9f6d528d3
+
+	/// Number of claims recorded against the coverage years in view. A policy without claims shows zero. If you split by type of amount, a claim counts once under each type it has. Claims that break a rule still count. The number is not final for coverage years that started in 2024, see Loss Is Final.
+	measure 'Claim Count' =
+			VAR _Value =
+			    [_Matching Claims]
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 2. Claims
+		lineageTag: 00197d99-20d9-50c5-a299-211375c574b8
+
+	/// Number of claims that have no closed date.
+	measure 'Open Claim Count' =
+			VAR _Value =
+			    CALCULATE ( [_Matching Claims], KEEPFILTERS ( 'Claim'[Claim Status] = "Open" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 2. Claims
+		lineageTag: 8728a937-c5b6-5319-82ec-fe5e89174668
+
+	/// Number of claims where the event happened before the first day or after the last day of the coverage year they are recorded against. The first and the last day are both covered. This breaks rule 1 for a claim.
+	measure 'Claims Outside Coverage Dates' =
+			VAR _Value =
+			    CALCULATE ( [_Matching Claims], KEEPFILTERS ( 'Claim'[Outside Coverage Dates] = "Yes" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 2. Claims
+		lineageTag: 20fe472b-8000-5620-8adc-5238fd559328
+
+	/// Number of claims that name an insured object that is not the one of the policy they are recorded against. This breaks rule 2 for a claim.
+	measure 'Claims Naming Another Insured Object' =
+			VAR _Value =
+			    CALCULATE ( [_Matching Claims], KEEPFILTERS ( 'Claim'[Names Another Insured Object] = "Yes" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 2. Claims
+		lineageTag: d17dbace-7ff7-4406-9dc3-bd735edd34ce
+
+	/// Number of claims where the days are not in order: the event first, then opened, then closed. The same day is fine. This breaks rule 3 for a claim.
+	measure 'Claims With Dates Out of Order' =
+			VAR _Value =
+			    CALCULATE ( [_Matching Claims], KEEPFILTERS ( 'Claim'[Dates Out of Order] = "Yes" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 2. Claims
+		lineageTag: fb2c4539-eac3-4f15-8089-6f4eb37afe73
+
+	/// Number of claims that break at least one of the three rules for a claim. A claim that breaks two rules counts once. They are probably recorded wrongly, and somebody has to look at them. They still count in every number until they are corrected.
+	measure 'Claims Breaking a Rule' =
+			VAR _Value =
+			    CALCULATE ( [_Matching Claims], KEEPFILTERS ( 'Claim'[Breaks a Rule] = "Yes" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 2. Claims
+		lineageTag: c7778fcd-a627-476a-9d74-6c810fc3d0e9
+
+	/// Number of policies with at least one claim recorded against the coverage years in view. A policy with several claims counts once.
+	measure 'Policies With Claims' =
+			VAR _Value =
+			    [_Policies With Matching Claims]
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 2. Claims
+		lineageTag: f8727162-823a-5810-a434-32be3ee132fc
+
+	/// Number of policies with no claim recorded against the coverage years in view. With no year chosen this means no claim in the whole life of the policy. It is empty when you filter by details of a claim.
+	measure 'Policies Without Claims' = IF ( NOT [_Claim Detail In View], DISTINCTCOUNT ( 'Coverage Year'[Policy Key] ) - [_Policies With Matching Claims] )
+		formatString: #,##0
+		displayFolder: 2. Claims
+		lineageTag: 7bc9e766-0aac-58bc-9c97-38404a932cf2
+
+	/// Number of claims divided by number of coverage years. It shows how often a year of cover leads to a claim. It is not final for coverage years that started in 2024, see Loss Is Final. It is empty when you filter by details of a claim.
+	measure 'Claims per Coverage Year' = IF ( NOT [_Claim Detail In View], DIVIDE ( [Claim Count], COUNTROWS ( 'Coverage Year' ) ) )
+		formatString: 0.000
+		displayFolder: 2. Claims
+		lineageTag: e222b6bf-5958-5dd0-9961-e8a248dbc083
+
+	/// Average number of days from the day a claim was opened to the day it was closed. Claims that are still open are left out.
+	measure 'Average Days to Close' =
+			CALCULATE (
+			    AVERAGEX ( 'Claim', DATEDIFF ( 'Claim'[Opened Date], 'Claim'[Closed Date], DAY ) ),
+			    KEEPFILTERS ( 'Claim'[Claim Status] = "Closed" ),
+			    CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH )
+			)
+		formatString: #,##0.0
+		displayFolder: 2. Claims
+		lineageTag: 8abd1e09-79a1-5550-93d8-9ea62926e1af
+
+	/// Loss payments, loss reserves, expense payments and expense reserves added together, for the claims recorded against the coverage years in view. A missing amount counts as zero. A policy without claims shows zero. Claims that break a rule still count. It is not final for coverage years that started in 2024 and cannot be compared with earlier years, see Loss Is Final.
+	measure 'Total Loss' =
+			VAR _Value =
+			    SUM ( 'Claim Amount'[Amount] )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 3. Losses
+		lineageTag: 6ecd5975-5a82-5e53-89e4-031193fb22c6
+
+	/// Money paid out for what happened. It is one of the four parts of total loss.
+	measure 'Loss Payments' =
+			VAR _Value =
+			    CALCULATE ( SUM ( 'Claim Amount'[Amount] ), KEEPFILTERS ( 'Claim Amount'[Amount Type] = "Loss Payment" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 3. Losses
+		lineageTag: ceb32c74-66d1-578d-92ec-f61f43d2254f
+
+	/// Money set aside to pay for what happened. It is one of the four parts of total loss.
+	measure 'Loss Reserves' =
+			VAR _Value =
+			    CALCULATE ( SUM ( 'Claim Amount'[Amount] ), KEEPFILTERS ( 'Claim Amount'[Amount Type] = "Loss Reserve" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 3. Losses
+		lineageTag: d46c6905-ad3b-5726-87cc-511dd69e73c1
+
+	/// Money paid for handling claims. It is one of the four parts of total loss.
+	measure 'Expense Payments' =
+			VAR _Value =
+			    CALCULATE ( SUM ( 'Claim Amount'[Amount] ), KEEPFILTERS ( 'Claim Amount'[Amount Type] = "Expense Payment" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 3. Losses
+		lineageTag: b1d61ec2-ce59-57f4-8512-491e148cb0d5
+
+	/// Money set aside for handling claims. It is one of the four parts of total loss.
+	measure 'Expense Reserves' =
+			VAR _Value =
+			    CALCULATE ( SUM ( 'Claim Amount'[Amount] ), KEEPFILTERS ( 'Claim Amount'[Amount Type] = "Expense Reserve" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 3. Losses
+		lineageTag: 2fef175d-e88b-5f10-977f-590643d6254b
+
+	/// Total loss divided by the number of claims in view. It is empty where there are no claims.
+	measure 'Average Loss per Claim' = DIVIDE ( [Total Loss], [_Matching Claims] )
+		formatString: #,##0.00
+		displayFolder: 3. Losses
+		lineageTag: 5c9ecbad-16a6-5d6a-9569-c882bbaf7496
+
+	/// Total loss divided by premium for the same coverage years. With no year chosen it covers the whole life of the policies. For a group of policies it is the group's total loss divided by the group's total premium, not the average of the separate ratios. A policy without claims has a loss ratio of zero. It is not final for coverage years that started in 2024 and cannot be compared with earlier years, see Loss Is Final. It is empty when you split or filter by details of a claim, because premium is not charged per claim.
+	measure 'Loss Ratio' = IF ( NOT [_Claim Detail In View], DIVIDE ( [Total Loss], [Total Premium] ) )
+		formatString: 0.00%
+		displayFolder: 4. Loss ratio
+		lineageTag: 3ff8b331-e5c5-506f-9f07-71cf135e49ce
+
+	/// Number of claims, placed on the calendar by the day the event happened. Use it with the Date table. Everything outside this folder goes by coverage year instead.
+	measure 'Claims by Event Date' =
+			CALCULATE (
+			    [_Matching Claims],
+			    USERELATIONSHIP ( 'Claim'[Event Date], 'Date'[Date] ),
+			    CROSSFILTER ( 'Coverage Year'[Coverage Start Date], 'Date'[Date], NONE )
+			)
+		formatString: #,##0
+		displayFolder: 5. Claims by calendar date
+		lineageTag: 7a48e220-b1b8-5919-a6ff-515f9f2bee46
+
+	/// Number of claims, placed on the calendar by the day the claim was opened. Use it with the Date table. Everything outside this folder goes by coverage year instead.
+	measure 'Claims by Opened Date' =
+			CALCULATE (
+			    [_Matching Claims],
+			    USERELATIONSHIP ( 'Claim'[Opened Date], 'Date'[Date] ),
+			    CROSSFILTER ( 'Coverage Year'[Coverage Start Date], 'Date'[Date], NONE )
+			)
+		formatString: #,##0
+		displayFolder: 5. Claims by calendar date
+		lineageTag: baa96db9-947a-5d82-a167-071d9b1237db
+
+	/// Number of closed claims, placed on the calendar by the day the claim was closed. Claims that are still open are left out. Use it with the Date table. Everything outside this folder goes by coverage year instead.
+	measure 'Claims by Closed Date' =
+			CALCULATE (
+			    [_Matching Claims],
+			    KEEPFILTERS ( 'Claim'[Claim Status] = "Closed" ),
+			    USERELATIONSHIP ( 'Claim'[Closed Date], 'Date'[Date] ),
+			    CROSSFILTER ( 'Coverage Year'[Coverage Start Date], 'Date'[Date], NONE )
+			)
+		formatString: #,##0
+		displayFolder: 5. Claims by calendar date
+		lineageTag: 552b02de-10ba-53c3-91e5-7877cd1135d2
+
+	/// Number of different people who bought the policies in view. Policy holder and customer mean the same. A person with several policies counts once. When you filter by details of a claim it counts the policy holders of policies that have such a claim.
+	measure 'Policy Holder Count' =
+			IF (
+			    [_Claim Detail In View],
+			    CALCULATE ( COUNTROWS ( SUMMARIZE ( 'Claim', 'Policy'[Policy Holder Key] ) ), CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH ) ),
+			    COUNTROWS ( SUMMARIZE ( 'Coverage Year', 'Policy'[Policy Holder Key] ) )
+			)
+		formatString: #,##0
+		displayFolder: 6. People
+		lineageTag: 53a65ac6-9f47-401f-b84d-2bfa1494a8ec
+
+	/// Number of different people who sold the policies in view. A person who sold several policies counts once. When you filter by details of a claim it counts the agents of policies that have such a claim.
+	measure 'Agent Count' =
+			IF (
+			    [_Claim Detail In View],
+			    CALCULATE ( COUNTROWS ( SUMMARIZE ( 'Claim', 'Policy'[Agent Key] ) ), CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH ) ),
+			    COUNTROWS ( SUMMARIZE ( 'Coverage Year', 'Policy'[Agent Key] ) )
+			)
+		formatString: #,##0
+		displayFolder: 6. People
+		lineageTag: 72da99ff-7a84-4eba-ac6d-64d9df60d6f4
+
+	/// Number of different people with a role on the policies in view, as agent or as policy holder. A person with both roles counts once, so this can be less than Agent Count plus Policy Holder Count.
+	measure 'People Count' =
+			IF (
+			    [_Claim Detail In View],
+			    CALCULATE (
+			        COUNTROWS ( DISTINCT ( UNION ( SUMMARIZE ( 'Claim', 'Policy'[Agent Key] ), SUMMARIZE ( 'Claim', 'Policy'[Policy Holder Key] ) ) ) ),
+			        CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH )
+			    ),
+			    COUNTROWS ( DISTINCT ( UNION ( SUMMARIZE ( 'Coverage Year', 'Policy'[Agent Key] ), SUMMARIZE ( 'Coverage Year', 'Policy'[Policy Holder Key] ) ) ) )
+			)
+		formatString: #,##0
+		displayFolder: 6. People
+		lineageTag: 182a8083-15ca-40d4-b86e-3f948655ac4d
+
+	/// Number of lines of sales that lead from the agents in view to the policy holders in view, direct or through other people. Split by Agent to see who stands behind a policy holder. Split by Policy Holder to see whom an agent reaches. Empty means that no line leads that way. It is also empty when you filter by year, place, policy or claim, because a line is made of all sales together.
+	measure 'Lines of Sales' =
+			IF (
+			    NOT ( [_Claim Detail In View] || ISFILTERED ( 'Coverage Year' ) || ISFILTERED ( 'Date' ) || ISFILTERED ( 'Policy' ) || ISFILTERED ( 'Insured Location' ) ),
+			    COUNTROWS ( 'Line of Sales' )
+			)
+		formatString: #,##0
+		displayFolder: 6. People
+		lineageTag: c844792d-ba08-4a58-b650-ebe437c31b77
+
+	/// The last day in our data, which is 31 December 2024. No sale, renewal, event or claim after that day is in it. It is the same in every view.
+	measure 'Last Day in Our Data' =
+			MAXX (
+			    CALCULATETABLE (
+			        {
+			            MAX ( 'Coverage Year'[Coverage Start Date] ),
+			            MAX ( 'Claim'[Event Date] ),
+			            MAX ( 'Claim'[Opened Date] ),
+			            MAX ( 'Claim'[Closed Date] )
+			        },
+			        REMOVEFILTERS ()
+			    ),
+			    [Value]
+			)
+		formatString: yyyy-mm-dd
+		displayFolder: 7. Where our data ends
+		lineageTag: 5df053e4-e3ec-4f80-aa97-a90ac8ba3629
+
+	/// Number of coverage years in view that did not end before the last day in our data. Claims for them are still missing. If this is more than zero, the claims, total loss and loss ratio in the same view are not final.
+	measure 'Coverage Years Not Final' =
+			VAR _Value =
+			    CALCULATE ( [Coverage Year Count], KEEPFILTERS ( 'Coverage Year'[Loss Is Final] = "No" ) )
+			RETURN
+			    IF ( [_Claim Detail In View], _Value, _Value + 0 * COUNTROWS ( 'Coverage Year' ) )
+		formatString: #,##0
+		displayFolder: 7. Where our data ends
+		lineageTag: 42ef7cc5-0eb6-4b08-bf22-7027de966e05
+
+	/// Helper. True when the view is split or filtered by a column of Claim or Claim Amount. Premium cannot be split that way, so other measures use this to stay empty instead of repeating a total.
+	measure '_Claim Detail In View' = ISFILTERED ( 'Claim' ) || ISFILTERED ( 'Claim Amount' )
+		isHidden
+		displayFolder: 9. Helpers
+		lineageTag: c4d72176-90ef-5273-a37c-21eab7deb4c2
+
+	/// Helper. Number of claims that match every filter, including filters on the type of amount. Empty when there are none.
+	measure '_Matching Claims' = CALCULATE ( COUNTROWS ( 'Claim' ), CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH ) )
+		formatString: #,##0
+		isHidden
+		displayFolder: 9. Helpers
+		lineageTag: 57157cd9-ce6a-5816-ad72-fab8f3e54c09
+
+	/// Helper. Number of policies that have a claim matching every filter. Empty when there are none.
+	measure '_Policies With Matching Claims' = CALCULATE ( COUNTROWS ( SUMMARIZE ( 'Claim', 'Coverage Year'[Policy Key] ) ), CROSSFILTER ( 'Claim Amount'[Claim Key], 'Claim'[Claim Key], BOTH ) )
+		formatString: #,##0
+		isHidden
+		displayFolder: 9. Helpers
+		lineageTag: 8a4a9f11-19c5-570d-9c21-88268168b13a
+
+	/// Helper. The last day in view in the Date table, but never after the last day in our data. Empty when every day in view is after it.
+	measure '_Day In View' =
+			VAR _LastDay = [Last Day in Our Data]
+			RETURN
+			    CALCULATE ( MAX ( 'Date'[Date] ), KEEPFILTERS ( 'Date'[Date] <= _LastDay ) )
+		formatString: yyyy-mm-dd
+		isHidden
+		displayFolder: 9. Helpers
+		lineageTag: 8a731cd5-e1d5-499f-905f-f1436572100c
+
+	/// Empty column. It only holds the measures together in one table.
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: ffcbd31f-eb79-518b-b817-680965f77c06
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = User
+
+	partition 'Insurance Measures' = m
+		mode: import
+		source =
+				let
+				    Empty = #table(type table [Placeholder = text], {})
+				in
+				    Empty
+
+	annotation PBI_ResultType = Table
+

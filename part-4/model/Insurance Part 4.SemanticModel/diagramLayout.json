@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 192,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1056,
+            "y": 0
+          },
+          "nodeIndex": "Insurance Measures",
+          "nodeLineageTag": "ca8d2e51-df00-5aaa-accd-a560319dc603",
+          "size": {
+            "height": 296,
+            "width": 226
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 246
+          },
+          "nodeIndex": "Agent",
+          "nodeLineageTag": "5d525fea-f5d1-576c-b4ed-a02f336443c1",
+          "size": {
+            "height": 230,
+            "width": 192
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 792,
+            "y": 286
+          },
+          "nodeIndex": "Claim",
+          "nodeLineageTag": "a70fcb67-ebff-52ed-a7d9-f0f6e1e2600c",
+          "size": {
+            "height": 310,
+            "width": 192
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1056,
+            "y": 338
+          },
+          "nodeIndex": "Claim Amount",
+          "nodeLineageTag": "9bfa3891-c060-5515-ac9a-31612222e1b4",
+          "size": {
+            "height": 206,
+            "width": 226
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 528,
+            "y": 286
+          },
+          "nodeIndex": "Coverage Year",
+          "nodeLineageTag": "6bd89945-d02f-5770-9308-bfbee9ab4a8d",
+          "size": {
+            "height": 284,
+            "width": 192
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 528,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "9bf8f87f-7731-5056-bdd0-b46dbe8219f6",
+          "size": {
+            "height": 230,
+            "width": 192
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 492
+          },
+          "nodeIndex": "Insured Location",
+          "nodeLineageTag": "a306b729-827d-5b3c-84d2-1ab29b8778e0",
+          "size": {
+            "height": 230,
+            "width": 192
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 264,
+            "y": 286
+          },
+          "nodeIndex": "Policy",
+          "nodeLineageTag": "156c9129-5574-508b-a59a-e7ff461a07b6",
+          "size": {
+            "height": 310,
+            "width": 192
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Policy Holder",
+          "nodeLineageTag": "1d7b08ce-dee5-503e-b0de-85f9256ac597",
+          "size": {
+            "height": 230,
+            "width": 192
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1332,
+            "y": 273
+          },
+          "nodeIndex": "Line of Sales",
+          "nodeLineageTag": "f0b0f383-95f1-4a13-b7c2-a3f8ca17f240",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

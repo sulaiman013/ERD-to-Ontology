@@ -1,0 +1,72 @@
+/// The amounts recorded for each claim, one row for each amount. A claim can have several amounts of the same type, and all of them count. Together they make the total loss. We do not have the day an amount was paid.
+table 'Claim Amount'
+	lineageTag: 9bfa3891-c060-5515-ac9a-31612222e1b4
+
+	/// Internal link to the claim this amount belongs to.
+	column 'Claim Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5528625c-5fdb-51f8-89f1-b835768b1630
+		summarizeBy: none
+		sourceColumn: Claim Key
+
+		annotation SummarizationSetBy = User
+
+	/// What the amount is: Loss Payment, Loss Reserve, Expense Payment or Expense Reserve. A reserve is money set aside. Expense is the cost of handling the claim.
+	column 'Amount Type'
+		dataType: string
+		lineageTag: 28a6b44e-4803-5f2b-b2e1-4f37a68ccd3c
+		summarizeBy: none
+		sourceColumn: Amount Type
+
+		annotation SummarizationSetBy = User
+
+	/// Paid for the two payment types. Reserved for the two reserve types, which are money set aside.
+	column 'Paid or Reserved'
+		dataType: string
+		lineageTag: 9c03d8a7-c039-5ebc-8093-f3f8b903ad67
+		summarizeBy: none
+		sourceColumn: Paid or Reserved
+
+		annotation SummarizationSetBy = User
+
+	/// Loss for the two loss types. Expense for the two expense types, which are the cost of handling the claim.
+	column 'Loss or Expense'
+		dataType: string
+		lineageTag: dc241c8c-7f9e-516e-8fbb-8576d3210edb
+		summarizeBy: none
+		sourceColumn: Loss or Expense
+
+		annotation SummarizationSetBy = User
+
+	/// The amount of money. Use the measure Total Loss to add it up.
+	column Amount
+		dataType: decimal
+		isHidden
+		formatString: #,##0
+		lineageTag: 1b9ac67e-3e54-5ffd-807b-959e2a45eb68
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = User
+
+	partition 'Claim Amount' = m
+		mode: import
+		source =
+				let
+				    Amounts = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Claim_Amount"), {"Claim_Amount_Identifier", "Claim_Identifier", "Claim_Amount"}), {{"Claim_Amount_Identifier", Int64.Type}, {"Claim_Identifier", Int64.Type}, {"Claim_Amount", Currency.Type}}, "en-US"),
+				    // The source names the type of an amount only by which of four tables lists its number.
+				    TypeRows = (FileName as text, TypeName as text) as table => Table.AddColumn(Table.TransformColumnTypes(#"Read Source"(FileName), {{"Claim_Amount_Identifier", Int64.Type}}, "en-US"), "Amount Type", each TypeName, type text),
+				    Types = Table.Combine({TypeRows("Loss_Payment", "Loss Payment"), TypeRows("Loss_Reserve", "Loss Reserve"), TypeRows("Expense_Payment", "Expense Payment"), TypeRows("Expense_Reserve", "Expense Reserve")}),
+				    Joined = Table.NestedJoin(Amounts, {"Claim_Amount_Identifier"}, Types, {"Claim_Amount_Identifier"}, "T", JoinKind.LeftOuter),
+				    AddType = Table.ExpandTableColumn(Joined, "T", {"Amount Type"}),
+				    AddKind = Table.AddColumn(AddType, "Paid or Reserved", each if Text.EndsWith([Amount Type], "Payment") then "Paid" else "Reserved", type text),
+				    AddPart = Table.AddColumn(AddKind, "Loss or Expense", each if Text.StartsWith([Amount Type], "Loss") then "Loss" else "Expense", type text),
+				    Kept = Table.SelectColumns(AddPart, {"Claim_Identifier", "Amount Type", "Paid or Reserved", "Loss or Expense", "Claim_Amount"}),
+				    Renamed = Table.RenameColumns(Kept, {{"Claim_Identifier", "Claim Key"}, {"Claim_Amount", "Amount"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the insurance data</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url(/fonts/plus-jakarta-sans.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; }
+:root {
+  --bg: oklch(0.975 0.022 130); --panel: oklch(0.955 0.028 130); --white: oklch(0.992 0.008 130);
+  --ink: oklch(0.22 0.025 135); --quiet: oklch(0.45 0.020 135); --line: oklch(0.88 0.020 130); --line-strong: oklch(0.78 0.022 130);
+  --leaf: oklch(0.68 0.22 140); --leaf-soft: oklch(0.93 0.065 140);
+  --amber: oklch(0.82 0.15 82); --amber-soft: oklch(0.955 0.065 90); --rose: oklch(0.80 0.09 15); --rose-soft: oklch(0.965 0.02 15);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 400 15px/1.5 "Plus Jakarta Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+.wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 22px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+header { border-bottom: 1px solid var(--line); background: var(--panel); padding: 13px 0; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+h1 { font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+#live { display: flex; align-items: center; gap: 7px; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--quiet); }
+#live i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
+#live.on i { background: var(--leaf); }
+#live.off { color: var(--ink); font-weight: 600; }
+#live.off i { background: var(--amber); }
+/* Saved answers are for building the page. Nobody may take them for a live one. */
+#saved { background: var(--rose); color: var(--ink); padding: 5px 22px; text-align: center; font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+#ai { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--bg); padding: 6px 13px; font-size: 13.5px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
+#levels { display: flex; gap: 3px; margin-top: 12px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); padding: 3px; }
+#levels button { flex: 1 0 auto; border: 0; border-radius: 18px; background: none; padding: 6px 10px; font-size: 13.5px; font-weight: 500; line-height: 1.35; color: var(--quiet); cursor: pointer; white-space: nowrap; }
+#levels button:hover { color: var(--ink); }
+#levels button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+#levels button[aria-pressed=true].meaning { background: var(--amber); color: var(--ink); }
+
+main { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+main .wrap { padding-top: 13px; padding-bottom: 9px; }
+#empty { padding-top: 22px; color: var(--quiet); }
+.turn + .turn { margin-top: 14px; }
+/* The setup of the answers below it. Amber means that somebody wrote the sums down, with a name. */
+.strip { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 9px; border-radius: 10px; background: var(--ink); color: var(--bg); padding: 6px 14px; font-size: 13px; line-height: 1.5; }
+.strip b { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.strip span { text-align: right; }
+.strip.meaning { background: var(--amber); color: var(--ink); }
+.ask { display: flex; justify-content: flex-end; }
+.ask p { max-width: 90%; border-radius: 16px 16px 5px 16px; background: oklch(0.905 0.026 130); padding: 8px 15px; font-weight: 500; overflow-wrap: anywhere; }
+.same { border: 1.5px dashed oklch(0.60 0.022 130); border-radius: 16px 16px 5px 16px; background: none; padding: 7px 14px; font-weight: 500; text-align: left; cursor: pointer; }
+.same:hover { border-color: var(--ink); background: var(--white); }
+.same span { font-weight: 400; color: var(--quiet); }
+.label { margin: 9px 0 4px 3px; font-size: 12.5px; line-height: 1.4; color: var(--quiet); }
+.said { border: 1px solid var(--line); border-radius: 16px 16px 16px 5px; background: var(--white); padding: 8px 15px; overflow-wrap: anywhere; }
+.said.back { border-color: var(--leaf); background: var(--leaf-soft); }
+.wait { margin-top: 14px; padding-left: 3px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.box { border: 1px solid var(--line); border-radius: 10px; background: var(--white); padding: 7px 13px; }
+.dax { font: 400 13px/1.65 "JetBrains Mono", monospace; color: oklch(0.40 0.020 135); }
+.dax div { text-indent: -2ch; overflow-wrap: anywhere; white-space: pre-wrap; }
+.dax span { text-indent: 0; }
+.own, .measure, .name { border-radius: 4px; padding: 1px 3px; margin: 0 -1px; font-weight: 500; color: var(--ink); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.short { white-space: nowrap; }
+.own { background: oklch(0.22 0.025 135 / 0.08); box-shadow: inset 0 0 0 1px oklch(0.22 0.025 135 / 0.5); }
+.measure, .name { background: var(--amber-soft); box-shadow: inset 0 0 0 1px var(--amber); }
+.key { display: inline-flex; gap: 6px; align-items: center; margin-left: 12px; }
+.key::before { content: ""; width: 13px; height: 11px; border-radius: 3px; }
+.key.o::before { background: oklch(0.22 0.025 135 / 0.08); box-shadow: inset 0 0 0 1px oklch(0.22 0.025 135 / 0.5); }
+.key.m::before { background: var(--amber-soft); box-shadow: inset 0 0 0 1px var(--amber); }
+.head { display: flex; justify-content: space-between; }
+/* What the AI had read before it answered in words. */
+.read { font-size: 14.5px; line-height: 1.75; }
+.read .name { font: 500 13px/1.5 "JetBrains Mono", monospace; padding: 1px 4px; margin: 0; }
+.read.none { border-style: dashed; border-color: oklch(0.60 0.022 130); background: var(--panel); line-height: 1.5; }
+/* A long query: the first lines are in view, the rest opens with a click. */
+.dax.cut { max-height: 226px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.dax.cut.first { max-height: 142px; }
+.key + .more { margin-left: 14px; }
+.more { border: 0; background: none; padding: 0; font-size: 12.5px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); cursor: pointer; }
+.more:hover { text-decoration-color: var(--ink); }
+/* What the program wrote to the AI after an empty result. */
+.sentback { border: 1.5px dashed oklch(0.60 0.022 130); border-radius: 12px; background: var(--panel); padding: 7px 14px 8px; overflow-wrap: anywhere; }
+.sentback p { font-size: 14px; line-height: 1.45; }
+.dates { margin-top: 3px; font: 400 12.5px/1.55 "JetBrains Mono", monospace; }
+.more-dates { font: 400 12.5px/1.5 "Plus Jakarta Sans", sans-serif; color: var(--quiet); }
+.rows { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 3px 13px; text-align: left; white-space: nowrap; }
+th { font: 400 12.5px/1.5 "JetBrains Mono", monospace; color: var(--quiet); border-bottom: 1px solid var(--line); }
+td { font-size: 14.5px; line-height: 1.45; font-weight: 500; }
+th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:last-child td { padding-bottom: 6px; }
+.one td { font-size: 19px; font-weight: 700; padding-bottom: 5px; }
+/* More columns than fit side by side: the column names may break, so the last column stays in view. */
+.wide th, .wide td { padding-left: 9px; padding-right: 9px; }
+.wide th { white-space: normal; vertical-align: bottom; font-size: 12px; }
+.wide.one td { font-size: 14.5px; }
+table .fill { width: 100%; padding: 0; }
+.side th { width: 1px; border: 0; padding-right: 22px; }
+.side tr:first-child > * { padding-top: 6px; }
+.side td { white-space: normal; overflow-wrap: anywhere; }
+/* More than fits side by side, even with broken column names: smaller, and then the values may break as well. */
+.tight .fill { display: none; }
+.tight td { font-size: 13px; } .tight th { font-size: 11.5px; } .tight th, .tight td { padding-left: 7px; padding-right: 7px; }
+.tight.broken td, .tight.broken th { white-space: normal; overflow-wrap: break-word; vertical-align: top; }
+.tight.broken.any td, .tight.broken.any th { overflow-wrap: anywhere; }
+.fail { border: 1px solid var(--rose); border-radius: 10px; background: var(--rose-soft); padding: 8px 13px; font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.meta { margin-top: 6px; padding-left: 3px; font-size: 12.5px; line-height: 1.4; color: var(--quiet); }
+
+footer { border-top: 1px solid var(--line); background: var(--panel); padding: 11px 0 9px; }
+form { display: flex; gap: 9px; }
+input { flex: 1; min-width: 0; height: 42px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--white); padding: 0 14px; }
+input::placeholder { color: oklch(0.52 0.018 135); }
+input:focus-visible { outline: 2px solid var(--leaf); outline-offset: 0; border-color: transparent; }
+form button { height: 42px; border: 0; border-radius: 12px; background: var(--leaf); padding: 0 22px; font-weight: 700; color: oklch(0.18 0.020 135); cursor: pointer; }
+form button:disabled { background: var(--line); color: var(--quiet); cursor: default; }
+footer p { margin-top: 6px; padding-left: 3px; font-size: 12px; line-height: 1.4; color: var(--quiet); }
+@media (max-width: 600px) { .top { flex-direction: column; align-items: flex-start; } #levels { flex-wrap: wrap; } .strip { flex-direction: column; gap: 0; } .strip span { text-align: left; } }
+</style>
+</head>
+<body>
+<div id="saved" hidden>Saved answers of the test, played again. Nothing here is live.</div>
+<header><div class="wrap">
+  <div class="top">
+    <div><h1>Ask the insurance data</h1><div id="live" role="status"><i></i><span>checking the connection</span></div></div>
+    <div id="ai" hidden></div>
+  </div>
+  <div id="levels" role="group" aria-label="What the AI gets"></div>
+</div></header>
+<main id="thread"><div class="wrap"><p id="empty">Ask something in plain words. You see what the AI said, what it sent, and the rows that came back.</p></div></main>
+<footer><div class="wrap">
+  <form><input id="q" autocomplete="off" spellcheck="false" maxlength="500" placeholder="Ask about policies, agents, claims" aria-label="Your question"><button>Ask</button></form>
+  <p>The data and all names are made up. The AI does not see earlier questions.</p>
+</div></footer>
+<script>
+const $ = (s, at = document) => at.querySelector(s);
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null && k !== false)); return e; };
+// name, what the AI reads and writes, where the query runs, and whether the meaning of the words is written down for it (amber)
+const LEVELS = {
+  page: ["Page + own SQL", "reads the ERD and our page of meaning, writes SQL", "DuckDB", true],
+  powerbi: ["Power BI", "reads the model with its descriptions, writes DAX", "Power BI", true],
+  ontology: ["Ontology", "the data as a graph, with its meaning. Writes SPARQL", "the graph", true],
+  plain: ["Graph without meaning", "the same data as a graph, names only. Writes SPARQL", "the graph", false],
+};
+// The name of the AI comes with every answer, from the model that was asked.
+let WHO = "the AI";
+const The = (t) => t[0].toUpperCase() + t.slice(1);
+function named(m) { if (!m) return; WHO = m.who; $("#ai").textContent = m.name; $("#ai").hidden = false; }
+// ?show=plain,ontology shows only those setups in the row at the top.
+const SHOWN = (new URLSearchParams(location.search).get("show") || "page,powerbi,ontology,plain").split(",").filter((id) => LEVELS[id]);
+let level = SHOWN.includes("ontology") ? "ontology" : SHOWN[0], mode = "", busy = false, last = "", next = null, shown = null;
+
+const strip = (id) => el("div", `strip ${LEVELS[id][3] ? "meaning" : ""}`, el("b", "", LEVELS[id][0]), el("span", "", LEVELS[id][1]));
+function draw() {
+  $("#levels").replaceChildren(...SHOWN.map((id) => {
+    const name = LEVELS[id][0], b = el("button", LEVELS[id][3] ? "meaning" : "", name);
+    b.type = "button"; b.dataset.id = id; b.setAttribute("aria-pressed", id === level); b.onclick = () => change(id);
+    return b;
+  }));
+}
+// Another setup in the middle of a conversation: show it where the next answer comes, and offer the same question.
+function change(id) {
+  level = id; draw(); check(); next?.remove(); next = null;
+  if (busy || !last || id === shown) return;
+  const same = el("button", "same", el("span", "", "Ask the same again: "), last);
+  same.type = "button"; same.onclick = () => ask(last);
+  next = el("section", "turn", strip(id), el("div", "ask", same));
+  $("#thread .wrap").append(next); follow(next);
+}
+
+// One line about the setup that is picked now. It says live only when the engine behind it has just answered.
+async function check() {
+  const asked = level;
+  $("#live").dataset.setup = "";
+  let s = {};
+  try { s = await (await fetch("/state?" + asked)).json(); } catch { /* shown below */ }
+  if (asked !== level) return;
+  mode = s.mode || ""; named(s.model);
+  $("#saved").hidden = mode !== "saved";
+  const engine = { page: "DuckDB", powerbi: "the model open in Power BI Desktop", ontology: "the graph with our ontology", plain: "the graph without meaning" }[asked];
+  const on = mode === "live" && s.engine && s.key;
+  $("#live").className = on ? "on" : "off";
+  $("#live span").textContent = !mode ? "not live: the program behind this window has stopped" : mode === "saved" ? "NOT LIVE: saved answers" : !s.engine ? `not live: ${engine} does not answer` : !s.key ? `not live: no key for ${WHO}` : `live: ${WHO}, and ${engine}`;
+  $("#live").dataset.setup = asked;
+}
+
+// Numbers get commas and at most four decimals, a day comes without its midnight. Everything else is shown as it came back.
+const show = (v) => v === null ? "(blank)" : typeof v !== "number" ? String(v).replace(/^(\d{4}-\d\d-\d\d)T00:00:00$/, "$1") : Math.abs(v) >= 10000 || !Number.isInteger(v) ? v.toLocaleString("en-US", { maximumFractionDigits: 4 }) : String(v);
+
+function query(lines) {
+  return el("div", "box dax", ...lines.map(([indent, words]) => {
+    // A line breaks at spaces only: a browser would also break behind the ? of a name in SPARQL.
+    const whole = (text) => text.split(/(\S+)/).map((x, i) => i % 2 && x.length < 45 ? el("span", "short", x) : x);
+    const d = el("div", "", ...words.flatMap(([text, mark]) => mark ? [el("span", mark + (text.length < 45 ? " short" : ""), text)] : whole(text)));
+    d.style.paddingLeft = `${indent + 2}ch`;
+    return d;
+  }));
+}
+// The query with its heading. One with more than MOST lines starts cut off and opens with a click.
+const MOST = 16;
+function sentQuery(text, lines, first) {
+  const marks = new Set(lines.flatMap(([, words]) => words.map((w) => w[1]))), keys = el("span"), box = query(lines);
+  if (marks.has("own")) keys.append(el("span", "key o", "its own sum or count"));
+  if (marks.has("measure")) keys.append(el("span", "key m", "a measure of the model"));
+  if (marks.has("name")) keys.append(el("span", "key m", "in our ontology"));
+  if (lines.length > (first ? 7 : MOST)) {        // of a very long one, fewer lines
+    const b = el("button", "more", `Show all ${lines.length} lines`), cut = `cut${first || lines.length > 30 ? " first" : ""}`; let all = false;
+    box.className += ` ${cut}`; b.type = "button";
+    b.onclick = () => { all = !all; box.className = `box dax ${all ? "" : cut}`; b.textContent = all ? "Show less" : `Show all ${lines.length} lines`; };
+    keys.append(b);
+  }
+  return [el("div", "label head", el("span", "", text), keys), box];
+}
+function result(a) {
+  // One row with many columns stands on its side, so that no column is cut off.
+  if (a.row_count === 1 && a.columns.length > 4) return el("div", "rows", el("table", "side", el("tbody", "", ...a.columns.map((c, i) => el("tr", "", el("th", "", c), el("td", "", show(a.rows[0][i])))))));
+  const many = a.columns.length > 4, number = a.columns.map((_, i) => a.rows.some((r) => typeof r[i] === "number"));
+  const name = (c) => many ? c.split(/(?<=\w\[)/).flatMap((x, k) => k ? [el("wbr"), x] : [x]) : [c];
+  const tr = (tag, cells) => el("tr", "", ...cells.map((c, i) => el(tag, number[i] && a.columns.length > 1 ? "n" : "", ...(tag === "td" ? [show(c)] : name(c)))), el(tag, "fill"));
+  const t = el("table", `${a.row_count === 1 ? "one" : ""} ${many ? "wide" : ""}`, el("thead", "", tr("th", a.columns)), el("tbody", "", ...a.rows.map((r) => tr("td", r))));
+  return el("div", "rows", t);
+}
+
+// From top to bottom in the order in which it happened. Only without a second try the sentence comes first, because then it is the answer the person gets.
+function answer(turn, a, setup) {
+  const add = (...x) => turn.append(...x.filter((y) => y != null));
+  if (a.problem) return add(el("div", "label", "This did not work"), el("div", "fail", a.problem));
+  named(a.model);
+  const place = ["first", "second", "third"], sent = !!a.lines, said = el("div", `said ${a.action === "ask" ? "back" : ""}`, a.raw || a.message || "(no message)");
+  a.tries.forEach((t, i) => {
+    add(...sentQuery(`The ${place[i]} query ${WHO} sent`, t.lines || [], true)); rowsOf(turn, t, setup);
+    if (t.back) add(el("div", "label", "So our program sent it back once"), el("div", "sentback", el("p", "", t.back.head), el("div", "dates", ...t.back.dates.map((d) => el("div", "", d)), el("div", "more-dates", `and ${t.back.more} more`))));
+  });
+  const words = { ask: "asked back", cannot: "said it cannot answer", error: "did not answer in the form we asked for", answer: "answered in words" }[a.action];
+  if (!a.tries.length) {
+    add(el("div", "label", words ? `${The(WHO)} ${words}. It sent no query` : `${The(WHO)} said`), said);
+    if (sent) { add(...sentQuery(`The query ${WHO} sent`, a.lines)); rowsOf(turn, a, setup); }
+  } else {
+    if (sent) { add(...sentQuery(`The ${place[a.tries.length]} query ${WHO} sent`, a.lines)); rowsOf(turn, a, setup); }
+    add(el("div", "label", sent ? `What ${WHO} told the person with it` : `${The(WHO)} read that and ${words}. It sent no other query`), said);
+  }
+  // A reply in words: what the AI had read about the words of the question, line by line, or that there was nothing.
+  if (a.had_read) {
+    const r = a.had_read, box = r.lines.length ? el("div", "box read", ...r.lines.map((l) => el("div", "", ...l.map(([text, mark]) => mark ? el("span", `${mark} short`, text) : text))))
+      : el("div", "box read none", el("b", "", "Nothing."), ` The word${r.words.length > 1 ? "s" : ""} ${r.words.map((w) => `"${w}"`).join(" and ")} ${r.words.length > 1 ? "are" : "is"} not on its page.`);
+    add(el("div", "label head", el("span", "", `What ${WHO} had read about it`), r.lines.length > 0 && el("span", "key m", "in our ontology")), box);
+  }
+  const db = [...a.tries, a].map((t) => t.query_ms).filter((ms) => ms != null);
+  add(el("div", "meta", `${mode === "saved" ? "saved answer, " : ""}${WHO} ${s(a.ms)}${db.length ? `, ${LEVELS[setup][2]} ${s(db.reduce((x, y) => x + y))}` : ""}, cost $${a.cost_usd.toFixed(5)}${a.model.claude ? " at list price" : ""}`));
+}
+const s = (ms) => ms < 1 ? "under 1 ms" : ms < 995 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
+
+// What came back: an error or the rows.
+function rowsOf(turn, a, setup) {
+  const add = (...x) => turn.append(...x.filter((y) => y != null)), db = LEVELS[setup][2];
+  if (a.error) add(el("div", "label", `${The(db)} answered with an error${a.why ? `, and ${WHO} got one more try` : ""}`), el("div", "fail", a.error));
+  if (!a.columns) return;
+  const n = a.row_count.toLocaleString("en-US");
+  add(el("div", "label", !a.rows.length ? `No rows came back from ${db}` : a.row_count === 1 ? `1 row came back from ${db}` : a.rows.length < a.row_count ? `Rows that came back from ${db}: the first ${a.rows.length} of ${n}` : `${n} rows came back from ${db}`));
+  if (!a.rows.length) return;
+  const box = result(a), t = box.firstChild; add(box);
+  for (const c of ["tight", "broken", "any"]) if (box.scrollWidth > box.clientWidth) t.classList.add(c);
+}
+
+// The newest answer is in view down to its end, but never past its setup and question.
+function follow(turn) {
+  const box = $("#thread"), end = box.scrollHeight - box.clientHeight, start = turn.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 9;
+  box.scrollTo({ top: Math.min(end, start), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+async function ask(question) {
+  question = question.trim();
+  if (!question || busy) return;
+  busy = true; last = question; next?.remove(); next = null; $("form button").disabled = true; $("#empty")?.remove();
+  const started = performance.now(), wait = el("div", "wait", `Waiting for ${WHO}`), setup = level;
+  const tick = setInterval(() => { wait.textContent = `Waiting for ${WHO}, ${Math.floor((performance.now() - started) / 1000)} s`; }, 250);
+  const turn = el("section", "turn", setup === shown ? null : strip(setup), el("div", "ask", el("p", "", question)), wait);
+  shown = setup;
+  $("#thread .wrap").append(turn); follow(turn);
+  let a;
+  try { a = await (await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, setup }) })).json(); } catch { a = { problem: "The program behind this window does not answer." }; }
+  clearInterval(tick); wait.remove(); answer(turn, a, setup); follow(turn);
+  busy = false; $("form button").disabled = false; $("#q").focus({ preventScroll: true });
+  if (a.problem) check();
+}
+$("form").onsubmit = (e) => { e.preventDefault(); const q = $("#q"); if (!busy) { const text = q.value; q.value = ""; ask(text); } };
+document.fonts.load('13px "JetBrains Mono"');        // before the first answer, because the width of a result is measured
+draw(); check(); setInterval(() => { if (!busy) check(); }, 30000); $("#q").focus();
+</script>
+</body>
+</html>

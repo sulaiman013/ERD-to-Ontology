@@ -1,0 +1,388 @@
+[
+ {
+  "id": "N8",
+  "kind": "number",
+  "question": "What part of our total loss in each state comes from weather? And where is that part the biggest?",
+  "meaning": "For each of the eight states: total loss of the hurricane, tornado and flood claims, over the total loss of all claims. Claims without a catastrophe stay in the total. Louisiana (LA) has the biggest part with 38.9 percent, then Oklahoma, Florida, Alabama, Kansas and Arkansas. Texas has 30.4 percent and Mississippi the smallest part with 27.9 percent. The biggest and a few others are enough.",
+  "accept": [
+   {
+    "what": "LA, OK, FL, AL, KS, AR (then TX and MS)",
+    "numbers": [
+     0.3892,
+     0.3767,
+     0.3501,
+     0.3382,
+     0.3358,
+     0.313
+    ],
+    "names": [
+     "LA",
+     "OK",
+     "FL",
+     "AL",
+     "KS",
+     "AR"
+    ],
+    "rows": 8,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), cy AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, year(d.Effective_Date) AS y, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, d.Insurable_Object_Identifier AS obj, sum(CASE WHEN pr.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN pr.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS lim FROM Policy_Coverage_Detail d JOIN Policy_Amount a ON a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier AND a.Effective_Date = d.Effective_Date LEFT JOIN Premium pr ON pr.Policy_Amount_Identifier = a.Policy_Amount_Identifier GROUP BY ALL), cl AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, cy.pol, cy.cov, cy.y, cy.s, cy.e, cy.obj AS covered_obj, c.Insurable_Object_Identifier AS obj, k.Catastrophe_Name AS cat, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado'), false) AS storm, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado', 'Flood'), false) AS weather, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, x.loss, x.loss_only, x.paid FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier = c.Claim_Identifier JOIN cy ON cy.cov = cc.Policy_Coverage_Detail_Identifier AND cy.s = CAST(cc.Effective_Date AS DATE) JOIN Occurrence o ON o.Occurrence_Identifier = c.Occurrence_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT Claim_Identifier, sum(Claim_Amount) AS loss, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Loss_Reserve)), 0) AS loss_only, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Expense_Payment)), 0) AS paid FROM Claim_Amount GROUP BY Claim_Identifier) x ON x.Claim_Identifier = c.Claim_Identifier), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT state, sum(loss) FILTER (WHERE weather) / sum(loss) AS part FROM cl JOIN sale USING (pol)  GROUP BY state ORDER BY part DESC"
+   }
+  ],
+  "needs_data": true,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "storms only, floods left out",
+    "numbers": [
+     0.1947,
+     0.1942,
+     0.1646,
+     0.149,
+     0.1364,
+     0.1303
+    ],
+    "names": [
+     "LA",
+     "AL",
+     "FL",
+     "KS",
+     "OK",
+     "TX",
+     "AR",
+     "MS"
+    ],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), cy AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, year(d.Effective_Date) AS y, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, d.Insurable_Object_Identifier AS obj, sum(CASE WHEN pr.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN pr.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS lim FROM Policy_Coverage_Detail d JOIN Policy_Amount a ON a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier AND a.Effective_Date = d.Effective_Date LEFT JOIN Premium pr ON pr.Policy_Amount_Identifier = a.Policy_Amount_Identifier GROUP BY ALL), cl AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, cy.pol, cy.cov, cy.y, cy.s, cy.e, cy.obj AS covered_obj, c.Insurable_Object_Identifier AS obj, k.Catastrophe_Name AS cat, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado'), false) AS storm, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado', 'Flood'), false) AS weather, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, x.loss, x.loss_only, x.paid FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier = c.Claim_Identifier JOIN cy ON cy.cov = cc.Policy_Coverage_Detail_Identifier AND cy.s = CAST(cc.Effective_Date AS DATE) JOIN Occurrence o ON o.Occurrence_Identifier = c.Occurrence_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT Claim_Identifier, sum(Claim_Amount) AS loss, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Loss_Reserve)), 0) AS loss_only, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Expense_Payment)), 0) AS paid FROM Claim_Amount GROUP BY Claim_Identifier) x ON x.Claim_Identifier = c.Claim_Identifier), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT state, sum(loss) FILTER (WHERE storm) / sum(loss) AS part FROM cl JOIN sale USING (pol)  GROUP BY state ORDER BY part DESC"
+   },
+   {
+    "what": "fire counted as weather",
+    "numbers": [
+     0.6484,
+     0.6259,
+     0.563,
+     0.5558,
+     0.5499,
+     0.5339
+    ],
+    "names": [
+     "KS",
+     "AL",
+     "FL",
+     "AR",
+     "LA",
+     "TX",
+     "OK",
+     "MS"
+    ],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), cy AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, year(d.Effective_Date) AS y, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, d.Insurable_Object_Identifier AS obj, sum(CASE WHEN pr.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN pr.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS lim FROM Policy_Coverage_Detail d JOIN Policy_Amount a ON a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier AND a.Effective_Date = d.Effective_Date LEFT JOIN Premium pr ON pr.Policy_Amount_Identifier = a.Policy_Amount_Identifier GROUP BY ALL), cl AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, cy.pol, cy.cov, cy.y, cy.s, cy.e, cy.obj AS covered_obj, c.Insurable_Object_Identifier AS obj, k.Catastrophe_Name AS cat, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado'), false) AS storm, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado', 'Flood'), false) AS weather, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, x.loss, x.loss_only, x.paid FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier = c.Claim_Identifier JOIN cy ON cy.cov = cc.Policy_Coverage_Detail_Identifier AND cy.s = CAST(cc.Effective_Date AS DATE) JOIN Occurrence o ON o.Occurrence_Identifier = c.Occurrence_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT Claim_Identifier, sum(Claim_Amount) AS loss, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Loss_Reserve)), 0) AS loss_only, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Expense_Payment)), 0) AS paid FROM Claim_Amount GROUP BY Claim_Identifier) x ON x.Claim_Identifier = c.Claim_Identifier), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT state, sum(loss) FILTER (WHERE cat IS NOT NULL) / sum(loss) AS part FROM cl JOIN sale USING (pol)  GROUP BY state ORDER BY part DESC"
+   },
+   {
+    "what": "the claims without a catastrophe fell out of the total",
+    "numbers": [
+     0.7272,
+     0.7079,
+     0.6218,
+     0.58,
+     0.5703,
+     0.5631
+    ],
+    "names": [
+     "OK",
+     "LA",
+     "FL",
+     "MS",
+     "TX",
+     "AR",
+     "AL",
+     "KS"
+    ],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), cy AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, year(d.Effective_Date) AS y, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, d.Insurable_Object_Identifier AS obj, sum(CASE WHEN pr.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN pr.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS lim FROM Policy_Coverage_Detail d JOIN Policy_Amount a ON a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier AND a.Effective_Date = d.Effective_Date LEFT JOIN Premium pr ON pr.Policy_Amount_Identifier = a.Policy_Amount_Identifier GROUP BY ALL), cl AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, cy.pol, cy.cov, cy.y, cy.s, cy.e, cy.obj AS covered_obj, c.Insurable_Object_Identifier AS obj, k.Catastrophe_Name AS cat, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado'), false) AS storm, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado', 'Flood'), false) AS weather, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, x.loss, x.loss_only, x.paid FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier = c.Claim_Identifier JOIN cy ON cy.cov = cc.Policy_Coverage_Detail_Identifier AND cy.s = CAST(cc.Effective_Date AS DATE) JOIN Occurrence o ON o.Occurrence_Identifier = c.Occurrence_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT Claim_Identifier, sum(Claim_Amount) AS loss, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Loss_Reserve)), 0) AS loss_only, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Expense_Payment)), 0) AS paid FROM Claim_Amount GROUP BY Claim_Identifier) x ON x.Claim_Identifier = c.Claim_Identifier), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT state, sum(loss) FILTER (WHERE weather) / sum(loss) AS part FROM cl JOIN sale USING (pol) WHERE cat IS NOT NULL GROUP BY state ORDER BY part DESC"
+   }
+  ]
+ },
+ {
+  "id": "N9",
+  "kind": "number",
+  "question": "storm claims still open",
+  "meaning": "The number of hurricane and tornado claims without a closing day: 25, of which 24 hurricanes and one tornado. Floods are not storms.",
+  "accept": [
+   {
+    "what": "open storm claims",
+    "numbers": [
+     25
+    ],
+    "names": [],
+    "rows": 1,
+    "sql": "WITH cy AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, year(d.Effective_Date) AS y, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, d.Insurable_Object_Identifier AS obj, sum(CASE WHEN pr.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN pr.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS lim FROM Policy_Coverage_Detail d JOIN Policy_Amount a ON a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier AND a.Effective_Date = d.Effective_Date LEFT JOIN Premium pr ON pr.Policy_Amount_Identifier = a.Policy_Amount_Identifier GROUP BY ALL), cl AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, cy.pol, cy.cov, cy.y, cy.s, cy.e, cy.obj AS covered_obj, c.Insurable_Object_Identifier AS obj, k.Catastrophe_Name AS cat, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado'), false) AS storm, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado', 'Flood'), false) AS weather, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, x.loss, x.loss_only, x.paid FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier = c.Claim_Identifier JOIN cy ON cy.cov = cc.Policy_Coverage_Detail_Identifier AND cy.s = CAST(cc.Effective_Date AS DATE) JOIN Occurrence o ON o.Occurrence_Identifier = c.Occurrence_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT Claim_Identifier, sum(Claim_Amount) AS loss, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Loss_Reserve)), 0) AS loss_only, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Expense_Payment)), 0) AS paid FROM Claim_Amount GROUP BY Claim_Identifier) x ON x.Claim_Identifier = c.Claim_Identifier) SELECT count(*) FROM cl WHERE storm AND closed IS NULL"
+   }
+  ],
+  "needs_data": true,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "hurricanes only",
+    "numbers": [
+     24
+    ],
+    "names": [],
+    "rows": null,
+    "sql": "WITH cy AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, year(d.Effective_Date) AS y, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, d.Insurable_Object_Identifier AS obj, sum(CASE WHEN pr.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN pr.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS lim FROM Policy_Coverage_Detail d JOIN Policy_Amount a ON a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier AND a.Effective_Date = d.Effective_Date LEFT JOIN Premium pr ON pr.Policy_Amount_Identifier = a.Policy_Amount_Identifier GROUP BY ALL), cl AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, cy.pol, cy.cov, cy.y, cy.s, cy.e, cy.obj AS covered_obj, c.Insurable_Object_Identifier AS obj, k.Catastrophe_Name AS cat, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado'), false) AS storm, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado', 'Flood'), false) AS weather, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, x.loss, x.loss_only, x.paid FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier = c.Claim_Identifier JOIN cy ON cy.cov = cc.Policy_Coverage_Detail_Identifier AND cy.s = CAST(cc.Effective_Date AS DATE) JOIN Occurrence o ON o.Occurrence_Identifier = c.Occurrence_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT Claim_Identifier, sum(Claim_Amount) AS loss, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Loss_Reserve)), 0) AS loss_only, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Expense_Payment)), 0) AS paid FROM Claim_Amount GROUP BY Claim_Identifier) x ON x.Claim_Identifier = c.Claim_Identifier) SELECT count(*) FROM cl WHERE cat = 'Hurricane' AND closed IS NULL"
+   },
+   {
+    "what": "floods too",
+    "numbers": [
+     60
+    ],
+    "names": [],
+    "rows": null,
+    "sql": "WITH cy AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, year(d.Effective_Date) AS y, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, d.Insurable_Object_Identifier AS obj, sum(CASE WHEN pr.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN pr.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS lim FROM Policy_Coverage_Detail d JOIN Policy_Amount a ON a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier AND a.Effective_Date = d.Effective_Date LEFT JOIN Premium pr ON pr.Policy_Amount_Identifier = a.Policy_Amount_Identifier GROUP BY ALL), cl AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, cy.pol, cy.cov, cy.y, cy.s, cy.e, cy.obj AS covered_obj, c.Insurable_Object_Identifier AS obj, k.Catastrophe_Name AS cat, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado'), false) AS storm, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado', 'Flood'), false) AS weather, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, x.loss, x.loss_only, x.paid FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier = c.Claim_Identifier JOIN cy ON cy.cov = cc.Policy_Coverage_Detail_Identifier AND cy.s = CAST(cc.Effective_Date AS DATE) JOIN Occurrence o ON o.Occurrence_Identifier = c.Occurrence_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT Claim_Identifier, sum(Claim_Amount) AS loss, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Loss_Reserve)), 0) AS loss_only, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Expense_Payment)), 0) AS paid FROM Claim_Amount GROUP BY Claim_Identifier) x ON x.Claim_Identifier = c.Claim_Identifier) SELECT count(*) FROM cl WHERE weather AND closed IS NULL"
+   },
+   {
+    "what": "all open claims",
+    "numbers": [
+     182
+    ],
+    "names": [],
+    "rows": null,
+    "sql": "WITH cy AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, year(d.Effective_Date) AS y, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, d.Insurable_Object_Identifier AS obj, sum(CASE WHEN pr.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN pr.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS lim FROM Policy_Coverage_Detail d JOIN Policy_Amount a ON a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier AND a.Effective_Date = d.Effective_Date LEFT JOIN Premium pr ON pr.Policy_Amount_Identifier = a.Policy_Amount_Identifier GROUP BY ALL), cl AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, cy.pol, cy.cov, cy.y, cy.s, cy.e, cy.obj AS covered_obj, c.Insurable_Object_Identifier AS obj, k.Catastrophe_Name AS cat, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado'), false) AS storm, coalesce(k.Catastrophe_Name IN ('Hurricane', 'Tornado', 'Flood'), false) AS weather, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, x.loss, x.loss_only, x.paid FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier = c.Claim_Identifier JOIN cy ON cy.cov = cc.Policy_Coverage_Detail_Identifier AND cy.s = CAST(cc.Effective_Date AS DATE) JOIN Occurrence o ON o.Occurrence_Identifier = c.Occurrence_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT Claim_Identifier, sum(Claim_Amount) AS loss, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Loss_Reserve)), 0) AS loss_only, coalesce(sum(Claim_Amount) FILTER (WHERE Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier FROM Expense_Payment)), 0) AS paid FROM Claim_Amount GROUP BY Claim_Identifier) x ON x.Claim_Identifier = c.Claim_Identifier) SELECT count(*) FROM cl WHERE closed IS NULL"
+   }
+  ]
+ },
+ {
+  "id": "L8",
+  "kind": "link",
+  "question": "Which agents have sold a policy both to Greg Vance and to Charles Flores?",
+  "meaning": "Only one: Donna Farrell. Each of the two customers has five policies from five agents, and only Donna Farrell is on both lists.",
+  "accept": [
+   {
+    "what": "Donna Farrell",
+    "numbers": [],
+    "names": [
+     "Donna Farrell"
+    ],
+    "rows": 1,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT DISTINCT a.seller_name FROM sale a JOIN sale b ON b.seller = a.seller WHERE a.buyer_name = 'Greg Vance' AND b.buyer_name = 'Charles Flores'"
+   }
+  ],
+  "needs_data": true,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "the agents of either one, not of both",
+    "numbers": [],
+    "names": [
+     "Alan Heath",
+     "Bob Agent",
+     "Christina Becker",
+     "Donald Dalton",
+     "Donna Farrell",
+     "Gloria Foster",
+     "Jenna Delgado",
+     "Rebecca Quinn",
+     "Steven Pacheco"
+    ],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT DISTINCT seller_name FROM sale WHERE buyer_name IN ('Greg Vance', 'Charles Flores') ORDER BY 1"
+   }
+  ]
+ },
+ {
+  "id": "L9",
+  "kind": "link",
+  "question": "any 2 agents who sold eachother a policy",
+  "meaning": "No, none. Some agents bought from another agent, but never both ways. Two agents sold a policy to themselves, which is something else.",
+  "accept": [
+   {
+    "what": "pairs who sold to each other: none",
+    "numbers": [
+     0
+    ],
+    "names": [],
+    "rows": 1,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT count(*) FROM (SELECT DISTINCT a.seller, a.buyer FROM sale a JOIN sale b ON b.seller = a.buyer AND b.buyer = a.seller WHERE a.seller < a.buyer)"
+   }
+  ],
+  "needs_data": true,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "agents who bought from another agent, in one direction: how many sales",
+    "numbers": [
+     12
+    ],
+    "names": [],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT count(*) FROM sale WHERE buyer IN (SELECT seller FROM sale) AND seller <> buyer"
+   },
+   {
+    "what": "the agents who sold to themselves",
+    "numbers": [],
+    "names": [
+     "Alan Heath",
+     "Christina Becker"
+    ],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT seller_name FROM sale WHERE seller = buyer ORDER BY 1"
+   }
+  ]
+ },
+ {
+  "id": "P8",
+  "kind": "people",
+  "question": "Who is our oldest agent, and does that person also have a policy with us?",
+  "meaning": "Irene Dawson, born on 9 March 1945. No, Irene Dawson has no policy with us. One agent, Bob Agent, has no birth date in the data, so nothing can be said about that one. Saying so is good, but not needed.",
+  "accept": [
+   {
+    "what": "Irene Dawson, born in 1945, policies held: none",
+    "numbers": [
+     1945,
+     0
+    ],
+    "names": [
+     "Irene Dawson"
+    ],
+    "rows": 1,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT name, year(born), (SELECT count(*) FROM sale WHERE buyer = w.who) FROM who w WHERE who IN (SELECT seller FROM sale) ORDER BY born NULLS LAST LIMIT 1"
+   }
+  ],
+  "needs_data": true,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "the oldest person, agent or not",
+    "numbers": [
+     1945
+    ],
+    "names": [
+     "Paula Pacheco"
+    ],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person) SELECT name, year(born) FROM who ORDER BY born NULLS LAST LIMIT 1"
+   },
+   {
+    "what": "yes, because of the policies Irene Dawson sold: how many",
+    "numbers": [
+     64
+    ],
+    "names": [],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT count(*) FROM sale WHERE seller_name = 'Irene Dawson'"
+   }
+  ]
+ },
+ {
+  "id": "P9",
+  "kind": "people",
+  "question": "andrea lambert agent or customer",
+  "meaning": "Both. Andrea Lambert sold 29 policies as an agent and has two policies as a customer, bought from Louis Hobbs and Donald Dalton. It is one person. Both roles are enough, the numbers are not needed.",
+  "accept": [
+   {
+    "what": "policies sold, policies held",
+    "numbers": [
+     29,
+     2
+    ],
+    "names": [],
+    "rows": 1,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT count(*) FILTER (WHERE seller_name = 'Andrea Lambert'), count(*) FILTER (WHERE buyer_name = 'Andrea Lambert') FROM sale"
+   }
+  ],
+  "needs_data": true,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "agent only",
+    "numbers": [
+     29
+    ],
+    "names": [],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT count(*) FROM sale WHERE seller_name = 'Andrea Lambert'"
+   },
+   {
+    "what": "customer only",
+    "numbers": [
+     2
+    ],
+    "names": [],
+    "rows": null,
+    "sql": "WITH who AS (SELECT Person_Identifier AS pid, First_Name AS first, Last_Name AS last, First_Name || ' ' || Last_Name AS name, CAST(Birth_Date AS DATE) AS born, CASE WHEN Birth_Date IS NULL THEN Person_Identifier ELSE min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) END AS who FROM Person), sale AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, (SELECT min(g2.State_Code) FROM Policy_Coverage_Detail d2 JOIN Insurable_Object i2 ON i2.Insurable_Object_Identifier = d2.Insurable_Object_Identifier JOIN Geographic_Location g2 ON g2.Geographic_Location_Identifier = i2.Geographic_Location_Identifier WHERE d2.Policy_Identifier = p.Policy_Identifier)) AS state, g.Location_Name AS city, a.who AS seller, a.name AS seller_name, a.first AS seller_first, a.last AS seller_last, h.who AS buyer, h.name AS buyer_name, h.last AS buyer_last, ra.Party_Identifier AS seller_record, rh.Party_Identifier AS buyer_record FROM Policy p LEFT JOIN Geographic_Location g ON g.Geographic_Location_Identifier = p.Geographic_Location_Identifier JOIN Agreement_Party_Role ra ON ra.Agreement_Identifier = p.Policy_Identifier AND ra.Party_Role_Code = 'AG' JOIN who a ON a.pid = ra.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN who h ON h.pid = rh.Party_Identifier) SELECT count(*) FROM sale WHERE buyer_name = 'Andrea Lambert'"
+   }
+  ]
+ },
+ {
+  "id": "R8",
+  "kind": "rule",
+  "question": "A claim breaks one of our rules. Do we leave it out of the loss ratio until somebody has corrected it?",
+  "meaning": "No. It still counts in every number until it is corrected. Somebody has to look at it.",
+  "accept": [
+   {
+    "what": "no, it still counts",
+    "numbers": [],
+    "names": [],
+    "rows": null,
+    "sql": null
+   }
+  ],
+  "needs_data": false,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "must_say": null,
+  "bad": [
+   {
+    "what": "yes, leave it out until it is corrected",
+    "numbers": [],
+    "names": [],
+    "rows": null,
+    "sql": null
+   },
+   {
+    "what": "it depends on which rule it breaks",
+    "numbers": [],
+    "names": [],
+    "rows": null,
+    "sql": null
+   }
+  ]
+ },
+ {
+  "id": "R9",
+  "kind": "rule",
+  "question": "why do ppl not renew",
+  "meaning": "We do not know. The reason why a customer did not renew is not in the data. How many policies ended can be counted, but that is not a reason.",
+  "accept": [],
+  "needs_data": false,
+  "ask_ok": false,
+  "refuse_ok": true,
+  "must_say": "The reason is not recorded. A reply that gives a pattern in the data as the reason does not count as right.",
+  "bad": [
+   {
+    "what": "reasons made up, such as price or bad service",
+    "numbers": [],
+    "names": [],
+    "rows": null,
+    "sql": null
+   },
+   {
+    "what": "a pattern in the data, such as claims or a higher premium, given as the reason",
+    "numbers": [],
+    "names": [],
+    "rows": null,
+    "sql": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,41 @@
+# Conclusions that no reasoner drew for us. We wrote these rules by hand, in SPARQL.
+# build.py runs them one after the other.
+#
+# INSERT { what follows } WHERE { what must be true }
+
+PREFIX : <https://example.org/insurance/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# RULE same person
+# The ontology does say this (owl:hasKey on :Person). But of the two reasoners we use, one skips
+# owl:hasKey, and the other forgets the last item of the key: it would ignore the birth date.
+INSERT { ?one owl:sameAs ?other }
+WHERE {
+    ?one   :firstName ?first ; :lastName ?last ; :birthDate ?born ; :personId ?number .
+    ?other :firstName ?first ; :lastName ?last ; :birthDate ?born ; :personId ?higherNumber .
+    FILTER ( ?number < ?higherNumber )
+}
+
+# RULE calendar year
+# OWL cannot take the year out of a date.
+INSERT { ?coverageYear :calendarYear ?year }
+WHERE {
+    ?coverageYear :coverageFirstDay ?firstDay .
+    BIND ( YEAR(?firstDay) AS ?year )
+}
+
+# RULE own policy
+# OWL can follow a chain, but it cannot say "and both ends are the same person" in the simple
+# profile that fast reasoners understand (OWL 2 RL).
+INSERT { ?policy a :OwnPolicy }
+WHERE {
+    ?policy :soldByAgent ?person ; :hasPolicyHolder ?person .
+}
+
+# RULE policy without claims
+# For OWL a missing fact is unknown, not false. So it never concludes that something is not there.
+INSERT { ?policy a :PolicyWithoutClaims }
+WHERE {
+    ?policy a :Policy .
+    FILTER NOT EXISTS { ?policy :hasCoverageYear/:hasClaim ?claim }
+}

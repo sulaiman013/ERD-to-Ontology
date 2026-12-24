@@ -1,0 +1,182 @@
+/// One row for each claim, which is a request for us to pay for something that happened. A claim belongs to the coverage year it is recorded against, whatever its own dates are. A claim must keep three rules, see Breaks a Rule. We do not have the day a claim was reported to us or the day it was paid.
+table Claim
+	lineageTag: a70fcb67-ebff-52ed-a7d9-f0f6e1e2600c
+
+	/// Internal number of the claim. It links the claim to its amounts.
+	column 'Claim Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: b51226c0-aa3a-58e5-909b-e20b17e2fdd4
+		summarizeBy: none
+		sourceColumn: Claim Key
+
+		annotation SummarizationSetBy = User
+
+	/// Internal link to the coverage year the claim is recorded against.
+	column 'Coverage Year Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d9ac6f0f-7d99-5c17-9ec2-431fe47d0b98
+		summarizeBy: none
+		sourceColumn: Coverage Year Key
+
+		annotation SummarizationSetBy = User
+
+	/// The company's own number for the claim. It is unique for each claim.
+	column 'Claim Number'
+		dataType: string
+		lineageTag: a3cd2df2-8728-5d1e-867b-dd48ecf4c648
+		summarizeBy: none
+		sourceColumn: Claim Number
+
+		annotation SummarizationSetBy = User
+
+	/// The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood or Fire. No catastrophe means the claim is not linked to one, which is so for many claims.
+	column Catastrophe
+		dataType: string
+		lineageTag: 030cdd18-356d-59f8-88c4-f7706cb1694d
+		summarizeBy: none
+		sourceColumn: Catastrophe
+
+		annotation SummarizationSetBy = User
+
+	/// Yes if the catastrophe is a storm, which means a hurricane or a tornado. No for a flood, a fire and claims with no catastrophe.
+	column 'Caused by Storm' = IF ( 'Claim'[Catastrophe] IN { "Hurricane", "Tornado" }, "Yes", "No" )
+		dataType: string
+		lineageTag: ecc181da-f867-4e3d-87bb-a05a7ff93e8d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Yes if the catastrophe is weather, which means a storm (hurricane or tornado) or a flood. No for a fire, which is not weather, and for claims with no catastrophe.
+	column 'Caused by Weather' = IF ( 'Claim'[Caused by Storm] = "Yes" || 'Claim'[Catastrophe] = "Flood", "Yes", "No" )
+		dataType: string
+		lineageTag: 7a6c3da0-6652-4101-9d02-de8635e62d3a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// The day it happened. This is the date that decides whether the claim is inside or outside the coverage dates.
+	column 'Event Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: acb24917-9e9b-5535-9f4a-02e0d862f94f
+		summarizeBy: none
+		sourceColumn: Event Date
+
+		annotation SummarizationSetBy = User
+
+	/// The day the claim was opened.
+	column 'Opened Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 272d7ac1-f6ab-5994-a735-0bcf39ec592c
+		summarizeBy: none
+		sourceColumn: Opened Date
+
+		annotation SummarizationSetBy = User
+
+	/// The day the claim was closed. It is empty while the claim is still open.
+	column 'Closed Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e69bc299-e51b-59f1-934d-5c8734677f07
+		summarizeBy: none
+		sourceColumn: Closed Date
+
+		annotation SummarizationSetBy = User
+
+	/// Open if the claim has no closed date. Closed if it has one.
+	column 'Claim Status' = IF ( ISBLANK ( 'Claim'[Closed Date] ), "Open", "Closed" )
+		dataType: string
+		lineageTag: 055acdd1-1773-5bb0-8dd2-793463f7ac6e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Rule 1 for a claim: the event happened within the coverage year that the claim is recorded against. Yes means the rule is broken: the event happened before the first day or after the last day of the coverage year the claim is recorded against. No if it happened on or between those days.
+	column 'Outside Coverage Dates' =
+			IF (
+			    'Claim'[Event Date] < RELATED ( 'Coverage Year'[Coverage Start Date] )
+			        || 'Claim'[Event Date] > RELATED ( 'Coverage Year'[Coverage End Date] ),
+			    "Yes",
+			    "No"
+			)
+		dataType: string
+		lineageTag: 1c917055-08e4-593d-8dcc-ae382a8127a1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Number of the insured object that the claim names. It should be the insured object of the policy that the claim is recorded against, see Names Another Insured Object.
+	column 'Insured Object Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cbf61e8-3a26-440c-8dad-2b27a2975722
+		summarizeBy: none
+		sourceColumn: Insured Object Number
+
+		annotation SummarizationSetBy = User
+
+	/// Rule 2 for a claim: the insured object that the claim names is the insured object of the policy that the claim is recorded against. Yes means the rule is broken: the claim names another object. No if it names the right one.
+	column 'Names Another Insured Object' = IF ( 'Claim'[Insured Object Number] <> RELATED ( 'Policy'[Insured Object Number] ), "Yes", "No" )
+		dataType: string
+		lineageTag: e4468c35-6347-4ddf-81e8-134888e77111
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Rule 3 for a claim: the event comes first, then the claim is opened, then it is closed. The same day is fine. Yes means the rule is broken. No if the days are in order. For an open claim only the event and the opening count.
+	column 'Dates Out of Order' =
+			IF (
+			    'Claim'[Event Date] > 'Claim'[Opened Date]
+			        || ( NOT ISBLANK ( 'Claim'[Closed Date] ) && 'Claim'[Opened Date] > 'Claim'[Closed Date] ),
+			    "Yes",
+			    "No"
+			)
+		dataType: string
+		lineageTag: b0875dc3-bafd-4634-8a7b-0b215e2d6c9a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Yes if the claim breaks at least one of the three rules for a claim, see Outside Coverage Dates, Names Another Insured Object and Dates Out of Order. The claim is then probably recorded wrongly, and somebody has to look at it. It still counts in every number until it is corrected. No if it keeps all three.
+	column 'Breaks a Rule' =
+			IF (
+			    'Claim'[Outside Coverage Dates] = "Yes"
+			        || 'Claim'[Names Another Insured Object] = "Yes"
+			        || 'Claim'[Dates Out of Order] = "Yes",
+			    "Yes",
+			    "No"
+			)
+		dataType: string
+		lineageTag: 20b7f552-662b-4982-ad74-c71f94958ae1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Claim = m
+		mode: import
+		source =
+				let
+				    Claims = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Claim"), {"Claim_Identifier", "Company_Claim_Number", "Catastrophe_Identifier", "Occurrence_Identifier", "Insurable_Object_Identifier", "Claim_Open_Date", "Claim_Close_Date"}), {{"Claim_Identifier", Int64.Type}, {"Insurable_Object_Identifier", Int64.Type}, {"Company_Claim_Number", type text}, {"Catastrophe_Identifier", Int64.Type}, {"Occurrence_Identifier", Int64.Type}, {"Claim_Open_Date", type date}, {"Claim_Close_Date", type date}}, "en-US"),
+				    Coverage = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Claim_Coverage"), {"Claim_Identifier", "Policy_Coverage_Detail_Identifier"}), {{"Claim_Identifier", Int64.Type}, {"Policy_Coverage_Detail_Identifier", Int64.Type}}, "en-US"),
+				    JoinCoverage = Table.NestedJoin(Claims, {"Claim_Identifier"}, Coverage, {"Claim_Identifier"}, "C", JoinKind.LeftOuter),
+				    AddCoverage = Table.ExpandTableColumn(JoinCoverage, "C", {"Policy_Coverage_Detail_Identifier"}, {"Coverage Year Key"}),
+				    Events = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Occurrence"), {"Occurrence_Identifier", "Occurrence_Begin_Date"}), {{"Occurrence_Identifier", Int64.Type}, {"Occurrence_Begin_Date", type date}}, "en-US"),
+				    JoinEvent = Table.NestedJoin(AddCoverage, {"Occurrence_Identifier"}, Events, {"Occurrence_Identifier"}, "E", JoinKind.LeftOuter),
+				    AddEvent = Table.ExpandTableColumn(JoinEvent, "E", {"Occurrence_Begin_Date"}, {"Event Date"}),
+				    Catastrophes = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Catastrophe"), {"Catastrophe_Identifier", "Catastrophe_Name"}), {{"Catastrophe_Identifier", Int64.Type}, {"Catastrophe_Name", type text}}, "en-US"),
+				    JoinCatastrophe = Table.NestedJoin(AddEvent, {"Catastrophe_Identifier"}, Catastrophes, {"Catastrophe_Identifier"}, "K", JoinKind.LeftOuter),
+				    AddCatastrophe = Table.ExpandTableColumn(JoinCatastrophe, "K", {"Catastrophe_Name"}, {"Catastrophe"}),
+				    FillCatastrophe = Table.ReplaceValue(AddCatastrophe, null, "No catastrophe", Replacer.ReplaceValue, {"Catastrophe"}),
+				    Kept = Table.SelectColumns(FillCatastrophe, {"Claim_Identifier", "Coverage Year Key", "Company_Claim_Number", "Catastrophe", "Event Date", "Claim_Open_Date", "Claim_Close_Date", "Insurable_Object_Identifier"}),
+				    Renamed = Table.RenameColumns(Kept, {{"Claim_Identifier", "Claim Key"}, {"Company_Claim_Number", "Claim Number"}, {"Claim_Open_Date", "Opened Date"}, {"Claim_Close_Date", "Closed Date"}, {"Insurable_Object_Identifier", "Insured Object Number"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

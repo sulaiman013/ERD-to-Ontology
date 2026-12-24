@@ -1,0 +1,84 @@
+/// Calendar with one row for each day. It filters by the first day of the coverage year, so a year here is the coverage year for premium, claims, total loss and loss ratio. Only the measures in the folder Claims by calendar date use the dates of the claims themselves. To name a day for Cover Limit on One Day or Policies on One Day, choose it here. Our data ends on 31 December 2024. The days after it are only here because coverage years run on into 2025, and nothing that happened on them is in our data.
+table Date
+	lineageTag: 9bf8f87f-7731-5056-bdd0-b46dbe8219f6
+	dataCategory: Time
+
+	/// The day.
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 22a7a2b5-c6cd-5ba8-824c-df865963b374
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	/// Calendar year of the day.
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 05855a3d-f204-55fc-9661-d564d4aae47d
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	/// Quarter of the calendar year, Q1 to Q4.
+	column Quarter
+		dataType: string
+		lineageTag: 7cc7c235-2ee5-5f0f-8519-dda6647dae9c
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = User
+
+	/// Number of the month, 1 to 12. It puts the month names in order.
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 78a19b1d-160b-5546-99db-156c07cde94e
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = User
+
+	/// Name of the month, for example January.
+	column Month
+		dataType: string
+		lineageTag: e94a99ef-7275-522a-bad4-77950b65101b
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = User
+
+	/// Year and month together, for example 2019-06.
+	column 'Year Month'
+		dataType: string
+		lineageTag: 61f30982-301d-5047-8e0a-ffd50cb3046a
+		summarizeBy: none
+		sourceColumn: Year Month
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Policies = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Policy"), {"Effective_Date", "Expiration_Date"}), {{"Effective_Date", type date}, {"Expiration_Date", type date}}, "en-US"),
+				    FirstDay = Date.StartOfYear(List.Min(Policies[Effective_Date])),
+				    LastDay = Date.EndOfYear(List.Max(Policies[Expiration_Date])),
+				    Days = List.Dates(FirstDay, Duration.Days(LastDay - FirstDay) + 1, #duration(1, 0, 0, 0)),
+				    AsTable = Table.FromList(Days, Splitter.SplitByNothing(), type table [Date = date]),
+				    AddYear = Table.AddColumn(AsTable, "Year", each Date.Year([Date]), Int64.Type),
+				    AddQuarter = Table.AddColumn(AddYear, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    AddMonthNumber = Table.AddColumn(AddQuarter, "Month Number", each Date.Month([Date]), Int64.Type),
+				    AddMonth = Table.AddColumn(AddMonthNumber, "Month", each Date.MonthName([Date], "en-US"), type text),
+				    AddYearMonth = Table.AddColumn(AddMonth, "Year Month", each Date.ToText([Date], [Format = "yyyy-MM", Culture = "en-US"]), type text)
+				in
+				    AddYearMonth
+
+	annotation PBI_ResultType = Table
+

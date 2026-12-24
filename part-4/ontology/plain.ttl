@@ -1,0 +1,83 @@
+# The plain version, for comparison: the public ontology of the benchmark, with names only.
+# Source: upstream/ACME_Insurance/ontology/insurance.ttl and the mapping beside its data.
+#
+# Added, because the public ontology does not have them: names and birth dates, the occurrence with
+# its date and place. From the public mapping, where they are used but never declared: hasClaim,
+# hasPolicyCoverageDetail, PolicyAmount, InsurableObject, Location and what belongs to them.
+
+@prefix :     <http://data.world/schema/insurance/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://data.world/schema/insurance/> a owl:Ontology ; rdfs:label "Insurance Ontology" .
+
+# Classes
+
+:Agent a owl:Class ; rdfs:label "Agent" .
+:PolicyHolder a owl:Class ; rdfs:label "Policy Holder" .
+:Policy a owl:Class ; rdfs:label "Policy" .
+:PolicyCoverageDetail a owl:Class ; rdfs:label "Policy Coverage Detail" .
+:Premium a owl:Class ; rdfs:label "Premium" .
+:PolicyAmount a owl:Class ; rdfs:label "Policy Amount" .
+:Claim a owl:Class ; rdfs:label "Claim" .
+:LossPayment a owl:Class ; rdfs:label "Loss Payment" .
+:LossReserve a owl:Class ; rdfs:label "Loss Reserve" .
+:ExpensePayment a owl:Class ; rdfs:label "Expense Payment" .
+:ExpenseReserve a owl:Class ; rdfs:label "Expense Reserve" .
+:Occurrence a owl:Class ; rdfs:label "Occurrence" .
+:Catastrophe a owl:Class ; rdfs:label "Catastrophe" .
+:InsurableObject a owl:Class ; rdfs:label "Insurable Object" .
+:Location a owl:Class ; rdfs:label "Location" .
+
+# Relationships
+
+:soldByAgent a owl:ObjectProperty ; rdfs:domain :Policy ; rdfs:range :Agent ; rdfs:label "sold by agent" .
+:hasPolicyHolder a owl:ObjectProperty ; rdfs:domain :Policy ; rdfs:range :PolicyHolder ; rdfs:label "has policy holder" .
+:hasPolicyCoverageDetail a owl:ObjectProperty ; rdfs:domain :Policy ; rdfs:range :PolicyCoverageDetail ; rdfs:label "has policy coverage detail" .
+:hasPolicy a owl:ObjectProperty ; rdfs:domain :PolicyCoverageDetail ; rdfs:range :Policy ; rdfs:label "has policy" .
+:hasPremiumAmount a owl:ObjectProperty ; rdfs:domain :PolicyCoverageDetail ; rdfs:range :Premium ; rdfs:label "has premium amount" .
+:hasPolicyAmount a owl:ObjectProperty ; rdfs:domain :PolicyCoverageDetail ; rdfs:range :PolicyAmount ; rdfs:label "has policy amount" .
+:hasInsurableObject a owl:ObjectProperty ; rdfs:domain :PolicyCoverageDetail ; rdfs:range :InsurableObject ; rdfs:label "has insurable object" .
+:hasClaim a owl:ObjectProperty ; rdfs:domain :PolicyCoverageDetail ; rdfs:range :Claim ; rdfs:label "has claim" .
+:against a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :PolicyCoverageDetail ; rdfs:label "against" .
+:hasLossPayment a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :LossPayment ; rdfs:label "has loss payment" .
+:hasLossReserve a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :LossReserve ; rdfs:label "has loss reserve" .
+:hasExpensePayment a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :ExpensePayment ; rdfs:label "has expense payment" .
+:hasExpenseReserve a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :ExpenseReserve ; rdfs:label "has expense reserve" .
+:hasCatastrophe a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :Catastrophe ; rdfs:label "has catastrophe" .
+:hasOccurrence a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :Occurrence ; rdfs:label "has occurrence" .
+:involvesInsurableObject a owl:ObjectProperty ; rdfs:domain :Claim ; rdfs:range :InsurableObject ; rdfs:label "involves insurable object" .
+:hasLocation a owl:ObjectProperty ; rdfs:domain [ a owl:Class ; owl:unionOf ( :InsurableObject :Occurrence ) ] ; rdfs:range :Location ; rdfs:label "has location" .
+
+# Data fields
+
+:agentId a owl:DatatypeProperty ; rdfs:domain :Agent ; rdfs:range xsd:integer ; rdfs:label "Agent ID" .
+:policyHolderId a owl:DatatypeProperty ; rdfs:domain :PolicyHolder ; rdfs:range xsd:integer ; rdfs:label "Policy Holder ID" .
+:firstName a owl:DatatypeProperty ; rdfs:domain [ a owl:Class ; owl:unionOf ( :Agent :PolicyHolder ) ] ; rdfs:range xsd:string ; rdfs:label "First Name" .
+:middleName a owl:DatatypeProperty ; rdfs:domain [ a owl:Class ; owl:unionOf ( :Agent :PolicyHolder ) ] ; rdfs:range xsd:string ; rdfs:label "Middle Name" .
+:lastName a owl:DatatypeProperty ; rdfs:domain [ a owl:Class ; owl:unionOf ( :Agent :PolicyHolder ) ] ; rdfs:range xsd:string ; rdfs:label "Last Name" .
+:birthDate a owl:DatatypeProperty ; rdfs:domain [ a owl:Class ; owl:unionOf ( :Agent :PolicyHolder ) ] ; rdfs:range xsd:date ; rdfs:label "Birth Date" .
+:policyNumber a owl:DatatypeProperty ; rdfs:domain :Policy ; rdfs:range xsd:string ; rdfs:label "Policy Number" .
+:policyEffectiveDate a owl:DatatypeProperty ; rdfs:domain :Policy ; rdfs:range xsd:date ; rdfs:label "Policy Effective Date" .
+:policyExpirationDate a owl:DatatypeProperty ; rdfs:domain :Policy ; rdfs:range xsd:date ; rdfs:label "Policy Expiration Date" .
+:policyCoverageDetailId a owl:DatatypeProperty ; rdfs:domain :PolicyCoverageDetail ; rdfs:range xsd:integer ; rdfs:label "Policy Coverage Detail ID" .
+:policyCoverageEffectiveDate a owl:DatatypeProperty ; rdfs:domain :PolicyCoverageDetail ; rdfs:range xsd:date ; rdfs:label "Policy Coverage Effective Date" .
+:policyCoverageExpirationDate a owl:DatatypeProperty ; rdfs:domain :PolicyCoverageDetail ; rdfs:range xsd:date ; rdfs:label "Policy Coverage Expiration Date" .
+:premiumAmount a owl:DatatypeProperty ; rdfs:domain :Premium ; rdfs:range xsd:decimal ; rdfs:label "Premium Amount" .
+:premiumAmountMonthly a owl:DatatypeProperty ; rdfs:domain :Premium ; rdfs:range xsd:decimal ; rdfs:label "Premium Amount Monthly" .
+:premiumPeriod a owl:DatatypeProperty ; rdfs:domain :Premium ; rdfs:range xsd:string ; rdfs:label "Premium Period" .
+:policyAmount a owl:DatatypeProperty ; rdfs:domain :PolicyAmount ; rdfs:range xsd:decimal ; rdfs:label "Policy Amount" .
+:claimNumber a owl:DatatypeProperty ; rdfs:domain :Claim ; rdfs:range xsd:string ; rdfs:label "Claim Number" .
+:claimOpenDate a owl:DatatypeProperty ; rdfs:domain :Claim ; rdfs:range xsd:date ; rdfs:label "Claim Open Date" .
+:claimCloseDate a owl:DatatypeProperty ; rdfs:domain :Claim ; rdfs:range xsd:date ; rdfs:label "Claim Close Date" .
+:lossPaymentAmount a owl:DatatypeProperty ; rdfs:domain :LossPayment ; rdfs:range xsd:decimal ; rdfs:label "Loss Payment Amount" .
+:lossReserveAmount a owl:DatatypeProperty ; rdfs:domain :LossReserve ; rdfs:range xsd:decimal ; rdfs:label "Loss Reserve Amount" .
+:expensePaymentAmount a owl:DatatypeProperty ; rdfs:domain :ExpensePayment ; rdfs:range xsd:decimal ; rdfs:label "Expense Payment Amount" .
+:expenseReserveAmount a owl:DatatypeProperty ; rdfs:domain :ExpenseReserve ; rdfs:range xsd:decimal ; rdfs:label "Expense Reserve Amount" .
+:occurrenceDate a owl:DatatypeProperty ; rdfs:domain :Occurrence ; rdfs:range xsd:date ; rdfs:label "Occurrence Date" .
+:catastropheName a owl:DatatypeProperty ; rdfs:domain :Catastrophe ; rdfs:range xsd:string ; rdfs:label "Catastrophe Name" .
+:city a owl:DatatypeProperty ; rdfs:domain :Location ; rdfs:range xsd:string ; rdfs:label "City" .
+:state a owl:DatatypeProperty ; rdfs:domain :Location ; rdfs:range xsd:string ; rdfs:label "State" .
+:addressLine1 a owl:DatatypeProperty ; rdfs:domain :Location ; rdfs:range xsd:string ; rdfs:label "Address Line 1" .
+:zipCode a owl:DatatypeProperty ; rdfs:domain :Location ; rdfs:range xsd:string ; rdfs:label "Zip Code" .

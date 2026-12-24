@@ -1,0 +1,76 @@
+/// Who stands behind whom. One row for each line of sales that leads from one person to another. The first person sold a policy to the next one, who is an agent too and sold to the next one, and so on. A direct sale is the shortest line. The direction is always from seller to buyer. Filter by Agent for the person who stands at the start, and by Policy Holder for the person at the end. No person comes twice in a line, so own policies are not in here. This table only goes with the measure Lines of Sales. It does not filter policies, premium or claims.
+table 'Line of Sales'
+	lineageTag: f0b0f383-95f1-4a13-b7c2-a3f8ca17f240
+
+	/// Internal link to the person at the start of the line, who sold first.
+	column 'Agent Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ca59327b-96d3-4bc6-be2e-75cd87f51954
+		summarizeBy: none
+		sourceColumn: Agent Key
+
+		annotation SummarizationSetBy = User
+
+	/// Internal link to the person at the end of the line, who bought last.
+	column 'Policy Holder Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a8597ac-6f84-4f52-9c86-61bff5120e0c
+		summarizeBy: none
+		sourceColumn: Policy Holder Key
+
+		annotation SummarizationSetBy = User
+
+	/// How long the line is. 1 is a direct sale. 2 means one other person is between them, 3 means two others, and so on. Several policies from one person to the next are one step.
+	column 'Number of Steps'
+		dataType: int64
+		formatString: 0
+		lineageTag: a52e6c86-5898-4498-9955-fbb9bc58a5e0
+		summarizeBy: none
+		sourceColumn: Number of Steps
+
+		annotation SummarizationSetBy = User
+
+	/// The other people in the line, in order from the seller to the buyer. Empty for a direct sale.
+	column 'People Between'
+		dataType: string
+		lineageTag: 43849c78-f51f-4fb1-ad12-45a1371e4c72
+		summarizeBy: none
+		sourceColumn: People Between
+
+		annotation SummarizationSetBy = User
+
+	partition 'Line of Sales' = m
+		mode: import
+		source =
+				let
+				    // One row for each pair of people where the first sold the second at least one policy.
+				    Sellers = Table.RenameColumns(Table.SelectColumns(Table.SelectRows(#"Policy Roles", each [Party_Role_Code] = "AG"), {"Agreement_Identifier", "Person ID"}), {{"Person ID", "Seller"}}),
+				    Buyers = Table.RenameColumns(Table.SelectColumns(Table.SelectRows(#"Policy Roles", each [Party_Role_Code] = "PH"), {"Agreement_Identifier", "Person ID"}), {{"Agreement_Identifier", "Policy"}, {"Person ID", "Buyer"}}),
+				    Sales = Table.Join(Sellers, {"Agreement_Identifier"}, Buyers, {"Policy"}, JoinKind.Inner),
+				    Pairs = Table.Buffer(Table.Distinct(Table.SelectColumns(Table.SelectRows(Sales, each [Seller] <> [Buyer]), {"Seller", "Buyer"}))),
+				    // Start with the direct sales. Then make every line one sale longer, as long as the person at its end sold to somebody who is not in the line yet.
+				    NextSales = Table.RenameColumns(Pairs, {{"Seller", "Next Seller"}, {"Buyer", "Next Buyer"}}),
+				    DirectSales = Table.AddColumn(Pairs, "Between", each {}, type list),
+				    MakeLonger = (Lines as table) as table =>
+				        let
+				            Joined = Table.Join(Lines, {"Buyer"}, NextSales, {"Next Seller"}, JoinKind.Inner),
+				            NewPeople = Table.SelectRows(Joined, each [Next Buyer] <> [Seller] and not List.Contains([Between], [Next Buyer])),
+				            AddBetween = Table.AddColumn(NewPeople, "New Between", each [Between] & {[Buyer]}, type list),
+				            Kept = Table.SelectColumns(AddBetween, {"Seller", "Next Buyer", "New Between"})
+				        in
+				            Table.Buffer(Table.RenameColumns(Kept, {{"Next Buyer", "Buyer"}, {"New Between", "Between"}})),
+				    AllLines = Table.Combine(List.Generate(() => DirectSales, each not Table.IsEmpty(_), MakeLonger)),
+				    Names = Record.FromList(People[Display Name], List.Transform(People[Person ID], Text.From)),
+				    AddSteps = Table.AddColumn(AllLines, "Number of Steps", each List.Count([Between]) + 1, Int64.Type),
+				    AddNames = Table.AddColumn(AddSteps, "People Between", each if List.IsEmpty([Between]) then null else Text.Combine(List.Transform([Between], (Person) => Record.Field(Names, Text.From(Person))), ", "), type text),
+				    Kept = Table.SelectColumns(AddNames, {"Seller", "Buyer", "Number of Steps", "People Between"}),
+				    Renamed = Table.RenameColumns(Kept, {{"Seller", "Agent Key"}, {"Buyer", "Policy Holder Key"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+

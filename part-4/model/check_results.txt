@@ -1,0 +1,64 @@
+=== 1. The copy (port 60479) against the original (port 63954)
+  measures of the original that are not in the copy: Total Coverage Limit
+  Total (1 rows, 22 measures): 22 compared, 0 different
+  By year (10 rows, 22 measures): 220 compared, 0 different
+  By agent (60 rows, 22 measures): 1,320 compared, 0 different
+  By state (8 rows, 22 measures): 176 compared, 0 different
+  By policy holder (2349 rows, 22 measures): 51,678 compared, 0 different
+  By policy (3000 rows, 22 measures): 66,000 compared, 0 different
+  By year and state (80 rows, 22 measures): 1,760 compared, 0 different
+  By year and agent (600 rows, 22 measures): 13,200 compared, 0 different
+  By catastrophe (5 rows, 22 measures): 110 compared, 0 different
+  By claim status and year (20 rows, 22 measures): 440 compared, 0 different
+  By amount type and state (32 rows, 22 measures): 704 compared, 0 different
+
+=== 2. New columns and measures against SQL over the CSV files
+  Policy: Is Own Policy, Insured Object Number (3,000 rows): 3,000 compared, 0 different
+  Claim: storm, weather, object, the three rules (2,397 rows): 2,397 compared, 0 different
+  Coverage Year: Loss Is Final (as the page says it: No when it started in 2024), Cover Limit (8,103 rows): 8,103 compared, 0 different
+  Line of Sales, every line with its people (3,549 rows): 3,549 compared, 0 different
+  Connection Group (2,399 people, 1 group): 2,399 compared, 0 different
+  Total (1 rows): Claims Outside Coverage Dates, Claims Naming Another Insured Object, Claims With Dates Out of Order, Claims Breaking a Rule: 4 compared, 0 different
+  Total (1 rows): Policy Holder Count, Agent Count, People Count, Own Policy Count, Coverage Years Not Final: 5 compared, 0 different
+  By year (10 rows): Claims Outside Coverage Dates, Claims Naming Another Insured Object, Claims With Dates Out of Order, Claims Breaking a Rule: 40 compared, 0 different
+  By year (10 rows): Policy Holder Count, Agent Count, People Count, Own Policy Count, Coverage Years Not Final: 50 compared, 0 different
+  By state (8 rows): Claims Outside Coverage Dates, Claims Naming Another Insured Object, Claims With Dates Out of Order, Claims Breaking a Rule: 32 compared, 0 different
+  By state (8 rows): Policy Holder Count, Agent Count, People Count, Own Policy Count, Coverage Years Not Final: 40 compared, 0 different
+  By agent (60 rows): Claims Outside Coverage Dates, Claims Naming Another Insured Object, Claims With Dates Out of Order, Claims Breaking a Rule: 240 compared, 0 different
+  By agent (60 rows): Policy Holder Count, Agent Count, People Count, Own Policy Count, Coverage Years Not Final: 300 compared, 0 different
+  By policy (3,000 rows): Claims Outside Coverage Dates, Claims Naming Another Insured Object, Claims With Dates Out of Order, Claims Breaking a Rule: 12,000 compared, 0 different
+  By policy (3,000 rows): Policy Holder Count, Agent Count, People Count, Own Policy Count, Coverage Years Not Final: 15,000 compared, 0 different
+  By catastrophe (5 rows): Policy Holder Count, Agent Count, People Count: 15 compared, 0 different
+  By storm (2 rows): Claim Count, Policies With Claims, Policy Holder Count, Agent Count, People Count: 10 compared, 0 different
+  Cover limits:
+  Latest limit of every policy (3,000 rows): Cover Limit of One Policy: 3,000 compared, 0 different
+  Limit of every policy in every year: 8,103 compared, 0 different
+  On every day of ten years (3,653 rows): Cover Limit on One Day, Policies on One Day: 7,306 compared, 0 different
+  On the last day of every year (10 rows): Cover Limit on One Day, Policies on One Day: 20 compared, 0 different
+  No day chosen, by agent (60 rows): Cover Limit on One Day, Policies on One Day: 120 compared, 0 different
+  No day chosen, total (1 rows): Cover Limit on One Day, Policies on One Day: 2 compared, 0 different
+  On 2016-02-29 by state: 16 compared, 0 different
+  On 2020-03-15 by state: 16 compared, 0 different
+  On 2024-06-30 by state: 16 compared, 0 different
+  Last Day in Our Data, as the page says = 2024-12-31: 1 compared, 0 different
+  the same with a filter on 2016 and Texas = 2024-12-31: 1 compared, 0 different
+  Cover limit on a day after our data = None: 1 compared, 0 different
+  Cover limit of several policies at once = None: 1 compared, 0 different
+  Cover limit split by a claim detail = None: 1 compared, 0 different
+  Lines of Sales = 3549: 1 compared, 0 different
+  Lines of Sales with a year chosen = None: 1 compared, 0 different
+
+=== 3. The engine
+  run() answers from the copy: it knows [Lines of Sales] = 3,549, the original does not
+  240 calls from 12 threads in 0.4 seconds: 240 compared, 0 different
+  unknown measure: DaxError: Query (1, 19) The value for 'Total Coverage Limit' cannot be determined. Either the column doesn't exist, or there is no current row for this column.
+  unknown column: DaxError: Query (1, 17) Column 'Colour' in table 'Policy' cannot be found or may not be used in this expression.
+  syntax: DaxError: The end of the input was reached.
+  no EVALUATE: DaxError: Invalid query syntax. A valid MDX or DAX query was expected.
+  a command: DaxError: Only DAX queries are allowed here. This looks like a command.
+  empty: DaxError: The query is empty.
+  slow sum, with a limit of 5 seconds: stopped after 5.3. The query ran longer than 5 seconds. The XML for Analysis request timed out before it was completed. Timeout value: 5 se
+  too many rows, with a limit of 5 seconds: stopped after 5.0. The query ran longer than 5 seconds. It was still returning rows after 416,735 of them.
+  date_columns(): Policy[Policy Start Date], Policy[Policy End Date], Policy Holder[Birth Date], Agent[Birth Date], Coverage Year[Coverage Year], Coverage Year[Coverage Start Date], Coverage Year[Coverage End Date], Claim[Event Date], Claim[Opened Date], Claim[Closed Date], Date[Date], Date[Year], Date[Year Month]
+
+=== Result: ALL MATCH

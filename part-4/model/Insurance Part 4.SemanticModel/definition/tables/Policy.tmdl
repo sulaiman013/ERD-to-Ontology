@@ -1,0 +1,138 @@
+/// One row for each insurance policy a customer bought from us. A renewed policy is still the same policy, so it has one row. Policies that have ended are included. The agent sold the policy and the policy holder bought it. We do not know why a customer did not renew.
+table Policy
+	lineageTag: 156c9129-5574-508b-a59a-e7ff461a07b6
+
+	/// Internal number of the policy. It links coverage years to their policy.
+	column 'Policy Key'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: bc19d0a3-cbe1-595b-afb5-920aca471ef6
+		summarizeBy: none
+		sourceColumn: Policy Key
+
+		annotation SummarizationSetBy = User
+
+	/// The policy number on the contract. It is unique for each policy and does not change when the policy is renewed.
+	column 'Policy Number'
+		dataType: string
+		lineageTag: d508cfaa-3076-510e-8f0a-e40d4b97ccc2
+		summarizeBy: none
+		sourceColumn: Policy Number
+
+		annotation SummarizationSetBy = User
+
+	/// First day of cover of the policy. This is the first day of its first coverage year.
+	column 'Policy Start Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: aa2863f3-658c-5597-81fe-d8923ca71d76
+		summarizeBy: none
+		sourceColumn: Policy Start Date
+
+		annotation SummarizationSetBy = User
+
+	/// Last day of cover of the policy. This is the last day of its last coverage year.
+	column 'Policy End Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ec113e9a-6620-55ed-b96d-5df550c436db
+		summarizeBy: none
+		sourceColumn: Policy End Date
+
+		annotation SummarizationSetBy = User
+
+	/// How many coverage years the policy has over its whole life. A policy that was never renewed has 1.
+	column 'Number of Coverage Years' = COUNTROWS ( RELATEDTABLE ( 'Coverage Year' ) )
+		dataType: int64
+		formatString: 0
+		lineageTag: 72bdfa0e-f277-52ff-a957-d0fcef96a74a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Yes if at least one claim was ever recorded against the policy, over its whole life. No if there are none.
+	column 'Has Claims' = IF ( ISEMPTY ( RELATEDTABLE ( 'Claim' ) ), "No", "Yes" )
+		dataType: string
+		lineageTag: 05975919-61c4-528a-a46d-ec3ea803cdba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Yes if a person sold this policy to themselves: the agent and the policy holder are the same person. That is a conflict of interest, and somebody has to look at it. No if they are two different people.
+	column 'Is Own Policy' = IF ( 'Policy'[Agent Key] = 'Policy'[Policy Holder Key], "Yes", "No" )
+		dataType: string
+		lineageTag: 99bedcc1-1a5d-4373-952d-ef3c31a5df56
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Number of the insured object, the thing this policy covers. A policy keeps the same insured object in all its coverage years, and no other policy has that object.
+	column 'Insured Object Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b7e3125-7da7-40c3-92d4-c587bf22ac4b
+		summarizeBy: none
+		sourceColumn: Insured Object Number
+
+		annotation SummarizationSetBy = User
+
+	/// Internal link to the person who bought the policy.
+	column 'Policy Holder Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ff514784-e85d-5bc3-8849-95d2a60322ae
+		summarizeBy: none
+		sourceColumn: Policy Holder Key
+
+		annotation SummarizationSetBy = User
+
+	/// Internal link to the person who sold the policy.
+	column 'Agent Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f9b1da48-6d53-5793-b0bf-b803f802d291
+		summarizeBy: none
+		sourceColumn: Agent Key
+
+		annotation SummarizationSetBy = User
+
+	/// Internal link to the place of the insured property.
+	column 'Location Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c8aac146-5a02-58c1-9c89-3c2bf5403ab9
+		summarizeBy: none
+		sourceColumn: Location Key
+
+		annotation SummarizationSetBy = User
+
+	partition Policy = m
+		mode: import
+		source =
+				let
+				    Source = #"Read Source"("Policy"),
+				    Typed = Table.TransformColumnTypes(Table.SelectColumns(Source, {"Policy_Identifier", "Policy_Number", "Effective_Date", "Expiration_Date"}), {{"Policy_Identifier", Int64.Type}, {"Policy_Number", type text}, {"Effective_Date", type date}, {"Expiration_Date", type date}}, "en-US"),
+				    Holders = Table.SelectRows(#"Policy Roles", each [Party_Role_Code] = "PH"),
+				    JoinHolder = Table.NestedJoin(Typed, {"Policy_Identifier"}, Holders, {"Agreement_Identifier"}, "Holder", JoinKind.LeftOuter),
+				    AddHolder = Table.ExpandTableColumn(JoinHolder, "Holder", {"Person ID"}, {"Policy Holder Key"}),
+				    Agents = Table.SelectRows(#"Policy Roles", each [Party_Role_Code] = "AG"),
+				    JoinAgent = Table.NestedJoin(AddHolder, {"Policy_Identifier"}, Agents, {"Agreement_Identifier"}, "Agent", JoinKind.LeftOuter),
+				    AddAgent = Table.ExpandTableColumn(JoinAgent, "Agent", {"Person ID"}, {"Agent Key"}),
+				    // The policy table has no location for two policies. The insured property has one for every policy.
+				    Details = Table.Distinct(Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Policy_Coverage_Detail"), {"Policy_Identifier", "Insurable_Object_Identifier"}), {{"Policy_Identifier", Int64.Type}, {"Insurable_Object_Identifier", Int64.Type}}, "en-US")),
+				    Objects = Table.TransformColumnTypes(Table.SelectColumns(#"Read Source"("Insurable_Object"), {"Insurable_Object_Identifier", "Geographic_Location_Identifier"}), {{"Insurable_Object_Identifier", Int64.Type}, {"Geographic_Location_Identifier", Int64.Type}}, "en-US"),
+				    JoinObject = Table.NestedJoin(Details, {"Insurable_Object_Identifier"}, Objects, {"Insurable_Object_Identifier"}, "Object", JoinKind.LeftOuter),
+				    PropertyLocation = Table.ExpandTableColumn(JoinObject, "Object", {"Geographic_Location_Identifier"}, {"Location Key"}),
+				    JoinLocation = Table.NestedJoin(AddAgent, {"Policy_Identifier"}, PropertyLocation, {"Policy_Identifier"}, "Location", JoinKind.LeftOuter),
+				    AddLocation = Table.ExpandTableColumn(JoinLocation, "Location", {"Insurable_Object_Identifier", "Location Key"}, {"Insured Object Number", "Location Key"}),
+				    Renamed = Table.RenameColumns(AddLocation, {{"Policy_Identifier", "Policy Key"}, {"Policy_Number", "Policy Number"}, {"Effective_Date", "Policy Start Date"}, {"Expiration_Date", "Policy End Date"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
+
