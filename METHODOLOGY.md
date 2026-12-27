@@ -250,7 +250,7 @@ The same 100 questions were asked on Snowflake first and then on Databricks. A l
 - **How we notice chance:** `layer` and `layer_text` are the same on every platform. If they differ between two platforms, that is chance, and it gives an idea of how large chance can be. A difference in another setup has to be clearly larger.
 - **How we notice other judges:** 92 answers on which two judges here agreed are mixed in for the judges of the other platforms, who are not told. If they judge fewer than 90 percent of them the same way, we do not put the percentages of the two platforms side by side. **On Databricks it was 94.6 percent,** so the good answers may stand side by side. The misleading ones may not: judge A found 5.8 points more of them there, judge B only 0.9.
 
-**What was different on Databricks.** Judge A was isolated from the start: it got nothing but the rules, the key and the answers. Judge B judged all 4,800 answers. The round with the one sentence about the end of the data was asked of Opus only, because the money for DeepSeek was short. By chance alone `layer` and `layer_text` came out up to five points apart on the two platforms, so up to five points mean nothing. The result: `databricks-100/RESULTS.md`.
+**What was different on Databricks.** Judge A was isolated from the start: it got nothing but the rules, the key and the answers. Judge B judged all 4,800 answers. The round with the one sentence about the end of the data was asked of Opus first and of DeepSeek two hours later, with fresh judges. By chance alone `layer` and `layer_text` came out up to five points apart on the two platforms, so up to five points mean nothing. The result: `databricks-100/RESULTS.md`.
 
 ## 10. How much is luck
 

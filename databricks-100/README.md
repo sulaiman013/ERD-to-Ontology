@@ -21,7 +21,7 @@ The first test for Part 6 had 36 questions of its own and lies in [part-6](../pa
 
 Five points or less are a draw, and up to five points between the two platforms mean nothing. This does not say that one platform is better: the chatbot is mine on both, and no AI of Databricks or Snowflake was used. Which steps are proven and which can be chance: `RESULTS.md`. How it was asked, judged and counted, and what is weak about it: [METHODOLOGY.md](../METHODOLOGY.md). All questions with their answers: [question bank.md](../question%20bank.md).
 
-The layer lost mostly because of one missing sentence: nobody had written into it where the data ends. With that sentence, asked afterwards, Opus went from 84 to 92. DeepSeek was not asked again (`runner/results-100/round-4/`).
+The layer lost mostly because of one missing sentence: nobody had written into it where the data ends. With that sentence, asked afterwards, Opus went from 84 to 92 and DeepSeek from 51 to 56, which could be chance (`runner/results-100/round-4/`).
 
 ## Files
 

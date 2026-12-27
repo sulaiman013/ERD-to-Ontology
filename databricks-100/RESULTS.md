@@ -10,7 +10,7 @@
 
 1. **The pattern of Snowflake repeats,** with other tables, another ontology and another model of the platform.
 2. **For the cheap AI data work pays,** from 43 good answers of 100 on raw data to 67 with the best mix. The expensive one starts at 81 and reaches 96.
-3. **Proven as single steps for the cheap AI:** the pages pasted in on my layer, +16, and my layer against the described star, 7 less. The second one is one missing sentence: where the data ends. With it the expensive AI goes from 84 to 92. The cheap one was not asked again, because the money was short.
+3. **Proven as single steps for the cheap AI:** the pages pasted in on my layer, +16, and my layer against the described star, 7 less. The second one is one missing sentence: where the data ends. With it the expensive AI goes from 84 to 92 and the cheap one from 51 to 56, and both are level with the described star. For the cheap one the gain is a draw by our rule.
 4. **Cleaning brings about 10 for both,** more than any other step on the way to the ontology. It points that way, it is not proven here.
 5. **The ontology brings the cheap AI 3 to 5 more on all four grounds.** By our rule each of them is a draw.
 
@@ -168,22 +168,29 @@ By kind of question, DeepSeek, good, Databricks (Snowflake):
 | the platform's model + its extras | 71 (67) | 56 (60) | 62 (57) | 47 (64) |
 | the platform's model + extras + ontology | 67 (65) | 61 (61) | 55 (64) | 63 (65) |
 
-## One more sentence, only Opus
+## One more sentence, both AIs
 
-A round of its own, its numbers never go into the table above. DeepSeek did not take part, because the money was short. 300 answers, 93 of 94 anchors the same. The sentence says where the data ends. In the metric views it begins with "The calendar" instead of "It" and stands three times instead of once.
+A round of its own, its numbers never go into the table above. Added after the results of Snowflake were seen. The sentence says where the data ends. In the metric views it begins with "The calendar" instead of "It" and stands three times instead of once.
 
-| Good + right but not complete, Opus | without | with the sentence | on Snowflake |
-|---|---|---|---|
-| star schema | 87 + 8 | 92 + 2 | 89 to 93 |
-| my own layer | 84 + 10 | 92 + 5 | 82 to 94 |
-| the platform's own model | 86 + 8 | 95 + 3 | 86 to 94 |
-| for comparison: star with descriptions, which always had it | 93 + 5 | | 92 |
+Opus answered at 21:20 (300 answers). DeepSeek answered after a top-up, at 23:17 (900 answers), and was judged by other fresh judges: 91 of 94 anchors the same, so equally strict. The verdicts on Opus were not touched.
 
-**The sentence does the same as on Snowflake.** The layer gains 8 points (+2 to +14) and is level with the described star. The metric views gain 9 (+4 to +15). No single step is proven, because the gain is small when right but not complete counts as good.
+| Good + right but not complete | DeepSeek without | with the sentence | on Snowflake | Opus without | with the sentence | on Snowflake |
+|---|---|---|---|---|---|---|
+| star schema | 55 + 16 | 55 + 12 | 53 to 57 | 87 + 8 | 92 + 2 | 89 to 93 |
+| my own layer | 51 + 16 | 56 + 17 | 53 to 54 | 84 + 10 | 92 + 5 | 82 to 94 |
+| the platform's own model | 56 + 15 | 57 + 15 | 50 to 57 | 86 + 8 | 95 + 3 | 86 to 94 |
+| for comparison: star with descriptions, which always had it | 58 + 16 | | 59 | 93 + 5 | | 92 |
+
+- **The expensive AI uses the sentence, as on Snowflake.** The layer gains 8 points (+2 to +14), the metric views 9 (+4 to +15). It points that way and is not proven, because the gain is small when right but not complete counts as good.
+- **For the cheap AI it changes little, as on Snowflake.** Star +0.7 (-5 to +7), layer +5.0 (0 to +10), metric views +1.3 (-4 to +7). By our rule each is a draw. The layer is the closest to more: judge A sees +5.0 and in the mild count +6.3, judge B only +2.3.
+- **With the sentence my layer is level with the described star for both AIs:** 56 against 58 for DeepSeek, 92 against 93 for Opus, both a draw.
+- **For DeepSeek the sentence alone does what the whole ontology did on my layer:** 56 and 56. On Snowflake the ontology was 6 points ahead of it (54 and 60, points that way). The pages pasted in stay ahead of both: 67.
+
+Source: `runner/results-100/round-4/round-4.md`, every answer with its verdict in `results.csv` beside it.
 
 ## Why the layer is behind the described star again
 
-DeepSeek -7.0, proven. Opus -9.0, points that way. **It is the same one sentence.** On the 29 questions that need the end of the data Opus has 52 with the layer and 83 with the described star. On the other 71 it is 97 and 97. (Made after the count.) With the sentence Opus has 92 and 93.
+DeepSeek -7.0, proven. Opus -9.0, points that way. **It is the same one sentence.** On the 29 questions that need the end of the data Opus has 52 with the layer and 83 with the described star. On the other 71 it is 97 and 97. (Made after the count.) With the sentence both AIs are level: Opus 92 and 93, DeepSeek 56 and 58.
 
 The ontology works the same way. On those 29 questions it brings DeepSeek +19.5 on the layer and +18.4 on the described star, on the other 71 nothing (-1.4 and -2.3).
 
@@ -286,7 +293,7 @@ Over all twelve setups Opus is ahead by 33.0 points (A), 26.2 (B) and 11.8 (C). 
 - **"Metric views are better than semantic views."** For DeepSeek it points that way, by themselves. With the extras it turns round.
 - **"The ontology of Databricks is worse than my own tables."** On two of four grounds it added less, on two more. All within chance.
 - **"More misleading answers on Databricks."** That is mostly the judge.
-- **"A coded semantic layer is worse than a star schema."** One sentence was missing. With it Opus is level.
+- **"A coded semantic layer is worse than a star schema."** One sentence was missing. With it both AIs are level.
 - **Any number of the first test in `../part-6` beside these.** Those were 36 other questions, another layer and another star.
 
 ## Fixed before the first verdict: the questions whose right answer is a no
@@ -310,4 +317,4 @@ Decided on 2026-12-27 at 18:57, because of money and for no other reason, before
 4. **The round with one more sentence:** only Opus (300 answers, through the plan). DeepSeek is left out there, and the post says so.
 5. If a top-up arrives after all, the missing tries and DeepSeek's part follow.
 
-**What came of it:** DeepSeek was cheaper than expected, so judge B judged all 4,800 answers, all three tries. The round with one more sentence was answered by Opus only, as decided. DeepSeek's part of it is missing: about 1.10 dollars, 0.67 are left.
+**What came of it:** DeepSeek was cheaper than expected, so judge B judged all 4,800 answers, all three tries. The round with one more sentence was first answered by Opus only, as decided. After a top-up DeepSeek followed at 23:17 with 900 answers (0.80 dollars, and 0.22 for judge B). It has judges of its own, 91 of 94 anchors the same. The verdicts on Opus stayed as they were. Both together: `runner/results-100/round-4/round-4.md`.

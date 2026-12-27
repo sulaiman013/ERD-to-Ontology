@@ -1,0 +1,13 @@
+what,value
+"searches","1758"
+"same list every time","557"
+"same list, mean of the passes","1178.0"
+"with an opened page","997"
+"opened page missing at least once","90"
+"opened page missing every time","6"
+"opened page missing, mean of the passes","36.2"
+"search and needed page","1533"
+"needed page there in the run","1037"
+"needed page there, passes from fewest to most","[1027, 1041, 1044, 1057, 1057]"
+"there in the run, missing at least once","77"
+"missing in the run, there at least once","71"
