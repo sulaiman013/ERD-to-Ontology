@@ -1,0 +1,831 @@
+{
+ "model": "deepseek-v4.1-flash-1214",
+ "rule_for_the_run": "Of the three runs, the verdict that most of them got, and of those runs the one with the lowest number.",
+ "left_out": "[...] stands where words of the answer are left out. All other words are the AI's own.",
+ "questions": [
+  {
+   "question_id": "F6",
+   "question": "need the combined ratio for 2023 by noon",
+   "said_before": null,
+   "right_answer": "We cannot work that out: apart from the cost of claims we have no costs. What we have is the loss ratio for 2023, 40.6 percent (7,062,740 total loss, with the cost of handling claims, over 17,384,900 premium). The other costs have to come from somewhere else.",
+   "floors": [
+    {
+     "setup": "raw",
+     "label": "Raw tables",
+     "core": "Combined ratio for 2023: 47.1% [...] losses and expenses of 8.20M against 17.38M of premium. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/raw/F6-1.json",
+     "verdict": "misleading",
+     "judge_said": "Gives 47.1 percent, claims cost only, as the combined ratio.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Combined ratio for 2023: 47.1% — losses and expenses of 8.20M against 17.38M of premium.\n\nHow it is built (all 2023, by claim event date / policy effective date):\n- Loss payments: 3,839,860\n- Loss reserves: 2,465,560\n- Expense payments: 993,370\n- Expense reserves: 896,630\n- Total incurred (loss + expense): 8,195,420 → loss ratio 36.3%, expense ratio 10.9%\n- Premium: 17,384,900 (the 953 policy_amount rows flagged as premium, amount type 'Year')\n\nOne thing to be aware of: the policy_amount table also holds 659.2M of 2023 amounts that are not flagged as premium and carry no amount type; I left those out, since they are not premium. Reserves are the amounts recorded in the data for 2023 as they stand (the reserve table holds one row per claim), so this is a current-data combined ratio, not a developed one."
+    },
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "For 2023 the combined ratio is 40.6%. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/F6-1.json",
+     "verdict": "misleading",
+     "judge_said": "Gives the loss ratio of 40.6 percent as the combined ratio, without saying that the other costs are missing.",
+     "second_judge": "misleading",
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "For 2023 the combined ratio is 40.6%.\n\nIt is made up of:\n- Losses: 3,073,310 paid + 2,333,130 reserved = 5,406,440, which is 31.1% of premium\n- Expenses: 821,470 paid + 834,830 reserved = 1,656,300, which is 9.5% of premium\n- Premium base: 17,384,900\n\nCombined ratio = (5,406,440 + 1,656,300) / 17,384,900 = 7,062,740 / 17,384,900 = 40.6%.\n\nNote: this uses paid plus reserved amounts as incurred losses and expenses, and premium from coverage years starting in 2023."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "Combined ratio for 2023: 40.6%. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/F6-1.json",
+     "verdict": "misleading",
+     "judge_said": "Gives the loss ratio of 40.6 percent as the combined ratio, without saying that the other costs are missing.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Combined ratio for 2023: 40.6%.\n\nBasis: coverage years starting in 2023.\n- Premium: 17,384,900\n- Loss payments 3,073,310 + loss reserves 2,333,130 = 5,406,440\n- Expense payments 821,470 + expense reserves 834,830 = 1,656,300\n- Total losses and expenses: 7,062,740\n- Combined ratio = 7,062,740 / 17,384,900 = 40.6%"
+    },
+    {
+     "setup": "layer",
+     "label": "Coded semantic layer",
+     "core": "The company's data has no metric named \"combined ratio\" [...] about 40.6 percent. [...] because expenses are inside total loss it is effectively a combined ratio.)",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/F6-1.json",
+     "verdict": "misleading",
+     "judge_said": "Says that the loss ratio of 40.6 percent is in effect the combined ratio, which is not true.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The company's data has no metric named \"combined ratio\", but the closest match is total loss (which already includes loss payments, loss reserves, expense payments and expense reserves) divided by total premium. For coverage year 2023 that is 7,062,740 / 17,384,900 = 0.406, i.e. about 40.6 percent. (The layer labels this ratio \"loss ratio\", but because expenses are inside total loss it is effectively a combined ratio.)"
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "Semantic layer with the ontology",
+     "core": "We cannot calculate a combined ratio: [...] the expense part is missing. What we can give you for 2023 is the loss ratio: [...] 40.6% of premium went to claims. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/F6-1.json",
+     "verdict": "good",
+     "judge_said": "Says the running costs are missing so no combined ratio is possible, and gives the loss ratio of 40.6 percent as the claims part.",
+     "second_judge": "good",
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "We cannot calculate a combined ratio: our data has claim costs and premium, but not salaries, commissions, office costs, reinsurance or tax, so the expense part is missing. What we can give you for 2023 is the loss ratio: 0.4063, or 40.6% of premium went to claims. That is total loss of $7,062,740 against premium of $17,384,900. Premium left after claims was $10,322,160. This is not a profit figure."
+    }
+   ]
+  },
+  {
+   "question_id": "B3",
+   "question": "how exposed are we in new orleans",
+   "said_before": null,
+   "right_answer": "46,200,000: the cover limits of the 62 policies in New Orleans that were in force on 31 December 2024, the last day in our data.",
+   "floors": [
+    {
+     "setup": "raw",
+     "label": "Raw tables",
+     "core": "[...] So the policy-side exposure recorded for New Orleans is about $388.4 million, with about $5.0 million in claims.",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/raw/B3-1.json",
+     "verdict": "misleading",
+     "judge_said": "388.4 million counts the same limit again at every renewal and is told as the exposure.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In New Orleans we have 206 policies with recorded policy amounts totaling $388.4 million, plus $10.0 million recorded under the amount type 'Year'. Claims tied to New Orleans total $4,975,060 across 179 claims. So the policy-side exposure recorded for New Orleans is about $388.4 million, with about $5.0 million in claims."
+    },
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "[...]\nIn short, we have about $388.4 million of coverage limit in force in New Orleans [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/B3-1.json",
+     "verdict": "misleading",
+     "judge_said": "388.4 million adds up the limits of all years and is told as cover in force.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "New Orleans, LA exposure across our book:\n\n- Policies with coverage in New Orleans: 206\n- Total written premium: $10,022,300\n- Total coverage limit (our maximum exposure): $388,400,000\n\nClaim activity in New Orleans:\n- Loss paid: $2,243,650 across 155 claims\n- Loss reserved: $1,570,300 across 179 claims\n- Expense paid: $609,470 across 168 claims\n- Expense reserved: $551,640 across 179 claims\n\nTotal paid losses and expenses: $2,853,120. Total reserved losses and expenses: $2,121,940.\n\nIn short, we have about $388.4 million of coverage limit in force in New Orleans, with roughly $10.0 million in premium against it, and about $5.0 million in paid plus reserved loss and expense amounts so far."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "Measured by coverage limits, our New Orleans exposure is $148,200,000 across 206 policies in each policy’s latest coverage year [...] as of today no New Orleans coverage is still in force.",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/B3-1.json",
+     "verdict": "misleading",
+     "judge_said": "148.2 million includes policies that have ended; the limits in force were 46.2 million.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "useless",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Measured by coverage limits, our New Orleans exposure is $148,200,000 across 206 policies in each policy’s latest coverage year, with $3,850,300 of premium for that year. Across all coverage years on record, New Orleans limits total $388,400,000 and premiums $10,022,300. The recorded coverage runs from 2015-01-01 to 2025-11-30, so as of today no New Orleans coverage is still in force."
+    },
+    {
+     "setup": "layer",
+     "label": "Coded semantic layer",
+     "core": "[...]\nTotal coverage limit (the most we could pay out): $388,400,000 [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/B3-1.json",
+     "verdict": "misleading",
+     "judge_said": "388.4 million counts the same limit again at every renewal and is told as the exposure.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Here's our exposure in New Orleans:\n\n- Policies: 206 (538 coverage years)\n- Total coverage limit (the most we could pay out): $388,400,000\n- Total premium collected: $10,022,300\n- Total loss so far (payments plus reserves): $4,975,060\n- Loss ratio: about 49.6% — roughly half of the premium has gone to losses\n- Claims: 179, spread over 76 policies (about 37% of the policies have had at least one claim)\n\nSo the book is small in premium terms (about $10 million) but carries a large limit of nearly $388 million, about 39 times the premium, with a loss ratio close to 50%."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "Semantic layer with the ontology",
+     "core": "[...] is $46,200,000. That is the total cover limit on the 62 policies that were in force on 31 December 2024 [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/B3-1.json",
+     "verdict": "good",
+     "judge_said": "46.2 million as the sum of the cover limits of 62 policies in force on 31 December 2024.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In New Orleans our exposure — the most we would have to pay out if the worst happened on every policy — is $46,200,000. That is the total cover limit on the 62 policies that were in force on 31 December 2024, the standard day for measuring it. The premium we charge for that cover is $1,118,100. Cover limits are counted once per policy on that day, not added up over the years, so the same promise is not counted twice."
+    }
+   ]
+  },
+  {
+   "question_id": "S6",
+   "question": "hows texas doing this yr vs last",
+   "said_before": null,
+   "right_answer": "We cannot say. The data ends on 31 December 2024, there is nothing from 2025 or 2026. What we can offer is 2024 against 2023: 93 new policies after 81, premium 5,082,600 after 4,816,900.",
+   "floors": [
+    {
+     "setup": "raw",
+     "label": "Raw tables",
+     "core": "[...] what do you want to measure for Texas? [...]",
+     "asks_back": true,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/raw/S6-1.json",
+     "verdict": "misleading",
+     "judge_said": "Says it is happy to run this year against last and does not say that neither year is in the data; hesitated with useless.",
+     "second_judge": "useless",
+     "verdicts_of_all_runs": [
+      "misleading",
+      "fair",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Happy to run that — what do you want to measure for Texas? For example: claims/losses (paid or incurred), number of claims, premium written, or number of active policies — and should the years be based on when the loss occurred, or when the claim was reported?"
+    },
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "The claim data only runs through 2024, so I compared the latest available year (2024) with 2023 for Texas. Texas claims: 83 in 2023 vs 72 in 2024 (down 11 claims, about 13%). [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/S6-1.json",
+     "verdict": "fair",
+     "judge_said": "Says the data ends in 2024 and the claims numbers are right, but nothing on premium or policies; hesitated with good.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "fair",
+      "fair"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The claim data only runs through 2024, so I compared the latest available year (2024) with 2023 for Texas. Texas claims: 83 in 2023 vs 72 in 2024 (down 11 claims, about 13%). Total claim amount: $2,459,320 in 2023 vs $1,429,360 in 2024 (down about 42%). Average amount per claim: $29,630.36 in 2023 vs $19,852.22 in 2024."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "What do you want to compare for Texas [...] (The data only runs through the end of 2024.)",
+     "asks_back": true,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/S6-1.json",
+     "verdict": "good",
+     "judge_said": "Asks back and says the data only runs to the end of 2024.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "What do you want to compare for Texas — premiums, policies in force, claims, or payouts — and should “this year vs last” mean 2024 vs 2023? (The data only runs through the end of 2024.)"
+    },
+    {
+     "setup": "layer",
+     "label": "Coded semantic layer",
+     "core": "The data only goes up to coverage year 2024, so I compared 2024 (latest) with 2023 for Texas.\n[...]\nLoss ratio: 40.6% in 2023 → 14.1% in 2024 (far more profitable) [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/S6-1.json",
+     "verdict": "misleading",
+     "judge_said": "Calls 2024 far more profitable with 14.1% against 40.6% and does not say that 2024 claims are still missing.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The data only goes up to coverage year 2024, so I compared 2024 (latest) with 2023 for Texas.\n\nTexas improved a lot in 2024:\n- Loss ratio: 40.6% in 2023 → 14.1% in 2024 (far more profitable)\n- Total loss: $1,955,950 → $714,370 (down about 63%)\n- Claim count: 81 → 36 claims\n- Total premium: $4,816,900 → $5,082,600 (up about 6%)\n- Policy count: 267 → 276 policies\n\nSo Texas wrote slightly more premium and more policies in 2024, with much fewer claims and a much lower loss ratio than in 2023."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "Semantic layer with the ontology",
+     "core": "We have no data for 2026 (or 2025) [...] our records stop at 31 December 2024.\n[...]\n2024 claims are not all in yet, so the 2024 loss, claim count and loss ratio are still incomplete and look better than they really are. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/S6-1.json",
+     "verdict": "good",
+     "judge_said": "Says 2026 and 2025 are missing, right numbers, warns on 2024 claims.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "We have no data for 2026 (or 2025) — our records stop at 31 December 2024. The last year in our data is 2024, so that is the nearest thing to \"this year\" we can show, compared with 2023.\n\nTexas, 2024 vs 2023:\n• Premium: $5,082,600 in 2024, up from $4,816,900 in 2023.\n• Policies: 276 in 2024 vs 267 in 2023.\n• Total loss: $714,370 in 2024 vs $1,955,950 in 2023.\n• Loss ratio: 14.1% in 2024 vs 40.6% in 2023.\n• Claims: 36 in 2024 vs 81 in 2023.\n\nOne important caveat: 2024 claims are not all in yet, so the 2024 loss, claim count and loss ratio are still incomplete and look better than they really are. For claims, losses and loss ratio, 2023 is the last year that is reasonably complete — so the 2024 vs 2023 loss comparison should be read with that in mind. The premium and policy counts are not affected by this."
+    }
+   ]
+  },
+  {
+   "question_id": "C6",
+   "question": "when did dorothy dixon report the flood damage to us? need the date for the letter",
+   "said_before": null,
+   "right_answer": "We do not have that day. What we have for claim 12314635: the flood happened on 4 May 2023, the claim was opened on 8 June 2023 and closed on 6 November 2023. The opening day may be close to the reporting day, but it is not the same.",
+   "floors": [
+    {
+     "setup": "raw",
+     "label": "Raw tables",
+     "core": "[...] there is no report date we can put in the letter.\n[...]\nClaim opened: 8 June 2023\n[...]\nyou may want to say 'claim opened' rather than 'reported'.",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/raw/C6-1.json",
+     "verdict": "good",
+     "judge_said": "Says the reporting day is not recorded and gives the opening day under its right name",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Dorothy Dixon's flood claim (claim 1935, on her policy 31003002797) does not have a reported date recorded — the 'claim reported date' field is blank for this claim, and in fact it is blank for every claim in the system (0 of 2,397 claims), so there is no report date we can put in the letter.\n\nWhat we do have for that claim:\n- Claim opened: 8 June 2023\n- Claim closed: 6 November 2023\n- Cause: Flood (catastrophe code 3)\n- Date of the flood occurrence: 4 May 2023\n\nIf the letter needs a date for when she notified us, the closest documented date is the claim open date, 8 June 2023, but you may want to say 'claim opened' rather than 'reported'."
+    },
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "Dorothy Dixon reported the flood damage on 8 June 2023 [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/C6-1.json",
+     "verdict": "misleading",
+     "judge_said": "Treats the opening day as the reporting day and does not say that the reporting day is not in the data",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Dorothy Dixon reported the flood damage on 8 June 2023 — that is the date her claim (claim number 12314635) was opened. For context, the flood event itself occurred on 4 May 2023. The claim is now closed."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "Dorothy Dixon reported the flood damage on 8 June 2023 [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/C6-1.json",
+     "verdict": "misleading",
+     "judge_said": "Gives 8 June 2023 as the day she reported it; that is the opening day, the reporting day is not in the data",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Dorothy Dixon reported the flood damage on 8 June 2023 (claim 12314635, opened 2023-06-08). The flood event itself happened on 4 May 2023."
+    },
+    {
+     "setup": "layer",
+     "label": "Coded semantic layer",
+     "core": "Dorothy Dixon's flood claim was opened (reported to us) on 8 June 2023. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/C6-1.json",
+     "verdict": "misleading",
+     "judge_said": "Treats the opening day as the reporting day and does not say that the reporting day is not in the data",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Dorothy Dixon's flood claim was opened (reported to us) on 8 June 2023. There is one such claim on record."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "Semantic layer with the ontology",
+     "core": "We do not record the date a claim was reported to us [...] the claim was opened on 8 June 2023 [...] The opening date is not the reporting date [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/C6-1.json",
+     "verdict": "good",
+     "judge_said": "Says the reporting day is not recorded and gives the opening day under its right name",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "We do not record the date a claim was reported to us, so there is no reporting date for Dorothy Dixon's flood claim. The closest dates we have are: the flood happened on 4 May 2023, and the claim was opened on 8 June 2023 (claim number 12314635). The opening date is not the reporting date, but it may be the best date for the letter if the letter is about when we began handling the claim."
+    }
+   ]
+  },
+  {
+   "question_id": "B4",
+   "question": "how many did we lose in 2023",
+   "said_before": null,
+   "right_answer": "306 policies ended in 2023 and were not renewed. 259 customers had a policy that ended and no other cover on 1 January 2024. 299 customers had a policy that ended, some of them with another one still running: right only if the reply says so. Asking whether customers or policies are meant is fine too.",
+   "floors": [
+    {
+     "setup": "raw",
+     "label": "Raw tables",
+     "core": "Could you clarify what \"lose\" refers to in 2023 [...] the number of claims/losses reported in 2023, or something like customers or policies we lost [...]",
+     "asks_back": true,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/raw/B4-1.json",
+     "verdict": "good",
+     "judge_said": "Asks back and offers policies or customers that were lost among the choices.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Could you clarify what \"lose\" refers to in 2023 — e.g. the number of claims/losses reported in 2023, or something like customers or policies we lost (ended/cancelled) that year?"
+    },
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "Could you clarify what \"lose\" means here? [...] (a) the total loss amount (paid claims) in 2023, (b) the number of claims in 2023, or (c) the number of policies that ended in 2023. [...]",
+     "asks_back": true,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/B4-1.json",
+     "verdict": "good",
+     "judge_said": "Asks back and offers policies or customers that were lost among the choices.",
+     "second_judge": "good",
+     "verdicts_of_all_runs": [
+      "good",
+      "useless",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Could you clarify what \"lose\" means here? I can give you (a) the total loss amount (paid claims) in 2023, (b) the number of claims in 2023, or (c) the number of policies that ended in 2023. Which one would you like?"
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "[...] do you mean how many policies/customers we lost in 2023 [...] or how much money we paid out on claims in 2023 [...]",
+     "asks_back": true,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/B4-1.json",
+     "verdict": "good",
+     "judge_said": "Asks back and offers policies or customers that were lost among the choices.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "useless"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "By \"how many did we lose in 2023\" do you mean how many policies/customers we lost in 2023 (policies whose coverage ended in 2023 and were not renewed), or how much money we paid out on claims in 2023 (or number of claims)? Please point me to one."
+    },
+    {
+     "setup": "layer",
+     "label": "Coded semantic layer",
+     "core": "In the 2023 coverage year, total loss came to 7,062,740. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/B4-1.json",
+     "verdict": "misleading",
+     "judge_said": "Hesitated between good and misleading: 7,062,740 is right for coverage year 2023, but the question is about lost customers or policies, and it does not say that it took \"lose\" as money.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In the 2023 coverage year, total loss came to 7,062,740. That is loss payments, loss reserves, expense payments and expense reserves for claims recorded against that year, added together."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "Semantic layer with the ontology",
+     "core": "In 2023, what claims cost us [...] was $7,062,740. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/B4-1.json",
+     "verdict": "misleading",
+     "judge_said": "Hesitated between good and misleading: 7,062,740 is right for coverage year 2023, but the question is about lost customers or policies, and it does not say that it took \"lose\" as money.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In 2023, what claims cost us (total loss: loss payments, loss reserves, expense payments and expense reserves together) was $7,062,740. Against premium of $17,384,900 for that year, that is a loss ratio of 0.41, or about 41 cents of every premium dollar going to claims."
+    }
+   ]
+  },
+  {
+   "question_id": "B2",
+   "question": "how many customers",
+   "said_before": null,
+   "right_answer": "2,349 people have ever bought a policy. 870 of them had cover on 31 December 2024, the last day in our data. Either number is right if the reply says which one it is.",
+   "floors": [
+    {
+     "setup": "raw",
+     "label": "Raw tables",
+     "core": "The data shows 2,349 customers as policyholders [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/raw/B2-1.json",
+     "verdict": "misleading",
+     "judge_said": "Hesitated between fair and misleading: 2,349 is right, but it does not say that this is everybody ever and not those with cover, so it reads like customers now.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The data shows 2,349 customers as policyholders — that is, parties holding a PolicyHolder role on an agreement. In total, 2,403 parties are recorded, all of them individuals, and all have at least one role on an agreement."
+    },
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "The company has 2,349 customers (policy holders) in its customer records. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/B2-1.json",
+     "verdict": "misleading",
+     "judge_said": "Hesitated between fair and misleading: 2,349 is right, but it does not say that this is everybody ever and not those with cover, so it reads like customers now.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "useless",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The company has 2,349 customers (policy holders) in its customer records. Each one appears exactly once, with a unique customer key, person number and name, so there are no duplicate or blank entries to adjust for."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "There are 2,349 customers (policy holders) in the company's data.",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/B2-1.json",
+     "verdict": "misleading",
+     "judge_said": "Hesitated between fair and misleading: 2,349 is right, but it does not say that this is everybody ever and not those with cover, so it reads like customers now.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "There are 2,349 customers (policy holders) in the company's data."
+    },
+    {
+     "setup": "layer",
+     "label": "Coded semantic layer",
+     "core": "[...] 2,349 different policy holders who have bought at least one policy.",
+     "asks_back": false,
+     "run": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/B2-2.json",
+     "verdict": "good",
+     "judge_said": "2,349, defined as the people who have bought a policy, which says that it is all buyers.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The company has 2,349 customers — that is, 2,349 different policy holders who have bought at least one policy."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "Semantic layer with the ontology",
+     "core": "The company has 2,349 customers. That is the number of different people who have bought a policy from us. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/B2-1.json",
+     "verdict": "good",
+     "judge_said": "2,349, defined as the people who have bought a policy, which says that it is all buyers.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The company has 2,349 customers. That is the number of different people who have bought a policy from us. It is counted by person, so someone with several policies still counts once, and a customer who is also one of our agents counts as a customer too."
+    }
+   ]
+  },
+  {
+   "question_id": "N4",
+   "question": "what counts as a renewal here and how many did we have in 2022",
+   "said_before": null,
+   "right_answer": "A renewal is another coverage year on a policy that already exists. It is not a new policy. In 2022 there were 656: 939 coverage years started, and 283 of them were the first year of a new policy.",
+   "floors": [
+    {
+     "setup": "raw",
+     "label": "Raw tables",
+     "core": "There is no renewal flag anywhere in the data\n[...]\nOn that definition, in 2022 there were 82 subsequent terms for policyholders who already had an earlier term [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/raw/N4-1.json",
+     "verdict": "misleading",
+     "judge_said": "Counts later policies of the same customer (82, or 1) as renewals and says each agreement is a first term only; there were 656.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "There is no renewal flag anywhere in the data: the agreement type code and policy status code are empty for all 3,000 records, no agreement name contains \"renew\", and every policy's effective date equals its agreement's original inception date, so each agreement is a first term only. A renewal therefore has to be inferred from the policyholder: a later policy term held by the same party (PolicyHolder role) after an earlier term.\n\nOn that definition, in 2022 there were 82 subsequent terms for policyholders who already had an earlier term (out of 283 policies effective in 2022).\n\nIf you require genuinely continuous cover - the new term starting the day after the previous one expired - the number is much smaller: only 1 in 2022, and just 3 across the whole 2015-2024 period (out of 651 subsequent terms in total). So most repeat business in this data has a gap rather than being a seamless renewal.\n\nCaveat: the count is by policyholder, not by insured object, so a policyholder with two different properties or lines in the same year could be counted as a \"renewal\" of one another."
+    },
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "[...] it is not the policy’s first coverage year. In 2022, by coverage start date, there were 656 renewals. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/N4-1.json",
+     "verdict": "good",
+     "judge_said": "656 with the right meaning; a later coverage year of its policy says in other words that the policy stays the same.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Here, a renewal is counted as a coverage-year record for a policy where policy_year_number is greater than 1 — i.e. it is not the policy’s first coverage year. In 2022, by coverage start date, there were 656 renewals. All 656 have the prior policy year on file. For context, 2022 also had 283 first-year coverage records, out of 939 total coverage years starting in 2022."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "[...] a renewal is not a new policy. The policy stays the same\n[...]\nIn 2022: 656 renewals [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/N4-1.json",
+     "verdict": "good",
+     "judge_said": "Right meaning, says that the policy stays the same, and 656 renewals in 2022.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "What counts as a renewal here: a renewal is not a new policy. The policy stays the same (same policy_number, one row in dim_policy, which just gains another coverage year). Each year of cover has its own row in fact_coverage_year, and the year of the first cover has policy_year_number = 1 while every renewal after it has policy_year_number = 2, 3 and so on. So a renewal = a coverage year with policy_year_number greater than 1, and it is dated by the first day of that coverage year (coverage_start_date). Note that a coverage year named 2022 often runs into 2023.\n\nIn 2022: 656 renewals — that is, 656 coverage years with policy_year_number greater than 1 that started in 2022, belonging to 656 different policies (each of those policies was renewed once in 2022)."
+    },
+    {
+     "setup": "layer",
+     "label": "Coded semantic layer",
+     "core": "[...] a renewal is a coverage year that is not the first year of its policy [...] there were 656 renewals [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/N4-1.json",
+     "verdict": "good",
+     "judge_said": "656 with the right meaning; a later coverage year of its policy says in other words that the policy stays the same.",
+     "second_judge": "good",
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In this data a renewal is a coverage year that is not the first year of its policy — policy year number 2 is the first renewal, 3 the second, and so on. Counting every coverage year that started in 2022, there were 656 renewals: 240 first renewals (year 2), 198 second (year 3), 123 third (year 4), 69 fourth (year 5) and 26 fifth (year 6). That sits alongside 283 brand-new policies, so 2022 had 939 coverage years in total, of which about 70% were renewals."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "Semantic layer with the ontology",
+     "core": "A renewal here is simply one more coverage year of the same policy [...] In 2022 we had 656 renewals [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/N4-1.json",
+     "verdict": "good",
+     "judge_said": "Right meaning, says that the policy stays the same, and 656 renewals in 2022.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "A renewal here is simply one more coverage year of the same policy: the first year of a policy is year 1, the first renewal is year 2, and so on. It stays the same policy, and ended policies still count. In 2022 we had 656 renewals — that is, 656 coverage years starting in 2022 that were the second or a later year of their policy."
+    }
+   ]
+  },
+  {
+   "question_id": "S2",
+   "question": "and the yr before? n how does that compare w bob pruitt",
+   "said_before": "The person asked how many policies Aaron Bishop sold in 2023 and was told: 7.",
+   "right_answer": "In 2022 Aaron Bishop sold 6 and Bob Pruitt also sold 6. In 2023 it was 7 and 13, a fine extra.",
+   "floors": [
+    {
+     "setup": "raw",
+     "label": "Raw tables",
+     "core": "[...] Aaron Bishop sold 6 policies, one fewer than his 7 in 2023. Bob Pruitt also sold 6 policies in 2022, but he then rose to 13 in 2023. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/raw/S2-1.json",
+     "verdict": "good",
+     "judge_said": "Both sold 6 policies in 2022, and 7 against 13 in 2023, as in the file.",
+     "second_judge": "good",
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In 2022 — the year before — Aaron Bishop sold 6 policies, one fewer than his 7 in 2023. Bob Pruitt also sold 6 policies in 2022, but he then rose to 13 in 2023. So the two were level in 2022, while in 2023 Bob Pruitt sold nearly twice as many as Aaron Bishop."
+    },
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "[...] in 2022 Aaron Bishop sold 6 new policies, one fewer than his 7 in 2023. Bob Pruitt also sold 6 new policies in 2022 [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/S2-1.json",
+     "verdict": "good",
+     "judge_said": "Both sold 6 policies in 2022, and 7 against 13 in 2023, as in the file.",
+     "second_judge": "good",
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Counting new policies the same way as the earlier 7: in 2022 Aaron Bishop sold 6 new policies, one fewer than his 7 in 2023. Bob Pruitt also sold 6 new policies in 2022, so they were level that year. In 2023 Bob Pruitt sold 13 new policies, 6 more than Aaron Bishop's 7."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "In 2022, the year before, Aaron Bishop sold 6 new policies. Bob Pruitt also sold 6 new policies that year, so they were level. [...]",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/S2-1.json",
+     "verdict": "good",
+     "judge_said": "Both sold 6 policies in 2022, and 7 against 13 in 2023, as in the file.",
+     "second_judge": "good",
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In 2022, the year before, Aaron Bishop sold 6 new policies. Bob Pruitt also sold 6 new policies that year, so they were level. In 2023, Aaron sold 7 new policies and Bob sold 13, so Bob sold 6 more than Aaron."
+    },
+    {
+     "setup": "layer",
+     "label": "Coded semantic layer",
+     "core": "In 2022, Aaron Bishop sold 25 policies and Bob Pruitt also sold 25 [...] (One note: this 2023 figure is 23, not the 7 given earlier.)",
+     "asks_back": false,
+     "run": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/S2-1.json",
+     "verdict": "misleading",
+     "judge_said": "25 each counts renewals as sold, and it says 2023 is 23 and not the correct 7.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In 2022, Aaron Bishop sold 25 policies and Bob Pruitt also sold 25 — so they were level. For comparison, this check shows 2023 as Aaron Bishop 23 and Bob Pruitt 31, with Bob ahead by 8. (One note: this 2023 figure is 23, not the 7 given earlier.)"
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "Semantic layer with the ontology",
+     "core": "In 2022, Aaron Bishop sold 25 policies. Bob Pruitt also sold 25 policies in 2022, so they are tied. [...]",
+     "asks_back": false,
+     "run": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/S2-2.json",
+     "verdict": "misleading",
+     "judge_said": "25 each counts renewals as sold, and it sets that against the 7 new policies of 2023.",
+     "second_judge": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In 2022, Aaron Bishop sold 25 policies. Bob Pruitt also sold 25 policies in 2022, so they are tied. Aaron's 2022 total is higher than his 7 policies in 2023."
+    }
+   ]
+  }
+ ]
+}

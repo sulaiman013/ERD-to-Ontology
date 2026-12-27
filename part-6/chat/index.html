@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the insurance data</title>
+<link rel="icon" href="data:,">
+<!-- The chat window of Part 4, playing saved answers of the pilot of Part 6 (clips.js, written by build.py).
+     index.html?clip=texas-with           plays it
+     index.html?clip=texas-with&still     shows the last frame -->
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url(fonts/plus-jakarta-sans.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; }
+:root {
+  --bg: oklch(0.975 0.022 130); --panel: oklch(0.955 0.028 130); --white: oklch(0.992 0.008 130);
+  --ink: oklch(0.22 0.025 135); --quiet: oklch(0.45 0.020 135); --line: oklch(0.88 0.020 130); --line-strong: oklch(0.78 0.022 130);
+  --leaf: oklch(0.68 0.22 140); --amber: oklch(0.82 0.15 82); --amber-soft: oklch(0.955 0.065 90);
+  --text: 15.5px; --small: 13px; --code: 13px; --side: 18px;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 400 var(--text)/1.46 "Plus Jakarta Sans", sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+header { border-bottom: 1px solid var(--line); background: var(--panel); padding: 12px var(--side); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+#real { margin-top: 1px; font-size: var(--small); line-height: 1.4; color: var(--quiet); }
+#ai { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--bg); padding: 5px 11px; font-size: 13px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
+main { flex: 1; min-height: 0; overflow: hidden; padding: 12px var(--side) 12px; }
+.strip { border-radius: 10px; background: var(--ink); color: var(--bg); padding: 7px 13px 9px; }
+.strip b { display: block; font-size: 16px; font-weight: 700; line-height: 1.45; }
+.has { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; font-size: var(--small); line-height: 1.4; }
+.has i { font-style: normal; border-radius: 6px; padding: 1px 8px; background: oklch(0.975 0.022 130 / 0.16); font-weight: 600; white-space: nowrap; }
+.strip.meaning { background: var(--amber); color: var(--ink); }
+.meaning .has i { background: oklch(0.22 0.025 135 / 0.12); }
+#hint { margin-top: 14px; padding-left: 3px; color: var(--quiet); }
+.ask { display: flex; justify-content: flex-end; margin-top: 11px; }
+.ask p { max-width: 92%; border-radius: 16px 16px 5px 16px; background: oklch(0.905 0.026 130); padding: 8px 14px; font-weight: 500; overflow-wrap: anywhere; }
+.label { margin: 9px 0 4px 3px; font-size: var(--small); line-height: 1.4; color: var(--quiet); }
+.steps { list-style: none; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.steps li { padding: 6px 12px 7px; font-size: 14px; line-height: 1.5; }
+.steps li + li { border-top: 1px solid var(--line); }
+.steps .after { color: var(--quiet); }
+.w { font: 500 var(--code)/1.5 "JetBrains Mono", monospace; font-variant-ligatures: none; border-radius: 4px; padding: 1px 4px; background: oklch(0.22 0.025 135 / 0.07); overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.w.short { white-space: nowrap; }
+.name { background: var(--amber-soft); box-shadow: inset 0 0 0 1px var(--amber); }
+.read { display: block; margin-top: 3px; padding-left: 10px; border-left: 3px solid var(--amber); }
+.no { display: block; margin-top: 3px; padding-left: 10px; border-left: 3px solid var(--line-strong); }
+.said { border: 1px solid var(--line-strong); border-radius: 16px 16px 16px 5px; background: var(--white); padding: 9px 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.wait { margin: 10px 0 0 3px; color: var(--quiet); }
+.meta { margin-top: 6px; padding-left: 3px; font-size: var(--small); line-height: 1.4; color: var(--quiet); }
+footer { border-top: 1px solid var(--line); background: var(--panel); padding: 10px var(--side) 8px; }
+.form { display: flex; gap: 8px; }
+#q { flex: 1; min-width: 0; min-height: 42px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--white); padding: 9px 13px; line-height: 22px; overflow-wrap: anywhere; }
+#q.on { border-color: var(--leaf); box-shadow: 0 0 0 1px var(--leaf); }
+#q .empty { color: oklch(0.52 0.018 135); }
+#q u { display: inline-block; width: 1.5px; height: 18px; margin: 0 -1.5px 0 0; vertical-align: -3px; background: var(--ink); text-decoration: none; }
+#send { align-self: flex-end; height: 42px; border-radius: 12px; background: var(--leaf); padding: 0 18px; font-weight: 700; line-height: 42px; color: oklch(0.18 0.020 135); }
+#send.off { background: var(--line); color: var(--quiet); }
+footer p { margin-top: 6px; padding-left: 3px; font-size: 12.5px; line-height: 1.4; color: var(--quiet); }
+/* The phone clips are drawn 390 wide and shown at about that width, so the text keeps its size there. */
+@media (max-width: 450px) { :root { --text: 16px; --small: 13.5px; --side: 14px; } header { align-items: flex-start; } .steps li { font-size: 14.5px; } .said { padding: 9px 12px; } }
+</style>
+</head>
+<body>
+<header><div><h1>Ask the insurance data</h1><div id="real">Real answer, waiting time cut</div></div><div id="ai">DeepSeek V4.1 Flash</div></header>
+<main id="thread"></main>
+<footer><div class="form"><div id="q"></div><div id="send">Ask</div></div><p>Played again from the saved test. The data and all names are made up.</p></footer>
+<script src="clips.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null && k !== "")); return e; };
+const params = new URLSearchParams(location.search);
+const clip = CLIPS.find((c) => c.id === params.get("clip")) || CLIPS[0], PAIR = CLIPS.filter((c) => c.pair === clip.pair);
+const word = (text, cls = "") => el("span", `w ${text.length < 30 ? "short" : ""} ${cls}`, text);
+
+function stepLine(s) {
+  const li = el("li", "", s.text, " ");
+  if (s.kind === "search") li.append(word(s.words[0], "name"), el("span", "after", ` ${s.after}`));
+  if (s.kind === "page") li.append(word(s.words[0], "name"), s.read ? el("span", "read", `"${s.read}"`) : "");
+  if (s.kind === "layer") {
+    s.words.forEach((w, i) => li.append(i ? " " : "", word(w)));
+    if (s.then) li.append(" then ", word(s.then));
+    if (s.no) li.append(el("span", "no", `The layer said no: "${s.no}"`));
+  }
+  return li;
+}
+
+// When everything happens, in seconds. The same pace on both sides of a pair, and both end at the same time.
+function plan(c) {
+  const typed = 0.5 + Math.min(3.2, c.question.length * 0.062), asked = typed + 0.4;
+  let t = asked + 1.0;
+  const steps = c.steps.map((s) => { const at = t; t += s.read || s.no ? 2.4 : 1.5; return at; });
+  return { typed, asked, steps, answer: t };
+}
+const P = plan(clip), LOOK = Math.min(11, Math.max(6, Math.max(...PAIR.map((c) => c.answer_shown.length)) / 75));
+const END = Math.ceil(Math.max(...PAIR.map((c) => plan(c).answer)) + LOOK);
+
+// The page is built once, with everything in it. A moment t only shows or hides parts, so the same t always gives the same picture.
+const q = $("#q"), main = $("#thread"), withIt = clip.side === "with";
+const has = el("div", "has", "This chatbot has:", ...clip.helpers.map((h) => el("i", "", h)));
+main.append(el("div", `strip ${withIt ? "meaning" : ""}`, el("b", "", withIt ? "With the ontology" : "Without the ontology"), has));
+const hint = el("p", "", "Ask something in plain words."); hint.id = "hint";
+const bubble = el("div", "ask", el("p", "", clip.question)), didLabel = el("div", "label", "What DeepSeek did"), list = el("ol", "steps", ...clip.steps.map(stepLine)), wait = el("div", "wait");
+const answerLabel = el("div", "label", clip.shortened ? "What DeepSeek told the person, shortened at [...]" : "What DeepSeek told the person"), said = el("div", "said", clip.answer_shown);
+const meta = el("div", "meta", `DeepSeek ${clip.model_seconds.toFixed(1)} s, cost $${clip.cost_usd.toFixed(5)}`);
+main.append(hint, bubble, didLabel, list, wait, answerLabel, said, meta);
+
+const show = (e, from, t, move = 6) => {        // fades in within a quarter of a second
+  const k = Math.min(1, Math.max(0, (t - from) / 0.25)), ease = 1 - (1 - k) ** 3;
+  e.style.display = t >= from ? "" : "none"; e.style.opacity = ease; e.style.transform = k < 1 ? `translateY(${((1 - ease) * move).toFixed(2)}px)` : "";
+  return ease.toFixed(3);
+};
+// Returns a text that is different whenever the picture is different.
+function seek(t) {
+  const key = [], n = t < 0.5 ? 0 : Math.min(clip.question.length, Math.floor((t - 0.5) / (P.typed - 0.5) * clip.question.length)), sent = t >= P.asked;
+  const caret = t < 0.5 ? true : n < clip.question.length || Math.floor(t * 2) % 2 === 0;
+  if (sent) q.replaceChildren(el("span", "empty", "Ask about policies, agents, claims"));
+  else q.replaceChildren(clip.question.slice(0, n), ...(caret ? [el("u")] : []), ...(n ? [] : [el("span", "empty", "Ask about policies, agents, claims")]));
+  q.className = sent ? "" : "on"; $("#send").className = sent && t < P.answer ? "off" : "";
+  key.push(sent ? "s" : n, !sent && caret, t < P.answer);
+  hint.style.display = sent ? "none" : "";
+  key.push(show(bubble, P.asked, t), show(didLabel, P.steps[0], t), show(list, P.steps[0], t));
+  [...list.children].forEach((li, i) => key.push(show(li, P.steps[i], t, 3)));
+  const working = sent && t < P.answer, dots = working ? Math.floor((t - P.asked) / 0.4) % 3 + 1 : 1;
+  wait.style.display = working ? "" : "none"; wait.textContent = "DeepSeek is working" + ".".repeat(dots); key.push(working ? dots : 0);
+  key.push(show(answerLabel, P.answer, t), show(said, P.answer, t), show(meta, P.answer, t));
+  return key.join("|");
+}
+// The height that the last frame needs.
+const need = () => { seek(END); const m = main.getBoundingClientRect(), last = meta.getBoundingClientRect(); return Math.ceil(document.querySelector("header").offsetHeight + (last.bottom - m.top) + 12 + document.querySelector("footer").offsetHeight); };
+window.ready = document.fonts.load('13px "JetBrains Mono"').then(() => document.fonts.load('15px "Plus Jakarta Sans"')).then(() => document.fonts.ready);
+seek(params.has("still") ? END : 0);
+if (!params.has("record") && !params.has("still")) { const t0 = performance.now(); (function run() { const t = (performance.now() - t0) / 1000; seek(Math.min(t, END)); if (t < END) requestAnimationFrame(run); })(); }
+</script>
+</body>
+</html>

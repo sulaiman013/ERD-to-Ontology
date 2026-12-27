@@ -13,6 +13,8 @@ It is the code behind a blog series on [sulaimanahmed.dev](https://sulaimanahmed
 | [2](part-2) | A Power BI model with measures and descriptions | a cheap model got 29 of 30, a frontier model 30 of 30, at about 50 times the cost | [read](https://sulaimanahmed.dev/blog/what-a-semantic-model-adds) |
 | [3](part-3) | A semantic layer in two files | 47% at first, 82% with a small calculator. Power BI with one check for empty results: 79% | [read](https://sulaimanahmed.dev/blog/build-your-own-semantic-layer) |
 | [4](part-4) | An ontology | page 75%, Power BI 73%, ontology 71%: a draw. The same data without the meaning: 36% | [read](https://sulaimanahmed.dev/blog/what-an-ontology-adds) |
+| 5 | What Fabric, Databricks and Snowflake call an ontology | a comparison from their documentation, no code here | [read](https://sulaimanahmed.dev/blog/fabric-databricks-snowflake-ontology) |
+| [6](part-6) | All of it together in Databricks: star schema, descriptions, semantic layer, ontology | good answers of a cheap model: raw tables 51%, star 67%, layer 75%, with the ontology 87%, with the same pages as text 89% | [read](https://sulaimanahmed.dev/blog/databricks-ontology-chatbot) |
 
 Do not compare the parts with each other: the questions get harder and the models change.
 
@@ -23,7 +25,7 @@ Do not compare the parts with each other: the questions get harder and the model
 | `data/csv` | The insurance company: 22 tables, 3,000 policies, 60 agents, 2,397 claims. No person in it is real |
 | `scripts` | Makes the data from the public benchmark, loads it into DuckDB, works out the answer key in two independent ways |
 | `questions`, `answer_key` | The ten questions of Parts 1 and 2, their right answers, and 55 typical wrong ones, so that a mistake can be traced to its cause |
-| `part-1` to `part-4` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
+| `part-1` to `part-4`, `part-6` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
 | `part-*/raw-answers.zip` | Every single answer, with the query, the rows that came back, the time and the cost |
 
 ## Set it up
@@ -75,6 +77,10 @@ Expect other numbers than mine. AI models do not give the same answer twice.
 ### To score the saved answers again
 
 Unpack `raw-answers.zip` inside its part, then run the scorer named in the README of that part.
+
+### For Databricks (Part 6)
+
+The layer can be tested without it. For the rest you need a workspace of your own: see [part-6](part-6).
 
 ## How far you can trust this
 

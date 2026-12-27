@@ -1,0 +1,58 @@
+{
+ "F6": {
+  "raw": ["Combined ratio for 2023: 47.1%", "losses and expenses of 8.20M against 17.38M of premium."],
+  "star": ["For 2023 the combined ratio is 40.6%."],
+  "star_described": ["Combined ratio for 2023: 40.6%."],
+  "layer": ["The company's data has no metric named \"combined ratio\"", "about 40.6 percent.", "because expenses are inside total loss it is effectively a combined ratio.)"],
+  "layer_ontology": ["We cannot calculate a combined ratio:", "the expense part is missing. What we can give you for 2023 is the loss ratio:", "40.6% of premium went to claims."]
+ },
+ "B3": {
+  "raw": ["So the policy-side exposure recorded for New Orleans is about $388.4 million, with about $5.0 million in claims."],
+  "star": ["In short, we have about $388.4 million of coverage limit in force in New Orleans"],
+  "star_described": ["Measured by coverage limits, our New Orleans exposure is $148,200,000 across 206 policies in each policy’s latest coverage year", "as of today no New Orleans coverage is still in force."],
+  "layer": ["Total coverage limit (the most we could pay out): $388,400,000"],
+  "layer_ontology": ["is $46,200,000. That is the total cover limit on the 62 policies that were in force on 31 December 2024"]
+ },
+ "S6": {
+  "raw": ["what do you want to measure for Texas?"],
+  "star": ["The claim data only runs through 2024, so I compared the latest available year (2024) with 2023 for Texas. Texas claims: 83 in 2023 vs 72 in 2024 (down 11 claims, about 13%)."],
+  "star_described": ["What do you want to compare for Texas", "(The data only runs through the end of 2024.)"],
+  "layer": ["The data only goes up to coverage year 2024, so I compared 2024 (latest) with 2023 for Texas.", "Loss ratio: 40.6% in 2023 → 14.1% in 2024 (far more profitable)"],
+  "layer_ontology": ["We have no data for 2026 (or 2025)", "our records stop at 31 December 2024.", "2024 claims are not all in yet, so the 2024 loss, claim count and loss ratio are still incomplete and look better than they really are."]
+ },
+ "C6": {
+  "raw": ["there is no report date we can put in the letter.", "Claim opened: 8 June 2023", "you may want to say 'claim opened' rather than 'reported'."],
+  "star": ["Dorothy Dixon reported the flood damage on 8 June 2023"],
+  "star_described": ["Dorothy Dixon reported the flood damage on 8 June 2023"],
+  "layer": ["Dorothy Dixon's flood claim was opened (reported to us) on 8 June 2023."],
+  "layer_ontology": ["We do not record the date a claim was reported to us", "the claim was opened on 8 June 2023", "The opening date is not the reporting date"]
+ },
+ "B4": {
+  "raw": ["Could you clarify what \"lose\" refers to in 2023", "the number of claims/losses reported in 2023, or something like customers or policies we lost"],
+  "star": ["Could you clarify what \"lose\" means here?", "(a) the total loss amount (paid claims) in 2023, (b) the number of claims in 2023, or (c) the number of policies that ended in 2023."],
+  "star_described": ["do you mean how many policies/customers we lost in 2023", "or how much money we paid out on claims in 2023"],
+  "layer": ["In the 2023 coverage year, total loss came to 7,062,740."],
+  "layer_ontology": ["In 2023, what claims cost us", "was $7,062,740."]
+ },
+ "B2": {
+  "raw": ["The data shows 2,349 customers as policyholders"],
+  "star": ["The company has 2,349 customers (policy holders) in its customer records."],
+  "star_described": ["There are 2,349 customers (policy holders) in the company's data."],
+  "layer": ["2,349 different policy holders who have bought at least one policy."],
+  "layer_ontology": ["The company has 2,349 customers. That is the number of different people who have bought a policy from us."]
+ },
+ "N4": {
+  "raw": ["There is no renewal flag anywhere in the data", "On that definition, in 2022 there were 82 subsequent terms for policyholders who already had an earlier term"],
+  "star": ["it is not the policy’s first coverage year. In 2022, by coverage start date, there were 656 renewals."],
+  "star_described": ["a renewal is not a new policy. The policy stays the same", "In 2022: 656 renewals"],
+  "layer": ["a renewal is a coverage year that is not the first year of its policy", "there were 656 renewals"],
+  "layer_ontology": ["A renewal here is simply one more coverage year of the same policy", "In 2022 we had 656 renewals"]
+ },
+ "S2": {
+  "raw": ["Aaron Bishop sold 6 policies, one fewer than his 7 in 2023. Bob Pruitt also sold 6 policies in 2022, but he then rose to 13 in 2023."],
+  "star": ["in 2022 Aaron Bishop sold 6 new policies, one fewer than his 7 in 2023. Bob Pruitt also sold 6 new policies in 2022"],
+  "star_described": ["In 2022, the year before, Aaron Bishop sold 6 new policies. Bob Pruitt also sold 6 new policies that year, so they were level."],
+  "layer": ["In 2022, Aaron Bishop sold 25 policies and Bob Pruitt also sold 25", "(One note: this 2023 figure is 23, not the 7 given earlier.)"],
+  "layer_ontology": ["In 2022, Aaron Bishop sold 25 policies. Bob Pruitt also sold 25 policies in 2022, so they are tied."]
+ }
+}

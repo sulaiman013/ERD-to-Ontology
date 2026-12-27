@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1027" width="1280" height="1027" role="img" aria-label="Star schema with three fact tables and seven dimensions">
+<rect width="1280" height="1027" fill="#F5F8EA"/>
+<text x="40" y="54" font-family="Newsreader, Georgia, serif" font-size="30" font-weight="700" fill="#1E2A1B" text-anchor="start">The star schema of ACME Insurance</text>
+<text x="40" y="84" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14.5" font-weight="400" fill="#5C6B56" text-anchor="start">Three fact tables meet in the same five dimensions, so premium, claims and losses can be compared by any of them.</text>
+<polyline points="344,189.5 344,884.0" fill="none" stroke="#4DB52E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="304,189.5 344,189.5" fill="none" stroke="#4DB52E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="344" cy="189.5" r="4.5" fill="#4DB52E"/>
+<polyline points="304,356.0 344,356.0" fill="none" stroke="#4DB52E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="344" cy="356.0" r="4.5" fill="#4DB52E"/>
+<polyline points="304,532.0 344,532.0" fill="none" stroke="#4DB52E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="344" cy="532.0" r="4.5" fill="#4DB52E"/>
+<polyline points="304,708.0 344,708.0" fill="none" stroke="#4DB52E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="344" cy="708.0" r="4.5" fill="#4DB52E"/>
+<polyline points="304,884.0 344,884.0" fill="none" stroke="#4DB52E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="344" cy="884.0" r="4.5" fill="#4DB52E"/>
+<polyline points="344,204.0 392,204.0" fill="none" stroke="#4DB52E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="344,513.0 392,513.0" fill="none" stroke="#4DB52E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="344,850.5 392,850.5" fill="none" stroke="#4DB52E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="908,454.0 968,454.0" fill="none" stroke="#4DB52E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<polyline points="908,611.0 936,611.0 936,670.0 968,670.0" fill="none" stroke="#4DB52E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="908,770.0 936,770.0 936,670.0" fill="none" stroke="#4DB52E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="908,897.0 968,897.0" fill="none" stroke="#4DB52E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="472,637.0 472,736.0" fill="none" stroke="#2F7F1A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="486" y="691.5" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="start">claim_key: every amount belongs to one claim</text>
+<rect x="40" y="118" width="264" height="143" rx="9" fill="#FCFDF7" stroke="#C3D1B8" stroke-width="1.5"/>
+<text x="54" y="143" font-family="'JetBrains Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#2F7F1A" text-anchor="start">dim_policy</text>
+<text x="290" y="143" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="end">3,000</text>
+<text x="54" y="170" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="78" y="170" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">policy_key</text>
+<text x="78" y="189" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_number</text>
+<text x="78" y="208" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_start_date</text>
+<text x="78" y="227" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_end_date</text>
+<text x="78" y="246" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">number_of_coverage_years</text>
+<rect x="40" y="275" width="264" height="162" rx="9" fill="#FCFDF7" stroke="#C3D1B8" stroke-width="1.5"/>
+<text x="54" y="300" font-family="'JetBrains Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#2F7F1A" text-anchor="start">dim_policy_holder</text>
+<text x="290" y="300" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="end">2,349</text>
+<text x="54" y="327" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="78" y="327" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">policy_holder_key</text>
+<text x="78" y="346" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">person_number</text>
+<text x="78" y="365" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">full_name</text>
+<text x="78" y="384" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">first_name</text>
+<text x="78" y="403" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">last_name</text>
+<text x="78" y="422" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">birth_date</text>
+<rect x="40" y="451" width="264" height="162" rx="9" fill="#FCFDF7" stroke="#C3D1B8" stroke-width="1.5"/>
+<text x="54" y="476" font-family="'JetBrains Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#2F7F1A" text-anchor="start">dim_agent</text>
+<text x="290" y="476" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="end">60</text>
+<text x="54" y="503" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="78" y="503" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">agent_key</text>
+<text x="78" y="522" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">person_number</text>
+<text x="78" y="541" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">full_name</text>
+<text x="78" y="560" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">first_name</text>
+<text x="78" y="579" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">last_name</text>
+<text x="78" y="598" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">birth_date</text>
+<rect x="40" y="627" width="264" height="162" rx="9" fill="#FCFDF7" stroke="#C3D1B8" stroke-width="1.5"/>
+<text x="54" y="652" font-family="'JetBrains Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#2F7F1A" text-anchor="start">dim_location</text>
+<text x="290" y="652" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="end">22</text>
+<text x="54" y="679" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="78" y="679" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">location_key</text>
+<text x="78" y="698" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">city</text>
+<text x="78" y="717" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">state</text>
+<text x="78" y="736" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">state_code</text>
+<text x="78" y="755" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">street_address</text>
+<text x="78" y="774" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">postal_code</text>
+<rect x="40" y="803" width="264" height="162" rx="9" fill="#FCFDF7" stroke="#C3D1B8" stroke-width="1.5"/>
+<text x="54" y="828" font-family="'JetBrains Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#2F7F1A" text-anchor="start">dim_date</text>
+<text x="290" y="828" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="end">4,018</text>
+<text x="54" y="855" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="78" y="855" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">calendar_date</text>
+<text x="78" y="874" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">year</text>
+<text x="78" y="893" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">quarter</text>
+<text x="78" y="912" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">month_number</text>
+<text x="78" y="931" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">month_name</text>
+<text x="78" y="950" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">year_month</text>
+<rect x="392" y="118" width="516" height="172" rx="10" fill="#DDF2D0" stroke="#2F7F1A" stroke-width="2"/>
+<path d="M392,154 V128 a10,10 0 0 1 10,-10 H898 a10,10 0 0 1 10,10 V154 Z" fill="#2F7F1A"/>
+<text x="408" y="142" font-family="'JetBrains Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="#F5F8EA" text-anchor="start">fact_coverage_year</text>
+<text x="892" y="142" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#F5F8EA" text-anchor="end">8,103 rows: one year of cover</text>
+<text x="408" y="176" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="432" y="176" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">coverage_year_key</text>
+<text x="408" y="195" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="195" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_key</text>
+<text x="408" y="214" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="214" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_holder_key</text>
+<text x="408" y="233" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="233" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">agent_key</text>
+<text x="408" y="252" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="252" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">location_key</text>
+<text x="408" y="271" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="271" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">coverage_start_date</text>
+<text x="646" y="176" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">coverage_end_date</text>
+<text x="646" y="195" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_year_number</text>
+<text x="646" y="214" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">premium</text>
+<text x="646" y="233" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">coverage_limit</text>
+<rect x="392" y="389.0" width="516" height="248" rx="10" fill="#DDF2D0" stroke="#2F7F1A" stroke-width="2"/>
+<path d="M392,425.0 V399.0 a10,10 0 0 1 10,-10 H898 a10,10 0 0 1 10,10 V425.0 Z" fill="#2F7F1A"/>
+<text x="408" y="413.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="#F5F8EA" text-anchor="start">fact_claim</text>
+<text x="892" y="413.0" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#F5F8EA" text-anchor="end">2,397 rows: one claim</text>
+<text x="408" y="447.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="432" y="447.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">claim_key</text>
+<text x="408" y="466.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="466.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_key</text>
+<text x="408" y="485.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="485.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_holder_key</text>
+<text x="408" y="504.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="504.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">agent_key</text>
+<text x="408" y="523.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="523.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">location_key</text>
+<text x="408" y="542.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="542.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">coverage_start_date</text>
+<text x="408" y="561.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="561.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">catastrophe_key</text>
+<text x="408" y="580.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="580.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">event_date</text>
+<text x="408" y="599.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="599.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">opened_date</text>
+<text x="408" y="618.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="618.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">closed_date</text>
+<text x="646" y="447.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">claim_number</text>
+<text x="646" y="466.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">claim_status</text>
+<text x="646" y="485.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">days_to_close</text>
+<text x="646" y="504.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">is_outside_coverage_dates</text>
+<rect x="392" y="736.0" width="516" height="229" rx="10" fill="#DDF2D0" stroke="#2F7F1A" stroke-width="2"/>
+<path d="M392,772.0 V746.0 a10,10 0 0 1 10,-10 H898 a10,10 0 0 1 10,10 V772.0 Z" fill="#2F7F1A"/>
+<text x="408" y="760.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="15.5" font-weight="700" fill="#F5F8EA" text-anchor="start">fact_claim_amount</text>
+<text x="892" y="760.0" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#F5F8EA" text-anchor="end">9,222 rows: one amount of a claim</text>
+<text x="408" y="794.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="432" y="794.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">claim_amount_key</text>
+<text x="408" y="813.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="813.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">claim_key</text>
+<text x="408" y="832.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="832.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_key</text>
+<text x="408" y="851.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="851.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">policy_holder_key</text>
+<text x="408" y="870.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="870.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">agent_key</text>
+<text x="408" y="889.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="889.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">location_key</text>
+<text x="408" y="908.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="908.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">coverage_start_date</text>
+<text x="408" y="927.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="927.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">catastrophe_key</text>
+<text x="408" y="946.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">FK</text>
+<text x="432" y="946.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">amount_type_key</text>
+<text x="646" y="794.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">amount</text>
+<rect x="968" y="409.0" width="272" height="90" rx="9" fill="#FCFDF7" stroke="#C3D1B8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="982" y="434.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#2F7F1A" text-anchor="start">dim_date, used again</text>
+<text x="982" y="459.0" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="start">the day a claim happened,</text>
+<text x="982" y="478.0" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="start">was opened and was closed</text>
+<rect x="968" y="627.0" width="272" height="86" rx="9" fill="#FCFDF7" stroke="#C3D1B8" stroke-width="1.5"/>
+<text x="982" y="652.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#2F7F1A" text-anchor="start">dim_catastrophe</text>
+<text x="1226" y="652.0" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="end">5</text>
+<text x="982" y="679.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="1006" y="679.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">catastrophe_key</text>
+<text x="1006" y="698.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">catastrophe</text>
+<rect x="968" y="835.0" width="272" height="124" rx="9" fill="#FCFDF7" stroke="#C3D1B8" stroke-width="1.5"/>
+<text x="982" y="860.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="14.5" font-weight="700" fill="#2F7F1A" text-anchor="start">dim_amount_type</text>
+<text x="1226" y="860.0" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="end">4</text>
+<text x="982" y="887.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2F7F1A" text-anchor="start">PK</text>
+<text x="1006" y="887.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#1E2A1B" text-anchor="start">amount_type_key</text>
+<text x="1006" y="906.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">amount_type</text>
+<text x="1006" y="925.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">loss_or_expense</text>
+<text x="1006" y="944.0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#1E2A1B" text-anchor="start">paid_or_reserved</text>
+<text x="968" y="140" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="start">PK  names one row</text>
+<text x="968" y="162" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="start">FK  points to another table</text>
+<text x="968" y="184" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="start">Numbers next to a name: rows</text>
+<text x="40" y="1005" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="400" fill="#5C6B56" text-anchor="start">Drawn from the tables in Databricks, schema acme_star. dim_date on the left is the first day of the coverage year.</text>
+</svg>

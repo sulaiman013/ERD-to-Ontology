@@ -1,0 +1,282 @@
+{
+ "combined-ratio-without": {
+  "desktop": {
+   "mp4": "clips/combined-ratio-without-desktop.mp4",
+   "webm": "clips/combined-ratio-without-desktop.webm",
+   "still": "clips/combined-ratio-without-desktop.webp",
+   "width": 1300,
+   "height": 1760,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 923842,
+    "webm": 1066097,
+    "still": 203268
+   }
+  },
+  "phone": {
+   "mp4": "clips/combined-ratio-without-phone.mp4",
+   "webm": "clips/combined-ratio-without-phone.webm",
+   "still": "clips/combined-ratio-without-phone.webp",
+   "width": 1170,
+   "height": 2256,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 1155304,
+    "webm": 1318307,
+    "still": 251286
+   }
+  }
+ },
+ "combined-ratio-with": {
+  "desktop": {
+   "mp4": "clips/combined-ratio-with-desktop.mp4",
+   "webm": "clips/combined-ratio-with-desktop.webm",
+   "still": "clips/combined-ratio-with-desktop.webp",
+   "width": 1300,
+   "height": 1760,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 905735,
+    "webm": 1091339,
+    "still": 231394
+   }
+  },
+  "phone": {
+   "mp4": "clips/combined-ratio-with-phone.mp4",
+   "webm": "clips/combined-ratio-with-phone.webm",
+   "still": "clips/combined-ratio-with-phone.webp",
+   "width": 1170,
+   "height": 2688,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 1151437,
+    "webm": 1352122,
+    "still": 289258
+   }
+  }
+ },
+ "new-orleans-without": {
+  "desktop": {
+   "mp4": "clips/new-orleans-without-desktop.mp4",
+   "webm": "clips/new-orleans-without-desktop.webm",
+   "still": "clips/new-orleans-without-desktop.webp",
+   "width": 1300,
+   "height": 2120,
+   "seconds": 19,
+   "bytes": {
+    "mp4": 1375870,
+    "webm": 1283136,
+    "still": 250938
+   }
+  },
+  "phone": {
+   "mp4": "clips/new-orleans-without-phone.mp4",
+   "webm": "clips/new-orleans-without-phone.webm",
+   "still": "clips/new-orleans-without-phone.webp",
+   "width": 1170,
+   "height": 2988,
+   "seconds": 19,
+   "bytes": {
+    "mp4": 1361181,
+    "webm": 1378813,
+    "still": 311600
+   }
+  }
+ },
+ "new-orleans-with": {
+  "desktop": {
+   "mp4": "clips/new-orleans-with-desktop.mp4",
+   "webm": "clips/new-orleans-with-desktop.webm",
+   "still": "clips/new-orleans-with-desktop.webp",
+   "width": 1300,
+   "height": 2120,
+   "seconds": 19,
+   "bytes": {
+    "mp4": 1437180,
+    "webm": 1416419,
+    "still": 272734
+   }
+  },
+  "phone": {
+   "mp4": "clips/new-orleans-with-phone.mp4",
+   "webm": "clips/new-orleans-with-phone.webm",
+   "still": "clips/new-orleans-with-phone.webp",
+   "width": 1170,
+   "height": 2988,
+   "seconds": 19,
+   "bytes": {
+    "mp4": 1295811,
+    "webm": 1335738,
+    "still": 340220
+   }
+  }
+ },
+ "texas-without": {
+  "desktop": {
+   "mp4": "clips/texas-without-desktop.mp4",
+   "webm": "clips/texas-without-desktop.webm",
+   "still": "clips/texas-without-desktop.webp",
+   "width": 1300,
+   "height": 2200,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 1155394,
+    "webm": 1328221,
+    "still": 245994
+   }
+  },
+  "phone": {
+   "mp4": "clips/texas-without-phone.mp4",
+   "webm": "clips/texas-without-phone.webm",
+   "still": "clips/texas-without-phone.webp",
+   "width": 1170,
+   "height": 3036,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 1441999,
+    "webm": 1270504,
+    "still": 302596
+   }
+  }
+ },
+ "texas-with": {
+  "desktop": {
+   "mp4": "clips/texas-with-desktop.mp4",
+   "webm": "clips/texas-with-desktop.webm",
+   "still": "clips/texas-with-desktop.webp",
+   "width": 1300,
+   "height": 2200,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 1087282,
+    "webm": 1293383,
+    "still": 272394
+   }
+  },
+  "phone": {
+   "mp4": "clips/texas-with-phone.mp4",
+   "webm": "clips/texas-with-phone.webm",
+   "still": "clips/texas-with-phone.webp",
+   "width": 1170,
+   "height": 3228,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 1359841,
+    "webm": 1425946,
+    "still": 341772
+   }
+  }
+ },
+ "letter-without": {
+  "desktop": {
+   "mp4": "clips/letter-without-desktop.mp4",
+   "webm": "clips/letter-without-desktop.webm",
+   "still": "clips/letter-without-desktop.webp",
+   "width": 1300,
+   "height": 1980,
+   "seconds": 17,
+   "bytes": {
+    "mp4": 826171,
+    "webm": 749550,
+    "still": 137150
+   }
+  },
+  "phone": {
+   "mp4": "clips/letter-without-phone.mp4",
+   "webm": "clips/letter-without-phone.webm",
+   "still": "clips/letter-without-phone.webp",
+   "width": 1170,
+   "height": 1896,
+   "seconds": 17,
+   "bytes": {
+    "mp4": 1001547,
+    "webm": 925011,
+    "still": 166126
+   }
+  }
+ },
+ "letter-with": {
+  "desktop": {
+   "mp4": "clips/letter-with-desktop.mp4",
+   "webm": "clips/letter-with-desktop.webm",
+   "still": "clips/letter-with-desktop.webp",
+   "width": 1300,
+   "height": 1980,
+   "seconds": 17,
+   "bytes": {
+    "mp4": 1386481,
+    "webm": 1222442,
+    "still": 266138
+   }
+  },
+  "phone": {
+   "mp4": "clips/letter-with-phone.mp4",
+   "webm": "clips/letter-with-phone.webm",
+   "still": "clips/letter-with-phone.webp",
+   "width": 1170,
+   "height": 3084,
+   "seconds": 17,
+   "bytes": {
+    "mp4": 1383249,
+    "webm": 1328531,
+    "still": 330442
+   }
+  }
+ },
+ "how-many-lost-without": {
+  "desktop": {
+   "mp4": "clips/how-many-lost-without-desktop.mp4",
+   "webm": "clips/how-many-lost-without-desktop.webm",
+   "still": "clips/how-many-lost-without-desktop.webp",
+   "width": 1300,
+   "height": 1700,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 615811,
+    "webm": 746333,
+    "still": 134602
+   }
+  },
+  "phone": {
+   "mp4": "clips/how-many-lost-without-phone.mp4",
+   "webm": "clips/how-many-lost-without-phone.webm",
+   "still": "clips/how-many-lost-without-phone.webp",
+   "width": 1170,
+   "height": 1764,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 751326,
+    "webm": 923492,
+    "still": 165628
+   }
+  }
+ },
+ "how-many-lost-with": {
+  "desktop": {
+   "mp4": "clips/how-many-lost-with-desktop.mp4",
+   "webm": "clips/how-many-lost-with-desktop.webm",
+   "still": "clips/how-many-lost-with-desktop.webp",
+   "width": 1300,
+   "height": 1700,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 771501,
+    "webm": 968893,
+    "still": 198624
+   }
+  },
+  "phone": {
+   "mp4": "clips/how-many-lost-with-phone.mp4",
+   "webm": "clips/how-many-lost-with-phone.webm",
+   "still": "clips/how-many-lost-with-phone.webp",
+   "width": 1170,
+   "height": 2400,
+   "seconds": 16,
+   "bytes": {
+    "mp4": 973998,
+    "webm": 1213592,
+    "still": 246008
+   }
+  }
+ }
+}

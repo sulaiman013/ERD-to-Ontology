@@ -1,0 +1,704 @@
+{
+ "acme_raw": {
+  "agreement": {
+   "columns": [
+    "Agreement_Identifier",
+    "Agreement_Name",
+    "Agreement_Original_Inception_Date",
+    "Product_Identifier",
+    "Agreement_Type_Code"
+   ],
+   "dates": [
+    "Agreement_Original_Inception_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "agreement_party_role": {
+   "columns": [
+    "Agreement_Identifier",
+    "Party_Identifier",
+    "Party_Role_Code",
+    "Effective_Date",
+    "Expiration_Date"
+   ],
+   "dates": [
+    "Effective_Date",
+    "Expiration_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "catastrophe": {
+   "columns": [
+    "Catastrophe_Identifier",
+    "Catastrophe_Type_Code",
+    "Catastrophe_Name",
+    "Industry_Catastrophe_Code",
+    "Company_Catastrophe_Code"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  },
+  "claim": {
+   "columns": [
+    "Claim_Identifier",
+    "Catastrophe_Identifier",
+    "Claim_Description",
+    "Claims_Made_Date",
+    "Company_Claim_Number",
+    "Company_Subclaim_Number",
+    "Insurable_Object_Identifier",
+    "Occurrence_Identifier",
+    "Entry_Into_Claims_Made_Program_Date",
+    "Claim_Open_Date",
+    "Claim_Close_Date",
+    "Claim_Reopen_Date",
+    "Claim_Status_Code",
+    "Claim_Reported_Date"
+   ],
+   "dates": [
+    "Claims_Made_Date",
+    "Entry_Into_Claims_Made_Program_Date",
+    "Claim_Open_Date",
+    "Claim_Close_Date",
+    "Claim_Reopen_Date",
+    "Claim_Reported_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "claim_amount": {
+   "columns": [
+    "Claim_Amount_Identifier",
+    "Claim_Identifier",
+    "Claim_Offer_Identifier",
+    "Amount_Type_Code",
+    "Event_Date",
+    "Claim_Amount",
+    "Insurance_Type_Code"
+   ],
+   "dates": [
+    "Event_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "claim_coverage": {
+   "columns": [
+    "Claim_Identifier",
+    "Effective_Date",
+    "Policy_Coverage_Detail_Identifier"
+   ],
+   "dates": [
+    "Effective_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "expense_payment": {
+   "columns": [
+    "Claim_Amount_Identifier"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  },
+  "expense_reserve": {
+   "columns": [
+    "Claim_Amount_Identifier"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  },
+  "geographic_location": {
+   "columns": [
+    "Geographic_Location_Identifier",
+    "Parent_Geographic_Location_Identifier",
+    "Geographic_Location_Type_Code",
+    "Location_Code",
+    "Location_Name",
+    "Location_Number",
+    "State_Code",
+    "Location_Address_Identifier",
+    "Physical_Location_Identifier"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  },
+  "insurable_object": {
+   "columns": [
+    "Insurable_Object_Identifier",
+    "Geographic_Location_Identifier",
+    "Insurable_Object_Type_Code"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  },
+  "location_address": {
+   "columns": [
+    "Location_Address_Identifier",
+    "Line_1_Address",
+    "Municipality_Name",
+    "Line_2_Address",
+    "Postal_Code",
+    "Country_Code",
+    "State_Code",
+    "Begin_Date",
+    "End_Date"
+   ],
+   "dates": [
+    "Begin_Date",
+    "End_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "loss_payment": {
+   "columns": [
+    "Claim_Amount_Identifier"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  },
+  "loss_reserve": {
+   "columns": [
+    "Claim_Amount_Identifier"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  },
+  "occurrence": {
+   "columns": [
+    "Occurrence_Identifier",
+    "Catastrophic_Event_Indicator",
+    "Geographic_Location_Identifier",
+    "Occurrence_Begin_Date",
+    "Occurrence_End_Date",
+    "Occurrence_Begin_Time",
+    "Occurrence_End_Time",
+    "Occurrence_Name"
+   ],
+   "dates": [
+    "Occurrence_Begin_Date",
+    "Occurrence_End_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "party": {
+   "columns": [
+    "Party_Identifier",
+    "Party_Name",
+    "Begin_Date",
+    "End_Date",
+    "Party_Type_Code"
+   ],
+   "dates": [
+    "Begin_Date",
+    "End_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "party_role": {
+   "columns": [
+    "Party_Role_Code",
+    "Party_Role_Name",
+    "Party_Role_Description"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  },
+  "person": {
+   "columns": [
+    "Person_Identifier",
+    "First_Name",
+    "Middle_Name",
+    "Last_Name",
+    "Full_Legal_Name",
+    "Nickname",
+    "Suffix_Name",
+    "Birth_Date",
+    "Birth_Place_Name",
+    "Gender_Code",
+    "Prefix_Name"
+   ],
+   "dates": [
+    "Birth_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "physical_location": {
+   "columns": [
+    "Physical_Location_Identifier",
+    "Physical_Location_Name",
+    "Latitude_Value",
+    "Longitude_Value",
+    "Altitude_Value",
+    "Altitude_Mean_Sea_Level_Value",
+    "Horizontal_Accuracy_Value",
+    "Vertical_Accuracy_Value",
+    "Travel_Direction_Description",
+    "Location_Address_Identifier"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  },
+  "policy": {
+   "columns": [
+    "Policy_Identifier",
+    "Effective_Date",
+    "Expiration_Date",
+    "Policy_Number",
+    "Status_Code",
+    "Geographic_Location_Identifier"
+   ],
+   "dates": [
+    "Effective_Date",
+    "Expiration_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "policy_amount": {
+   "columns": [
+    "Policy_Amount_Identifier",
+    "Geographic_Location_Identifier",
+    "Policy_Identifier",
+    "Effective_Date",
+    "Amount_Type_Code",
+    "Earning_Begin_Date",
+    "Earning_End_Date",
+    "Policy_Coverage_Detail_Identifier",
+    "Policy_Amount",
+    "Insurable_Object_Identifier",
+    "Insurance_Type_Code"
+   ],
+   "dates": [
+    "Effective_Date",
+    "Earning_Begin_Date",
+    "Earning_End_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "policy_coverage_detail": {
+   "columns": [
+    "Effective_Date",
+    "Policy_Coverage_Detail_Identifier",
+    "Coverage_Identifier",
+    "Insurable_Object_Identifier",
+    "Policy_Identifier",
+    "Coverage_Part_Code",
+    "Coverage_Description",
+    "Expiration_Date",
+    "Coverage_Inclusion_Exclusion_Code"
+   ],
+   "dates": [
+    "Effective_Date",
+    "Expiration_Date"
+   ],
+   "primary": [],
+   "foreign": []
+  },
+  "premium": {
+   "columns": [
+    "Policy_Amount_Identifier"
+   ],
+   "dates": [],
+   "primary": [],
+   "foreign": []
+  }
+ },
+ "acme_star": {
+  "dim_agent": {
+   "columns": [
+    "agent_key",
+    "person_number",
+    "full_name",
+    "first_name",
+    "last_name",
+    "birth_date"
+   ],
+   "dates": [
+    "birth_date"
+   ],
+   "primary": [
+    "agent_key"
+   ],
+   "foreign": []
+  },
+  "dim_amount_type": {
+   "columns": [
+    "amount_type_key",
+    "amount_type",
+    "loss_or_expense",
+    "paid_or_reserved"
+   ],
+   "dates": [],
+   "primary": [
+    "amount_type_key"
+   ],
+   "foreign": []
+  },
+  "dim_catastrophe": {
+   "columns": [
+    "catastrophe_key",
+    "catastrophe"
+   ],
+   "dates": [],
+   "primary": [
+    "catastrophe_key"
+   ],
+   "foreign": []
+  },
+  "dim_date": {
+   "columns": [
+    "calendar_date",
+    "year",
+    "quarter",
+    "month_number",
+    "month_name",
+    "year_month"
+   ],
+   "dates": [
+    "calendar_date"
+   ],
+   "primary": [
+    "calendar_date"
+   ],
+   "foreign": []
+  },
+  "dim_location": {
+   "columns": [
+    "location_key",
+    "city",
+    "state",
+    "state_code",
+    "street_address",
+    "postal_code"
+   ],
+   "dates": [],
+   "primary": [
+    "location_key"
+   ],
+   "foreign": []
+  },
+  "dim_policy": {
+   "columns": [
+    "policy_key",
+    "policy_number",
+    "policy_start_date",
+    "policy_end_date",
+    "number_of_coverage_years"
+   ],
+   "dates": [
+    "policy_start_date",
+    "policy_end_date"
+   ],
+   "primary": [
+    "policy_key"
+   ],
+   "foreign": []
+  },
+  "dim_policy_holder": {
+   "columns": [
+    "policy_holder_key",
+    "person_number",
+    "full_name",
+    "first_name",
+    "last_name",
+    "birth_date"
+   ],
+   "dates": [
+    "birth_date"
+   ],
+   "primary": [
+    "policy_holder_key"
+   ],
+   "foreign": []
+  },
+  "fact_claim": {
+   "columns": [
+    "claim_key",
+    "claim_number",
+    "policy_key",
+    "policy_holder_key",
+    "agent_key",
+    "location_key",
+    "coverage_start_date",
+    "catastrophe_key",
+    "event_date",
+    "opened_date",
+    "closed_date",
+    "claim_status",
+    "days_to_close",
+    "is_outside_coverage_dates"
+   ],
+   "dates": [
+    "coverage_start_date",
+    "event_date",
+    "opened_date",
+    "closed_date"
+   ],
+   "primary": [
+    "claim_key"
+   ],
+   "foreign": [
+    {
+     "columns": [
+      "agent_key"
+     ],
+     "table": "dim_agent",
+     "to": [
+      "agent_key"
+     ]
+    },
+    {
+     "columns": [
+      "catastrophe_key"
+     ],
+     "table": "dim_catastrophe",
+     "to": [
+      "catastrophe_key"
+     ]
+    },
+    {
+     "columns": [
+      "closed_date"
+     ],
+     "table": "dim_date",
+     "to": [
+      "calendar_date"
+     ]
+    },
+    {
+     "columns": [
+      "coverage_start_date"
+     ],
+     "table": "dim_date",
+     "to": [
+      "calendar_date"
+     ]
+    },
+    {
+     "columns": [
+      "event_date"
+     ],
+     "table": "dim_date",
+     "to": [
+      "calendar_date"
+     ]
+    },
+    {
+     "columns": [
+      "location_key"
+     ],
+     "table": "dim_location",
+     "to": [
+      "location_key"
+     ]
+    },
+    {
+     "columns": [
+      "opened_date"
+     ],
+     "table": "dim_date",
+     "to": [
+      "calendar_date"
+     ]
+    },
+    {
+     "columns": [
+      "policy_holder_key"
+     ],
+     "table": "dim_policy_holder",
+     "to": [
+      "policy_holder_key"
+     ]
+    },
+    {
+     "columns": [
+      "policy_key"
+     ],
+     "table": "dim_policy",
+     "to": [
+      "policy_key"
+     ]
+    }
+   ]
+  },
+  "fact_claim_amount": {
+   "columns": [
+    "claim_amount_key",
+    "claim_key",
+    "policy_key",
+    "policy_holder_key",
+    "agent_key",
+    "location_key",
+    "coverage_start_date",
+    "catastrophe_key",
+    "amount_type_key",
+    "amount"
+   ],
+   "dates": [
+    "coverage_start_date"
+   ],
+   "primary": [
+    "claim_amount_key"
+   ],
+   "foreign": [
+    {
+     "columns": [
+      "agent_key"
+     ],
+     "table": "dim_agent",
+     "to": [
+      "agent_key"
+     ]
+    },
+    {
+     "columns": [
+      "amount_type_key"
+     ],
+     "table": "dim_amount_type",
+     "to": [
+      "amount_type_key"
+     ]
+    },
+    {
+     "columns": [
+      "catastrophe_key"
+     ],
+     "table": "dim_catastrophe",
+     "to": [
+      "catastrophe_key"
+     ]
+    },
+    {
+     "columns": [
+      "claim_key"
+     ],
+     "table": "fact_claim",
+     "to": [
+      "claim_key"
+     ]
+    },
+    {
+     "columns": [
+      "coverage_start_date"
+     ],
+     "table": "dim_date",
+     "to": [
+      "calendar_date"
+     ]
+    },
+    {
+     "columns": [
+      "location_key"
+     ],
+     "table": "dim_location",
+     "to": [
+      "location_key"
+     ]
+    },
+    {
+     "columns": [
+      "policy_holder_key"
+     ],
+     "table": "dim_policy_holder",
+     "to": [
+      "policy_holder_key"
+     ]
+    },
+    {
+     "columns": [
+      "policy_key"
+     ],
+     "table": "dim_policy",
+     "to": [
+      "policy_key"
+     ]
+    }
+   ]
+  },
+  "fact_coverage_year": {
+   "columns": [
+    "coverage_year_key",
+    "policy_key",
+    "policy_holder_key",
+    "agent_key",
+    "location_key",
+    "coverage_start_date",
+    "coverage_end_date",
+    "policy_year_number",
+    "premium",
+    "coverage_limit"
+   ],
+   "dates": [
+    "coverage_start_date",
+    "coverage_end_date"
+   ],
+   "primary": [
+    "coverage_year_key"
+   ],
+   "foreign": [
+    {
+     "columns": [
+      "agent_key"
+     ],
+     "table": "dim_agent",
+     "to": [
+      "agent_key"
+     ]
+    },
+    {
+     "columns": [
+      "coverage_start_date"
+     ],
+     "table": "dim_date",
+     "to": [
+      "calendar_date"
+     ]
+    },
+    {
+     "columns": [
+      "location_key"
+     ],
+     "table": "dim_location",
+     "to": [
+      "location_key"
+     ]
+    },
+    {
+     "columns": [
+      "policy_holder_key"
+     ],
+     "table": "dim_policy_holder",
+     "to": [
+      "policy_holder_key"
+     ]
+    },
+    {
+     "columns": [
+      "policy_key"
+     ],
+     "table": "dim_policy",
+     "to": [
+      "policy_key"
+     ]
+    }
+   ]
+  }
+ }
+}

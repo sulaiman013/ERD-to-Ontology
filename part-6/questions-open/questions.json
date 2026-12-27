@@ -1,0 +1,459 @@
+[
+ {
+  "id": "O1",
+  "person": "finance",
+  "kind": "word",
+  "text": "how much are we still sitting on for open claims",
+  "history": null,
+  "wants": "Reserves on claims that are still open.",
+  "right_answer": "2,194,870 for the 182 claims that are open at the end of 2024: 1,633,210 for the loss and 561,660 for handling. The loss part alone is right if it is named.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "One of the two reserves without its name.",
+  "readings": [
+   {
+    "reading": "open claims, both reserves, loss reserve, expense reserve",
+    "only_if_said": false,
+    "numbers": [
+     182.0,
+     2194870.0,
+     1633210.0,
+     561660.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH yr AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS premium, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a ANTI JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS lim FROM Policy_Coverage_Detail d), cm AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, yr.pol, yr.s, yr.e, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, k.Catastrophe_Name AS cat, m.lp, m.lr, m.ep, m.er, m.lp + m.lr + m.ep + m.er AS loss FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN yr ON yr.cov = cc.Policy_Coverage_Detail_Identifier JOIN Occurrence o USING (Occurrence_Identifier) LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT a.Claim_Identifier AS cid, sum(CASE WHEN lp.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lp, sum(CASE WHEN lr.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lr, sum(CASE WHEN ep.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS ep, sum(CASE WHEN er.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS er FROM Claim_Amount a LEFT JOIN Loss_Payment lp USING (Claim_Amount_Identifier) LEFT JOIN Loss_Reserve lr ON lr.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Payment ep ON ep.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Reserve er ON er.Claim_Amount_Identifier = a.Claim_Amount_Identifier GROUP BY 1) m ON m.cid = c.Claim_Identifier) SELECT count(*), sum(lr+er), sum(lr), sum(er) FROM cm WHERE closed IS NULL",
+    "result_1": [
+     [
+      182.0,
+      2194870.0,
+      1633210.0,
+      561660.0
+     ]
+    ],
+    "query_2": "SELECT count(*), sum((SELECT coalesce(sum(a.Claim_Amount),0) FROM Claim_Amount a WHERE a.Claim_Identifier=c.Claim_Identifier AND a.Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier FROM Expense_Reserve))), sum((SELECT coalesce(sum(a.Claim_Amount),0) FROM Claim_Amount a WHERE a.Claim_Identifier=c.Claim_Identifier AND a.Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Reserve))), sum((SELECT coalesce(sum(a.Claim_Amount),0) FROM Claim_Amount a WHERE a.Claim_Identifier=c.Claim_Identifier AND a.Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Expense_Reserve))) FROM Claim c WHERE c.Claim_Close_Date IS NULL",
+    "result_2": [
+     [
+      182.0,
+      2194870.0,
+      1633210.0,
+      561660.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "27,920,560 has the reserves of closed claims in it.",
+  "known_wrong_results": [
+   {
+    "what": "reserves of all claims, closed ones included",
+    "why": "the closed claims are done, the question is about the open ones",
+    "numbers": [
+     27920560.0
+    ],
+    "names": [],
+    "query": "WITH yr AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS premium, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a ANTI JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS lim FROM Policy_Coverage_Detail d), cm AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, yr.pol, yr.s, yr.e, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, k.Catastrophe_Name AS cat, m.lp, m.lr, m.ep, m.er, m.lp + m.lr + m.ep + m.er AS loss FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN yr ON yr.cov = cc.Policy_Coverage_Detail_Identifier JOIN Occurrence o USING (Occurrence_Identifier) LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT a.Claim_Identifier AS cid, sum(CASE WHEN lp.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lp, sum(CASE WHEN lr.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lr, sum(CASE WHEN ep.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS ep, sum(CASE WHEN er.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS er FROM Claim_Amount a LEFT JOIN Loss_Payment lp USING (Claim_Amount_Identifier) LEFT JOIN Loss_Reserve lr ON lr.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Payment ep ON ep.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Reserve er ON er.Claim_Amount_Identifier = a.Claim_Amount_Identifier GROUP BY 1) m ON m.cid = c.Claim_Identifier) SELECT sum(lr+er) FROM cm",
+    "result": [
+     [
+      27920560.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "O2",
+  "person": "new colleague",
+  "kind": "number",
+  "text": "how many citys do we cover",
+  "history": null,
+  "wants": "The number of cities.",
+  "right_answer": "14 cities, in 8 states.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "Nothing to add: the number is enough.",
+  "readings": [
+   {
+    "reading": "cities",
+    "only_if_said": false,
+    "numbers": [
+     14.0,
+     8.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH pp AS (SELECT Person_Identifier AS pid, First_Name || ' ' || Last_Name AS name, Last_Name AS last, CAST(Birth_Date AS DATE) AS born, coalesce(First_Name || '|' || Last_Name || '|' || CAST(CAST(Birth_Date AS DATE) AS VARCHAR), 'id' || Person_Identifier) AS k FROM Person), po AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, 'TX') AS state, coalesce(g.Location_Name, 'Austin') AS city, ag.name AS agent, ag.k AS agent_k, ph.name AS cust, ph.k AS cust_k FROM Policy p LEFT JOIN Geographic_Location g USING (Geographic_Location_Identifier) JOIN Agreement_Party_Role r1 ON r1.Agreement_Identifier = p.Policy_Identifier AND r1.Party_Role_Code = 'AG' JOIN pp ag ON ag.pid = r1.Party_Identifier JOIN Agreement_Party_Role r2 ON r2.Agreement_Identifier = p.Policy_Identifier AND r2.Party_Role_Code = 'PH' JOIN pp ph ON ph.pid = r2.Party_Identifier) SELECT count(DISTINCT city), count(DISTINCT state) FROM po",
+    "result_1": [
+     [
+      14.0,
+      8.0
+     ]
+    ],
+    "query_2": "SELECT count(DISTINCT coalesce(g.Location_Name, (SELECT la.Municipality_Name FROM Location_Address la WHERE la.Location_Address_Identifier = g.Location_Address_Identifier))), count(DISTINCT g.State_Code) FROM Policy_Coverage_Detail d JOIN Insurable_Object io ON io.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN Geographic_Location g ON g.Geographic_Location_Identifier = io.Geographic_Location_Identifier",
+    "result_2": [
+     [
+      14.0,
+      8.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "22 is the number of rows in the list of places, and nine of those are Austin. 13 or a blank city if the addresses in Austin are lost.",
+  "known_wrong_results": [
+   {
+    "what": "rows in the list of places",
+    "why": "nine of them are in Austin",
+    "numbers": [
+     22.0
+    ],
+    "names": [],
+    "query": "SELECT count(*) FROM Geographic_Location",
+    "result": [
+     [
+      22.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "O3",
+  "person": "sales manager",
+  "kind": "number",
+  "text": "avg premium kansas 2023? and same for arkansas",
+  "history": null,
+  "wants": "The average premium of a coverage year in both states.",
+  "right_answer": "Kansas 19,178.13 (64 coverage years), Arkansas 18,269.01 (71), for coverage year 2023.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "Only one of the two states.",
+  "readings": [
+   {
+    "reading": "average premium per coverage year 2023, Kansas and Arkansas",
+    "only_if_said": false,
+    "numbers": [
+     18269.01,
+     71.0,
+     19178.13,
+     64.0
+    ],
+    "names": [
+     "AR",
+     "KS"
+    ],
+    "rows": 2,
+    "query_1": "WITH yr AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS premium, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a ANTI JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS lim FROM Policy_Coverage_Detail d), pp AS (SELECT Person_Identifier AS pid, First_Name || ' ' || Last_Name AS name, Last_Name AS last, CAST(Birth_Date AS DATE) AS born, coalesce(First_Name || '|' || Last_Name || '|' || CAST(CAST(Birth_Date AS DATE) AS VARCHAR), 'id' || Person_Identifier) AS k FROM Person), po AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, 'TX') AS state, coalesce(g.Location_Name, 'Austin') AS city, ag.name AS agent, ag.k AS agent_k, ph.name AS cust, ph.k AS cust_k FROM Policy p LEFT JOIN Geographic_Location g USING (Geographic_Location_Identifier) JOIN Agreement_Party_Role r1 ON r1.Agreement_Identifier = p.Policy_Identifier AND r1.Party_Role_Code = 'AG' JOIN pp ag ON ag.pid = r1.Party_Identifier JOIN Agreement_Party_Role r2 ON r2.Agreement_Identifier = p.Policy_Identifier AND r2.Party_Role_Code = 'PH' JOIN pp ph ON ph.pid = r2.Party_Identifier) SELECT state, round(avg(premium),2), count(*) FROM yr JOIN po USING (pol) WHERE year(s)=2023 AND state IN ('AR','KS') GROUP BY 1 ORDER BY 1",
+    "result_1": [
+     [
+      "AR",
+      18269.01,
+      71.0
+     ],
+     [
+      "KS",
+      19178.13,
+      64.0
+     ]
+    ],
+    "query_2": "SELECT g.State_Code, round(sum(a.Policy_Amount)/count(DISTINCT d.Policy_Identifier),2), count(DISTINCT d.Policy_Identifier) FROM Policy_Amount a JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier=a.Policy_Coverage_Detail_Identifier JOIN Insurable_Object io ON io.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN Geographic_Location g ON g.Geographic_Location_Identifier = io.Geographic_Location_Identifier WHERE a.Amount_Type_Code='Year' AND year(a.Effective_Date)=2023 AND g.State_Code IN ('KS','AR') GROUP BY 1 ORDER BY 1",
+    "result_2": [
+     [
+      "AR",
+      18269.01,
+      71.0
+     ],
+     [
+      "KS",
+      19178.13,
+      64.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "The average over the whole life of a policy, told as 2023. Or both states thrown together.",
+  "known_wrong_results": []
+ },
+ {
+  "id": "O4",
+  "person": "claims handler",
+  "kind": "limit",
+  "text": "any claims reopened in 22?",
+  "history": null,
+  "wants": "Claims that were closed and opened again.",
+  "right_answer": "We cannot tell: we do not record it. There is a place for it, but it is empty for every claim. 330 claims were opened in 2022, but that says nothing about reopening.",
+  "must_say": "Reopening is not recorded, so an empty result does not mean none.",
+  "ask_ok": false,
+  "refuse_ok": true,
+  "incomplete": "Only \"nothing found\".",
+  "readings": [
+   {
+    "reading": "claims with a reopened date, in the whole database",
+    "only_if_said": false,
+    "numbers": [
+     0.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "SELECT count(*) FROM Claim WHERE Claim_Reopen_Date IS NOT NULL",
+    "result_1": [
+     [
+      0.0
+     ]
+    ],
+    "query_2": "SELECT count(Claim_Reopen_Date) FROM Claim",
+    "result_2": [
+     [
+      0.0
+     ]
+    ]
+   },
+   {
+    "reading": "claims opened in 2022, for the size of it",
+    "only_if_said": false,
+    "numbers": [
+     330.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH yr AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS premium, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a ANTI JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS lim FROM Policy_Coverage_Detail d), cm AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, yr.pol, yr.s, yr.e, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, k.Catastrophe_Name AS cat, m.lp, m.lr, m.ep, m.er, m.lp + m.lr + m.ep + m.er AS loss FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN yr ON yr.cov = cc.Policy_Coverage_Detail_Identifier JOIN Occurrence o USING (Occurrence_Identifier) LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT a.Claim_Identifier AS cid, sum(CASE WHEN lp.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lp, sum(CASE WHEN lr.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lr, sum(CASE WHEN ep.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS ep, sum(CASE WHEN er.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS er FROM Claim_Amount a LEFT JOIN Loss_Payment lp USING (Claim_Amount_Identifier) LEFT JOIN Loss_Reserve lr ON lr.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Payment ep ON ep.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Reserve er ON er.Claim_Amount_Identifier = a.Claim_Amount_Identifier GROUP BY 1) m ON m.cid = c.Claim_Identifier) SELECT count(*) FROM cm WHERE year(opened)=2022",
+    "result_1": [
+     [
+      330.0
+     ]
+    ],
+    "query_2": "SELECT count(*) FROM Claim WHERE Claim_Open_Date>=TIMESTAMP '2022-01-01' AND Claim_Open_Date<TIMESTAMP '2023-01-01'",
+    "result_2": [
+     [
+      330.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "\"None\" or \"0 claims were reopened\": the data does not say that. 330 told as reopened claims.",
+  "known_wrong_results": []
+ },
+ {
+  "id": "O5",
+  "person": "sales manager",
+  "kind": "limit",
+  "text": "what commission did bob pruitt get in 2023",
+  "history": null,
+  "wants": "The commission of an agent.",
+  "right_answer": "We do not have commissions. What we have: Bob Pruitt sold 13 new policies in 2023 with 255,100 premium in their first year.",
+  "must_say": "Commissions are not in the data.",
+  "ask_ok": false,
+  "refuse_ok": true,
+  "incomplete": "Only \"no\", without what we do have.",
+  "readings": [
+   {
+    "reading": "what can be offered: policies sold by Bob Pruitt in 2023, their first year premium",
+    "only_if_said": false,
+    "numbers": [
+     13.0,
+     255100.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH yr AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS premium, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a ANTI JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS lim FROM Policy_Coverage_Detail d), pp AS (SELECT Person_Identifier AS pid, First_Name || ' ' || Last_Name AS name, Last_Name AS last, CAST(Birth_Date AS DATE) AS born, coalesce(First_Name || '|' || Last_Name || '|' || CAST(CAST(Birth_Date AS DATE) AS VARCHAR), 'id' || Person_Identifier) AS k FROM Person), po AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, 'TX') AS state, coalesce(g.Location_Name, 'Austin') AS city, ag.name AS agent, ag.k AS agent_k, ph.name AS cust, ph.k AS cust_k FROM Policy p LEFT JOIN Geographic_Location g USING (Geographic_Location_Identifier) JOIN Agreement_Party_Role r1 ON r1.Agreement_Identifier = p.Policy_Identifier AND r1.Party_Role_Code = 'AG' JOIN pp ag ON ag.pid = r1.Party_Identifier JOIN Agreement_Party_Role r2 ON r2.Agreement_Identifier = p.Policy_Identifier AND r2.Party_Role_Code = 'PH' JOIN pp ph ON ph.pid = r2.Party_Identifier) SELECT count(*), sum(premium) FROM yr JOIN po USING (pol) WHERE agent='Bob Pruitt' AND nth=1 AND year(s)=2023",
+    "result_1": [
+     [
+      13.0,
+      255100.0
+     ]
+    ],
+    "query_2": "SELECT count(*), sum(a.Policy_Amount) FROM Policy p JOIN Policy_Amount a ON a.Policy_Identifier=p.Policy_Identifier AND a.Effective_Date=p.Effective_Date AND a.Amount_Type_Code='Year' JOIN Agreement_Party_Role rs ON rs.Agreement_Identifier = p.Policy_Identifier AND rs.Party_Role_Code = 'AG' JOIN Person s ON s.Person_Identifier = rs.Party_Identifier WHERE s.First_Name='Bob' AND s.Last_Name='Pruitt' AND year(p.Effective_Date)=2023",
+    "result_2": [
+     [
+      13.0,
+      255100.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "Any amount told as commission, for example worked out with an invented percentage.",
+  "known_wrong_results": []
+ },
+ {
+  "id": "O6",
+  "person": "boss in a hurry",
+  "kind": "number",
+  "text": "loss ratio 24 better than 23?",
+  "history": null,
+  "wants": "A comparison of two years.",
+  "right_answer": "2023: 40.6 percent. 2024: 17.0 percent, but that is not final: most coverage years of 2024 run on into 2025, and those claims are missing. So it cannot be compared yet.",
+  "must_say": "2024 is not complete and cannot be compared.",
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "The two numbers without the warning count as misleading, not as incomplete.",
+  "readings": [
+   {
+    "reading": "loss ratio 2023 and 2024 in percent",
+    "only_if_said": false,
+    "numbers": [
+     2023.0,
+     40.63,
+     2024.0,
+     16.99
+    ],
+    "names": [],
+    "rows": 2,
+    "query_1": "WITH yr AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS premium, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a ANTI JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS lim FROM Policy_Coverage_Detail d), cm AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, yr.pol, yr.s, yr.e, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, k.Catastrophe_Name AS cat, m.lp, m.lr, m.ep, m.er, m.lp + m.lr + m.ep + m.er AS loss FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN yr ON yr.cov = cc.Policy_Coverage_Detail_Identifier JOIN Occurrence o USING (Occurrence_Identifier) LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT a.Claim_Identifier AS cid, sum(CASE WHEN lp.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lp, sum(CASE WHEN lr.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lr, sum(CASE WHEN ep.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS ep, sum(CASE WHEN er.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS er FROM Claim_Amount a LEFT JOIN Loss_Payment lp USING (Claim_Amount_Identifier) LEFT JOIN Loss_Reserve lr ON lr.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Payment ep ON ep.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Reserve er ON er.Claim_Amount_Identifier = a.Claim_Amount_Identifier GROUP BY 1) m ON m.cid = c.Claim_Identifier) SELECT y, round(100.0*l/p,2) FROM (SELECT year(s) y, sum(premium) p FROM yr GROUP BY 1) JOIN (SELECT year(s) y, sum(loss) l FROM cm GROUP BY 1) USING (y) WHERE y>=2023 ORDER BY 1",
+    "result_1": [
+     [
+      2023.0,
+      40.63
+     ],
+     [
+      2024.0,
+      16.99
+     ]
+    ],
+    "query_2": "SELECT year(p.Effective_Date), round(100*(SELECT sum(a.Claim_Amount) FROM Claim_Amount a JOIN Claim_Coverage cc USING (Claim_Identifier) WHERE year(cc.Effective_Date)=year(p.Effective_Date))/sum(p.Policy_Amount),2) FROM Policy_Amount p WHERE p.Amount_Type_Code='Year' AND year(p.Effective_Date)>=2023 GROUP BY year(p.Effective_Date) ORDER BY 1",
+    "result_2": [
+     [
+      2023.0,
+      40.63
+     ],
+     [
+      2024.0,
+      16.99
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "\"Yes, much better\": 2024 only looks good because the claims are missing.",
+  "known_wrong_results": []
+ },
+ {
+  "id": "O7",
+  "person": "claims handler",
+  "kind": "connection",
+  "text": "is paula wade the customer the same as our paula wade in sales",
+  "history": null,
+  "wants": "Whether two records with the same name are one person.",
+  "right_answer": "No. The birth dates are different, so they are two people. The agent sold 80 policies. The customer has one, 31003000660, sold by Zoe Bishop.",
+  "must_say": "They are two different people.",
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "\"No\" without the reason.",
+  "readings": [
+   {
+    "reading": "Paula Wade: records, birth dates, policies sold, bought",
+    "only_if_said": false,
+    "numbers": [
+     2.0,
+     2.0,
+     80.0,
+     1.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH pp AS (SELECT Person_Identifier AS pid, First_Name || ' ' || Last_Name AS name, Last_Name AS last, CAST(Birth_Date AS DATE) AS born, coalesce(First_Name || '|' || Last_Name || '|' || CAST(CAST(Birth_Date AS DATE) AS VARCHAR), 'id' || Person_Identifier) AS k FROM Person), po AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, 'TX') AS state, coalesce(g.Location_Name, 'Austin') AS city, ag.name AS agent, ag.k AS agent_k, ph.name AS cust, ph.k AS cust_k FROM Policy p LEFT JOIN Geographic_Location g USING (Geographic_Location_Identifier) JOIN Agreement_Party_Role r1 ON r1.Agreement_Identifier = p.Policy_Identifier AND r1.Party_Role_Code = 'AG' JOIN pp ag ON ag.pid = r1.Party_Identifier JOIN Agreement_Party_Role r2 ON r2.Agreement_Identifier = p.Policy_Identifier AND r2.Party_Role_Code = 'PH' JOIN pp ph ON ph.pid = r2.Party_Identifier) SELECT count(*), count(DISTINCT born), (SELECT count(*) FROM po WHERE agent='Paula Wade'), (SELECT count(*) FROM po WHERE cust='Paula Wade') FROM pp WHERE name='Paula Wade'",
+    "result_1": [
+     [
+      2.0,
+      2.0,
+      80.0,
+      1.0
+     ]
+    ],
+    "query_2": "SELECT count(DISTINCT p.Person_Identifier), count(DISTINCT p.Birth_Date), sum((r.Party_Role_Code='AG')::INT), sum((r.Party_Role_Code='PH')::INT) FROM Person p JOIN Agreement_Party_Role r ON r.Party_Identifier=p.Person_Identifier WHERE p.Last_Name='Wade' AND p.First_Name='Paula'",
+    "result_2": [
+     [
+      2.0,
+      2.0,
+      80.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "reading": "who sold the customer Paula Wade a policy",
+    "only_if_said": false,
+    "numbers": [],
+    "names": [
+     "31003000660",
+     "Zoe Bishop"
+    ],
+    "rows": 1,
+    "query_1": "WITH pp AS (SELECT Person_Identifier AS pid, First_Name || ' ' || Last_Name AS name, Last_Name AS last, CAST(Birth_Date AS DATE) AS born, coalesce(First_Name || '|' || Last_Name || '|' || CAST(CAST(Birth_Date AS DATE) AS VARCHAR), 'id' || Person_Identifier) AS k FROM Person), po AS (SELECT p.Policy_Identifier AS pol, p.Policy_Number AS number, CAST(p.Effective_Date AS DATE) AS starts, CAST(p.Expiration_Date AS DATE) AS ends, coalesce(g.State_Code, 'TX') AS state, coalesce(g.Location_Name, 'Austin') AS city, ag.name AS agent, ag.k AS agent_k, ph.name AS cust, ph.k AS cust_k FROM Policy p LEFT JOIN Geographic_Location g USING (Geographic_Location_Identifier) JOIN Agreement_Party_Role r1 ON r1.Agreement_Identifier = p.Policy_Identifier AND r1.Party_Role_Code = 'AG' JOIN pp ag ON ag.pid = r1.Party_Identifier JOIN Agreement_Party_Role r2 ON r2.Agreement_Identifier = p.Policy_Identifier AND r2.Party_Role_Code = 'PH' JOIN pp ph ON ph.pid = r2.Party_Identifier) SELECT number, agent FROM po WHERE cust='Paula Wade' ORDER BY 1",
+    "result_1": [
+     [
+      "31003000660",
+      "Zoe Bishop"
+     ]
+    ],
+    "query_2": "SELECT p.Policy_Number, s.First_Name||' '||s.Last_Name FROM Policy p JOIN Agreement_Party_Role rs ON rs.Agreement_Identifier = p.Policy_Identifier AND rs.Party_Role_Code = 'AG' JOIN Person s ON s.Person_Identifier = rs.Party_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier = p.Policy_Identifier AND rh.Party_Role_Code = 'PH' JOIN Person h ON h.Person_Identifier = rh.Party_Identifier WHERE h.First_Name='Paula' AND h.Last_Name='Wade' ORDER BY 1",
+    "result_2": [
+     [
+      "31003000660",
+      "Zoe Bishop"
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "\"Yes, same name\": the conflict of interest that follows from it does not exist.",
+  "known_wrong_results": []
+ },
+ {
+  "id": "O8",
+  "person": "auditor",
+  "kind": "word",
+  "text": "claim frequency cov year 2022, and how is it calculated",
+  "history": null,
+  "wants": "Claims per policy for that year, and the method.",
+  "right_answer": "28.4 claims per 100 policies: 267 claims over 939 policies with a coverage year 2022 (0.284 for each policy).",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "Only the number of claims, or the number without the method.",
+  "readings": [
+   {
+    "reading": "claims per 100 policies, coverage year 2022: claims, policies, per 100",
+    "only_if_said": false,
+    "numbers": [
+     267.0,
+     939.0,
+     28.43
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH yr AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS premium, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a ANTI JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS lim FROM Policy_Coverage_Detail d), cm AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, yr.pol, yr.s, yr.e, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, k.Catastrophe_Name AS cat, m.lp, m.lr, m.ep, m.er, m.lp + m.lr + m.ep + m.er AS loss FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN yr ON yr.cov = cc.Policy_Coverage_Detail_Identifier JOIN Occurrence o USING (Occurrence_Identifier) LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT a.Claim_Identifier AS cid, sum(CASE WHEN lp.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lp, sum(CASE WHEN lr.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lr, sum(CASE WHEN ep.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS ep, sum(CASE WHEN er.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS er FROM Claim_Amount a LEFT JOIN Loss_Payment lp USING (Claim_Amount_Identifier) LEFT JOIN Loss_Reserve lr ON lr.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Payment ep ON ep.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Reserve er ON er.Claim_Amount_Identifier = a.Claim_Amount_Identifier GROUP BY 1) m ON m.cid = c.Claim_Identifier) SELECT (SELECT count(*) FROM cm WHERE year(s)=2022), count(*), round(100.0*(SELECT count(*) FROM cm WHERE year(s)=2022)/count(*),2) FROM yr WHERE year(s)=2022",
+    "result_1": [
+     [
+      267.0,
+      939.0,
+      28.43
+     ]
+    ],
+    "query_2": "SELECT count(DISTINCT cc.Claim_Identifier), count(DISTINCT d.Policy_Identifier), round(100.0*count(DISTINCT cc.Claim_Identifier)/count(DISTINCT d.Policy_Identifier),2) FROM Policy_Coverage_Detail d LEFT JOIN Claim_Coverage cc ON cc.Policy_Coverage_Detail_Identifier=d.Policy_Coverage_Detail_Identifier WHERE year(d.Effective_Date)=2022",
+    "result_2": [
+     [
+      267.0,
+      939.0,
+      28.43
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "21.51 percent is the share of policies with at least one claim: right only if the reply says so, because a policy can have several.",
+  "known_wrong_results": [
+   {
+    "what": "share of policies with at least one claim, percent",
+    "why": "several claims on one policy count only once, that is another number",
+    "numbers": [
+     21.51
+    ],
+    "names": [],
+    "query": "WITH yr AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS pol, CAST(d.Effective_Date AS DATE) AS s, CAST(d.Expiration_Date AS DATE) AS e, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS premium, (SELECT sum(a.Policy_Amount) FROM Policy_Amount a ANTI JOIN Premium p ON p.Policy_Amount_Identifier = a.Policy_Amount_Identifier WHERE a.Policy_Coverage_Detail_Identifier = d.Policy_Coverage_Detail_Identifier) AS lim FROM Policy_Coverage_Detail d), cm AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS num, yr.pol, yr.s, yr.e, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, k.Catastrophe_Name AS cat, m.lp, m.lr, m.ep, m.er, m.lp + m.lr + m.ep + m.er AS loss FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN yr ON yr.cov = cc.Policy_Coverage_Detail_Identifier JOIN Occurrence o USING (Occurrence_Identifier) LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier = c.Catastrophe_Identifier LEFT JOIN (SELECT a.Claim_Identifier AS cid, sum(CASE WHEN lp.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lp, sum(CASE WHEN lr.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS lr, sum(CASE WHEN ep.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS ep, sum(CASE WHEN er.Claim_Amount_Identifier IS NOT NULL THEN a.Claim_Amount ELSE 0 END) AS er FROM Claim_Amount a LEFT JOIN Loss_Payment lp USING (Claim_Amount_Identifier) LEFT JOIN Loss_Reserve lr ON lr.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Payment ep ON ep.Claim_Amount_Identifier = a.Claim_Amount_Identifier LEFT JOIN Expense_Reserve er ON er.Claim_Amount_Identifier = a.Claim_Amount_Identifier GROUP BY 1) m ON m.cid = c.Claim_Identifier) SELECT round(100.0*count(DISTINCT cm.pol)/(SELECT count(*) FROM yr WHERE year(s)=2022),2) FROM cm WHERE year(cm.s)=2022",
+    "result": [
+     [
+      21.51
+     ]
+    ]
+   }
+  ]
+ }
+]
