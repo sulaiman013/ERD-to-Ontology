@@ -4,16 +4,16 @@
 
 For readers of the blog who were not there. An AI wrote this page for me, the author of the blog, so "I" is me. Section 6 says who did what.
 
-The blog series tests one chatbot step by step. **Part 6** does it on Databricks, **Part 7** on Snowflake, both with the same 100 questions. Part 6 had 36 other questions at first (folder `part-6`), and was asked again with these (folder `databricks-100`). A local computer and Microsoft Fabric come next.
+The blog series tests one chatbot step by step. **Part 6** does it on Databricks, **Part 7** on Snowflake, **Part 8** on Microsoft Fabric, all three with the same 100 questions. Part 6 had 36 other questions at first (folder `part-6`), and was asked again with these (folder `databricks-100`).
 
-**Where it stands:** Snowflake is done, two rounds with 36 questions and the large one with 100 questions and twelve setups. The other platforms are still to come. The results are in `part-7/RESULTS.md`, this page explains how they came about.
+**Where it stands:** Snowflake, Databricks and Fabric are done, with 100 questions and twelve setups each. The results are in `part-7/RESULTS.md`, `databricks-100/RESULTS.md` and `fabric-100/RESULTS.md`, this page explains how they came about. It tells the test as it was on Snowflake, where it began. What was different on the other two stands in section 9.
 
 Six words used below:
 - **Cleaned data:** the same facts in fewer tables that one can read. What exactly was done: section 3.
 - **Star schema:** tidy tables, a few for what is counted and a few for what one splits by.
 - **Semantic layer:** a list of agreed numbers, such as "loss ratio", each worked out in one fixed way.
-- **Semantic view:** the same idea, built into Snowflake.
-- **Ontology:** pages about what words mean, which rules apply and what is missing, and how these things are connected.
+- **Semantic view:** the same idea, built into Snowflake. On Databricks it is a metric view, on Fabric the semantic model of Power BI.
+- **Ontology:** pages about what words mean, which rules apply and what is missing, and how these things are connected. On Fabric it is things, lines between them, and rules (section 9).
 - **Answer key:** the right answers, written before anybody answered.
 
 ## 1. The question
@@ -63,7 +63,7 @@ The chatbot is the same program every time. Only what it is given changes. The f
 
 **What cleaning did.** 22 tables with 128 columns became 9 with 50. Dates and numbers became real dates and numbers. Roles and kinds of money stand there as words. Premium and cover limit have columns of their own. Two records of one person carry the same number. Empty columns are gone except the reporting date, and so are a few that only repeat another one. Every record is kept. In Part 6 cleaning and star schema were one step, here they are two (`part-7/data/2_clean.sql`).
 
-**The ontology without a semantic layer.** The 40 pages were written next to my layer, and 35 of them use its field names. On raw tables and on the star these names do not exist. **So in setups 6 and 7 our program takes the field names of the semantic layer out of a page when it is opened. That is our program, not Snowflake, and on Databricks it will be ours too.** In 56 sentences only a name becomes plain words, 5 sentences are shortened, 13 go. All 18 places, and where their knowledge still stands, are in `part-7/ontology/plain-pages.md`. In setups 8 and 12 the pages stay word for word.
+**The ontology without a semantic layer.** The 40 pages were written next to my layer, and 35 of them use its field names. On raw tables and on the star these names do not exist. **So in setups 6 and 7 our program takes the field names of the semantic layer out of a page when it is opened. That is our program and not the platform, and it is the same one on Snowflake, Databricks and Fabric.** In 56 sentences only a name becomes plain words, 5 sentences are shortened, 13 go. All 18 places, and where their knowledge still stands, are in `part-7/ontology/plain-pages.md`. In setups 8 and 12 the pages stay word for word.
 
 In every setup the chatbot has at most eight steps, one more try after an error, and one check after an empty result. It may ask back, and it may say "we do not have that".
 
@@ -241,16 +241,32 @@ Then a fresh AI sent 35 remarks: 5 questions were replaced, 10 got a more natura
 
 ## 9. Comparing platforms
 
-The same 100 questions were asked on Snowflake first and then on Databricks. A local computer and Microsoft Fabric come next.
+The same 100 questions were asked on Snowflake first, then on Databricks, then on Microsoft Fabric. A local computer is still open.
 
 - **The same everywhere:** questions, data, my layer, the 40 pages, the texts for the chatbot, the models, the judging. The list with fingerprints is `four-platforms-version.json`.
-- **Cannot be the same:** each platform's own semantic model, its SQL, and the ontology. On Databricks it is their product. **On Snowflake it is my own, in ordinary tables,** because Snowflake's Business Ontology is a preview and not switched on in my account.
+- **Cannot be the same:** each platform's own semantic model, its SQL, and the ontology. On Databricks and on Fabric it is their product. **On Snowflake it is my own, in ordinary tables,** because Snowflake's Business Ontology is a preview and not switched on in my account.
 - **You may compare:** what a piece adds, on one platform or on two. For example, how much the ontology adds.
-- **You may not conclude:** "Snowflake is better than Databricks", or the other way round. The chatbot is mine on both. No vendor's own AI was tested.
+- **You may not conclude:** "Snowflake is better than Databricks", or the other way round. The chatbot is mine on all of them. No vendor's own AI was tested.
 - **How we notice chance:** `layer` and `layer_text` are the same on every platform. If they differ between two platforms, that is chance, and it gives an idea of how large chance can be. A difference in another setup has to be clearly larger.
-- **How we notice other judges:** 92 answers on which two judges here agreed are mixed in for the judges of the other platforms, who are not told. If they judge fewer than 90 percent of them the same way, we do not put the percentages of the two platforms side by side. **On Databricks it was 94.6 percent,** so the good answers may stand side by side. The misleading ones may not: judge A found 5.8 points more of them there, judge B only 0.9.
+- **How we notice other judges:** 92 answers on which two judges here agreed are mixed in for the judges of the other platforms, who are not told. If they judge fewer than 90 percent of them the same way, we do not put the percentages of the two platforms side by side. **On Databricks it was 94.6 percent, on Fabric 93.5,** so the good answers may stand side by side. The misleading ones may not: on Databricks judge A found 5.8 points more of them, judge B only 0.9.
 
 **What was different on Databricks.** Judge A was isolated from the start: it got nothing but the rules, the key and the answers. Judge B judged all 4,800 answers. The round with the one sentence about the end of the data was asked of Opus first and of DeepSeek two hours later, with fresh judges. By chance alone `layer` and `layer_text` came out up to five points apart on the two platforms, so up to five points mean nothing. The result: `databricks-100/RESULTS.md`.
+
+**What was different on Fabric.**
+
+- **The ontology is Fabric's own product, and it has another form.** It has 10 things (a person, a policy, a claim), 10 lines between them (every policy has a policy holder) and 27 rules. Fabric calls the things entity types and the lines relationships. Every sentence of the 40 pages is in it, word for word.
+- **It has some new text.** Such an ontology needs a short definition for each thing, a sentence that says what one of them is, and how many there can be at both ends of a line. Pages do not need that. It is about 13 percent on top. So another result on Fabric can come from the form, from the new text, or from chance. The pages that are pasted in (`layer_text`) are the old 40, without the new text.
+- **The search is ours, and so is the way the lines are shown.** Fabric has no search over the words of its ontology for a chatbot of one's own, and none of its tools lists the lines between the things. The words themselves come from Fabric. They were read once before the run and kept with a fingerprint, so every question met the same ones. The chatbot never sees the name of a table or a column in there.
+- **One rule leads the chatbot wrong on raw data.** It says that the number is the proof, and the name alone is not. It was written for my layer, where two records of one person already have one number. On raw data they have two. The rule is the same on all three platforms, and in Part 8 I tell what came of it (question Q055). 75 queries had compared the ontology with the data before the test, but they looked at the tables where the records are together. None of them asked whether a rule also holds on raw data.
+- **Fabric's own model is the semantic model of Power BI.** A program made it from the list of numbers in my layer, and the chatbot asks it in DAX, the language of Power BI. It can do one thing that the views of the other two cannot: it gives the right cover limit for a day in the middle of a year. So please do not compare the platforms by their own models.
+- **The SQL is T-SQL.** There the name of a table needs the name of its folder in front, and capital letters count. When the chatbot forgets the folder, our program adds it.
+- **Judging:** as on Databricks. Judge A got nothing but the rules, the key and the answers, from the first verdict on. Judge B judged all 4,800 answers.
+- **The two AIs are not compared on Fabric.** On the star schema with descriptions, the two judges have Opus ahead by 40 and 29 points, and the program has DeepSeek ahead by 7.5. The rule was fixed before the first result: if two checks contradict each other by more than five points each in one setup, no sentence about DeepSeek against Opus is allowed. Over all twelve setups together the three checks do point the same way. So Part 8 tells what a piece adds for each AI by itself.
+- **The ontology on raw data is clear for DeepSeek here,** with 8 more good answers. On Snowflake it was 0 and on Databricks 3, both a draw. The form of the ontology and its new text changed at the same time, so I cannot say which of them it was, or if it was chance.
+- **Chance:** `layer` and `layer_text` are at most five points apart between any two of the three platforms.
+- **Not used:** Copilot, the data agent, the tool of the ontology that answers questions by itself, the settings that prepare a Power BI model for Copilot, and the graph that Fabric can make from an ontology. The ontology in Fabric is a preview. This is the new version of it, the old one is switched off on 31 January 2027.
+
+The design of the ontology and the reasons for it: `fabric-100/ontology-design/DESIGN.md`. The whole ontology in one file: `fabric-100/ontology-design/model.yml`. The 75 queries: `fabric-100/ontology-design/checks.sql`.
 
 ## 10. How much is luck
 

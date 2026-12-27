@@ -16,10 +16,11 @@ It is the code behind a blog series on [sulaimanahmed.dev](https://sulaimanahmed
 | 5 | What Fabric, Databricks and Snowflake call an ontology | a comparison from their documentation, no code here | [read](https://sulaimanahmed.dev/blog/fabric-databricks-snowflake-ontology) |
 | [6](databricks-100) | Every piece of data work alone and mixed, in Databricks, with 100 questions ([first test](part-6) with 36 others) | good answers of 100, cheap model and expensive model: raw data 43 and 81, cleaned data 53 and 91, star schema with descriptions 58 and 93, with the ontology 62 and 96 | [read](https://sulaimanahmed.dev/blog/databricks-ontology-chatbot) |
 | [7](part-7) | Every piece of data work alone and mixed, in Snowflake, with 100 questions | good answers of 100, cheap model and expensive model: raw data 44 and 80, cleaned data 55 and 88, star schema with descriptions 59 and 92, with the ontology 69 and 97 | [read](https://sulaimanahmed.dev/blog/snowflake-chatbot-data-model-semantic-layer-ontology) |
+| [8](fabric-100) | Every piece of data work alone and mixed, in Microsoft Fabric, with an ontology of things, lines and rules | good answers of 100, cheap model: raw data 40, cleaned data 55, my layer 52, with the ontology 61, with the same pages as text 70. Expensive model: 82, 89, 85, 84, 95 | [read](https://sulaimanahmed.dev/blog/microsoft-fabric-ontology-chatbot) |
 
 **[The 100 questions](question%20bank.md)**, with their answers and four levels. **[How the test works](METHODOLOGY.md)**, with its weak spots.
 
-Do not compare the parts with each other: the questions get harder and the models change. The exception is Part 6 and Part 7. They got the same 100 questions, and up to five points between them mean nothing.
+Do not compare the parts with each other: the questions get harder and the models change. The exception is Parts 6, 7 and 8. They got the same 100 questions, and up to five points between them mean nothing. All three side by side: [fabric-100](fabric-100).
 
 ## What is in here
 
@@ -28,8 +29,8 @@ Do not compare the parts with each other: the questions get harder and the model
 | `data/csv` | The insurance company: 22 tables, 3,000 policies, 60 agents, 2,397 claims. No person in it is real |
 | `scripts` | Makes the data from the public benchmark, loads it into DuckDB, works out the answer key in two independent ways |
 | `questions`, `answer_key` | The ten questions of Parts 1 and 2, their right answers, and 55 typical wrong ones, so that a mistake can be traced to its cause |
-| `question bank.md`, `questions-100` | The 100 questions of Parts 6 and 7, to read and as a file for a program. The next platforms get the same ones |
-| `part-1` to `part-4`, `part-6`, `databricks-100`, `part-7` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
+| `question bank.md`, `questions-100` | The 100 questions of Parts 6, 7 and 8, to read and as a file for a program |
+| `part-1` to `part-4`, `part-6`, `databricks-100`, `part-7`, `fabric-100` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
 | `raw-answers.zip` in each of them | Every single answer, with the query, the rows that came back, the time and the cost |
 
 ## Set it up
@@ -85,6 +86,10 @@ Unpack `raw-answers.zip` inside its part, then run the scorer named in the READM
 ### For Databricks (Part 6)
 
 The layer can be tested without it. For the rest you need a workspace of your own: see [databricks-100](databricks-100) and [part-6](part-6).
+
+### For Microsoft Fabric (Part 8)
+
+You need a workspace of your own on a paid capacity, with a lakehouse. The ontology is a preview and has to be switched on for your organisation: see [fabric-100](fabric-100).
 
 ## How far you can trust this
 

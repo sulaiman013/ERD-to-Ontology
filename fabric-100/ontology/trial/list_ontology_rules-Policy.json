@@ -1,0 +1,32 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"values\":[{\"lineageTag\":\"<id>\",\"name\":\"RenewalIsSamePolicy\",\"statement\":\"A renewed policy counts once, however many years it runs.\",\"referencedEntities\":[{\"entity\":\"Policy\",\"propertyScope\":\"None\"}],\"referencedRelationships\":[],\"synonyms\":[],\"annotations\":[]}]}"
+   }
+  ],
+  "structuredContent": {
+   "values": [
+    {
+     "lineageTag": "<id>",
+     "name": "RenewalIsSamePolicy",
+     "statement": "A renewed policy counts once, however many years it runs.",
+     "referencedEntities": [
+      {
+       "entity": "Policy",
+       "propertyScope": "None"
+      }
+     ],
+     "referencedRelationships": [],
+     "synonyms": [],
+     "annotations": []
+    }
+   ]
+  },
+  "isError": false,
+  "resultType": "complete"
+ },
+ "id": 6,
+ "jsonrpc": "2.0"
+}

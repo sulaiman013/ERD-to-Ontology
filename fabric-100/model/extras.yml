@@ -1,0 +1,25 @@
+# What the setup view_from_extras adds to the semantic model: everything that a Power BI model offers there without Microsoft's own AI and that is
+# finished (see ../FABRIC-FACTS.md). The synonyms are chosen as in Part 7, word for word the same list. make_model.py takes the words from ../ontology/pages.json.
+
+# The synonyms of a page go to the number or detail that the page itself names as its own. They stand in the linguistic schema of the model (cultures/en-US).
+synonyms:
+  total_premium: Premium
+  total_loss: Total loss
+  total_coverage_limit: Cover limit
+  loss_ratio: Loss ratio
+  claim_count: Claim
+  open_claim_count: Open claim
+  average_days_to_close: Time to close a claim
+  policy_count: Policy
+  policies_without_claims: Policies without claims
+  claims_outside_coverage_dates: Outside the coverage dates
+  policy_holder: Policy holder (customer)
+  agent: Agent (who sold it)
+  coverage_year: Coverage year
+  catastrophe: Catastrophe
+
+# metrics.yml says of the loss ratio that 0.43 means 43 percent. It names no currency, so none is written here either.
+formats:
+  loss_ratio: "0.0%"
+
+# Left out: AI instructions, verified answers and the AI data schema ("Prep data for AI"). They are a preview, and they are made for Copilot.

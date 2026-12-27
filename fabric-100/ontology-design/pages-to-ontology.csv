@@ -1,0 +1,679 @@
+﻿origin,page,title,part,number,statement,kind,place,field,moved,changed_words,on_raw_and_star
+page,1,Policy holder (customer),title,,Policy holder (customer),relationship,has policy holder,annotation title,no,none,same
+page,1,Policy holder (customer),synonyms,11,customer; customers; policyholder; policy holders; client; clients; insured; the insured; buyer; PH; cust,relationship,has policy holder,synonym,no,none,same
+page,1,Policy holder (customer),description,1,The person who bought a policy from us.,relationship,has policy holder,description,no,none,same
+page,1,Policy holder (customer),description,2,Customer is the everyday word for the same thing.,relationship,has policy holder,description,no,none,same
+page,1,Policy holder (customer),content,3,"Customer, client, insured and policy holder all mean the person who bought the policy.",relationship,has policy holder,description,no,none,same
+page,1,Policy holder (customer),content,4,In the source the role code is PH.,relationship,has policy holder,description,no,none,same
+page,1,Policy holder (customer),content,5,"In the semantic layer the detail is `policy_holder`, with `policy_holder_person_id` as the number of the person.",relationship,has policy holder,description,no,none,taken out
+page,1,Policy holder (customer),content,6,"A customer can have several policies, so the number of customers is not the number of policies.",relationship,has policy holder,description,no,none,same
+page,1,Policy holder (customer),content,7,There is no ready number for customers: list them by `policy_holder_person_id` and count the lines.,relationship,has policy holder,description,no,none,field names in plain words
+page,1,Policy holder (customer),content,8,"Policy holder is a role, not a kind of person.",relationship,has policy holder,description,no,none,same
+page,1,Policy holder (customer),content,9,The same person can also be an agent of ours.,relationship,has policy holder,description,no,none,same
+page,2,Agent (who sold it),title,,Agent (who sold it),relationship,was sold by agent,annotation title,no,none,same
+page,2,Agent (who sold it),synonyms,11,agent; agents; seller; sales rep; rep; salesperson; salesman; producer; broker; sales team; AG,relationship,was sold by agent,synonym,no,none,same
+page,2,Agent (who sold it),description,1,The person who sold a policy.,relationship,was sold by agent,description,no,none,same
+page,2,Agent (who sold it),description,2,"People also say seller, rep, producer or broker.",relationship,was sold by agent,description,no,none,same
+page,2,Agent (who sold it),content,3,Whoever sold the policy is its agent.,relationship,was sold by agent,description,no,none,same
+page,2,Agent (who sold it),content,4,In the source the role code is AG.,relationship,was sold by agent,description,no,none,same
+page,2,Agent (who sold it),content,5,"In the semantic layer the detail is `agent`, with `agent_person_id` as the number of the person.",relationship,was sold by agent,description,no,none,taken out
+page,2,Agent (who sold it),content,6,"""Kim's policies"", ""Kim's book"" and ""Kim's numbers"" usually mean the policies that Kim sold, if Kim is an agent.",relationship,was sold by agent,description,no,none,same
+page,2,Agent (who sold it),content,7,"We keep no difference between broker, producer and employee: all of them are agents here.",relationship,was sold by agent,description,no,none,same
+page,2,Agent (who sold it),content,8,"There are no teams, managers, offices or territories in the data.",relationship,was sold by agent,description,no,none,same
+page,2,Agent (who sold it),content,9,An agent can also be a customer.,relationship,was sold by agent,description,no,none,same
+page,2,Agent (who sold it),content,10,"If a name appears in both roles, say which role your answer is about.",relationship,was sold by agent,description,no,none,same
+page,3,Person with two roles,title,,Person with two roles,rule,Person with two roles,name,no,none,same
+page,3,Person with two roles,synonyms,6,agent who is also a customer; customer who is also an agent; both agent and policy holder; both roles; employee with a policy; staff who bought from us,rule,Person with two roles,annotation also_called,no,none,same
+page,3,Person with two roles,description,1,One person can be an agent and a customer at the same time.,rule,Person with two roles,statement,no,none,same
+page,3,Person with two roles,description,2,"Person is who somebody is, agent and policy holder are roles.",rule,Person with two roles,statement,no,none,same
+page,3,Person with two roles,content,3,"An agent can also buy a policy, from a colleague or even from themselves.",rule,Person with two roles,statement,no,none,same
+page,3,Person with two roles,content,4,"That is one person with two roles, not two people.",rule,Person with two roles,statement,no,none,same
+page,3,Person with two roles,content,5,"In the semantic layer, `agent_is_also_policy_holder` and `policy_holder_is_also_agent` tell who has both.",rule,Person with two roles,statement,no,none,taken out
+page,3,Person with two roles,content,6,"The proof is the number: when `agent_person_id` and `policy_holder_person_id` are equal, it is the same person.",rule,Person with two roles,statement,no,none,field names in plain words
+page,3,Person with two roles,content,7,The same name alone is no proof.,rule,Person with two roles,statement,no,none,same
+page,3,Person with two roles,content,8,"When somebody asks about ""his policies"" and the person has both roles, there are two fair readings: the ones sold and the ones bought.",rule,Person with two roles,statement,no,none,same
+page,3,Person with two roles,content,9,"Give both, or name the one you took.",rule,Person with two roles,statement,no,none,same
+page,4,"Same person, entered twice",title,,"Same person, entered twice",property,Person.PersonNumber,annotation title,no,none,same
+page,4,"Same person, entered twice",synonyms,10,duplicate; duplicates; double records; double entry; entered twice; same person; duplicate customers; dedupe; two records one person; merged people,property,Person.PersonNumber,synonym,no,none,same
+page,4,"Same person, entered twice",description,1,Some people were entered twice under different numbers.,property,Person.PersonNumber,description,no,none,same
+page,4,"Same person, entered twice",description,2,"Same first name, last name and birth date means one person.",property,Person.PersonNumber,description,no,none,same
+page,4,"Same person, entered twice",content,3,"Two records are one person when the first name, the last name and the birth date are all the same.",property,Person.PersonNumber,description,no,none,same
+page,4,"Same person, entered twice",content,4,"The semantic layer has already put these records together: everything they bought or sold counts under one number, `policy_holder_person_id` or `agent_person_id`.",property,Person.PersonNumber,description,no,none,"shorter, without the field names"
+page,4,"Same person, entered twice",content,5,So a list from the layer has no doubles left.,property,Person.PersonNumber,description,no,none,taken out
+page,4,"Same person, entered twice",content,6,Same name but another birth date means two different people.,property,Person.PersonNumber,description,no,none,same
+page,4,"Same person, entered twice",content,7,"If the birth date is missing, nobody can say, and we do not merge.",property,Person.PersonNumber,description,no,none,same
+page,4,"Same person, entered twice",content,8,"The layer shows the result of the merging, not the old records behind it.",property,Person.PersonNumber,description,no,none,taken out
+page,4,"Same person, entered twice",content,9,Which record numbers were joined cannot be seen there.,property,Person.PersonNumber,description,no,none,taken out
+page,5,Finding a person by name,title,,Finding a person by name,rule,Finding a person by name,name,no,none,same
+page,5,Finding a person by name,synonyms,13,same name; namesake; two people called; which one; first name only; last name only; family name; not found; no such person; unknown customer; misspelled name; wrong spelling; typo in a name,rule,Finding a person by name,annotation also_called,no,none,same
+page,5,Finding a person by name,description,1,"Two people with the same name can be different people, and a name may not be in our data at all.",rule,Finding a person by name,statement,no,none,same
+page,5,Finding a person by name,content,2,"A first name alone, or a last name alone, may fit many people.",rule,Finding a person by name,statement,no,none,same
+page,5,Finding a person by name,content,3,Show each one and do not add them up.,rule,Finding a person by name,statement,no,none,same
+page,5,Finding a person by name,content,4,"When two people share both names, the semantic layer puts the birth date behind the name, as in ""Ann Lee (born 1970-01-31)"".",rule,Finding a person by name,statement,no,none,taken out
+page,5,Finding a person by name,content,5,The person number keeps them apart.,rule,Finding a person by name,statement,no,none,same
+page,5,Finding a person by name,content,6,"Ask which one is meant, and do not pick one silently.",rule,Finding a person by name,statement,no,none,same
+page,5,Finding a person by name,content,7,"If nobody fits, check the spelling and the role: somebody may look for a customer among the agents.",rule,Finding a person by name,statement,no,none,same
+page,5,Finding a person by name,content,8,"If a similar name turns up, say so: ""I do not find Jon Smith, but there is a John Smith."" Never answer for the similar one as if it were the one asked for.",rule,Finding a person by name,statement,no,none,same
+page,5,Finding a person by name,content,9,"If nothing fits, ""this name is not in our data"" is a complete answer.",rule,Finding a person by name,statement,no,none,same
+page,5,Finding a person by name,content,10,It is not the same as zero claims.,rule,Finding a person by name,statement,no,none,same
+page,6,Own policy (sold to themselves),title,,Own policy (sold to themselves),rule,Own policy,annotation title,no,none,same
+page,6,Own policy (sold to themselves),synonyms,9,self-dealing; sold to themselves; sold to himself; sold to herself; bought from themselves; own policies; conflict of interest; insider policy; agent insured himself,rule,Own policy,annotation also_called,no,none,same
+page,6,Own policy (sold to themselves),description,1,A policy where the agent and the policy holder are the same person.,rule,Own policy,statement,no,none,same
+page,6,Own policy (sold to themselves),description,2,That is a conflict of interest and somebody has to look at it.,rule,Own policy,statement,no,none,same
+page,6,Own policy (sold to themselves),content,3,An agent who sells a policy to themselves is on both sides of the deal.,rule,Own policy,statement,no,none,same
+page,6,Own policy (sold to themselves),content,4,"The number that proves it is the same in both roles: in the semantic layer, `agent_person_id` equals `policy_holder_person_id` for the same `policy_number`.",rule,Own policy,statement,no,none,"shorter, without the field names"
+page,6,Own policy (sold to themselves),content,5,Being an agent and a customer is not enough.,rule,Own policy,statement,no,none,same
+page,6,Own policy (sold to themselves),content,6,"If a colleague sold the policy, it is a normal sale.",rule,Own policy,statement,no,none,same
+page,6,Own policy (sold to themselves),content,7,An own policy counts in every number like any other.,rule,Own policy,statement,no,none,same
+page,6,Own policy (sold to themselves),content,8,"It is on the list of things to check, but it is not proof that anybody did something wrong.",rule,Own policy,statement,no,none,same
+page,7,Who sold to whom (connected people),title,,Who sold to whom (connected people),rule,Who sold to whom,annotation title,no,none,same
+page,7,Who sold to whom (connected people),synonyms,16,connected; connection; connections; linked to; related to; relationship; link between two people; sales chain; chain of sales; line of sales; network; stands behind; who is behind; upline; downline; indirectly sold,rule,Who sold to whom,annotation also_called,no,none,same
+page,7,Who sold to whom (connected people),description,1,"Two people are connected when one sold the other a policy, or when a line of such sales leads from one to the other.",rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),description,2,"It shows who stands behind whom, and who sold to the seller.",rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),content,3,One sale connects the agent and the policy holder directly.,rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),content,4,"The line can go on: A sold to B, B is an agent too and sold to C.",rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),content,5,"Then A and C are connected through B, and the direction does not matter.",rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),content,6,"For ""who stands behind"", it does matter, from seller to buyer: A stands behind B and C, C behind nobody.",rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),content,7,"In the semantic layer, take `agent` and `policy_holder` with `agent_person_id` and `policy_holder_person_id`, and go on step by step.",rule,Who sold to whom,statement,no,none,taken out
+page,7,Who sold to whom (connected people),content,8,Up: who sold to this agent?,rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),content,9,"Down: which buyers are agents themselves, and whom did they sell to?",rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),content,10,"Say how two people are connected, not only that they are.",rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),content,11,This is about sales alone.,rule,Who sold to whom,statement,no,none,same
+page,7,Who sold to whom (connected people),content,12,"We do not know who is family, friend or boss.",rule,Who sold to whom,statement,no,none,same
+page,8,Policy,title,,Policy,type,Policy,name,no,none,same
+page,8,Policy,synonyms,10,policies; contract; contracts; insurance; pol; policy number; insurance contract; our book; portfolio; book of business,type,Policy,synonym,no,none,same
+page,8,Policy,description,1,The insurance a customer buys from us.,type,Policy,description,no,none,same
+page,8,Policy,description,2,"A renewal is still the same policy, and ended policies still count.",type,Policy,description,no,none,same
+page,8,Policy,content,3,A renewed policy keeps its number and gets one more coverage year.,type,Policy,description,no,none,same
+page,8,Policy,content,4,"So `policy_count` counts it once, however often it was renewed.",type,Policy,description,no,none,field names in plain words
+page,8,Policy,content,5,"If somebody wants to count renewals too, that is `coverage_year_count`.",type,Policy,description,no,none,field names in plain words
+page,8,Policy,content,6,"""How many policies do we have"" has two fair readings: all policies ever sold, or the ones that are running.",type,Policy,description,no,none,same
+page,8,Policy,content,7,"The usual one here is all of them, ended ones included.",type,Policy,description,no,none,same
+page,8,Policy,content,8,"Say so in the answer, and offer the number that is active on a day.",type,Policy,description,no,none,same
+page,8,Policy,content,9,"""How many in 2022"" means the policies with a coverage year that starts in 2022, new and renewed together.",type,Policy,description,no,none,same
+page,9,Active policy,title,,Active policy,rule,Active policy,name,no,none,same
+page,9,Active policy,synonyms,11,active; in force; live policies; running policies; current policies; active customers; valid; still insured; policies in force; PIF; existing customers,rule,Active policy,annotation also_called,no,none,same
+page,9,Active policy,description,1,A policy that has cover on a given day.,rule,Active policy,statement,no,none,same
+page,9,Active policy,description,2,Always name the day.,rule,Active policy,statement,no,none,same
+page,9,Active policy,content,3,Active depends on the day.,rule,Active policy,statement,no,none,same
+page,9,Active policy,content,4,A policy is active on a day when one of its coverage years holds then: `coverage_start_date` is on or before the day and `coverage_end_date` is on or after it.,rule,Active policy,statement,no,none,field names in plain words
+page,9,Active policy,content,5,Both days are covered.,rule,Active policy,statement,no,none,same
+page,9,Active policy,content,6,"If no day is given, take 31 December 2024, the last day in our data, and say so.",rule,Active policy,statement,no,none,same
+page,9,Active policy,content,7,"We cannot tell what is active today, because nothing after that day is recorded.",rule,Active policy,statement,no,none,same
+page,9,Active policy,content,8,"Do not confuse this with `policy_count` for a year, which counts coverage years starting in that year.",rule,Active policy,statement,no,none,field names in plain words
+page,9,Active policy,content,9,"The source has no usable status for policies, so the dates decide.",rule,Active policy,statement,no,none,same
+page,9,Active policy,content,10,An active customer is one with an active policy.,rule,Active policy,statement,no,none,same
+page,10,New business,title,,New business,rule,New business,name,no,none,same
+page,10,New business,synonyms,10,new policies; new customers; newly sold; sold this year; policies sold in; sales; new sales; new deals; first year policies; signed,rule,New business,annotation also_called,no,none,same
+page,10,New business,description,1,"Policies sold for the first time, as opposed to renewals.",rule,New business,statement,no,none,same
+page,10,New business,description,2,"New deals, in everyday words.",rule,New business,statement,no,none,same
+page,10,New business,content,3,"""Sold in 2021"" or ""new in 2021"" means policies whose first coverage year starts in 2021.",rule,New business,statement,no,none,same
+page,10,New business,content,4,"In the semantic layer that is `policy_count` with `policy_year_number` 1 for that `coverage_year`, or `policy_start_date` in that year.",rule,New business,statement,no,none,taken out
+page,10,New business,content,5,"Without this, renewals come along.",rule,New business,statement,no,none,same
+page,10,New business,content,6,"""Sales"" can also mean money.",rule,New business,statement,no,none,same
+page,10,New business,content,7,Then it is `total_premium`.,rule,New business,statement,no,none,field names in plain words
+page,10,New business,content,8,"For a year, that includes the premium of renewals, unless only first years are asked for.",rule,New business,statement,no,none,same
+page,10,New business,content,9,Name the reading you took.,rule,New business,statement,no,none,same
+page,10,New business,content,10,A new policy is not always a new customer: the person may have had another policy before.,rule,New business,statement,no,none,same
+page,10,New business,content,11,"We have no quotes, offers or leads, so there is no win rate.",rule,New business,statement,no,none,same
+page,11,"Renewal, retention and lapse",title,,"Renewal, retention and lapse",rule,Renewal retention and lapse,annotation title,no,none,same
+page,11,"Renewal, retention and lapse",synonyms,18,renewed; renewals; renewal rate; retention; retention rate; churn; lapsed; not renewed; cancelled; canceled; lost customers; customers who left; left us; walked away; expired; ended policies; loyal customers; stayed with us,rule,Renewal retention and lapse,annotation also_called,no,none,same
+page,11,"Renewal, retention and lapse",description,1,Customers who stay and customers who leave.,rule,Renewal retention and lapse,statement,no,none,same
+page,11,"Renewal, retention and lapse",description,2,A renewal is one more coverage year of the same policy.,rule,Renewal retention and lapse,statement,no,none,same
+page,11,"Renewal, retention and lapse",description,3,"When no further year follows, the policy has ended.",rule,Renewal retention and lapse,statement,no,none,same
+page,11,"Renewal, retention and lapse",content,4,"`policy_year_number` is 1 for the first year, 2 for the first renewal and so on.",property,Coverage Year.PolicyYearNumber,description,yes,none,field names in plain words
+page,11,"Renewal, retention and lapse",content,5,`number_of_coverage_years` shows how long a policy has lasted in all.,property,Policy.NumberOfCoverageYears,description,yes,none,field names in plain words
+page,11,"Renewal, retention and lapse",content,6,There is no ready number for retention or churn.,rule,Renewal retention and lapse,statement,no,none,same
+page,11,"Renewal, retention and lapse",content,7,"A policy has ended when its `policy_end_date`, the last day of its last year, is over.",rule,Renewal retention and lapse,statement,no,none,field names in plain words
+page,11,"Renewal, retention and lapse",content,8,Careful at the end of the data: after 31 December 2024 no renewal is recorded.,rule,Renewal retention and lapse,statement,no,none,same
+page,11,"Renewal, retention and lapse",content,9,"A policy that ends on that day or later is not lost, we just cannot know yet.",rule,Renewal retention and lapse,statement,no,none,same
+page,11,"Renewal, retention and lapse",content,10,We do not know why somebody did not renew.,rule,Renewal retention and lapse,statement,no,none,same
+page,11,"Renewal, retention and lapse",content,11,"A cancellation in the middle of a year is not recorded either, so ""lapsed"", ""cancelled"" and ""left us"" cannot be told apart.",rule,Renewal retention and lapse,statement,no,none,same
+page,12,Coverage year,title,,Coverage year,type,Coverage Year,name,no,none,same
+page,12,Coverage year,synonyms,10,cover year; policy year; CY; coverage period; policy period; term; policy term; year of cover; insurance year; underwriting year,type,Coverage Year,synonym,no,none,same
+page,12,Coverage year,description,1,"One year of cover within a policy, with its own first day, last day and premium.",type,Coverage Year,description,no,none,same
+page,12,Coverage year,description,2,It is named after the calendar year it starts in.,type,Coverage Year,description,no,none,same
+page,12,Coverage year,content,3,A coverage year that runs from June 2019 to May 2020 is the coverage year 2019.,type,Coverage Year,description,no,none,same
+page,12,Coverage year,content,4,This is the usual meaning of a year in our numbers: `coverage_year` in the semantic layer.,type,Coverage Year,description,no,none,"shorter, without the field names"
+page,12,Coverage year,content,5,"Premium and losses both go by it, so they fit together.",type,Coverage Year,description,no,none,same
+page,12,Coverage year,content,6,It is close to what the trade calls policy year or underwriting year.,type,Coverage Year,description,no,none,same
+page,12,Coverage year,content,7,"It is not the accident year, which goes by the day of the event.",type,Coverage Year,description,no,none,same
+page,12,Coverage year,content,8,"Do not mix it up with `policy_year_number`, which says whether it is the first, second or third year of that policy.",type,Coverage Year,description,no,none,field names in plain words
+page,13,Which year is meant,title,,Which year is meant,rule,Which year is meant,name,no,none,same
+page,13,Which year is meant,synonyms,14,year; in the year; accident year; loss year; calendar year; claims in; happened in; opened in; filed in; closed in; by year; per year; claims this year; date basis,rule,Which year is meant,annotation also_called,no,none,same
+page,13,Which year is meant,description,1,"""In 2022"" can be the coverage year, or the year a claim happened, was opened or was closed.",rule,Which year is meant,statement,no,none,same
+page,13,Which year is meant,description,2,The coverage year is the usual one here.,rule,Which year is meant,statement,no,none,same
+page,13,Which year is meant,content,3,"For premium, losses, loss ratio and the plain number of claims, a year means the coverage year.",rule,Which year is meant,statement,no,none,same
+page,13,Which year is meant,content,4,"When the words point to the claim itself, use its own day:",rule,Which year is meant,statement,no,none,same
+page,13,Which year is meant,content,5,"""happened in"", ""accidents in"", ""accident year"": `claims_by_event_date`",rule,Which year is meant,statement,no,none,field names in plain words
+page,13,Which year is meant,content,6,"""opened in"", ""filed in"", ""came in"": `claims_by_opened_date`",rule,Which year is meant,statement,no,none,field names in plain words
+page,13,Which year is meant,content,7,"""closed in"", ""settled in"": `claims_by_closed_date`",rule,Which year is meant,statement,no,none,field names in plain words
+page,13,Which year is meant,content,8,"""Claims in 2022"" with nothing else is open to both.",rule,Which year is meant,statement,no,none,same
+page,13,Which year is meant,content,9,"Take `claim_count` for the coverage year first, and name it.",rule,Which year is meant,statement,no,none,field names in plain words
+page,13,Which year is meant,content,10,"The numbers differ, because a coverage year that starts in 2022 mostly runs on into 2023.",rule,Which year is meant,statement,no,none,same
+page,14,"Last year, this year, lately",title,,"Last year, this year, lately",rule,Last year this year lately,annotation title,no,none,same
+page,14,"Last year, this year, lately",synonyms,16,last year; this year; recent; recently; lately; current; currently; now; today; last month; last quarter; year to date; YTD; so far this year; latest; past 12 months,rule,Last year this year lately,annotation also_called,no,none,same
+page,14,"Last year, this year, lately",description,1,Words for time that count from today.,rule,Last year this year lately,statement,no,none,same
+page,14,"Last year, this year, lately",description,2,"Our data ends on 31 December 2024, so they often point to days we do not have.",rule,Last year this year lately,statement,no,none,same
+page,14,"Last year, this year, lately",content,3,Read these words from today's date first.,rule,Last year this year lately,statement,no,none,same
+page,14,"Last year, this year, lately",content,4,"If the time they point to lies after 31 December 2024, we have nothing for it.",rule,Last year this year lately,statement,no,none,same
+page,14,"Last year, this year, lately",content,5,"Say that, and never report it as zero.",rule,Last year this year lately,statement,no,none,same
+page,14,"Last year, this year, lately",content,6,"Then help on with the nearest thing we do have, and name it clearly: ""The last year in our data is 2024"".",rule,Last year this year lately,statement,no,none,same
+page,14,"Last year, this year, lately",content,7,"For claims, losses and loss ratio, 2023 is the last year that is reasonably complete, because the claims for 2024 are not all in.",rule,Last year this year lately,statement,no,none,same
+page,14,"Last year, this year, lately",content,8,"""Now"" and ""currently"" mean the state on 31 December 2024.",rule,Last year this year lately,statement,no,none,same
+page,14,"Last year, this year, lately",content,9,The last twelve months in the data are the calendar year 2024.,rule,Last year this year lately,statement,no,none,same
+page,15,Where our data begins and ends,title,,Where our data begins and ends,rule,Where our data begins and ends,name,no,none,same
+page,15,Where our data begins and ends,synonyms,15,data range; time range; first date; last date; how far back; how old is the data; data until; latest data; cut-off; up to date; last update; 2014; 2025; 2026; forecast,rule,Where our data begins and ends,annotation also_called,no,none,same
+page,15,Where our data begins and ends,description,1,"The first day is 1 January 2015, the last day is 31 December 2024.",rule,Where our data begins and ends,statement,no,none,same
+page,15,Where our data begins and ends,description,2,Nothing before or after is recorded.,rule,Where our data begins and ends,statement,no,none,same
+page,15,Where our data begins and ends,content,3,"No sale, renewal, event or claim after 31 December 2024 is in the data, and no policy from before 1 January 2015.",rule,Where our data begins and ends,statement,no,none,same
+page,15,Where our data begins and ends,content,4,Some coverage years that began in 2024 run on into 2025.,rule,Where our data begins and ends,statement,no,none,same
+page,15,Where our data begins and ends,content,5,"That is their end date, not data from 2025.",rule,Where our data begins and ends,statement,no,none,same
+page,15,Where our data begins and ends,content,6,"For a question about 2014 or 2025, the right answer is ""we have no data for that time"", not zero.",rule,Where our data begins and ends,statement,no,none,same
+page,15,Where our data begins and ends,content,7,A trend may only use the years in between.,rule,Where our data begins and ends,statement,no,none,same
+page,15,Where our data begins and ends,content,8,"We keep no forecasts, budgets or targets for the time after.",rule,Where our data begins and ends,statement,no,none,same
+page,16,2024 is not final,title,,2024 is not final,rule,The year 2024 is not final,annotation title,no,none,same
+page,16,2024 is not final,synonyms,9,incomplete year; latest year; not complete; immature year; undeveloped; still developing; 2024 loss ratio; claims for 2024; IBNR,rule,The year 2024 is not final,annotation also_called,no,none,same
+page,16,2024 is not final,description,1,"Claims for coverage years that started in 2024 are still missing, so their losses and loss ratio look too good.",rule,The year 2024 is not final,statement,no,none,same
+page,16,2024 is not final,content,2,"Most coverage years that started in 2024 run on into 2025, and a claim is often opened later than it happened.",rule,The year 2024 is not final,statement,no,none,same
+page,16,2024 is not final,content,3,Our data stops on 31 December 2024.,rule,The year 2024 is not final,statement,no,none,same
+page,16,2024 is not final,content,4,So part of the claims for 2024 cannot be in it yet.,rule,The year 2024 is not final,statement,no,none,same
+page,16,2024 is not final,content,5,"Premium for 2024 is there in full, but `total_loss`, `claim_count` and `loss_ratio` for 2024 are not final.",rule,The year 2024 is not final,statement,no,none,field names in plain words
+page,16,2024 is not final,content,6,"Give the number if asked, and add this warning in the same breath.",rule,The year 2024 is not final,statement,no,none,same
+page,16,2024 is not final,content,7,Never say that 2024 is better than earlier years.,rule,The year 2024 is not final,statement,no,none,same
+page,16,2024 is not final,content,8,Compare up to 2023 instead.,rule,The year 2024 is not final,statement,no,none,same
+page,16,2024 is not final,content,9,"The trade calls the missing part IBNR, incurred but not reported.",rule,The year 2024 is not final,statement,no,none,same
+page,16,2024 is not final,content,10,We have no estimate for it.,rule,The year 2024 is not final,statement,no,none,same
+page,17,Premium,title,,Premium,property,Coverage Year.Premium,name,no,none,same
+page,17,Premium,synonyms,13,premiums; prem; revenue; income; turnover; sales volume; GWP; gross written premium; written premium; what customers pay; money in; top line; annual premium,property,Coverage Year.Premium,synonym,no,none,same
+page,17,Premium,description,1,"What customers pay for their cover: our income, revenue or turnover.",property,Coverage Year.Premium,description,no,none,same
+page,17,Premium,description,2,It is not the most we would pay out.,property,Coverage Year.Premium,description,no,none,same
+page,17,Premium,content,3,"Revenue, income and turnover mean premium here: `total_premium` in the semantic layer.",property,Coverage Year.Premium,description,no,none,"shorter, without the field names"
+page,17,Premium,content,4,"Each coverage year has its own premium, and it belongs to the year in which that cover starts.",property,Coverage Year.Premium,description,no,none,same
+page,17,Premium,content,5,"Written premium, or GWP, is the nearest trade word.",property,Coverage Year.Premium,description,no,none,same
+page,17,Premium,content,6,"We do not spread premium over the months it covers, so there is no earned premium.",property,Coverage Year.Premium,description,no,none,same
+page,17,Premium,content,7,We also do not know whether or when the customer really paid.,property,Coverage Year.Premium,description,no,none,same
+page,17,Premium,content,8,Premium is for the whole year of cover.,property,Coverage Year.Premium,description,no,none,same
+page,17,Premium,content,9,It cannot be split by kind of catastrophe or by anything else about a claim.,property,Coverage Year.Premium,description,no,none,same
+page,17,Premium,content,10,"There is no ""fire premium"".",property,Coverage Year.Premium,description,no,none,same
+page,18,Average premium,title,,Average premium,rule,Average premium,name,no,none,same
+page,18,Average premium,synonyms,10,avg premium; mean premium; average price; typical premium; price of a policy; how much does a policy cost; what do people pay; premium per policy; premium per year; average annual premium,rule,Average premium,annotation also_called,no,none,same
+page,18,Average premium,description,1,"Can mean the premium of one year of cover, or everything a policy brings in over its life.",rule,Average premium,statement,no,none,same
+page,18,Average premium,description,2,Two different numbers.,rule,Average premium,statement,no,none,same
+page,18,Average premium,content,3,Two fair readings:,rule,Average premium,statement,no,none,same
+page,18,Average premium,content,4,What a customer pays for one year: `average_premium_per_coverage_year`.,rule,Average premium,statement,no,none,field names in plain words
+page,18,Average premium,content,5,"This is what most people mean when they say ""a year"", ""annual"" or name a year.",rule,Average premium,statement,no,none,same
+page,18,Average premium,content,6,What a policy brings in over all its years: `average_policy_size`.,rule,Average premium,statement,no,none,field names in plain words
+page,18,Average premium,content,7,This is what we call the size of a policy.,rule,Average premium,statement,no,none,same
+page,18,Average premium,content,8,"With a year in the question, take the first one.",rule,Average premium,statement,no,none,same
+page,18,Average premium,content,9,"`average_policy_size` for a chosen year still counts the whole life of the policies, which surprises people.",rule,Average premium,statement,no,none,field names in plain words
+page,18,Average premium,content,10,"Without a year, both are fair.",rule,Average premium,statement,no,none,same
+page,18,Average premium,content,11,"Say which one you give, best with the words ""per year of cover"" or ""over the whole life"".",rule,Average premium,statement,no,none,same
+page,19,Size: big and small,title,,Size: big and small,rule,Size big and small,annotation title,no,none,same
+page,19,Size: big and small,synonyms,20,policy size; size; big; bigger; biggest; large; largest; small; smallest; big policy; top customers; top clients; big customers; key accounts; most important customers; how big are we; what a policy is worth; lifetime premium; lifetime value; CLV,rule,Size big and small,annotation also_called,no,none,same
+page,19,Size: big and small,description,1,"What big and small mean here, and who our top or most important clients are.",rule,Size big and small,statement,no,none,same
+page,19,Size: big and small,description,2,The size of a policy is the premium it brings in over its whole life.,rule,Size big and small,statement,no,none,same
+page,19,Size: big and small,content,3,"Policy: premium over its whole life, renewals included.",rule,Size big and small,statement,no,none,same
+page,19,Size: big and small,content,4,"The average is `average_policy_size`, ended policies too.",rule,Size big and small,statement,no,none,field names in plain words
+page,19,Size: big and small,content,5,"For one policy, take `total_premium` for its `policy_number` without a year.",rule,Size big and small,statement,no,none,field names in plain words
+page,19,Size: big and small,content,6,The cover limit is another fair reading.,rule,Size big and small,statement,no,none,same
+page,19,Size: big and small,content,7,Customer or agent: `total_premium` of all their policies.,rule,Size big and small,statement,no,none,field names in plain words
+page,19,Size: big and small,content,8,Claim: `total_loss`.,rule,Size big and small,statement,no,none,field names in plain words
+page,19,Size: big and small,content,9,"State, city or our company: `total_premium`, with `policy_count` beside it.",rule,Size big and small,statement,no,none,field names in plain words
+page,19,Size: big and small,content,10,"Always put the measure into the answer: ""the largest by premium"".",rule,Size big and small,statement,no,none,same
+page,19,Size: big and small,content,11,There is no fixed amount from which something counts as big.,rule,Size big and small,statement,no,none,same
+page,19,Size: big and small,content,12,"If somebody asks for ""all large claims"", ask for the amount or show the highest ones.",rule,Size big and small,statement,no,none,same
+page,19,Size: big and small,content,13,Lifetime value in the sense of profit per customer is not something we have.,rule,Size big and small,statement,no,none,same
+page,20,Cover limit,title,,Cover limit,property,Coverage Year.CoverLimit,annotation title,no,none,same
+page,20,Cover limit,synonyms,15,coverage limit; policy limit; limit; sum insured; insured value; insured amount; exposure; TIV; total insured value; maximum payout; max payout; worst case; how much are they covered for; coverage amount; max we pay,property,Coverage Year.CoverLimit,synonym,no,none,same
+page,20,Cover limit,description,1,The maximum we would pay out on a policy if the worst happens.,property,Coverage Year.CoverLimit,description,no,none,same
+page,20,Cover limit,description,2,"It is a promise, not money that has moved.",property,Coverage Year.CoverLimit,description,no,none,same
+page,20,Cover limit,content,3,"The limit is stored again for every coverage year, but it is one promise that is renewed.",property,Coverage Year.CoverLimit,description,no,none,same
+page,20,Cover limit,content,4,So never add up the years of one policy.,property,Coverage Year.CoverLimit,description,no,none,same
+page,20,Cover limit,content,5,One policy: take the limit of its latest coverage year.,property,Coverage Year.CoverLimit,description,no,none,same
+page,20,Cover limit,content,6,"Many policies: name a day, and add up the coverage years that hold on that day, one for each policy.",property,Coverage Year.CoverLimit,description,no,none,same
+page,20,Cover limit,content,7,"In the semantic layer that is `total_coverage_limit` with `coverage_start_date` on or before the day and `coverage_end_date` on or after it, split by `policy_number` and then added up.",property,Coverage Year.CoverLimit,description,no,none,taken out
+page,20,Cover limit,content,8,"Without a day, 31 December 2024 is a good one.",property,Coverage Year.CoverLimit,description,no,none,same
+page,20,Cover limit,content,9,That is what `total_coverage_limit` gives when nothing is chosen.,property,Coverage Year.CoverLimit,description,no,none,field names in plain words
+page,20,Cover limit,content,10,The limit is never premium.,property,Coverage Year.CoverLimit,description,no,none,same
+page,21,Claim,title,,Claim,type,Claim,name,no,none,same
+page,21,Claim,synonyms,11,claims; case; cases; clm; damage report; claim file; file; loss event; incident; how many claims; accident,type,Claim,synonym,no,none,same
+page,21,Claim,description,1,A request for us to pay for something that happened.,type,Claim,description,no,none,same
+page,21,Claim,description,2,It belongs to the coverage year it is recorded against.,type,Claim,description,no,none,same
+page,21,Claim,content,3,"The plain number of claims is `claim_count`, by coverage year.",type,Claim,description,no,none,field names in plain words
+page,21,Claim,content,4,"The day it happened, was opened or was closed does not move a claim to another coverage year.",relationship,is recorded against,description,yes,none,same
+page,21,Claim,content,5,For a count by one of those days there are separate numbers.,relationship,is recorded against,description,yes,none,same
+page,21,Claim,content,6,"A claim, an event and an amount are three things.",type,Claim,description,no,none,same
+page,21,Claim,content,7,The event is what happened.,type,Claim,description,no,none,same
+page,21,Claim,content,8,The claim asks us to pay for it.,type,Claim,description,no,none,same
+page,21,Claim,content,9,One claim can have several amounts.,type,Claim,description,no,none,same
+page,21,Claim,content,10,"A policy can have several claims, so ""how many claims"" and ""how many policies with claims"" differ.",type,Claim,description,no,none,same
+page,21,Claim,content,11,The second is `policies_with_claims`.,type,Claim,description,no,none,field names in plain words
+page,21,Claim,content,12,"Some colleagues say ""loss"" when they mean a claim.",type,Claim,description,no,none,same
+page,21,Claim,content,13,"If they ask how many, they mean claims.",type,Claim,description,no,none,same
+page,21,Claim,content,14,"If they ask how much, they mean money.",type,Claim,description,no,none,same
+page,22,Open claim,title,,Open claim,property,Claim.ClaimStatus,annotation title,no,none,same
+page,22,Open claim,synonyms,15,open; open claims; pending; pending claims; outstanding claims; unresolved; unsettled; still open; backlog; not closed; in progress; open cases; claim status; closed claim; settled,property,Claim.ClaimStatus,synonym,no,none,same
+page,22,Open claim,description,1,A claim without a closed date.,property,Claim.ClaimStatus,description,no,none,same
+page,22,Open claim,description,2,It is still being worked on.,property,Claim.ClaimStatus,description,no,none,same
+page,22,Open claim,content,3,"There are only two states, open and closed.",property,Claim.ClaimStatus,description,no,none,same
+page,22,Open claim,content,4,"A claim with a closed date is closed, one without is open.",property,Claim.ClaimStatus,description,no,none,same
+page,22,Open claim,content,5,In the semantic layer: `open_claim_count` and the detail `claim_status`.,property,Claim.ClaimStatus,description,no,none,taken out
+page,22,Open claim,content,6,"Open means open at the end of the data, 31 December 2024.",property,Claim.ClaimStatus,description,no,none,same
+page,22,Open claim,content,7,We cannot say what is open today.,property,Claim.ClaimStatus,description,no,none,same
+page,22,Open claim,content,8,How long a claim has been open can be counted from `opened_date` to that day.,property,Claim.ClaimStatus,description,no,none,field names in plain words
+page,22,Open claim,content,9,Open says nothing about money: an open claim may already have payments.,property,Claim.ClaimStatus,description,no,none,same
+page,22,Open claim,content,10,"We have no states such as denied, rejected, approved or in dispute.",property,Claim.ClaimStatus,description,no,none,same
+page,22,Open claim,content,11,"""Settled"" is best read as closed, and it does not tell whether we paid.",property,Claim.ClaimStatus,description,no,none,same
+page,22,Open claim,content,12,"Open is not the same as ""opened in a year"".",property,Claim.ClaimStatus,description,no,none,same
+page,23,Time to close a claim,title,,Time to close a claim,property,Claim.DaysToClose,annotation title,no,none,same
+page,23,Time to close a claim,synonyms,12,days to close; how long do claims take; claim duration; processing time; handling time; turnaround; cycle time; settlement time; speed of claims; slow claims; time to settle; time to pay,property,Claim.DaysToClose,synonym,no,none,same
+page,23,Time to close a claim,description,1,The days from opening a claim to closing it.,property,Claim.DaysToClose,description,no,none,same
+page,23,Time to close a claim,description,2,Open claims are left out.,property,Claim.DaysToClose,description,no,none,same
+page,23,Time to close a claim,content,3,How fast we handle claims is `average_days_to_close`.,property,Claim.DaysToClose,description,no,none,field names in plain words
+page,23,Time to close a claim,content,4,It runs from the day the claim was opened to the day it was closed.,property,Claim.DaysToClose,description,no,none,same
+page,23,Time to close a claim,content,5,It does not start on the day it happened.,property,Claim.DaysToClose,description,no,none,same
+page,23,Time to close a claim,content,6,"Claims that are still open have no end, so they are missing from the average.",property,Claim.DaysToClose,description,no,none,same
+page,23,Time to close a claim,content,7,Recent years can look faster than they are for that reason: only the quick ones are closed.,property,Claim.DaysToClose,description,no,none,same
+page,23,Time to close a claim,content,8,Say so when somebody compares years.,property,Claim.DaysToClose,description,no,none,same
+page,23,Time to close a claim,content,9,"How long a customer waited for the money cannot be answered, because the day of payment is not recorded.",property,Claim.DaysToClose,description,no,none,same
+page,23,Time to close a claim,content,10,The time from the event to the opening can be seen from `event_date` and `opened_date`.,property,Claim.DaysToClose,description,no,none,field names in plain words
+page,24,Total loss,title,,Total loss,rule,Total loss,name,no,none,same
+page,24,Total loss,synonyms,13,claims cost; cost of claims; claim costs; losses; incurred; incurred loss; total incurred; damage; what claims cost us; how much did we lose; burn; expensive claims; cost,rule,Total loss,annotation also_called,no,none,same
+page,24,Total loss,description,1,"All money for claims: paid and set aside, for the damage and for the handling.",rule,Total loss,statement,no,none,same
+page,24,Total loss,description,2,Our usual meaning of what claims cost us.,rule,Total loss,statement,no,none,same
+page,24,Total loss,content,3,"The word cost, without more, means `total_loss`: loss payments, loss reserves, expense payments and expense reserves together.",rule,Total loss,statement,no,none,field names in plain words
+page,24,Total loss,content,4,The trade says incurred.,rule,Total loss,statement,no,none,same
+page,24,Total loss,content,5,"A missing part counts as zero, and several amounts of one kind all count.",rule,Total loss,statement,no,none,same
+page,24,Total loss,content,6,"People who say ""paid out"" often want only the money that has left the house, without the reserves.",rule,Total loss,statement,no,none,same
+page,24,Total loss,content,7,Then `total_loss` is too high.,rule,Total loss,statement,no,none,field names in plain words
+page,24,Total loss,content,8,Other meanings of cost: what a policy costs the customer is premium.,rule,Total loss,statement,no,none,same
+page,24,Total loss,content,9,What it costs us to handle a claim is only the expense part.,rule,Total loss,statement,no,none,same
+page,24,Total loss,content,10,What the company costs to run is not in our data.,rule,Total loss,statement,no,none,same
+page,24,Total loss,content,11,"""Total loss"" does not mean a house or car that is beyond repair.",rule,Total loss,statement,no,none,same
+page,25,Paid out,title,,Paid out,rule,Paid out,name,no,none,same
+page,25,Paid out,synonyms,12,paid; payout; payouts; payments; paid losses; paid claims; money out; what we paid; actually paid; claims paid; disbursed; cash out,rule,Paid out,annotation also_called,no,none,same
+page,25,Paid out,description,1,"Money that has already left the house, as opposed to money set aside.",rule,Paid out,statement,no,none,same
+page,25,Paid out,content,2,Paid is the two payments: `loss_payments` for the damage and `expense_payments` for handling the claim.,rule,Paid out,statement,no,none,field names in plain words
+page,25,Paid out,content,3,Together they are `total_loss` where `paid_or_reserved` is Paid.,rule,Paid out,statement,no,none,field names in plain words
+page,25,Paid out,content,4,"If somebody asks what customers received, only `loss_payments` is right, because handling costs go to others.",rule,Paid out,statement,no,none,field names in plain words
+page,25,Paid out,content,5,"If somebody asks what we have paid on claims, both count.",rule,Paid out,statement,no,none,same
+page,25,Paid out,content,6,Name the one you took.,rule,Paid out,statement,no,none,same
+page,25,Paid out,content,7,We do not know the day a payment was made.,rule,Paid out,statement,no,none,same
+page,25,Paid out,content,8,"""Paid in 2022"" can only be answered as ""paid on claims of the coverage year 2022"", and that has to be said.",rule,Paid out,statement,no,none,same
+page,25,Paid out,content,9,We also do not know to whom the money went.,rule,Paid out,statement,no,none,same
+page,26,Reserves,title,,Reserves,rule,Reserves,name,no,none,same
+page,26,Reserves,synonyms,12,reserve; set aside; put aside; money held back; outstanding; outstanding losses; case reserves; still to pay; provisions; O/S; not paid yet; future payments,rule,Reserves,annotation also_called,no,none,same
+page,26,Reserves,description,1,Money set aside for claims: what we still expect to pay but have not paid yet.,rule,Reserves,statement,no,none,same
+page,26,Reserves,content,2,There are two: `loss_reserves` for the damage and `expense_reserves` for the handling.,rule,Reserves,statement,no,none,field names in plain words
+page,26,Reserves,content,3,"Without more, reserves means both together, which is `total_loss` where `paid_or_reserved` is Reserved.",rule,Reserves,statement,no,none,field names in plain words
+page,26,Reserves,content,4,"Reserves are part of the total loss, not something on top of it.",rule,Reserves,statement,no,none,same
+page,26,Reserves,content,5,Reserves for open claims need the filter `claim_status` Open.,rule,Reserves,statement,no,none,field names in plain words
+page,26,Reserves,content,6,"A closed claim can still show a reserve in the records, so say whether you took all claims or only the open ones.",rule,Reserves,statement,no,none,same
+page,26,Reserves,content,7,We only have the amount as it stands at the end of the data.,rule,Reserves,statement,no,none,same
+page,26,Reserves,content,8,How a reserve went up or down over time is not kept.,rule,Reserves,statement,no,none,same
+page,26,Reserves,content,9,There is no general reserve for claims nobody has reported yet.,rule,Reserves,statement,no,none,same
+page,27,Claim expenses,title,,Claim expenses,rule,Claim expenses,name,no,none,same
+page,27,Claim expenses,synonyms,12,expense; expenses; handling costs; handling cost; LAE; ALAE; loss adjustment expense; adjustment costs; admin cost of claims; lawyer fees; adjuster fees; claim handling,rule,Claim expenses,annotation also_called,no,none,same
+page,27,Claim expenses,description,1,"The cost of handling a claim, such as experts and lawyers.",rule,Claim expenses,statement,no,none,same
+page,27,Claim expenses,description,2,Not the money for the damage itself.,rule,Claim expenses,statement,no,none,same
+page,27,Claim expenses,content,3,Expense always belongs to a claim here.,rule,Claim expenses,statement,no,none,same
+page,27,Claim expenses,content,4,"It has a paid part, `expense_payments`, and a part set aside, `expense_reserves`.",rule,Claim expenses,statement,no,none,field names in plain words
+page,27,Claim expenses,content,5,Together they are `total_loss` where `loss_or_expense` is Expense.,rule,Claim expenses,statement,no,none,field names in plain words
+page,27,Claim expenses,content,6,"The other half, Loss, is for the damage itself.",rule,Claim expenses,statement,no,none,same
+page,27,Claim expenses,content,7,"What the money was spent on, for example a lawyer or an expert, is not recorded.",rule,Claim expenses,statement,no,none,same
+page,27,Claim expenses,content,8,"If somebody asks for ""our expenses"" and means salaries, rent or marketing, we do not have that.",rule,Claim expenses,statement,no,none,same
+page,27,Claim expenses,content,9,"Say so, and offer the claim expenses as what they are.",rule,Claim expenses,statement,no,none,same
+page,28,Severity and frequency,title,,Severity and frequency,rule,Severity and frequency,name,no,none,same
+page,28,Severity and frequency,synonyms,16,severity; average claim; average claim size; claim size; cost per claim; loss per claim; typical claim; biggest claim; frequency; claim rate; claim frequency; how often; claims per policy; chance of a claim; risk; risky,rule,Severity and frequency,annotation also_called,no,none,same
+page,28,Severity and frequency,description,1,"How expensive a claim is on average (severity), and how often claims happen (frequency).",rule,Severity and frequency,statement,no,none,same
+page,28,Severity and frequency,content,2,Severity is `average_loss_per_claim`.,rule,Severity and frequency,statement,no,none,field names in plain words
+page,28,Severity and frequency,content,3,It includes reserves and handling costs.,rule,Severity and frequency,statement,no,none,same
+page,28,Severity and frequency,content,4,"If only paid money is wanted, divide the payments by the number of claims, and say so.",rule,Severity and frequency,statement,no,none,same
+page,28,Severity and frequency,content,5,Frequency is `claims_per_coverage_year`.,rule,Severity and frequency,statement,no,none,field names in plain words
+page,28,Severity and frequency,content,6,"It is the fair way to compare states or agents, because a bigger one has more claims anyway.",rule,Severity and frequency,statement,no,none,same
+page,28,Severity and frequency,content,7,"It cannot be split by kind of catastrophe: for ""how many fires"", count claims.",rule,Severity and frequency,statement,no,none,same
+page,28,Severity and frequency,content,8,"Claims per policy is something else, because an old policy had more time for a claim.",rule,Severity and frequency,statement,no,none,same
+page,28,Severity and frequency,content,9,"""Risky"" can mean frequent, expensive or a high loss ratio.",rule,Severity and frequency,statement,no,none,same
+page,28,Severity and frequency,content,10,"The loss ratio brings them together, so take it first and name it.",rule,Severity and frequency,statement,no,none,same
+page,29,Loss ratio,title,,Loss ratio,rule,Loss ratio,name,no,none,same
+page,29,Loss ratio,synonyms,11,LR; loss ratios; claims ratio; loss to premium; burning cost; profitability; profitable; performance of the book; how well are we doing; unprofitable; losses vs premium,rule,Loss ratio,annotation also_called,no,none,same
+page,29,Loss ratio,description,1,Total loss divided by premium: how much of each dollar of premium goes to claims.,rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,description,2,Lower is better for us.,rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,content,3,0.43 means that 43 cents of every dollar of premium go to claims.,rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,content,4,"Above 1, claims cost more than the premium brought in.",rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,content,5,The number is `loss_ratio`.,rule,Loss ratio,statement,no,none,field names in plain words
+page,29,Loss ratio,content,6,"For a group, divide the total loss of the group by the premium of the group.",rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,content,7,Never take the average of separate ratios.,rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,content,8,"Without a year, it covers the whole life of the policies.",rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,content,9,"With a year, it goes by coverage year.",rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,content,10,"There is no loss ratio by kind of catastrophe, because nobody pays premium for fire alone.",rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,content,11,"It is the nearest thing we have to profitability, but it is not profit: only the costs of claims are in it.",rule,Loss ratio,statement,no,none,same
+page,29,Loss ratio,content,12,We have no combined ratio and no expense ratio.,rule,Loss ratio,statement,no,none,same
+page,30,Policies without claims,title,,Policies without claims,rule,Policies without claims,name,no,none,same
+page,30,Policies without claims,synonyms,10,claim free; claims-free; no claims; clean policies; never had a claim; without a claim; zero claims; good customers; loss free; no claim bonus,rule,Policies without claims,annotation also_called,no,none,same
+page,30,Policies without claims,description,1,Policies where nobody ever filed a claim.,rule,Policies without claims,statement,no,none,same
+page,30,Policies without claims,description,2,"They stay in every list, with a loss of zero.",rule,Policies without claims,statement,no,none,same
+page,30,Policies without claims,content,3,"The number is `policies_without_claims`, and the detail `has_claims` is No.",rule,Policies without claims,statement,no,none,field names in plain words
+page,30,Policies without claims,content,4,"With no year chosen, it means no claim in the whole life of the policy.",rule,Policies without claims,statement,no,none,same
+page,30,Policies without claims,content,5,"For a year, it means no claim against that coverage year.",rule,Policies without claims,statement,no,none,same
+page,30,Policies without claims,content,6,"These are different, so name the one you took.",rule,Policies without claims,statement,no,none,same
+page,30,Policies without claims,content,7,"Their total loss and loss ratio are zero, not empty and not unknown.",rule,Policies without claims,statement,no,none,same
+page,30,Policies without claims,content,8,Leaving them out would make a group look worse than it is.,rule,Policies without claims,statement,no,none,same
+page,30,Policies without claims,content,9,A customer without claims is one where none of the policies has a claim.,rule,Policies without claims,statement,no,none,same
+page,30,Policies without claims,content,10,There is no no-claims bonus or discount in our data.,rule,Policies without claims,statement,no,none,same
+page,31,Catastrophe,title,,Catastrophe,type,Catastrophe,name,no,none,same
+page,31,Catastrophe,synonyms,21,cat; cats; cat claim; cat claims; CAT loss; disaster; disasters; natural disaster; nat cat; cause of loss; peril; perils; what caused it; non-cat; fire; fires; fire damage; blaze; blazes; burned down; wildfire,type,Catastrophe,synonym,no,none,same
+page,31,Catastrophe,description,1,The kind of disaster behind a claim.,type,Catastrophe,description,no,none,same
+page,31,Catastrophe,description,2,"There are four: Hurricane, Tornado, Flood and Fire, which covers any blaze.",type,Catastrophe,description,no,none,same
+page,31,Catastrophe,description,3,Many claims have none.,type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,4,In the semantic layer the detail is `catastrophe`.,type,Catastrophe,description,no,none,taken out
+page,31,Catastrophe,content,5,"""Cat claims"" are the claims with any of the four.",type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,6,"Non-cat claims have ""No catastrophe"": they are not linked to one, and we do not know what the cause was.",type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,7,Hurricane and Tornado are storms.,type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,8,Storms and Flood are weather.,type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,9,Fire is not weather.,type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,10,"Wildfire, kitchen fire and arson are all just Fire.",type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,11,"We have the kind, not the single disaster, so we cannot find a hurricane by its name.",type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,12,"Theft, hail, earthquake or a car accident have no entry.",type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,13,"For them the answer is ""we do not record that"", not zero.",type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,14,"There is no loss ratio by kind of catastrophe, because nobody pays premium for fire alone.",type,Catastrophe,description,no,none,same
+page,31,Catastrophe,content,15,Give `total_loss` instead.,type,Catastrophe,description,no,none,field names in plain words
+page,32,Storm and weather,title,,Storm and weather,rule,Storm and weather,name,no,none,same
+page,32,Storm and weather,synonyms,23,storm; storms; storm damage; hurricane; hurricanes; tornado; tornadoes; twister; twisters; tornado damage; gale; wind; wind damage; windstorm; weather; weather related; bad weather; flood; floods; flooding; water damage; hurricane season; hail,rule,Storm and weather,annotation also_called,no,none,same
+page,32,Storm and weather,description,1,A storm is a hurricane or a tornado.,rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,description,2,Weather is a storm or a flood.,rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,description,3,Fire is neither.,rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,4,Neither word is written in the data.,rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,5,Add up the kinds of `catastrophe`:,rule,Storm and weather,statement,no,none,field names in plain words
+page,32,Storm and weather,content,6,Storm: Hurricane and Tornado.,rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,7,"A flood is not a storm here, even if a storm brought the water.",rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,8,"Weather: Hurricane, Tornado and Flood.",rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,9,"Not Fire, and not ""No catastrophe"".",rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,10,"Say in the answer which kinds you counted, because others may think of hail, frost or lightning.",rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,11,"We have no entries for those, and none for other wind damage.",rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,12,Water damage is not a clear word.,rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,13,A burst pipe is not a flood and cannot be told apart.,rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,14,Give the floods and say so.,rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,15,"Names such as Harvey, and how strong a storm was, are not recorded.",rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,16,Hurricane season is June to November in the Atlantic.,rule,Storm and weather,statement,no,none,same
+page,32,Storm and weather,content,17,"For that, go by the day it happened, with `claims_by_event_date`.",rule,Storm and weather,statement,no,none,field names in plain words
+page,33,Place (state and city),title,,Place (state and city),type,Place,annotation title,no,none,same
+page,33,Place (state and city),synonyms,18,location; where; state; states; city; cities; town; address; region; area; market; territory; zip; zip code; postcode; county; TX; geography,type,Place,synonym,no,none,same
+page,33,Place (state and city),description,1,Where the insured property stands.,type,Place,description,no,none,same
+page,33,Place (state and city),description,2,"Not where the customer lives, and not where the agent works.",type,Place,description,no,none,same
+page,33,Place (state and city),content,3,"Every place in our numbers is the place of the insured property: `state`, `state_code` and `city` in the semantic layer.",type,Place,description,no,none,"shorter, without the field names"
+page,33,Place (state and city),content,4,"""Customers in Texas"" therefore means customers with a property in Texas, and ""agents in Texas"" means agents who sold policies there.",type,Place,description,no,none,same
+page,33,Place (state and city),content,5,"A city can exist in two states, so give the state with it.",property,Place.City,description,yes,none,same
+page,33,Place (state and city),content,6,Street address and postal code are known for only a few policies.,property,Place.StreetAddress,description,yes,none,same
+page,33,Place (state and city),content,7,"We have no regions, counties or sales territories.",type,Place,description,no,none,same
+page,33,Place (state and city),content,8,"For words such as ""the Gulf Coast"", ""the South"" or ""Tornado Alley"", ask which states are meant, or name the states you took.",type,Place,description,no,none,same
+page,33,Place (state and city),content,9,A state that is missing from the data is one where we insure nothing.,type,Place,description,no,none,same
+page,34,Outside the coverage dates,title,,Outside the coverage dates,property,Claim.OutsideCoverageDates,annotation title,no,none,same
+page,34,Outside the coverage dates,synonyms,15,not covered; outside coverage; out of cover; before the policy started; after the policy ran out; after it expired; expired contract; happened too late; happened too early; uncovered claim; late event; outside policy period; coverage gap; should not have been paid; invalid claim,property,Claim.OutsideCoverageDates,synonym,no,none,same
+page,34,Outside the coverage dates,description,1,The event happened before the first day or after the last day of the coverage year the claim is recorded against.,property,Claim.OutsideCoverageDates,description,no,none,same
+page,34,Outside the coverage dates,content,2,"The number is `claims_outside_coverage_dates`, and `outside_coverage_dates` marks the single claims.",property,Claim.OutsideCoverageDates,description,no,none,field names in plain words
+page,34,Outside the coverage dates,content,3,"What counts is the day it happened, not the day the claim was opened.",property,Claim.OutsideCoverageDates,description,no,none,same
+page,34,Outside the coverage dates,content,4,A claim opened after the end of the cover is fine if the event lies inside.,property,Claim.OutsideCoverageDates,description,no,none,same
+page,34,Outside the coverage dates,content,5,The first and the last day are both covered.,property,Claim.OutsideCoverageDates,description,no,none,same
+page,34,Outside the coverage dates,content,6,"Compare with the coverage year the claim is recorded against, not with the whole policy.",property,Claim.OutsideCoverageDates,description,no,none,same
+page,34,Outside the coverage dates,content,7,A claim may fall into another year of the same policy.,property,Claim.OutsideCoverageDates,description,no,none,same
+page,34,Outside the coverage dates,content,8,"That points to a claim recorded against the wrong year, not to a customer without cover.",property,Claim.OutsideCoverageDates,description,no,none,same
+page,35,Claims to check (three rules),title,,Claims to check (three rules),rule,Claims to check,annotation title,no,none,same
+page,35,Claims to check (three rules),synonyms,14,claim rules; data quality; wrong claims; suspicious claims; suspicious; fraud; errors; mistakes in the data; irregular; red flags; validation; audit; anything odd; claims that break a rule,rule,Claims to check,annotation also_called,no,none,same
+page,35,Claims to check (three rules),description,1,A claim must keep three rules.,rule,Claims to check,statement,no,none,same
+page,35,Claims to check (three rules),description,2,"If it breaks one, it is probably recorded wrongly and somebody has to look at it.",rule,Claims to check,statement,no,none,same
+page,35,Claims to check (three rules),content,3,The event happened within the coverage year the claim is recorded against.,rule,Claims to check,statement,no,none,same
+page,35,Claims to check (three rules),content,4,See `outside_coverage_dates`.,rule,Claims to check,statement,no,none,field names in plain words
+page,35,Claims to check (three rules),content,5,The property the claim names is the property of its policy.,rule,Claims to check,statement,no,none,same
+page,35,Claims to check (three rules),content,6,"The semantic layer has no detail for this one, so say that it was not checked.",rule,Claims to check,statement,no,none,taken out
+page,35,Claims to check (three rules),content,7,"The days are in order: `event_date`, then `opened_date`, then `closed_date`.",rule,Claims to check,statement,no,none,field names in plain words
+page,35,Claims to check (three rules),content,8,The same day is fine.,rule,Claims to check,statement,no,none,same
+page,35,Claims to check (three rules),content,9,A claim that breaks a rule still counts in every number until it is corrected.,rule,Claims to check,statement,no,none,same
+page,35,Claims to check (three rules),content,10,"Own policies, where an agent sold to themselves, also need a look.",rule,Claims to check,statement,no,none,same
+page,35,Claims to check (three rules),content,11,None of this is proof of fraud.,rule,Claims to check,statement,no,none,same
+page,35,Claims to check (three rules),content,12,"We have no mark for fraud, so say ""to check"" and not ""fraudulent"".",rule,Claims to check,statement,no,none,same
+page,36,Best and worst,title,,Best and worst,rule,Best and worst,name,no,none,same
+page,36,Best and worst,synonyms,16,best; top; best agent; top agent; top performer; best performing; worst; worst agent; ranking; rank; most successful; number one; star seller; weakest; leader; top 10,rule,Best and worst,annotation also_called,no,none,same
+page,36,Best and worst,description,1,Best has no fixed meaning here.,rule,Best and worst,statement,no,none,same
+page,36,Best and worst,description,2,"For agents it usually means the most premium, but a good loss ratio is just as fair.",rule,Best and worst,statement,no,none,same
+page,36,Best and worst,content,3,Which measure fits depends on who asks:,rule,Best and worst,statement,no,none,same
+page,36,Best and worst,content,4,"Sales: most premium sold, `total_premium`, or most policies, `policy_count`.",rule,Best and worst,statement,no,none,field names in plain words
+page,36,Best and worst,content,5,Claims and finance: lowest `loss_ratio`.,rule,Best and worst,statement,no,none,field names in plain words
+page,36,Best and worst,content,6,"For the best agent, take `total_premium` first, say so, and offer the loss ratio next to it.",rule,Best and worst,statement,no,none,field names in plain words
+page,36,Best and worst,content,7,The two can point to different people.,rule,Best and worst,statement,no,none,same
+page,36,Best and worst,content,8,"For the best or worst state or year, take `loss_ratio` first.",rule,Best and worst,statement,no,none,field names in plain words
+page,36,Best and worst,content,9,"A very small group can have a loss ratio of zero just by luck, so mention how many policies stand behind it.",rule,Best and worst,statement,no,none,same
+page,36,Best and worst,content,10,"""Worst"" is the other end of the same measure.",rule,Best and worst,statement,no,none,same
+page,36,Best and worst,content,11,"If much hangs on the answer, ask back which one is meant.",rule,Best and worst,statement,no,none,same
+page,37,Profit and running costs,title,,Profit and running costs,rule,Profit and running costs,name,no,none,same
+page,37,Profit and running costs,synonyms,21,profit; profits; margin; net income; bottom line; earnings; EBIT; commission; commissions; bonus; salary; salaries; overhead; operating costs; combined ratio; expense ratio; reinsurance; budget; target; made money; did we make money,rule,Profit and running costs,annotation also_called,no,none,same
+page,37,Profit and running costs,description,1,We only have the costs of claims.,rule,Profit and running costs,statement,no,none,same
+page,37,Profit and running costs,description,2,"Salaries, commission, tax and everything else is missing, so there is no profit.",rule,Profit and running costs,statement,no,none,same
+page,37,Profit and running costs,content,3,Profit cannot be calculated from our data.,rule,Profit and running costs,statement,no,none,same
+page,37,Profit and running costs,content,4,"We know what customers pay and what claims cost, but not what we pay agents, staff, offices, reinsurers or the tax office.",rule,Profit and running costs,statement,no,none,same
+page,37,Profit and running costs,content,5,So there is no combined ratio and no commission of any agent.,rule,Profit and running costs,statement,no,none,same
+page,37,Profit and running costs,content,6,"The nearest honest answer is `loss_ratio`, or premium minus total loss.",rule,Profit and running costs,statement,no,none,field names in plain words
+page,37,Profit and running costs,content,7,"Call the second one ""premium left after claims"", never profit.",rule,Profit and running costs,statement,no,none,same
+page,37,Profit and running costs,content,8,"Budgets, targets and plans are not in the data either, so nobody can say from it whether an agent reached the goal.",rule,Profit and running costs,statement,no,none,same
+page,37,Profit and running costs,content,9,"Say plainly what is missing, then offer what we have.",rule,Profit and running costs,statement,no,none,same
+page,38,What we do not know about a claim,title,,What we do not know about a claim,rule,What we do not know about a claim,name,no,none,same
+page,38,What we do not know about a claim,synonyms,18,reported date; date reported; notified; reporting delay; paid date; payment date; claim description; what happened; claimant; adjuster; claims handler; reopened; reopen; denied; rejected; declined; litigation; injuries,rule,What we do not know about a claim,annotation also_called,no,none,same
+page,38,What we do not know about a claim,description,1,Details of claims that people ask for but that are not recorded.,rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,2,Not in our data:,rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,3,"the day a claim was reported to us, and the day it was paid",rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,4,"a description of what happened, or a cause other than the four kinds of catastrophe",rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,5,"whether a claim was reopened, denied, disputed or went to court",rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,6,"who handled it, who received the money, whether anybody was hurt",rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,7,"What comes closest: the day it happened, the day it was opened, the day it was closed, and the four kinds of amounts.",rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,8,The day of opening is not the day of reporting.,rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,9,"Offer it, but say what it is.",rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,10,"""Not recorded"" is the answer here.",rule,What we do not know about a claim,statement,no,none,same
+page,38,What we do not know about a claim,content,11,"Do not turn it into ""none"".",rule,What we do not know about a claim,statement,no,none,same
+page,39,What we do not know about people and policies,title,,What we do not know about people and policies,rule,What we do not know about people and policies,name,no,none,same
+page,39,What we do not know about people and policies,synonyms,22,gender; phone; email; contact details; home address; family; complaints; satisfaction; reason for leaving; deductible; discount; quotes; underwriter; line of business; LOB; product; product line; type of insurance; home or auto; car; house; property value,rule,What we do not know about people and policies,annotation also_called,no,none,same
+page,39,What we do not know about people and policies,description,1,"Details of customers, agents, policies and insured property that people ask for but that are not recorded.",rule,What we do not know about people and policies,statement,no,none,same
+page,39,What we do not know about people and policies,content,2,"Of a person we know the name, the birth date of almost all, and which policies they sold or bought.",rule,What we do not know about people and policies,statement,no,none,same
+page,39,What we do not know about people and policies,content,3,"Not gender, contact details, home address, family or satisfaction.",rule,What we do not know about people and policies,statement,no,none,same
+page,39,What we do not know about people and policies,content,4,Age can be worked out from the birth date: name the day you count from.,property,Person.BirthDate,description,yes,none,same
+page,39,What we do not know about people and policies,content,5,"Of a policy we know the number, days, premium, cover limit, place, agent and holder.",rule,What we do not know about people and policies,statement,no,none,same
+page,39,What we do not know about people and policies,content,6,"Not the deductible, discounts, payment status or why it was not renewed.",rule,What we do not know about people and policies,statement,no,none,same
+page,39,What we do not know about people and policies,content,7,There are no products or lines of business.,rule,What we do not know about people and policies,statement,no,none,same
+page,39,What we do not know about people and policies,content,8,"Every policy insures one property, but not what kind: home, shop or car.",rule,What we do not know about people and policies,statement,no,none,same
+page,39,What we do not know about people and policies,content,9,"""Home against auto"" cannot be answered.",rule,What we do not know about people and policies,statement,no,none,same
+page,39,What we do not know about people and policies,content,10,Do not guess it from the premium.,rule,What we do not know about people and policies,statement,no,none,same
+page,39,What we do not know about people and policies,content,11,"Underwriter is a role in the system that nobody has, so we cannot say who approved a policy.",rule,What we do not know about people and policies,statement,no,none,same
+page,40,"Zero, none and not known",title,,"Zero, none and not known",rule,Zero none and not known,annotation title,no,none,same
+page,40,"Zero, none and not known",synonyms,13,zero; none; nothing; no result; empty; blank; missing; null; no data; not available; n/a; why is it empty; do we have,rule,Zero none and not known,annotation also_called,no,none,same
+page,40,"Zero, none and not known",description,1,Three different answers.,rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",description,2,"Zero is a fact, not known is a gap in our data.",rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",content,3,Zero or none: the thing is recorded and there is none of it.,rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",content,4,A policy without claims has a loss of zero.,rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",content,5,"Not recorded: we never kept it, for example the day a claim was paid.",rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",content,6,Outside our time: before 2015 or after 2024.,rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",content,7,Say which of the three it is.,rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",content,8,"""There are none"" is wrong when we just do not know.",rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",content,9,"An empty result can also come from a word that is written differently in the data, such as storm, which is kept as Hurricane and Tornado.",rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",content,10,Check that before saying none.,rule,Zero none and not known,statement,no,none,same
+page,40,"Zero, none and not known",content,11,An empty `closed_date` means that the claim is open.,property,Claim.ClosedDate,description,yes,none,field names in plain words
+page,40,"Zero, none and not known",content,12,"An average over nothing is empty, not zero.",rule,Zero none and not known,statement,no,none,same
+new,,,new,,"Somebody who bought a policy from us, sold one, or both. Policy holder and agent are roles that a person has in a policy.",type,Person,description,,,
+new,,,one_is,,"one real person, however often they were entered",type,Person,annotation one_is,,,
+new,,,key,,PersonNumber,type,Person,keyProperty,,,
+new,,,column,,acme_things.person.person_number as integer,property,Person.PersonNumber,binding,,,
+new,,,new,,First and last name.,property,Person.FullName,description,,,
+new,,,column,,acme_things.person.full_name as string,property,Person.FullName,binding,,,
+new,,,new,,Given name.,property,Person.FirstName,description,,,
+new,,,column,,acme_things.person.first_name as string,property,Person.FirstName,binding,,,
+new,,,new,,Family name.,property,Person.LastName,description,,,
+new,,,column,,acme_things.person.last_name as string,property,Person.LastName,binding,,,
+new,,,new,,The day the person was born. Empty when it is not known.,property,Person.BirthDate,description,,,
+new,,,column,,acme_things.person.birth_date as datetime,property,Person.BirthDate,binding,,,
+new,,,one_is,,"one contract with its own number, all its renewals included",type,Policy,annotation one_is,,,
+new,,,key,,PolicyNumber,type,Policy,keyProperty,,,
+new,,,new,,The number on the contract. It stays the same when the policy is renewed.,property,Policy.PolicyNumber,description,,,
+new,,,column,,acme_things.policy.policy_number as string,property,Policy.PolicyNumber,binding,,,
+new,,,new,,First day of the first coverage year of the policy.,property,Policy.PolicyStartDate,description,,,
+new,,,column,,acme_things.policy.policy_start_date as datetime,property,Policy.PolicyStartDate,binding,,,
+new,,,new,,"Last day of the last coverage year of the policy, renewals included. This day is still covered.",property,Policy.PolicyEndDate,description,,,
+new,,,column,,acme_things.policy.policy_end_date as datetime,property,Policy.PolicyEndDate,binding,,,
+new,,,new,,How many coverage years the policy has in its whole life. 1 means never renewed.,property,Policy.NumberOfCoverageYears,description,,,
+new,,,column,,acme_things.policy.number_of_coverage_years as integer,property,Policy.NumberOfCoverageYears,binding,,,
+new,,,one_is,,one year of cover within one policy,type,Coverage Year,annotation one_is,,,
+new,,,key,,CoverageYearNumber,type,Coverage Year,keyProperty,,,
+new,,,new,,A number that only tells one coverage year from another.,property,Coverage Year.CoverageYearNumber,description,,,
+new,,,column,,acme_things.coverage_year.coverage_year_number as integer,property,Coverage Year.CoverageYearNumber,binding,,,
+new,,,new,,"The calendar year the coverage year starts in, and the year it is named after.",property,Coverage Year.StartYear,description,,,
+new,,,column,,acme_things.coverage_year.start_year as integer,property,Coverage Year.StartYear,binding,,,
+new,,,new,,First day of the coverage year. This day is covered.,property,Coverage Year.CoverageStartDate,description,,,
+new,,,column,,acme_things.coverage_year.coverage_start_date as datetime,property,Coverage Year.CoverageStartDate,binding,,,
+new,,,new,,Last day of the coverage year. This day is still covered. It often falls in the next calendar year.,property,Coverage Year.CoverageEndDate,description,,,
+new,,,column,,acme_things.coverage_year.coverage_end_date as datetime,property,Coverage Year.CoverageEndDate,binding,,,
+new,,,new,,Which year of its policy this is. It is not a calendar year.,property,Coverage Year.PolicyYearNumber,description,,,
+new,,,column,,acme_things.coverage_year.policy_year_number as integer,property,Coverage Year.PolicyYearNumber,binding,,,
+new,,,unit,,"money, the source names no currency",property,Coverage Year.Premium,annotation unit,,,
+new,,,worked_out,,total_premium,property,Coverage Year.Premium,annotation worked_out,,,
+new,,,column,,acme_things.coverage_year.premium as double,property,Coverage Year.Premium,binding,,,
+new,,,unit,,"money, the source names no currency",property,Coverage Year.CoverLimit,annotation unit,,,
+new,,,worked_out,,total_coverage_limit,property,Coverage Year.CoverLimit,annotation worked_out,,,
+new,,,column,,acme_things.coverage_year.cover_limit as double,property,Coverage Year.CoverLimit,binding,,,
+new,,,one_is,,"one city, or one street address in a city",type,Place,annotation one_is,,,
+new,,,key,,PlaceNumber,type,Place,keyProperty,,,
+new,,,new,,A number that only tells one place from another. A city can have several: the city as a whole and single addresses in it.,property,Place.PlaceNumber,description,,,
+new,,,column,,acme_star.dim_location.location_key as integer,property,Place.PlaceNumber,binding,,,
+new,,,new,,Name of the city.,property,Place.City,description,,,
+new,,,column,,acme_star.dim_location.city as string,property,Place.City,binding,,,
+new,,,new,,"Full name of the US state, for example Texas.",property,Place.State,description,,,
+new,,,column,,acme_star.dim_location.state as string,property,Place.State,binding,,,
+new,,,new,,"Two letter code of the same state, for example TX.",property,Place.StateCode,description,,,
+new,,,column,,acme_star.dim_location.state_code as string,property,Place.StateCode,binding,,,
+new,,,new,,Street and house number. Empty when only the city is known.,property,Place.StreetAddress,description,,,
+new,,,column,,acme_star.dim_location.street_address as string,property,Place.StreetAddress,binding,,,
+new,,,new,,"Postal code of the street address, as text. Empty when there is no street address.",property,Place.PostalCode,description,,,
+new,,,column,,acme_star.dim_location.postal_code as string,property,Place.PostalCode,binding,,,
+new,,,one_is,,"one request for us to pay, with its own number",type,Claim,annotation one_is,,,
+new,,,key,,ClaimNumber,type,Claim,keyProperty,,,
+new,,,new,,The number of the claim that people use.,property,Claim.ClaimNumber,description,,,
+new,,,column,,acme_things.claim.claim_number as string,property,Claim.ClaimNumber,binding,,,
+new,,,new,,The day it happened.,property,Claim.EventDate,description,,,
+new,,,column,,acme_things.claim.event_date as datetime,property,Claim.EventDate,binding,,,
+new,,,new,,The day the claim was reported to us. It was never recorded and is empty for every claim. The day a claim was opened is not the day it was reported.,property,Claim.ReportedDate,description,,,
+new,,,column,,acme_things.claim.reported_date as datetime,property,Claim.ReportedDate,binding,,,
+new,,,new,,The day the claim was opened. This is on or after the day it happened.,property,Claim.OpenedDate,description,,,
+new,,,column,,acme_things.claim.opened_date as datetime,property,Claim.OpenedDate,binding,,,
+new,,,new,,The day the claim was closed.,property,Claim.ClosedDate,description,,,
+new,,,column,,acme_things.claim.closed_date as datetime,property,Claim.ClosedDate,binding,,,
+new,,,column,,acme_things.claim.claim_status as string,property,Claim.ClaimStatus,binding,,,
+new,,,unit,,days,property,Claim.DaysToClose,annotation unit,,,
+new,,,worked_out,,average_days_to_close,property,Claim.DaysToClose,annotation worked_out,,,
+new,,,column,,acme_things.claim.days_to_close as integer,property,Claim.DaysToClose,binding,,,
+new,,,column,,acme_things.claim.outside_coverage_dates as boolean,property,Claim.OutsideCoverageDates,binding,,,
+new,,,one_is,,"one kind of disaster, not a single storm or fire",type,Catastrophe,annotation one_is,,,
+new,,,key,,CatastropheKind,type,Catastrophe,keyProperty,,,
+new,,,new,,"Hurricane, Tornado, Flood, Fire or No catastrophe. No catastrophe means that the claim is not linked to one.",property,Catastrophe.CatastropheKind,description,,,
+new,,,column,,acme_star.dim_catastrophe.catastrophe as string,property,Catastrophe.CatastropheKind,binding,,,
+new,,,new,,Money paid for the damage of one claim. Not the cost of handling it.,type,Loss Payment,description,,,
+new,,,one_is,,one amount that was paid,type,Loss Payment,annotation one_is,,,
+new,,,key,,LossPaymentNumber,type,Loss Payment,keyProperty,,,
+new,,,new,,A number that only tells one amount from another.,property,Loss Payment.LossPaymentNumber,description,,,
+new,,,column,,acme_things.loss_payment.loss_payment_number as integer,property,Loss Payment.LossPaymentNumber,binding,,,
+new,,,new,,The amount of money that has gone out.,property,Loss Payment.PaidAmount,description,,,
+new,,,unit,,"money, the source names no currency",property,Loss Payment.PaidAmount,annotation unit,,,
+new,,,column,,acme_things.loss_payment.paid_amount as double,property,Loss Payment.PaidAmount,binding,,,
+new,,,new,,Money set aside for the damage of one claim. We expect to pay it and have not paid it.,type,Loss Reserve,description,,,
+new,,,one_is,,one amount that is set aside,type,Loss Reserve,annotation one_is,,,
+new,,,key,,LossReserveNumber,type,Loss Reserve,keyProperty,,,
+new,,,new,,A number that only tells one amount from another.,property,Loss Reserve.LossReserveNumber,description,,,
+new,,,column,,acme_things.loss_reserve.loss_reserve_number as integer,property,Loss Reserve.LossReserveNumber,binding,,,
+new,,,new,,The amount of money that is set aside.,property,Loss Reserve.ReservedAmount,description,,,
+new,,,unit,,"money, the source names no currency",property,Loss Reserve.ReservedAmount,annotation unit,,,
+new,,,column,,acme_things.loss_reserve.reserved_amount as double,property,Loss Reserve.ReservedAmount,binding,,,
+new,,,new,,Money paid for the handling of one claim. Not for the damage itself.,type,Expense Payment,description,,,
+new,,,one_is,,one amount that was paid,type,Expense Payment,annotation one_is,,,
+new,,,key,,ExpensePaymentNumber,type,Expense Payment,keyProperty,,,
+new,,,new,,A number that only tells one amount from another.,property,Expense Payment.ExpensePaymentNumber,description,,,
+new,,,column,,acme_things.expense_payment.expense_payment_number as integer,property,Expense Payment.ExpensePaymentNumber,binding,,,
+new,,,new,,The amount of money that has gone out.,property,Expense Payment.PaidAmount,description,,,
+new,,,unit,,"money, the source names no currency",property,Expense Payment.PaidAmount,annotation unit,,,
+new,,,column,,acme_things.expense_payment.paid_amount as double,property,Expense Payment.PaidAmount,binding,,,
+new,,,new,,Money set aside for the handling of one claim. We expect to pay it and have not paid it.,type,Expense Reserve,description,,,
+new,,,one_is,,one amount that is set aside,type,Expense Reserve,annotation one_is,,,
+new,,,key,,ExpenseReserveNumber,type,Expense Reserve,keyProperty,,,
+new,,,new,,A number that only tells one amount from another.,property,Expense Reserve.ExpenseReserveNumber,description,,,
+new,,,column,,acme_things.expense_reserve.expense_reserve_number as integer,property,Expense Reserve.ExpenseReserveNumber,binding,,,
+new,,,new,,The amount of money that is set aside.,property,Expense Reserve.ReservedAmount,description,,,
+new,,,unit,,"money, the source names no currency",property,Expense Reserve.ReservedAmount,annotation unit,,,
+new,,,column,,acme_things.expense_reserve.reserved_amount as double,property,Expense Reserve.ReservedAmount,binding,,,
+new,,,new,,The policy that this year of cover is a part of.,relationship,belongs to policy,description,,,
+new,,,how_many,,Every coverage year belongs to one policy. A policy has one or more coverage years.,relationship,belongs to policy,annotation how_many,,,
+new,,,reads_back,,has coverage year,relationship,belongs to policy,annotation reads_back,,,
+new,,,join,,coverage_year.policy_number = policy.policy_number,relationship,belongs to policy,binding,,,
+new,,,how_many,,"Every policy has one policy holder. A person can have bought none, one or several policies.",relationship,has policy holder,annotation how_many,,,
+new,,,reads_back,,is policy holder of,relationship,has policy holder,annotation reads_back,,,
+new,,,join,,policy.policy_holder_number = person.person_number,relationship,has policy holder,binding,,,
+new,,,how_many,,"Every policy has one agent. A person can have sold none, one or several policies.",relationship,was sold by agent,annotation how_many,,,
+new,,,reads_back,,is agent of,relationship,was sold by agent,annotation reads_back,,,
+new,,,join,,policy.agent_number = person.person_number,relationship,was sold by agent,binding,,,
+new,,,new,,The place where the property insured by this policy stands.,relationship,insures property in,description,,,
+new,,,how_many,,"Every policy has one place. A place can have none, one or several policies.",relationship,insures property in,annotation how_many,,,
+new,,,reads_back,,has insured property of,relationship,insures property in,annotation reads_back,,,
+new,,,join,,policy.place_number = dim_location.location_key,relationship,insures property in,binding,,,
+new,,,new,,The coverage year that the claim counts for.,relationship,is recorded against,description,,,
+new,,,how_many,,"Every claim is recorded against one coverage year. A coverage year can have none, one or several claims.",relationship,is recorded against,annotation how_many,,,
+new,,,reads_back,,has claim,relationship,is recorded against,annotation reads_back,,,
+new,,,join,,claim.coverage_year_number = coverage_year.coverage_year_number,relationship,is recorded against,binding,,,
+new,,,new,,The kind of disaster behind the claim.,relationship,is linked to catastrophe,description,,,
+new,,,how_many,,A claim has one kind at most. Without one it is No catastrophe. A kind can be behind many claims.,relationship,is linked to catastrophe,annotation how_many,,,
+new,,,reads_back,,is behind claim,relationship,is linked to catastrophe,annotation reads_back,,,
+new,,,join,,claim.catastrophe = dim_catastrophe.catastrophe,relationship,is linked to catastrophe,binding,,,
+new,,,new,,The claim whose damage this money was paid for.,relationship,pays for damage of,description,,,
+new,,,how_many,,"Every loss payment belongs to one claim. A claim can have none, one or several.",relationship,pays for damage of,annotation how_many,,,
+new,,,reads_back,,has loss payment,relationship,pays for damage of,annotation reads_back,,,
+new,,,join,,loss_payment.claim_number = claim.claim_number,relationship,pays for damage of,binding,,,
+new,,,new,,The claim whose damage this money is set aside for.,relationship,is set aside for damage of,description,,,
+new,,,how_many,,Every loss reserve belongs to one claim. A claim has one.,relationship,is set aside for damage of,annotation how_many,,,
+new,,,reads_back,,has loss reserve,relationship,is set aside for damage of,annotation reads_back,,,
+new,,,join,,loss_reserve.claim_number = claim.claim_number,relationship,is set aside for damage of,binding,,,
+new,,,new,,The claim whose handling this money was paid for.,relationship,pays for handling of,description,,,
+new,,,how_many,,Every expense payment belongs to one claim. A claim can have none or one.,relationship,pays for handling of,annotation how_many,,,
+new,,,reads_back,,has expense payment,relationship,pays for handling of,annotation reads_back,,,
+new,,,join,,expense_payment.claim_number = claim.claim_number,relationship,pays for handling of,binding,,,
+new,,,new,,The claim whose handling this money is set aside for.,relationship,is set aside for handling of,description,,,
+new,,,how_many,,Every expense reserve belongs to one claim. A claim has one.,relationship,is set aside for handling of,annotation how_many,,,
+new,,,reads_back,,has expense reserve,relationship,is set aside for handling of,annotation reads_back,,,
+new,,,join,,expense_reserve.claim_number = claim.claim_number,relationship,is set aside for handling of,binding,,,
+new,,,links,,Person (PersonNumber); has policy holder; was sold by agent,rule,Person with two roles,references,,,
+new,,,links,,"Person (FullName, FirstName, LastName, BirthDate, PersonNumber)",rule,Finding a person by name,references,,,
+new,,,links,,Policy; Person (PersonNumber); has policy holder; was sold by agent,rule,Own policy,references,,,
+new,,,links,,Person; Policy; has policy holder; was sold by agent,rule,Who sold to whom,references,,,
+new,,,links,,"Policy; Coverage Year (CoverageStartDate, CoverageEndDate); belongs to policy",rule,Active policy,references,,,
+new,,,links,,"Policy (PolicyStartDate); Coverage Year (StartYear, PolicyYearNumber, Premium)",rule,New business,references,,,
+new,,,links,,"Policy (PolicyEndDate, NumberOfCoverageYears); Coverage Year (PolicyYearNumber); belongs to policy",rule,Renewal retention and lapse,references,,,
+new,,,links,,"Coverage Year (StartYear); Claim (EventDate, OpenedDate, ClosedDate); is recorded against",rule,Which year is meant,references,,,
+new,,,links,,"Coverage Year (CoverageStartDate, CoverageEndDate); Claim (EventDate, OpenedDate, ClosedDate)",rule,Last year this year lately,references,,,
+new,,,links,,"Policy; Coverage Year (CoverageStartDate, CoverageEndDate); Claim (EventDate, OpenedDate, ClosedDate)",rule,Where our data begins and ends,references,,,
+new,,,links,,Coverage Year (StartYear); Claim; Loss Payment; Loss Reserve; Expense Payment; Expense Reserve,rule,The year 2024 is not final,references,,,
+new,,,worked_out,,"average_premium_per_coverage_year for one year of cover, average_policy_size for the whole life",rule,Average premium,annotation worked_out,,,
+new,,,links,,Coverage Year (Premium); Policy,rule,Average premium,references,,,
+new,,,links,,Policy; Coverage Year (Premium); Person; Claim; Place,rule,Size big and small,references,,,
+new,,,worked_out,,total_loss = loss_payments + loss_reserves + expense_payments + expense_reserves,rule,Total loss,annotation worked_out,,,
+new,,,links,,Claim; Loss Payment (PaidAmount); Loss Reserve (ReservedAmount); Expense Payment (PaidAmount); Expense Reserve (ReservedAmount); pays for damage of; is set aside for damage of; pays for handling of; is set aside for handling of,rule,Total loss,references,,,
+new,,,worked_out,,loss_payments + expense_payments,rule,Paid out,annotation worked_out,,,
+new,,,links,,Loss Payment (PaidAmount); Expense Payment (PaidAmount),rule,Paid out,references,,,
+new,,,worked_out,,loss_reserves + expense_reserves,rule,Reserves,annotation worked_out,,,
+new,,,links,,Loss Reserve (ReservedAmount); Expense Reserve (ReservedAmount); Claim (ClaimStatus),rule,Reserves,references,,,
+new,,,worked_out,,expense_payments + expense_reserves,rule,Claim expenses,annotation worked_out,,,
+new,,,links,,Expense Payment (PaidAmount); Expense Reserve (ReservedAmount),rule,Claim expenses,references,,,
+new,,,worked_out,,"average_loss_per_claim = total_loss / claim_count, claims_per_coverage_year = claim_count / coverage_year_count",rule,Severity and frequency,annotation worked_out,,,
+new,,,links,,Claim; Coverage Year; Loss Payment; Loss Reserve; Expense Payment; Expense Reserve; is recorded against,rule,Severity and frequency,references,,,
+new,,,worked_out,,loss_ratio = total_loss / total_premium,rule,Loss ratio,annotation worked_out,,,
+new,,,links,,Coverage Year (Premium); Loss Payment (PaidAmount); Loss Reserve (ReservedAmount); Expense Payment (PaidAmount); Expense Reserve (ReservedAmount); Catastrophe,rule,Loss ratio,references,,,
+new,,,worked_out,,policies_without_claims = policy_count - policies_with_claims,rule,Policies without claims,annotation worked_out,,,
+new,,,links,,Policy; Claim; is recorded against,rule,Policies without claims,references,,,
+new,,,links,,Catastrophe (CatastropheKind); Claim (EventDate); is linked to catastrophe,rule,Storm and weather,references,,,
+new,,,links,,"Claim (OutsideCoverageDates, EventDate, OpenedDate, ClosedDate); Policy; is recorded against",rule,Claims to check,references,,,
+new,,,links,,Person; Coverage Year (Premium); Place; was sold by agent,rule,Best and worst,references,,,
+new,,,links,,Coverage Year (Premium); Person,rule,Profit and running costs,references,,,
+new,,,links,,"Claim (ReportedDate, EventDate, OpenedDate, ClosedDate); Loss Payment; Expense Payment",rule,What we do not know about a claim,references,,,
+new,,,links,,Person; Policy; Place,rule,What we do not know about people and policies,references,,,
+new,,,links,,Policy; Claim (ClosedDate); Catastrophe,rule,Zero none and not known,references,,,

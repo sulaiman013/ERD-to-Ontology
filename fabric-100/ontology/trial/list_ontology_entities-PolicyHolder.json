@@ -1,0 +1,65 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"values\":[{\"lineageTag\":\"<id>\",\"name\":\"PolicyHolder\",\"backingTable\":\"dim_policy_holder\",\"overriddenMetadataFields\":[],\"keyProperties\":[\"PolicyHolderKey\"],\"additionalBackingTables\":[],\"properties\":[{\"name\":\"FullName\",\"lineageTag\":\"<id>\",\"dataType\":\"string\",\"backingConfiguration\":{\"type\":\"default\",\"valueColumn\":{\"table\":\"dim_policy_holder\",\"column\":\"full_name\"}},\"overriddenMetadataFields\":[],\"synonyms\":[],\"annotations\":[]},{\"name\":\"PolicyHolderKey\",\"lineageTag\":\"<id>\",\"dataType\":\"int64\",\"backingConfiguration\":{\"type\":\"default\",\"valueColumn\":{\"table\":\"dim_policy_holder\",\"column\":\"policy_holder_key\"}},\"overriddenMetadataFields\":[],\"synonyms\":[],\"annotations\":[]}],\"synonyms\":[\"customer\"],\"annotations\":[],\"resourceLinks\":[]}]}"
+   }
+  ],
+  "structuredContent": {
+   "values": [
+    {
+     "lineageTag": "<id>",
+     "name": "PolicyHolder",
+     "backingTable": "dim_policy_holder",
+     "overriddenMetadataFields": [],
+     "keyProperties": [
+      "PolicyHolderKey"
+     ],
+     "additionalBackingTables": [],
+     "properties": [
+      {
+       "name": "FullName",
+       "lineageTag": "<id>",
+       "dataType": "string",
+       "backingConfiguration": {
+        "type": "default",
+        "valueColumn": {
+         "table": "dim_policy_holder",
+         "column": "full_name"
+        }
+       },
+       "overriddenMetadataFields": [],
+       "synonyms": [],
+       "annotations": []
+      },
+      {
+       "name": "PolicyHolderKey",
+       "lineageTag": "<id>",
+       "dataType": "int64",
+       "backingConfiguration": {
+        "type": "default",
+        "valueColumn": {
+         "table": "dim_policy_holder",
+         "column": "policy_holder_key"
+        }
+       },
+       "overriddenMetadataFields": [],
+       "synonyms": [],
+       "annotations": []
+      }
+     ],
+     "synonyms": [
+      "customer"
+     ],
+     "annotations": [],
+     "resourceLinks": []
+    }
+   ]
+  },
+  "isError": false,
+  "resultType": "complete"
+ },
+ "id": 4,
+ "jsonrpc": "2.0"
+}

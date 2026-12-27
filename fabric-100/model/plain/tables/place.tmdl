@@ -1,0 +1,45 @@
+/// One row is one place, a city or a street address in it.
+table place
+
+	/// City of the insured property.
+	column city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city
+
+	/// Full name of the US state of the insured property, for example Texas.
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	/// Two letter code of the same state, for example TX.
+	column state_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_code
+
+	/// Street address of the insured property. Empty for almost all policies.
+	column street_address
+		dataType: string
+		summarizeBy: none
+		sourceColumn: street_address
+
+	/// Postal code of the street address. Empty for almost all policies.
+	column postal_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: postal_code
+
+	column location_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: location_key
+
+	partition place = entity
+		mode: directLake
+		source
+			entityName: dim_location
+			schemaName: acme_star
+			expressionSource: OneLake

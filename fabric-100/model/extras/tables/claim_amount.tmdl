@@ -1,0 +1,55 @@
+/// One row is one amount of one claim.
+table claim_amount
+
+	/// Loss payments, loss reserves, expense payments and expense reserves together. A policy without claims has a total loss of zero.
+	measure total_loss = SUM(claim_amount[amount])
+
+	/// Money paid out for what happened. One of the four parts of total loss.
+	measure loss_payments = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = "Loss payment"))
+
+	/// Money set aside for what happened. One of the four parts of total loss.
+	measure loss_reserves = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = "Loss reserve"))
+
+	/// Money paid for handling claims. One of the four parts of total loss.
+	measure expense_payments = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = "Expense payment"))
+
+	/// Money set aside for handling claims. One of the four parts of total loss.
+	measure expense_reserves = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = "Expense reserve"))
+
+	/// Total loss divided by the number of claims. Empty where there are no claims. It is total_loss / claim_count. Do not add up its rows.
+	measure average_loss_per_claim = DIVIDE([total_loss] + 0, [claim_count])
+
+	/// Total loss divided by premium, for the same coverage years. 0.43 means 43 percent. With no year chosen, it covers the whole life of the policies. A policy without claims has a loss ratio of zero. It is total_loss / total_premium. Not by claim details. Do not add up its rows.
+	measure loss_ratio = DIVIDE([total_loss] + 0, [total_premium])
+		formatString: 0.0%
+
+	column claim_amount_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: claim_amount_key
+
+	column claim_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: claim_key
+
+	column amount_type_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: amount_type_key
+
+	column amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: amount
+
+	partition claim_amount = entity
+		mode: directLake
+		source
+			entityName: fact_claim_amount
+			schemaName: acme_star
+			expressionSource: OneLake

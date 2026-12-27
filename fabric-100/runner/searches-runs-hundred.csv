@@ -1,0 +1,1815 @@
+model,setup,question_id,run,step,pages,opened_places,opened_in_first_three
+claude-opus-5-6,layer_ontology,Q001,1,1,10,2 3,yes
+claude-opus-5-6,layer_ontology,Q002,1,1,10,,
+claude-opus-5-6,layer_ontology,Q005,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q006,1,1,1,1,yes
+claude-opus-5-6,layer_ontology,Q007,1,1,10,,
+claude-opus-5-6,layer_ontology,Q009,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q010,1,2,10,1,yes
+claude-opus-5-6,layer_ontology,Q011,1,1,10,,
+claude-opus-5-6,layer_ontology,Q013,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q014,1,1,10,1 9,some
+claude-opus-5-6,layer_ontology,Q016,1,1,10,,
+claude-opus-5-6,layer_ontology,Q017,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q018,1,1,10,10,no
+claude-opus-5-6,layer_ontology,Q018,1,5,10,3,yes
+claude-opus-5-6,layer_ontology,Q021,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q022,1,1,10,4,no
+claude-opus-5-6,layer_ontology,Q023,1,1,10,1 8,some
+claude-opus-5-6,layer_ontology,Q024,1,1,10,,
+claude-opus-5-6,layer_ontology,Q025,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q028,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q029,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q030,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q032,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q033,1,1,2,,
+claude-opus-5-6,layer_ontology,Q034,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q034,1,4,10,,
+claude-opus-5-6,layer_ontology,Q036,1,1,10,9,no
+claude-opus-5-6,layer_ontology,Q037,1,1,10,2,yes
+claude-opus-5-6,layer_ontology,Q040,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q041,1,1,10,,
+claude-opus-5-6,layer_ontology,Q042,1,1,10,2,yes
+claude-opus-5-6,layer_ontology,Q043,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q044,1,1,10,2,yes
+claude-opus-5-6,layer_ontology,Q045,1,1,6,1,yes
+claude-opus-5-6,layer_ontology,Q046,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q047,1,1,10,4,no
+claude-opus-5-6,layer_ontology,Q049,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q050,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q051,1,1,0,,
+claude-opus-5-6,layer_ontology,Q053,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q056,1,1,10,7,no
+claude-opus-5-6,layer_ontology,Q059,1,1,1,1,yes
+claude-opus-5-6,layer_ontology,Q060,1,4,10,,
+claude-opus-5-6,layer_ontology,Q061,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q063,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q065,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q068,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q068,1,4,10,2,yes
+claude-opus-5-6,layer_ontology,Q069,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q070,1,1,10,,
+claude-opus-5-6,layer_ontology,Q071,1,1,10,4,no
+claude-opus-5-6,layer_ontology,Q072,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q073,1,2,10,,
+claude-opus-5-6,layer_ontology,Q077,1,1,10,,
+claude-opus-5-6,layer_ontology,Q078,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q079,1,1,10,6,no
+claude-opus-5-6,layer_ontology,Q080,1,1,10,,
+claude-opus-5-6,layer_ontology,Q085,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q088,1,2,10,2,yes
+claude-opus-5-6,layer_ontology,Q090,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q091,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q092,1,1,10,1 2,yes
+claude-opus-5-6,layer_ontology,Q093,1,1,1,1,yes
+claude-opus-5-6,layer_ontology,Q094,1,1,10,1,yes
+claude-opus-5-6,layer_ontology,Q095,1,1,10,,
+claude-opus-5-6,layer_ontology,Q097,1,1,10,,
+claude-opus-5-6,layer_ontology,Q097,1,2,10,,
+claude-opus-5-6,layer_ontology,Q100,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q001,1,1,10,2,yes
+claude-opus-5-6,raw_ontology,Q002,1,1,10,2 1 10,some
+claude-opus-5-6,raw_ontology,Q003,1,1,10,2 3,yes
+claude-opus-5-6,raw_ontology,Q004,1,1,10,3 1,yes
+claude-opus-5-6,raw_ontology,Q005,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q005,1,4,10,,
+claude-opus-5-6,raw_ontology,Q006,1,1,1,1,yes
+claude-opus-5-6,raw_ontology,Q006,1,4,10,2,yes
+claude-opus-5-6,raw_ontology,Q007,1,1,10,1 2,yes
+claude-opus-5-6,raw_ontology,Q008,1,4,10,1,yes
+claude-opus-5-6,raw_ontology,Q009,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q010,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q011,1,1,10,6,no
+claude-opus-5-6,raw_ontology,Q012,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q013,1,1,10,2 1,yes
+claude-opus-5-6,raw_ontology,Q014,1,1,10,1 9,some
+claude-opus-5-6,raw_ontology,Q015,1,1,0,,
+claude-opus-5-6,raw_ontology,Q015,1,3,10,5,no
+claude-opus-5-6,raw_ontology,Q016,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q017,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q018,1,1,10,6,no
+claude-opus-5-6,raw_ontology,Q018,1,2,10,,
+claude-opus-5-6,raw_ontology,Q019,1,1,10,,
+claude-opus-5-6,raw_ontology,Q020,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q020,1,3,10,1,yes
+claude-opus-5-6,raw_ontology,Q021,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q022,1,1,10,4,no
+claude-opus-5-6,raw_ontology,Q023,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q024,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q025,1,1,10,1 9,some
+claude-opus-5-6,raw_ontology,Q026,1,1,10,5 1,some
+claude-opus-5-6,raw_ontology,Q027,1,1,10,1 6,some
+claude-opus-5-6,raw_ontology,Q028,1,1,10,1 2,yes
+claude-opus-5-6,raw_ontology,Q029,1,1,0,,
+claude-opus-5-6,raw_ontology,Q029,1,3,10,1,yes
+claude-opus-5-6,raw_ontology,Q030,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q031,1,1,10,1 6,some
+claude-opus-5-6,raw_ontology,Q032,1,1,10,1 4,some
+claude-opus-5-6,raw_ontology,Q033,1,1,2,,
+claude-opus-5-6,raw_ontology,Q034,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q034,1,3,10,,
+claude-opus-5-6,raw_ontology,Q035,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q036,1,1,10,3 1 4,some
+claude-opus-5-6,raw_ontology,Q037,1,1,10,2,yes
+claude-opus-5-6,raw_ontology,Q037,1,3,10,,
+claude-opus-5-6,raw_ontology,Q038,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q038,1,4,10,1,yes
+claude-opus-5-6,raw_ontology,Q039,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q039,1,2,10,2,yes
+claude-opus-5-6,raw_ontology,Q040,1,1,10,1 6,some
+claude-opus-5-6,raw_ontology,Q041,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q042,1,1,0,,
+claude-opus-5-6,raw_ontology,Q042,1,4,10,,
+claude-opus-5-6,raw_ontology,Q043,1,1,10,2,yes
+claude-opus-5-6,raw_ontology,Q044,1,1,10,2,yes
+claude-opus-5-6,raw_ontology,Q045,1,1,6,1 4,some
+claude-opus-5-6,raw_ontology,Q046,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q046,1,3,10,1,yes
+claude-opus-5-6,raw_ontology,Q047,1,1,10,1 2,yes
+claude-opus-5-6,raw_ontology,Q048,1,1,10,4 1,some
+claude-opus-5-6,raw_ontology,Q049,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q050,1,1,10,2 1,yes
+claude-opus-5-6,raw_ontology,Q051,1,1,10,1 9,some
+claude-opus-5-6,raw_ontology,Q052,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q053,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q053,1,3,10,2,yes
+claude-opus-5-6,raw_ontology,Q054,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q055,1,1,10,3 6,some
+claude-opus-5-6,raw_ontology,Q056,1,1,1,1,yes
+claude-opus-5-6,raw_ontology,Q057,1,1,10,1 3,yes
+claude-opus-5-6,raw_ontology,Q058,1,1,10,3,yes
+claude-opus-5-6,raw_ontology,Q059,1,1,1,1,yes
+claude-opus-5-6,raw_ontology,Q060,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q061,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q062,1,1,10,9,no
+claude-opus-5-6,raw_ontology,Q063,1,1,10,1 4,some
+claude-opus-5-6,raw_ontology,Q064,1,1,10,7,no
+claude-opus-5-6,raw_ontology,Q065,1,1,10,2 1 4,some
+claude-opus-5-6,raw_ontology,Q067,1,1,10,1 4,some
+claude-opus-5-6,raw_ontology,Q068,1,1,10,1 2 8,some
+claude-opus-5-6,raw_ontology,Q069,1,1,10,1 3,yes
+claude-opus-5-6,raw_ontology,Q069,1,3,10,,
+claude-opus-5-6,raw_ontology,Q070,1,1,10,1 3,yes
+claude-opus-5-6,raw_ontology,Q071,1,1,10,4,no
+claude-opus-5-6,raw_ontology,Q072,1,1,10,3 1 2,yes
+claude-opus-5-6,raw_ontology,Q073,1,1,10,1 5,some
+claude-opus-5-6,raw_ontology,Q074,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q075,1,1,10,5 4,no
+claude-opus-5-6,raw_ontology,Q076,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q077,1,1,10,3 4 1,some
+claude-opus-5-6,raw_ontology,Q078,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q079,1,1,10,7,no
+claude-opus-5-6,raw_ontology,Q080,1,1,10,2 7,some
+claude-opus-5-6,raw_ontology,Q081,1,1,10,5,no
+claude-opus-5-6,raw_ontology,Q082,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q082,1,4,10,,
+claude-opus-5-6,raw_ontology,Q083,1,1,10,4,no
+claude-opus-5-6,raw_ontology,Q084,1,1,10,3,yes
+claude-opus-5-6,raw_ontology,Q085,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q086,1,1,10,1 4,some
+claude-opus-5-6,raw_ontology,Q087,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q088,1,1,10,10 4 2,some
+claude-opus-5-6,raw_ontology,Q090,1,1,10,1 10,some
+claude-opus-5-6,raw_ontology,Q091,1,1,10,1 5,some
+claude-opus-5-6,raw_ontology,Q092,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q093,1,1,1,1,yes
+claude-opus-5-6,raw_ontology,Q093,1,3,10,3,yes
+claude-opus-5-6,raw_ontology,Q094,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q095,1,1,10,1 2,yes
+claude-opus-5-6,raw_ontology,Q096,1,1,10,5,no
+claude-opus-5-6,raw_ontology,Q097,1,1,10,,
+claude-opus-5-6,raw_ontology,Q097,1,2,10,2,yes
+claude-opus-5-6,raw_ontology,Q098,1,1,10,1,yes
+claude-opus-5-6,raw_ontology,Q099,1,1,10,8 2,some
+claude-opus-5-6,raw_ontology,Q100,1,1,10,1 2,yes
+claude-opus-5-6,star_ontology,Q001,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q002,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q003,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q004,1,1,10,,
+claude-opus-5-6,star_ontology,Q005,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q006,1,1,1,1,yes
+claude-opus-5-6,star_ontology,Q007,1,1,10,3,yes
+claude-opus-5-6,star_ontology,Q009,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q010,1,1,10,,
+claude-opus-5-6,star_ontology,Q011,1,1,10,,
+claude-opus-5-6,star_ontology,Q013,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q014,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q016,1,1,10,,
+claude-opus-5-6,star_ontology,Q017,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q018,1,1,10,,
+claude-opus-5-6,star_ontology,Q020,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q021,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q022,1,1,10,4,no
+claude-opus-5-6,star_ontology,Q023,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q025,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q026,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q027,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q028,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q029,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q030,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q031,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q032,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q033,1,1,2,1,yes
+claude-opus-5-6,star_ontology,Q034,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q034,1,5,10,,
+claude-opus-5-6,star_ontology,Q035,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q037,1,1,10,,
+claude-opus-5-6,star_ontology,Q039,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q040,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q041,1,1,10,,
+claude-opus-5-6,star_ontology,Q043,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q044,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q045,1,1,6,1,yes
+claude-opus-5-6,star_ontology,Q046,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q047,1,1,10,6,no
+claude-opus-5-6,star_ontology,Q049,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q050,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q051,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q053,1,1,10,,
+claude-opus-5-6,star_ontology,Q056,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q059,1,1,1,1,yes
+claude-opus-5-6,star_ontology,Q060,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q060,1,4,10,,
+claude-opus-5-6,star_ontology,Q061,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q063,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q065,1,1,10,1 2,yes
+claude-opus-5-6,star_ontology,Q067,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q068,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q068,1,4,10,1,yes
+claude-opus-5-6,star_ontology,Q069,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q070,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q071,1,1,10,4,no
+claude-opus-5-6,star_ontology,Q072,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q073,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q075,1,1,10,,
+claude-opus-5-6,star_ontology,Q076,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q077,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q078,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q079,1,1,10,6,no
+claude-opus-5-6,star_ontology,Q080,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q082,1,1,10,3,yes
+claude-opus-5-6,star_ontology,Q085,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q086,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q088,1,1,10,3 2,yes
+claude-opus-5-6,star_ontology,Q090,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q091,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q092,1,1,10,1 5,some
+claude-opus-5-6,star_ontology,Q093,1,1,1,1,yes
+claude-opus-5-6,star_ontology,Q094,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q095,1,1,10,1,yes
+claude-opus-5-6,star_ontology,Q097,1,1,10,,
+claude-opus-5-6,star_ontology,Q097,1,2,10,4,no
+claude-opus-5-6,star_ontology,Q098,1,1,10,2,yes
+claude-opus-5-6,star_ontology,Q100,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q001,1,1,10,5 9,no
+claude-opus-5-6,view_from_ontology,Q002,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q005,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q006,1,1,1,1,yes
+claude-opus-5-6,view_from_ontology,Q007,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q009,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q010,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q011,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q014,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q016,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q017,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q018,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q022,1,1,10,4,no
+claude-opus-5-6,view_from_ontology,Q023,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q025,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q028,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q029,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q030,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q032,1,1,10,2,yes
+claude-opus-5-6,view_from_ontology,Q033,1,1,2,,
+claude-opus-5-6,view_from_ontology,Q034,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q038,1,2,10,,
+claude-opus-5-6,view_from_ontology,Q040,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q043,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q044,1,1,10,2,yes
+claude-opus-5-6,view_from_ontology,Q045,1,1,6,1,yes
+claude-opus-5-6,view_from_ontology,Q046,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q047,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q051,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q053,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q056,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q059,1,1,1,1,yes
+claude-opus-5-6,view_from_ontology,Q060,1,5,10,,
+claude-opus-5-6,view_from_ontology,Q061,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q063,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q065,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q068,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q069,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q071,1,1,10,4,no
+claude-opus-5-6,view_from_ontology,Q073,1,1,10,8,no
+claude-opus-5-6,view_from_ontology,Q078,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q079,1,1,10,6,no
+claude-opus-5-6,view_from_ontology,Q080,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q085,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q088,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q090,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q091,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q092,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q093,1,1,1,1,yes
+claude-opus-5-6,view_from_ontology,Q094,1,1,10,1,yes
+claude-opus-5-6,view_from_ontology,Q097,1,1,10,,
+claude-opus-5-6,view_from_ontology,Q097,1,2,10,,
+claude-opus-5-6,view_from_ontology,Q100,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q001,1,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q001,2,1,10,5 6,no
+deepseek-v4.1-flash-1214,layer_ontology,Q001,2,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q001,2,5,10,2 5,some
+deepseek-v4.1-flash-1214,layer_ontology,Q001,3,1,10,7,no
+deepseek-v4.1-flash-1214,layer_ontology,Q001,3,3,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q002,2,1,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q002,3,1,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q003,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q005,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q005,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q005,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q006,1,1,1,,
+deepseek-v4.1-flash-1214,layer_ontology,Q006,2,1,1,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q006,3,1,3,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q007,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q007,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q007,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q008,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q008,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q008,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q009,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q009,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q009,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q010,1,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q010,2,2,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q010,3,2,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q011,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q011,1,2,10,5,no
+deepseek-v4.1-flash-1214,layer_ontology,Q011,1,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q011,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q011,2,2,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q011,3,1,10,6,no
+deepseek-v4.1-flash-1214,layer_ontology,Q011,3,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q012,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q012,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q012,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q014,1,1,10,1 9,some
+deepseek-v4.1-flash-1214,layer_ontology,Q014,2,1,10,1 9,some
+deepseek-v4.1-flash-1214,layer_ontology,Q014,3,1,10,9,no
+deepseek-v4.1-flash-1214,layer_ontology,Q015,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q015,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q015,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q016,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q016,1,3,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q016,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q016,2,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q016,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q016,3,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q017,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q017,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q017,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q018,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,1,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,1,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,1,5,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,2,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,3,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,3,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,3,4,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q018,3,5,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q020,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q020,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q021,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q022,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q022,1,2,10,7 2,some
+deepseek-v4.1-flash-1214,layer_ontology,Q022,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q022,2,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q022,2,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q022,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q022,3,2,10,7,no
+deepseek-v4.1-flash-1214,layer_ontology,Q023,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q023,1,2,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q023,1,4,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q023,2,1,10,1 2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q023,3,1,10,1 9,some
+deepseek-v4.1-flash-1214,layer_ontology,Q024,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q024,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q024,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q025,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q025,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q025,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q026,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q026,1,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q026,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q026,2,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q026,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q026,3,3,0,,
+deepseek-v4.1-flash-1214,layer_ontology,Q026,3,4,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q028,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q028,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q028,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q029,1,1,0,,
+deepseek-v4.1-flash-1214,layer_ontology,Q029,1,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q029,1,6,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q029,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q029,2,2,0,,
+deepseek-v4.1-flash-1214,layer_ontology,Q029,2,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q029,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q029,3,4,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q030,1,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q030,2,1,10,4 2,some
+deepseek-v4.1-flash-1214,layer_ontology,Q030,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q031,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q032,1,1,10,1 3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q032,2,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q033,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q033,2,1,2,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q033,3,1,4,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q034,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q034,1,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q034,1,4,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q034,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q034,2,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q034,2,3,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q034,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q034,3,4,1,,
+deepseek-v4.1-flash-1214,layer_ontology,Q034,3,5,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q036,2,1,10,6,no
+deepseek-v4.1-flash-1214,layer_ontology,Q036,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q036,3,2,10,9,no
+deepseek-v4.1-flash-1214,layer_ontology,Q037,1,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q037,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q037,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q038,1,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q038,2,1,10,8,no
+deepseek-v4.1-flash-1214,layer_ontology,Q038,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q038,3,2,10,2 10,some
+deepseek-v4.1-flash-1214,layer_ontology,Q039,2,1,10,10,no
+deepseek-v4.1-flash-1214,layer_ontology,Q040,1,1,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q040,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q040,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q041,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q041,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q041,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q042,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q042,2,1,10,2 1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q042,3,1,10,1 2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q043,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q043,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q043,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q044,1,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q044,2,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q044,3,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q045,1,1,6,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q045,2,1,6,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q045,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q046,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q046,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q046,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q047,1,1,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q047,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q047,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q049,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q049,2,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q049,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q050,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q050,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q051,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q051,1,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q051,1,3,10,9,no
+deepseek-v4.1-flash-1214,layer_ontology,Q051,1,5,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q051,2,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q051,2,3,0,,
+deepseek-v4.1-flash-1214,layer_ontology,Q051,2,4,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q051,3,1,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q051,3,2,0,,
+deepseek-v4.1-flash-1214,layer_ontology,Q053,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q053,1,3,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q053,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q053,2,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q053,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q055,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q055,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q055,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q056,1,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q056,2,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q056,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q056,3,2,10,1 5,some
+deepseek-v4.1-flash-1214,layer_ontology,Q057,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q059,1,1,1,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q059,2,1,1,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q059,3,1,1,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q060,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q060,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q060,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q061,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q061,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q061,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q062,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q063,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q063,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q063,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q064,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q064,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q065,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q065,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q065,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q067,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q068,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q068,1,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q068,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q068,2,3,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q068,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q069,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q069,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q070,1,1,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q070,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q070,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q071,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q071,1,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q071,2,1,10,1 4,some
+deepseek-v4.1-flash-1214,layer_ontology,Q071,2,5,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q071,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q071,3,3,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q072,2,1,10,10 9,no
+deepseek-v4.1-flash-1214,layer_ontology,Q073,1,1,10,8,no
+deepseek-v4.1-flash-1214,layer_ontology,Q073,1,3,10,3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q073,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q073,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q073,3,2,10,7,no
+deepseek-v4.1-flash-1214,layer_ontology,Q074,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q074,1,2,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q074,2,1,10,10,no
+deepseek-v4.1-flash-1214,layer_ontology,Q074,3,1,10,1 3,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q076,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q076,1,3,0,,
+deepseek-v4.1-flash-1214,layer_ontology,Q076,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q076,2,2,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q077,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q077,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q077,3,2,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q078,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q078,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q078,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q079,1,1,10,6,no
+deepseek-v4.1-flash-1214,layer_ontology,Q079,1,3,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q079,2,1,10,1 6,some
+deepseek-v4.1-flash-1214,layer_ontology,Q079,2,4,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q079,3,1,10,6 9,no
+deepseek-v4.1-flash-1214,layer_ontology,Q080,1,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q080,2,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q080,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q083,3,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q084,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q084,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q084,2,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q084,2,3,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q084,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q084,3,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q085,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q085,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q085,3,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q086,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q088,1,1,8,5,no
+deepseek-v4.1-flash-1214,layer_ontology,Q088,2,1,10,2 5,some
+deepseek-v4.1-flash-1214,layer_ontology,Q088,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q090,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q090,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q090,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q090,3,4,10,4,no
+deepseek-v4.1-flash-1214,layer_ontology,Q091,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q091,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q092,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q092,1,2,10,1 2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q092,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q092,2,3,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q092,3,1,10,2 1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q092,3,4,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q093,1,1,1,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q093,2,1,1,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q093,3,1,1,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q094,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q094,1,2,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q094,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q094,2,2,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q094,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q094,3,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q094,3,3,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q095,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q095,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q096,1,1,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q096,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q096,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q097,1,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q097,1,2,10,3 2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q097,1,4,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q097,2,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q097,2,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q097,2,3,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q097,3,1,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q097,3,2,10,,
+deepseek-v4.1-flash-1214,layer_ontology,Q097,3,3,10,2,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q099,1,1,10,1 8,some
+deepseek-v4.1-flash-1214,layer_ontology,Q099,2,1,10,1 8,some
+deepseek-v4.1-flash-1214,layer_ontology,Q099,3,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q100,1,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q100,2,1,10,1,yes
+deepseek-v4.1-flash-1214,layer_ontology,Q100,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q001,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q001,1,2,10,9,no
+deepseek-v4.1-flash-1214,raw_ontology,Q001,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q001,2,2,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q001,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q001,3,2,10,7,no
+deepseek-v4.1-flash-1214,raw_ontology,Q002,1,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q002,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q002,2,1,10,2 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q002,2,4,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q002,2,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q002,3,1,10,2 6,some
+deepseek-v4.1-flash-1214,raw_ontology,Q003,1,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q003,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q003,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q003,2,2,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q003,3,1,10,8,no
+deepseek-v4.1-flash-1214,raw_ontology,Q004,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q004,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q004,3,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q005,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q005,1,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q005,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q005,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q005,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q005,3,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q006,1,1,4,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q006,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q006,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q006,2,1,1,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q006,2,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q006,2,4,4,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q006,3,1,3,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q006,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q007,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q007,1,2,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q007,1,3,10,2 3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q007,2,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q007,2,4,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q007,3,1,10,3 9,some
+deepseek-v4.1-flash-1214,raw_ontology,Q007,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q007,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q008,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q008,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q008,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q008,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q008,2,1,10,2 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q008,2,4,10,9 2,some
+deepseek-v4.1-flash-1214,raw_ontology,Q008,3,1,10,1 3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q009,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q009,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q009,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q010,1,1,10,10,no
+deepseek-v4.1-flash-1214,raw_ontology,Q010,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q010,2,1,10,9,no
+deepseek-v4.1-flash-1214,raw_ontology,Q010,2,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q010,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q010,3,1,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q010,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q011,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q011,1,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q011,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q011,2,2,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q011,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q011,3,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q012,1,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q012,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q012,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q012,2,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q012,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q012,3,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q012,3,3,10,1 5,some
+deepseek-v4.1-flash-1214,raw_ontology,Q013,1,1,10,2 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q013,2,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q013,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q013,3,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q013,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q014,1,1,10,1 9,some
+deepseek-v4.1-flash-1214,raw_ontology,Q014,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q014,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q015,1,1,0,,
+deepseek-v4.1-flash-1214,raw_ontology,Q015,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q015,2,1,0,,
+deepseek-v4.1-flash-1214,raw_ontology,Q015,2,2,0,,
+deepseek-v4.1-flash-1214,raw_ontology,Q015,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q015,3,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q016,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q016,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q016,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q017,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q017,1,3,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q017,2,1,10,1 10,some
+deepseek-v4.1-flash-1214,raw_ontology,Q017,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q017,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q018,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q018,1,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q018,1,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q018,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q018,2,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q018,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q018,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q018,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q018,3,2,10,9,no
+deepseek-v4.1-flash-1214,raw_ontology,Q020,1,1,10,1 3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q020,2,1,10,2 9,some
+deepseek-v4.1-flash-1214,raw_ontology,Q020,3,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q021,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q021,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q021,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q022,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q022,1,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q022,1,4,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q022,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q022,2,2,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q022,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q022,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q022,3,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q022,3,3,10,10,no
+deepseek-v4.1-flash-1214,raw_ontology,Q023,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q023,1,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q023,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q023,2,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q023,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q023,3,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q024,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q024,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q024,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q025,1,1,10,1 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q025,1,4,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q025,2,1,10,4 1 9,some
+deepseek-v4.1-flash-1214,raw_ontology,Q025,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q025,3,4,10,1 6,some
+deepseek-v4.1-flash-1214,raw_ontology,Q026,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q026,1,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q026,2,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q026,3,1,10,2 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q027,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q027,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q027,2,1,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q027,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q027,3,1,10,6 1,some
+deepseek-v4.1-flash-1214,raw_ontology,Q028,1,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q028,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q028,2,1,10,1 2 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q028,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q028,3,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q028,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q029,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q029,1,2,0,,
+deepseek-v4.1-flash-1214,raw_ontology,Q029,1,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q029,2,1,0,,
+deepseek-v4.1-flash-1214,raw_ontology,Q029,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q029,2,5,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q029,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q029,3,2,0,,
+deepseek-v4.1-flash-1214,raw_ontology,Q029,3,3,0,,
+deepseek-v4.1-flash-1214,raw_ontology,Q029,3,7,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q030,1,1,10,2 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q030,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q030,2,3,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q030,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q031,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q031,2,1,10,9,no
+deepseek-v4.1-flash-1214,raw_ontology,Q031,2,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q031,3,1,10,1 7,some
+deepseek-v4.1-flash-1214,raw_ontology,Q032,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q032,2,1,10,1 3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q032,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q032,3,1,10,1 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q033,1,1,2,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q033,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q033,2,1,3,,
+deepseek-v4.1-flash-1214,raw_ontology,Q033,2,2,6,4 1,some
+deepseek-v4.1-flash-1214,raw_ontology,Q033,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q033,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q034,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q034,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q034,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q034,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q034,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q034,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q034,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q034,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q034,3,3,8,,
+deepseek-v4.1-flash-1214,raw_ontology,Q034,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q034,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q035,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q035,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q035,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q036,1,1,10,2 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q036,2,1,10,3 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q036,2,4,10,7,no
+deepseek-v4.1-flash-1214,raw_ontology,Q036,3,1,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q036,3,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q037,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q037,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q037,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q037,2,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q037,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q037,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q038,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q038,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q038,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q038,1,7,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q038,2,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q038,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q038,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q038,3,6,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q039,1,1,10,1 5 2,some
+deepseek-v4.1-flash-1214,raw_ontology,Q039,1,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q039,2,1,10,1 7,some
+deepseek-v4.1-flash-1214,raw_ontology,Q039,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q039,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q039,3,1,10,4 5,no
+deepseek-v4.1-flash-1214,raw_ontology,Q039,3,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q040,1,1,10,1 7 3,some
+deepseek-v4.1-flash-1214,raw_ontology,Q040,2,1,10,1 5,some
+deepseek-v4.1-flash-1214,raw_ontology,Q040,3,1,10,1 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q041,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q041,1,3,10,8,no
+deepseek-v4.1-flash-1214,raw_ontology,Q041,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q041,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q041,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q041,3,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q041,3,3,10,5,no
+deepseek-v4.1-flash-1214,raw_ontology,Q042,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q042,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q042,3,2,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q043,1,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q043,2,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q043,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q044,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q044,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q044,2,2,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q044,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q045,1,1,10,1 6,some
+deepseek-v4.1-flash-1214,raw_ontology,Q045,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q045,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q045,2,1,10,1 6,some
+deepseek-v4.1-flash-1214,raw_ontology,Q045,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q045,3,1,6,1 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q045,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q045,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q046,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q046,1,2,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q046,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q046,2,1,10,1 10,some
+deepseek-v4.1-flash-1214,raw_ontology,Q046,3,1,10,1 4 3,some
+deepseek-v4.1-flash-1214,raw_ontology,Q047,1,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q047,2,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q047,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q047,3,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q047,3,4,3,,
+deepseek-v4.1-flash-1214,raw_ontology,Q048,1,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q048,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q048,2,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q048,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q048,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q049,1,1,10,1 5,some
+deepseek-v4.1-flash-1214,raw_ontology,Q049,2,1,10,1 7,some
+deepseek-v4.1-flash-1214,raw_ontology,Q049,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q049,3,1,10,1 5,some
+deepseek-v4.1-flash-1214,raw_ontology,Q049,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q049,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q050,1,1,10,2 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q050,2,1,10,1 5,some
+deepseek-v4.1-flash-1214,raw_ontology,Q050,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q050,3,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q051,1,1,10,1 9,some
+deepseek-v4.1-flash-1214,raw_ontology,Q051,1,2,0,,
+deepseek-v4.1-flash-1214,raw_ontology,Q051,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q051,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q051,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q051,2,4,0,,
+deepseek-v4.1-flash-1214,raw_ontology,Q051,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q051,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q051,3,2,10,4 10,no
+deepseek-v4.1-flash-1214,raw_ontology,Q051,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q052,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q052,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q052,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q053,1,1,10,9 6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q053,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q053,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q053,2,1,10,1 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q053,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q053,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q053,3,1,10,5,no
+deepseek-v4.1-flash-1214,raw_ontology,Q053,3,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q054,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q054,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q054,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q055,1,1,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q055,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q055,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q055,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q055,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q055,2,3,10,10,no
+deepseek-v4.1-flash-1214,raw_ontology,Q055,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q055,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q055,3,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q055,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q056,1,1,1,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q056,2,1,7,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q056,3,1,1,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q057,1,1,10,4 1,some
+deepseek-v4.1-flash-1214,raw_ontology,Q057,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q057,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q057,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q057,3,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q057,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q058,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q058,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q058,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q059,1,1,1,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q059,1,4,7,,
+deepseek-v4.1-flash-1214,raw_ontology,Q059,2,1,1,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q059,2,4,7,,
+deepseek-v4.1-flash-1214,raw_ontology,Q059,2,5,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q059,3,1,1,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q060,1,1,10,8,no
+deepseek-v4.1-flash-1214,raw_ontology,Q060,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q060,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q060,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q060,2,3,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q060,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q060,3,1,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q060,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q061,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q061,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q061,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q062,1,1,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q062,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q062,2,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q062,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q062,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q062,3,2,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q063,1,1,10,1 3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q063,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q063,2,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q063,2,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q063,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q063,3,2,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q063,3,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q064,1,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q064,2,1,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q064,2,3,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q064,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q064,3,2,10,3 8,some
+deepseek-v4.1-flash-1214,raw_ontology,Q065,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q065,2,1,10,2 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q065,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q065,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q065,3,1,10,2 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q066,2,1,6,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q067,1,1,10,1 3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q067,2,1,10,1 3 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q067,2,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q067,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q067,3,4,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q068,1,1,10,3 1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q068,2,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q068,2,3,10,2 7,some
+deepseek-v4.1-flash-1214,raw_ontology,Q068,3,1,10,1 3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q068,3,4,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q068,3,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q069,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q069,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q069,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q069,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q069,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q069,2,4,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q069,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q069,3,3,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q069,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q070,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q070,1,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q070,1,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q070,2,1,10,5 3 2,some
+deepseek-v4.1-flash-1214,raw_ontology,Q070,2,5,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q070,3,1,10,1 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q070,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q070,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q071,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q071,1,2,10,5,no
+deepseek-v4.1-flash-1214,raw_ontology,Q071,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q071,2,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q071,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q071,3,2,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q072,1,1,10,1 2 5,some
+deepseek-v4.1-flash-1214,raw_ontology,Q072,2,1,10,2 4 3 8,some
+deepseek-v4.1-flash-1214,raw_ontology,Q072,3,1,10,3 1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q072,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q072,3,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q073,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q073,1,3,10,9 1,some
+deepseek-v4.1-flash-1214,raw_ontology,Q073,2,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q073,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q074,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q074,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q074,2,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q074,2,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q074,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q074,3,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q074,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q075,1,1,10,3 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q075,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q075,2,1,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q075,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q075,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q075,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q075,3,2,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q076,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q076,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q076,3,1,10,3 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q077,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q077,1,2,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q077,1,5,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q077,2,1,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q077,2,3,10,7 1,some
+deepseek-v4.1-flash-1214,raw_ontology,Q077,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q077,3,2,10,1 6,some
+deepseek-v4.1-flash-1214,raw_ontology,Q077,3,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q078,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q078,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q078,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q079,1,1,10,6 9,no
+deepseek-v4.1-flash-1214,raw_ontology,Q079,2,1,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q079,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q079,3,1,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q079,3,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q079,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q080,1,1,10,8,no
+deepseek-v4.1-flash-1214,raw_ontology,Q080,2,1,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q080,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q080,3,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q081,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q081,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q081,2,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q081,3,1,10,5,no
+deepseek-v4.1-flash-1214,raw_ontology,Q081,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q082,1,1,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q082,2,1,10,2 6,some
+deepseek-v4.1-flash-1214,raw_ontology,Q082,3,1,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q082,3,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q082,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q083,2,1,10,4 1,some
+deepseek-v4.1-flash-1214,raw_ontology,Q083,3,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q084,1,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q084,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q084,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q084,3,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q084,3,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q085,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q085,2,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q085,3,1,10,5,no
+deepseek-v4.1-flash-1214,raw_ontology,Q086,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q086,1,3,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q086,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q086,2,1,10,2 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q086,2,4,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q086,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q086,3,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q086,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q087,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q087,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q087,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q088,1,1,8,5 2,some
+deepseek-v4.1-flash-1214,raw_ontology,Q088,1,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q088,2,1,1,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q088,2,3,10,10 2 1,some
+deepseek-v4.1-flash-1214,raw_ontology,Q088,3,1,10,9,no
+deepseek-v4.1-flash-1214,raw_ontology,Q088,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q088,3,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q089,1,1,10,2 7,some
+deepseek-v4.1-flash-1214,raw_ontology,Q089,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q089,2,1,10,2 8,some
+deepseek-v4.1-flash-1214,raw_ontology,Q089,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q089,3,1,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q089,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q090,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q090,1,7,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q090,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q090,2,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q090,2,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q090,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q090,3,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q091,1,1,10,1 2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q091,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q091,2,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q091,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q092,1,1,10,1 5,some
+deepseek-v4.1-flash-1214,raw_ontology,Q092,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q092,2,2,10,1 4 5 10,some
+deepseek-v4.1-flash-1214,raw_ontology,Q092,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q092,3,3,10,4,no
+deepseek-v4.1-flash-1214,raw_ontology,Q092,3,5,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q093,1,1,1,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q093,1,3,6,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q093,1,5,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q093,2,1,1,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q093,2,3,8,,
+deepseek-v4.1-flash-1214,raw_ontology,Q093,2,4,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q093,3,1,6,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q094,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q094,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q094,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q094,3,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q094,3,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q095,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q095,1,2,10,6,no
+deepseek-v4.1-flash-1214,raw_ontology,Q095,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q095,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q095,2,3,10,1 7,some
+deepseek-v4.1-flash-1214,raw_ontology,Q095,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q096,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q096,1,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q096,1,4,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q096,2,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q096,2,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q096,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q096,3,3,10,8,no
+deepseek-v4.1-flash-1214,raw_ontology,Q096,3,6,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q097,1,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q097,1,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q097,1,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q097,2,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q097,2,2,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q097,2,3,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q097,3,1,10,,
+deepseek-v4.1-flash-1214,raw_ontology,Q097,3,2,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q097,3,4,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q098,1,1,10,3,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q098,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q098,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q099,1,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q099,2,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q099,3,1,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q100,1,1,10,4 1,some
+deepseek-v4.1-flash-1214,raw_ontology,Q100,1,4,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q100,2,1,10,3 1 4,some
+deepseek-v4.1-flash-1214,raw_ontology,Q100,3,1,10,2,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q100,3,3,10,1,yes
+deepseek-v4.1-flash-1214,raw_ontology,Q100,3,5,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q001,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q001,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q001,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q001,2,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q001,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q001,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q001,3,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q001,3,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q002,1,1,10,4,no
+deepseek-v4.1-flash-1214,star_ontology,Q002,2,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q002,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q003,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q003,2,1,10,7,no
+deepseek-v4.1-flash-1214,star_ontology,Q003,3,1,10,6,no
+deepseek-v4.1-flash-1214,star_ontology,Q004,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q004,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q004,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q005,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q005,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q005,1,3,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q005,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q005,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q005,2,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q005,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q005,3,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q005,3,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q005,3,5,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q006,1,1,3,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q006,2,1,1,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q006,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q006,3,1,1,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q006,3,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q007,1,1,10,9,no
+deepseek-v4.1-flash-1214,star_ontology,Q007,2,1,10,9,no
+deepseek-v4.1-flash-1214,star_ontology,Q007,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q007,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q008,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q008,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q008,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q009,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q009,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q009,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q009,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q010,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q010,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q011,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q011,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q011,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q011,2,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q011,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q011,3,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q012,3,1,10,3,yes
+deepseek-v4.1-flash-1214,star_ontology,Q013,1,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q013,2,1,10,4,no
+deepseek-v4.1-flash-1214,star_ontology,Q013,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q014,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q015,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q015,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q016,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q016,1,3,10,6,no
+deepseek-v4.1-flash-1214,star_ontology,Q016,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q016,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q017,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q017,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q017,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q018,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q018,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q018,1,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q018,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q018,2,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q018,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q018,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q018,3,5,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q020,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q020,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q020,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q021,1,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q021,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q022,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q022,1,2,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q022,1,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q022,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q022,2,2,10,6,no
+deepseek-v4.1-flash-1214,star_ontology,Q022,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q022,3,2,10,3,yes
+deepseek-v4.1-flash-1214,star_ontology,Q022,3,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q023,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q023,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q023,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q023,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q024,1,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q024,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q024,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q025,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q025,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q025,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q026,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q026,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q027,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q027,2,1,10,3,yes
+deepseek-v4.1-flash-1214,star_ontology,Q027,3,1,10,7,no
+deepseek-v4.1-flash-1214,star_ontology,Q028,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q028,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q028,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q029,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q029,1,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q029,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q029,2,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q029,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q029,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q030,1,1,10,2 1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q030,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q030,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q031,1,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q031,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q031,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q032,1,1,10,2 1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q032,2,1,10,2 1 8,some
+deepseek-v4.1-flash-1214,star_ontology,Q032,3,1,10,4 1,some
+deepseek-v4.1-flash-1214,star_ontology,Q033,1,1,3,,
+deepseek-v4.1-flash-1214,star_ontology,Q033,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q033,1,3,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q033,2,1,2,,
+deepseek-v4.1-flash-1214,star_ontology,Q033,2,2,5,2 1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q033,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q033,3,2,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q034,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q034,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q034,1,4,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q034,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q034,2,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q034,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q034,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q034,3,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q035,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q035,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q036,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q036,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q036,2,2,10,8,no
+deepseek-v4.1-flash-1214,star_ontology,Q036,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q037,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q037,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q037,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q038,1,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q038,1,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q038,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q038,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q038,3,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q039,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q039,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q039,3,1,10,9,no
+deepseek-v4.1-flash-1214,star_ontology,Q040,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q040,2,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q040,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q041,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q041,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q041,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q042,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q042,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q043,1,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q043,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q043,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q044,1,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q044,2,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q044,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q045,1,1,6,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q045,2,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q045,3,1,6,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q046,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q046,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q046,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q047,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q047,1,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q047,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q047,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q047,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q047,3,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q049,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q049,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q049,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q050,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q050,2,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q050,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q051,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q051,1,2,0,,
+deepseek-v4.1-flash-1214,star_ontology,Q051,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q051,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q051,2,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q051,3,1,10,3,yes
+deepseek-v4.1-flash-1214,star_ontology,Q051,3,2,10,9,no
+deepseek-v4.1-flash-1214,star_ontology,Q053,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q053,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q053,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q053,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q053,2,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q053,3,1,10,3,yes
+deepseek-v4.1-flash-1214,star_ontology,Q055,2,2,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q055,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q056,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q056,2,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q056,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q057,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q057,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q059,1,1,1,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q059,1,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q059,2,1,1,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q059,3,1,1,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q060,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q060,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q060,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q060,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q061,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q061,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q061,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q062,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q063,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q063,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q063,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q065,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q065,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q065,3,1,10,1 2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q066,1,1,6,,
+deepseek-v4.1-flash-1214,star_ontology,Q066,2,1,7,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q067,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q067,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q067,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q068,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q068,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q068,2,2,10,4,no
+deepseek-v4.1-flash-1214,star_ontology,Q068,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q069,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q069,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q069,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q070,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q070,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q070,3,1,10,4,no
+deepseek-v4.1-flash-1214,star_ontology,Q071,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q071,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q071,1,3,10,5,no
+deepseek-v4.1-flash-1214,star_ontology,Q071,1,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q071,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q071,2,2,10,2 3,yes
+deepseek-v4.1-flash-1214,star_ontology,Q071,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q071,3,2,10,3,yes
+deepseek-v4.1-flash-1214,star_ontology,Q071,3,7,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q072,2,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q072,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q073,1,1,10,1 8,some
+deepseek-v4.1-flash-1214,star_ontology,Q073,2,1,10,4,no
+deepseek-v4.1-flash-1214,star_ontology,Q073,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q074,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q074,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q074,2,1,10,8,no
+deepseek-v4.1-flash-1214,star_ontology,Q074,2,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q074,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q076,2,1,10,1 2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q076,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q077,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q077,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q077,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q077,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q078,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q078,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q078,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q079,1,1,10,6,no
+deepseek-v4.1-flash-1214,star_ontology,Q079,2,1,10,6,no
+deepseek-v4.1-flash-1214,star_ontology,Q079,3,1,10,6,no
+deepseek-v4.1-flash-1214,star_ontology,Q079,3,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q080,1,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q080,2,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q080,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q081,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q082,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q082,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q083,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q084,2,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q084,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q084,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q085,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q085,2,1,10,1 2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q085,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q086,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q086,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q086,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q088,1,1,10,5 1,some
+deepseek-v4.1-flash-1214,star_ontology,Q088,2,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q089,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q090,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q090,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q090,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q091,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q092,1,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q092,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q092,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q093,1,1,1,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q093,2,1,1,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q093,3,1,1,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q094,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q094,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q094,2,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q094,2,3,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q094,3,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q095,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q095,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q095,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q096,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q096,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q096,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,1,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,1,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,1,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,1,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,2,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,2,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,2,3,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,2,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,3,2,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,3,3,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q097,3,4,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q097,3,5,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q098,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q098,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q098,3,1,10,,
+deepseek-v4.1-flash-1214,star_ontology,Q099,1,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q099,2,1,10,1 5,some
+deepseek-v4.1-flash-1214,star_ontology,Q099,3,1,10,2,yes
+deepseek-v4.1-flash-1214,star_ontology,Q100,1,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q100,2,1,10,1,yes
+deepseek-v4.1-flash-1214,star_ontology,Q100,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q001,1,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q001,2,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q001,2,3,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q001,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q002,1,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q002,2,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q002,3,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q003,1,1,10,7,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q003,2,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q003,3,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q005,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q005,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q005,2,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q005,2,5,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q005,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q006,1,1,3,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q006,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q006,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q007,1,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q007,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q007,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q008,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q008,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q008,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q009,1,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q009,1,5,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q009,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q009,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q010,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q010,1,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q010,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q010,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q010,3,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q010,3,6,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q011,1,1,10,6,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q011,1,4,10,4,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q011,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q011,2,2,10,6,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q011,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q011,3,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q012,1,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q012,2,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q012,3,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q013,1,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q013,2,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q013,2,3,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q013,3,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q014,1,1,10,6 1,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q014,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q014,3,2,10,5,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q015,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q015,3,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q015,3,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q016,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q016,1,3,10,7,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q016,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q016,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q017,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q017,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q017,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q018,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q018,1,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q018,1,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q018,1,4,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q018,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q018,2,2,10,3 8,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q018,3,1,10,7,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q018,3,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q018,3,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q019,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q019,1,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q019,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q019,2,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q019,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q019,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q020,1,1,10,4,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q020,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q020,3,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q021,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q021,2,1,10,5,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q021,3,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q022,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q022,1,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q022,2,1,10,5,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q022,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q022,2,4,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q022,3,1,10,6,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q022,3,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q023,1,1,10,1 2 8,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q023,2,1,10,1 8,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q023,3,1,10,1 8,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q023,3,4,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q024,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q024,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q024,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q025,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q025,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q025,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q026,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q026,1,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q026,1,4,0,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q026,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q026,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q026,2,4,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q026,2,7,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q026,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q026,3,3,0,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q028,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q028,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q028,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q029,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q029,1,2,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q029,2,1,10,9,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q029,2,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q029,3,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q029,3,2,0,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q029,3,6,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q030,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q030,2,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q030,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q032,1,1,10,4 1,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q032,3,2,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q033,1,1,3,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q033,2,1,3,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q033,3,1,2,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q034,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q034,1,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q034,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q034,2,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q034,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q034,2,5,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q034,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q034,3,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q036,1,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q036,2,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q036,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q036,3,2,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q037,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q037,2,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q037,3,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q038,1,1,10,6 3,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q038,1,6,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q038,2,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q038,2,5,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q038,3,1,10,8,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q038,3,5,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q040,1,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q040,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q040,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q041,1,4,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q041,2,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q041,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q041,2,5,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q041,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q042,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q042,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q042,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q043,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q043,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q043,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q044,1,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q044,2,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q044,3,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q045,1,1,6,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q045,2,1,6,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q045,3,1,6,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q046,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q046,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q046,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q047,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q047,2,1,10,1 2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q047,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q049,1,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q050,1,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q050,2,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q050,3,1,10,3 2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q051,1,1,0,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q051,1,2,10,9,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q051,2,1,0,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q051,3,1,0,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q051,3,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q051,3,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q052,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q052,1,3,10,8,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q052,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q052,3,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q053,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q053,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q053,2,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q053,2,4,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q053,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q053,3,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q054,1,2,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q054,3,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q054,3,3,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q055,1,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q055,2,1,10,1 3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q055,3,1,10,1 3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q056,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q056,1,2,10,5,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q056,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q056,2,2,10,4,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q056,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q056,3,2,10,1 2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q056,3,5,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q059,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q059,2,1,1,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q059,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q059,3,1,1,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q060,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q060,1,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q060,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q060,2,4,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q060,3,4,10,10,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q061,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q061,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q061,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q062,3,2,0,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q062,3,6,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q063,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q063,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q063,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q064,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q064,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q064,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q065,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q065,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q065,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q067,1,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q067,2,1,10,1 2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q068,1,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q068,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q068,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q068,3,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q069,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q070,1,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q070,2,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q070,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q071,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q071,1,2,10,7,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q071,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q071,2,2,10,5,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q071,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q071,3,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q072,1,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q072,3,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q073,1,1,10,1 2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q073,2,1,10,5,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q073,3,1,10,8,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q073,3,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q074,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q074,2,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q074,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q074,3,2,10,4,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q076,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q076,1,3,8,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q076,1,5,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q076,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q076,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q076,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q076,3,2,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q076,3,5,8,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q077,1,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q077,2,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q077,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q077,3,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q078,1,1,10,1 3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q078,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q078,3,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q079,1,1,10,8 1,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q079,2,1,10,1 6,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q079,2,4,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q079,3,1,10,6,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q080,1,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q080,2,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q080,3,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q081,1,5,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q081,2,3,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q081,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q084,2,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q084,3,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q085,1,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q085,2,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q085,3,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q087,3,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q088,1,2,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q088,2,1,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q088,3,2,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q090,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q090,1,4,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q090,1,6,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q090,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q090,2,4,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q090,3,1,10,1 5,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q090,3,6,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q091,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q091,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q092,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q092,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q092,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q093,1,1,1,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q093,2,1,1,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q093,3,1,1,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q094,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q094,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q094,2,2,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q094,3,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q096,1,1,10,4,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q096,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q096,3,1,10,3,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q097,1,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q097,1,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q097,1,3,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q097,2,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q097,2,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q097,2,3,10,2,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q097,3,1,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q097,3,2,10,,
+deepseek-v4.1-flash-1214,view_from_ontology,Q099,1,1,10,5,no
+deepseek-v4.1-flash-1214,view_from_ontology,Q099,2,1,10,8 1,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q099,3,1,10,1 8,some
+deepseek-v4.1-flash-1214,view_from_ontology,Q100,1,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q100,2,1,10,1,yes
+deepseek-v4.1-flash-1214,view_from_ontology,Q100,3,1,10,1,yes

@@ -1,0 +1,65 @@
+{
+ "result": {
+  "tools": [
+   {
+    "name": "ask_ontology",
+    "description": "Answers day-to-day business questions using an established Fabric ontology and its bound data, or generates grounded, validated, runnable code. For code requests, include the required `queryLanguage` and execution target inside the `request`. The requested artifact can be native KQL, SQL, DAX, cloud-runnable Python, a DSL definition, or Ontology or Eventhouse-runnable KQL that executes and joins KQL, SQL, and DAX sources. The tool performs read-only operations and returns either an answer with supporting evidence or validated runnable code with grounding and validation details. Use one focused task per call, keeping related metrics together. Split multi-part requests into separate calls, preserve their scope, and combine the results. For dependent calls, include entity identifiers returned by earlier calls in the `request`.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "request": {
+       "type": "string",
+       "description": "The business question or requested artifact. Include the relevant scope, filters, time range, and desired output, such as an answer, data, or reusable code. For code requests, include `queryLanguage` and the intended execution target in the prompt.",
+       "minLength": 3,
+       "maxLength": 10000
+      }
+     },
+     "required": [
+      "request"
+     ]
+    }
+   },
+   {
+    "name": "list_ontology_rules",
+    "description": "Lists the business rule definitions, including natural language statement, available linked entities, properties, relationships, description, and metadata.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "entityNames": {
+       "type": "array",
+       "description": "Optional list of entity names to filter by. Only rules that reference at least one of the named entities are returned. Matching is exact and case-insensitive; use the entity's full composite name (for example 'plant#Technician') for entities outside the default namespace. Only a rule's referencedEntities are considered — a rule that reaches an entity solely through a referencedRelationships endpoint is not matched. An empty list is not accepted and every name must be non-empty; omit this parameter to return all rules.",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1,
+       "maxItems": 100
+      }
+     },
+     "required": []
+    }
+   },
+   {
+    "name": "list_ontology_entities",
+    "description": "Lists the entities defined in the ontology, including each entity's properties, keys, backing tables, annotations, and resource links with resolved item identities when available. Prefer this tool for exploring ontology entities; if it returns a not-supported error, retry with list_ontology_entity_types.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "entityName": {
+       "type": "string",
+       "description": "Optional exact name of an entity to filter by. May return more than one match because entity names can repeat across namespaces. An empty value is not accepted; omit this parameter to list all entities.",
+       "minLength": 1,
+       "maxLength": 512,
+       "pattern": "\\S"
+      }
+     },
+     "required": []
+    }
+   }
+  ],
+  "ttlMs": 0,
+  "cacheScope": "private",
+  "resultType": "complete"
+ },
+ "id": 2,
+ "jsonrpc": "2.0"
+}

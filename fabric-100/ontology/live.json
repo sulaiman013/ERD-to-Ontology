@@ -1,0 +1,1416 @@
+{
+ "read": "2026-12-27T23:43:21",
+ "from": "list_ontology_entities, list_ontology_rules, and getDefinition for the relationships and the order",
+ "hash": "9cf3b26c5dc6beb903adee4e69b699e0a9f01498d29ee6d26fb54fa6ab143c83",
+ "words": {
+  "types": [
+   {
+    "name": "Person",
+    "key": "PersonNumber",
+    "text": "Somebody who bought a policy from us, sold one, or both. Policy holder and agent are roles that a person has in a policy.",
+    "one_is": "one real person, however often they were entered",
+    "properties": [
+     {
+      "name": "PersonNumber",
+      "type": "int64",
+      "text": "Some people were entered twice under different numbers. Same first name, last name and birth date means one person.\n\nTwo records are one person when the first name, the last name and the birth date are all the same. The semantic layer has already put these records together: everything they bought or sold counts under one number, `policy_holder_person_id` or `agent_person_id`. So a list from the layer has no doubles left.\n\nSame name but another birth date means two different people. If the birth date is missing, nobody can say, and we do not merge.\n\nThe layer shows the result of the merging, not the old records behind it. Which record numbers were joined cannot be seen there.",
+      "title": "Same person, entered twice",
+      "synonyms": [
+       "duplicate",
+       "duplicates",
+       "double records",
+       "double entry",
+       "entered twice",
+       "same person",
+       "duplicate customers",
+       "dedupe",
+       "two records one person",
+       "merged people"
+      ]
+     },
+     {
+      "name": "FullName",
+      "type": "string",
+      "text": "First and last name."
+     },
+     {
+      "name": "FirstName",
+      "type": "string",
+      "text": "Given name."
+     },
+     {
+      "name": "LastName",
+      "type": "string",
+      "text": "Family name."
+     },
+     {
+      "name": "BirthDate",
+      "type": "dateTime",
+      "text": "The day the person was born. Empty when it is not known. Age can be worked out from the birth date: name the day you count from."
+     }
+    ]
+   },
+   {
+    "name": "Policy",
+    "key": "PolicyNumber",
+    "text": "The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.\n\nA renewed policy keeps its number and gets one more coverage year. So `policy_count` counts it once, however often it was renewed. If somebody wants to count renewals too, that is `coverage_year_count`.\n\n\"How many policies do we have\" has two fair readings: all policies ever sold, or the ones that are running. The usual one here is all of them, ended ones included. Say so in the answer, and offer the number that is active on a day.\n\n\"How many in 2022\" means the policies with a coverage year that starts in 2022, new and renewed together.",
+    "one_is": "one contract with its own number, all its renewals included",
+    "synonyms": [
+     "policies",
+     "contract",
+     "contracts",
+     "insurance",
+     "pol",
+     "policy number",
+     "insurance contract",
+     "our book",
+     "portfolio",
+     "book of business"
+    ],
+    "properties": [
+     {
+      "name": "PolicyNumber",
+      "type": "string",
+      "text": "The number on the contract. It stays the same when the policy is renewed."
+     },
+     {
+      "name": "PolicyStartDate",
+      "type": "dateTime",
+      "text": "First day of the first coverage year of the policy."
+     },
+     {
+      "name": "PolicyEndDate",
+      "type": "dateTime",
+      "text": "Last day of the last coverage year of the policy, renewals included. This day is still covered."
+     },
+     {
+      "name": "NumberOfCoverageYears",
+      "type": "int64",
+      "text": "How many coverage years the policy has in its whole life. 1 means never renewed. `number_of_coverage_years` shows how long a policy has lasted in all."
+     }
+    ]
+   },
+   {
+    "name": "Coverage Year",
+    "key": "CoverageYearNumber",
+    "text": "One year of cover within a policy, with its own first day, last day and premium. It is named after the calendar year it starts in.\n\nA coverage year that runs from June 2019 to May 2020 is the coverage year 2019. This is the usual meaning of a year in our numbers: `coverage_year` in the semantic layer. Premium and losses both go by it, so they fit together.\n\nIt is close to what the trade calls policy year or underwriting year. It is not the accident year, which goes by the day of the event.\n\nDo not mix it up with `policy_year_number`, which says whether it is the first, second or third year of that policy.",
+    "one_is": "one year of cover within one policy",
+    "synonyms": [
+     "cover year",
+     "policy year",
+     "CY",
+     "coverage period",
+     "policy period",
+     "term",
+     "policy term",
+     "year of cover",
+     "insurance year",
+     "underwriting year"
+    ],
+    "properties": [
+     {
+      "name": "CoverageYearNumber",
+      "type": "int64",
+      "text": "A number that only tells one coverage year from another."
+     },
+     {
+      "name": "StartYear",
+      "type": "int64",
+      "text": "The calendar year the coverage year starts in, and the year it is named after."
+     },
+     {
+      "name": "CoverageStartDate",
+      "type": "dateTime",
+      "text": "First day of the coverage year. This day is covered."
+     },
+     {
+      "name": "CoverageEndDate",
+      "type": "dateTime",
+      "text": "Last day of the coverage year. This day is still covered. It often falls in the next calendar year."
+     },
+     {
+      "name": "PolicyYearNumber",
+      "type": "int64",
+      "text": "Which year of its policy this is. It is not a calendar year. `policy_year_number` is 1 for the first year, 2 for the first renewal and so on."
+     },
+     {
+      "name": "Premium",
+      "type": "double",
+      "text": "What customers pay for their cover: our income, revenue or turnover. It is not the most we would pay out.\n\nRevenue, income and turnover mean premium here: `total_premium` in the semantic layer. Each coverage year has its own premium, and it belongs to the year in which that cover starts.\n\nWritten premium, or GWP, is the nearest trade word. We do not spread premium over the months it covers, so there is no earned premium. We also do not know whether or when the customer really paid.\n\nPremium is for the whole year of cover. It cannot be split by kind of catastrophe or by anything else about a claim. There is no \"fire premium\".",
+      "unit": "money, the source names no currency",
+      "worked_out": "total_premium",
+      "synonyms": [
+       "premiums",
+       "prem",
+       "revenue",
+       "income",
+       "turnover",
+       "sales volume",
+       "GWP",
+       "gross written premium",
+       "written premium",
+       "what customers pay",
+       "money in",
+       "top line",
+       "annual premium"
+      ]
+     },
+     {
+      "name": "CoverLimit",
+      "type": "double",
+      "text": "The maximum we would pay out on a policy if the worst happens. It is a promise, not money that has moved.\n\nThe limit is stored again for every coverage year, but it is one promise that is renewed. So never add up the years of one policy.\n\n- One policy: take the limit of its latest coverage year.\n- Many policies: name a day, and add up the coverage years that hold on that day, one for each policy. In the semantic layer that is `total_coverage_limit` with `coverage_start_date` on or before the day and `coverage_end_date` on or after it, split by `policy_number` and then added up.\n\nWithout a day, 31 December 2024 is a good one. That is what `total_coverage_limit` gives when nothing is chosen. The limit is never premium.",
+      "title": "Cover limit",
+      "unit": "money, the source names no currency",
+      "worked_out": "total_coverage_limit",
+      "synonyms": [
+       "coverage limit",
+       "policy limit",
+       "limit",
+       "sum insured",
+       "insured value",
+       "insured amount",
+       "exposure",
+       "TIV",
+       "total insured value",
+       "maximum payout",
+       "max payout",
+       "worst case",
+       "how much are they covered for",
+       "coverage amount",
+       "max we pay"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Place",
+    "key": "PlaceNumber",
+    "text": "Where the insured property stands. Not where the customer lives, and not where the agent works.\n\nEvery place in our numbers is the place of the insured property: `state`, `state_code` and `city` in the semantic layer. \"Customers in Texas\" therefore means customers with a property in Texas, and \"agents in Texas\" means agents who sold policies there.\n\nWe have no regions, counties or sales territories. For words such as \"the Gulf Coast\", \"the South\" or \"Tornado Alley\", ask which states are meant, or name the states you took. A state that is missing from the data is one where we insure nothing.",
+    "title": "Place (state and city)",
+    "one_is": "one city, or one street address in a city",
+    "synonyms": [
+     "location",
+     "where",
+     "state",
+     "states",
+     "city",
+     "cities",
+     "town",
+     "address",
+     "region",
+     "area",
+     "market",
+     "territory",
+     "zip",
+     "zip code",
+     "postcode",
+     "county",
+     "TX",
+     "geography"
+    ],
+    "properties": [
+     {
+      "name": "PlaceNumber",
+      "type": "int64",
+      "text": "A number that only tells one place from another. A city can have several: the city as a whole and single addresses in it."
+     },
+     {
+      "name": "City",
+      "type": "string",
+      "text": "Name of the city. A city can exist in two states, so give the state with it."
+     },
+     {
+      "name": "State",
+      "type": "string",
+      "text": "Full name of the US state, for example Texas."
+     },
+     {
+      "name": "StateCode",
+      "type": "string",
+      "text": "Two letter code of the same state, for example TX."
+     },
+     {
+      "name": "StreetAddress",
+      "type": "string",
+      "text": "Street and house number. Empty when only the city is known. Street address and postal code are known for only a few policies."
+     },
+     {
+      "name": "PostalCode",
+      "type": "string",
+      "text": "Postal code of the street address, as text. Empty when there is no street address."
+     }
+    ]
+   },
+   {
+    "name": "Claim",
+    "key": "ClaimNumber",
+    "text": "A request for us to pay for something that happened. It belongs to the coverage year it is recorded against.\n\nThe plain number of claims is `claim_count`, by coverage year.\n\nA claim, an event and an amount are three things. The event is what happened. The claim asks us to pay for it. One claim can have several amounts.\n\nA policy can have several claims, so \"how many claims\" and \"how many policies with claims\" differ. The second is `policies_with_claims`. Some colleagues say \"loss\" when they mean a claim. If they ask how many, they mean claims. If they ask how much, they mean money.",
+    "one_is": "one request for us to pay, with its own number",
+    "synonyms": [
+     "claims",
+     "case",
+     "cases",
+     "clm",
+     "damage report",
+     "claim file",
+     "file",
+     "loss event",
+     "incident",
+     "how many claims",
+     "accident"
+    ],
+    "properties": [
+     {
+      "name": "ClaimNumber",
+      "type": "string",
+      "text": "The number of the claim that people use."
+     },
+     {
+      "name": "EventDate",
+      "type": "dateTime",
+      "text": "The day it happened."
+     },
+     {
+      "name": "ReportedDate",
+      "type": "dateTime",
+      "text": "The day the claim was reported to us. It was never recorded and is empty for every claim. The day a claim was opened is not the day it was reported."
+     },
+     {
+      "name": "OpenedDate",
+      "type": "dateTime",
+      "text": "The day the claim was opened. This is on or after the day it happened."
+     },
+     {
+      "name": "ClosedDate",
+      "type": "dateTime",
+      "text": "The day the claim was closed. An empty `closed_date` means that the claim is open."
+     },
+     {
+      "name": "ClaimStatus",
+      "type": "string",
+      "text": "A claim without a closed date. It is still being worked on.\n\nThere are only two states, open and closed. A claim with a closed date is closed, one without is open. In the semantic layer: `open_claim_count` and the detail `claim_status`.\n\nOpen means open at the end of the data, 31 December 2024. We cannot say what is open today. How long a claim has been open can be counted from `opened_date` to that day.\n\nOpen says nothing about money: an open claim may already have payments. We have no states such as denied, rejected, approved or in dispute. \"Settled\" is best read as closed, and it does not tell whether we paid. Open is not the same as \"opened in a year\".",
+      "title": "Open claim",
+      "synonyms": [
+       "open",
+       "open claims",
+       "pending",
+       "pending claims",
+       "outstanding claims",
+       "unresolved",
+       "unsettled",
+       "still open",
+       "backlog",
+       "not closed",
+       "in progress",
+       "open cases",
+       "claim status",
+       "closed claim",
+       "settled"
+      ]
+     },
+     {
+      "name": "DaysToClose",
+      "type": "int64",
+      "text": "The days from opening a claim to closing it. Open claims are left out.\n\nHow fast we handle claims is `average_days_to_close`. It runs from the day the claim was opened to the day it was closed. It does not start on the day it happened.\n\nClaims that are still open have no end, so they are missing from the average. Recent years can look faster than they are for that reason: only the quick ones are closed. Say so when somebody compares years.\n\nHow long a customer waited for the money cannot be answered, because the day of payment is not recorded. The time from the event to the opening can be seen from `event_date` and `opened_date`.",
+      "title": "Time to close a claim",
+      "unit": "days",
+      "worked_out": "average_days_to_close",
+      "synonyms": [
+       "days to close",
+       "how long do claims take",
+       "claim duration",
+       "processing time",
+       "handling time",
+       "turnaround",
+       "cycle time",
+       "settlement time",
+       "speed of claims",
+       "slow claims",
+       "time to settle",
+       "time to pay"
+      ]
+     },
+     {
+      "name": "OutsideCoverageDates",
+      "type": "boolean",
+      "text": "The event happened before the first day or after the last day of the coverage year the claim is recorded against.\n\nThe number is `claims_outside_coverage_dates`, and `outside_coverage_dates` marks the single claims.\n\nWhat counts is the day it happened, not the day the claim was opened. A claim opened after the end of the cover is fine if the event lies inside. The first and the last day are both covered.\n\nCompare with the coverage year the claim is recorded against, not with the whole policy. A claim may fall into another year of the same policy. That points to a claim recorded against the wrong year, not to a customer without cover.",
+      "title": "Outside the coverage dates",
+      "synonyms": [
+       "not covered",
+       "outside coverage",
+       "out of cover",
+       "before the policy started",
+       "after the policy ran out",
+       "after it expired",
+       "expired contract",
+       "happened too late",
+       "happened too early",
+       "uncovered claim",
+       "late event",
+       "outside policy period",
+       "coverage gap",
+       "should not have been paid",
+       "invalid claim"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Catastrophe",
+    "key": "CatastropheKind",
+    "text": "The kind of disaster behind a claim. There are four: Hurricane, Tornado, Flood and Fire, which covers any blaze. Many claims have none.\n\nIn the semantic layer the detail is `catastrophe`. \"Cat claims\" are the claims with any of the four. Non-cat claims have \"No catastrophe\": they are not linked to one, and we do not know what the cause was.\n\nHurricane and Tornado are storms. Storms and Flood are weather. Fire is not weather. Wildfire, kitchen fire and arson are all just Fire.\n\nWe have the kind, not the single disaster, so we cannot find a hurricane by its name. Theft, hail, earthquake or a car accident have no entry. For them the answer is \"we do not record that\", not zero.\n\nThere is no loss ratio by kind of catastrophe, because nobody pays premium for fire alone. Give `total_loss` instead.",
+    "one_is": "one kind of disaster, not a single storm or fire",
+    "synonyms": [
+     "cat",
+     "cats",
+     "cat claim",
+     "cat claims",
+     "CAT loss",
+     "disaster",
+     "disasters",
+     "natural disaster",
+     "nat cat",
+     "cause of loss",
+     "peril",
+     "perils",
+     "what caused it",
+     "non-cat",
+     "fire",
+     "fires",
+     "fire damage",
+     "blaze",
+     "blazes",
+     "burned down",
+     "wildfire"
+    ],
+    "properties": [
+     {
+      "name": "CatastropheKind",
+      "type": "string",
+      "text": "Hurricane, Tornado, Flood, Fire or No catastrophe. No catastrophe means that the claim is not linked to one."
+     }
+    ]
+   },
+   {
+    "name": "Loss Payment",
+    "key": "LossPaymentNumber",
+    "text": "Money paid for the damage of one claim. Not the cost of handling it.",
+    "one_is": "one amount that was paid",
+    "properties": [
+     {
+      "name": "LossPaymentNumber",
+      "type": "int64",
+      "text": "A number that only tells one amount from another."
+     },
+     {
+      "name": "PaidAmount",
+      "type": "double",
+      "text": "The amount of money that has gone out.",
+      "unit": "money, the source names no currency"
+     }
+    ]
+   },
+   {
+    "name": "Loss Reserve",
+    "key": "LossReserveNumber",
+    "text": "Money set aside for the damage of one claim. We expect to pay it and have not paid it.",
+    "one_is": "one amount that is set aside",
+    "properties": [
+     {
+      "name": "LossReserveNumber",
+      "type": "int64",
+      "text": "A number that only tells one amount from another."
+     },
+     {
+      "name": "ReservedAmount",
+      "type": "double",
+      "text": "The amount of money that is set aside.",
+      "unit": "money, the source names no currency"
+     }
+    ]
+   },
+   {
+    "name": "Expense Payment",
+    "key": "ExpensePaymentNumber",
+    "text": "Money paid for the handling of one claim. Not for the damage itself.",
+    "one_is": "one amount that was paid",
+    "properties": [
+     {
+      "name": "ExpensePaymentNumber",
+      "type": "int64",
+      "text": "A number that only tells one amount from another."
+     },
+     {
+      "name": "PaidAmount",
+      "type": "double",
+      "text": "The amount of money that has gone out.",
+      "unit": "money, the source names no currency"
+     }
+    ]
+   },
+   {
+    "name": "Expense Reserve",
+    "key": "ExpenseReserveNumber",
+    "text": "Money set aside for the handling of one claim. We expect to pay it and have not paid it.",
+    "one_is": "one amount that is set aside",
+    "properties": [
+     {
+      "name": "ExpenseReserveNumber",
+      "type": "int64",
+      "text": "A number that only tells one amount from another."
+     },
+     {
+      "name": "ReservedAmount",
+      "type": "double",
+      "text": "The amount of money that is set aside.",
+      "unit": "money, the source names no currency"
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "belongs to policy",
+    "from": "Coverage Year",
+    "to": "Policy",
+    "text": "The policy that this year of cover is a part of.",
+    "how_many": "Every coverage year belongs to one policy. A policy has one or more coverage years.",
+    "reads_back": "has coverage year"
+   },
+   {
+    "name": "has policy holder",
+    "from": "Policy",
+    "to": "Person",
+    "text": "The person who bought a policy from us. Customer is the everyday word for the same thing.\n\nCustomer, client, insured and policy holder all mean the person who bought the policy. In the source the role code is PH. In the semantic layer the detail is `policy_holder`, with `policy_holder_person_id` as the number of the person.\n\nA customer can have several policies, so the number of customers is not the number of policies. There is no ready number for customers: list them by `policy_holder_person_id` and count the lines.\n\nPolicy holder is a role, not a kind of person. The same person can also be an agent of ours.",
+    "title": "Policy holder (customer)",
+    "how_many": "Every policy has one policy holder. A person can have bought none, one or several policies.",
+    "reads_back": "is policy holder of",
+    "synonyms": [
+     "customer",
+     "customers",
+     "policyholder",
+     "policy holders",
+     "client",
+     "clients",
+     "insured",
+     "the insured",
+     "buyer",
+     "PH",
+     "cust"
+    ]
+   },
+   {
+    "name": "was sold by agent",
+    "from": "Policy",
+    "to": "Person",
+    "text": "The person who sold a policy. People also say seller, rep, producer or broker.\n\nWhoever sold the policy is its agent. In the source the role code is AG. In the semantic layer the detail is `agent`, with `agent_person_id` as the number of the person. \"Kim's policies\", \"Kim's book\" and \"Kim's numbers\" usually mean the policies that Kim sold, if Kim is an agent.\n\nWe keep no difference between broker, producer and employee: all of them are agents here. There are no teams, managers, offices or territories in the data.\n\nAn agent can also be a customer. If a name appears in both roles, say which role your answer is about.",
+    "title": "Agent (who sold it)",
+    "how_many": "Every policy has one agent. A person can have sold none, one or several policies.",
+    "reads_back": "is agent of",
+    "synonyms": [
+     "agent",
+     "agents",
+     "seller",
+     "sales rep",
+     "rep",
+     "salesperson",
+     "salesman",
+     "producer",
+     "broker",
+     "sales team",
+     "AG"
+    ]
+   },
+   {
+    "name": "insures property in",
+    "from": "Policy",
+    "to": "Place",
+    "text": "The place where the property insured by this policy stands.",
+    "how_many": "Every policy has one place. A place can have none, one or several policies.",
+    "reads_back": "has insured property of"
+   },
+   {
+    "name": "is recorded against",
+    "from": "Claim",
+    "to": "Coverage Year",
+    "text": "The coverage year that the claim counts for. The day it happened, was opened or was closed does not move a claim to another coverage year. For a count by one of those days there are separate numbers.",
+    "how_many": "Every claim is recorded against one coverage year. A coverage year can have none, one or several claims.",
+    "reads_back": "has claim"
+   },
+   {
+    "name": "is linked to catastrophe",
+    "from": "Claim",
+    "to": "Catastrophe",
+    "text": "The kind of disaster behind the claim.",
+    "how_many": "A claim has one kind at most. Without one it is No catastrophe. A kind can be behind many claims.",
+    "reads_back": "is behind claim"
+   },
+   {
+    "name": "pays for damage of",
+    "from": "Loss Payment",
+    "to": "Claim",
+    "text": "The claim whose damage this money was paid for.",
+    "how_many": "Every loss payment belongs to one claim. A claim can have none, one or several.",
+    "reads_back": "has loss payment"
+   },
+   {
+    "name": "is set aside for damage of",
+    "from": "Loss Reserve",
+    "to": "Claim",
+    "text": "The claim whose damage this money is set aside for.",
+    "how_many": "Every loss reserve belongs to one claim. A claim has one.",
+    "reads_back": "has loss reserve"
+   },
+   {
+    "name": "pays for handling of",
+    "from": "Expense Payment",
+    "to": "Claim",
+    "text": "The claim whose handling this money was paid for.",
+    "how_many": "Every expense payment belongs to one claim. A claim can have none or one.",
+    "reads_back": "has expense payment"
+   },
+   {
+    "name": "is set aside for handling of",
+    "from": "Expense Reserve",
+    "to": "Claim",
+    "text": "The claim whose handling this money is set aside for.",
+    "how_many": "Every expense reserve belongs to one claim. A claim has one.",
+    "reads_back": "has expense reserve"
+   }
+  ],
+  "rules": [
+   {
+    "name": "Person with two roles",
+    "text": "One person can be an agent and a customer at the same time. Person is who somebody is, agent and policy holder are roles.\n\nAn agent can also buy a policy, from a colleague or even from themselves. That is one person with two roles, not two people.\n\nIn the semantic layer, `agent_is_also_policy_holder` and `policy_holder_is_also_agent` tell who has both. The proof is the number: when `agent_person_id` and `policy_holder_person_id` are equal, it is the same person. The same name alone is no proof.\n\nWhen somebody asks about \"his policies\" and the person has both roles, there are two fair readings: the ones sold and the ones bought. Give both, or name the one you took.",
+    "links": {
+     "Person": [
+      "PersonNumber"
+     ]
+    },
+    "synonyms": [
+     "agent who is also a customer",
+     "customer who is also an agent",
+     "both agent and policy holder",
+     "both roles",
+     "employee with a policy",
+     "staff who bought from us"
+    ],
+    "link_relationships": [
+     "has policy holder",
+     "was sold by agent"
+    ]
+   },
+   {
+    "name": "Finding a person by name",
+    "text": "Two people with the same name can be different people, and a name may not be in our data at all.\n\nA first name alone, or a last name alone, may fit many people. Show each one and do not add them up. When two people share both names, the semantic layer puts the birth date behind the name, as in \"Ann Lee (born 1970-01-31)\". The person number keeps them apart. Ask which one is meant, and do not pick one silently.\n\nIf nobody fits, check the spelling and the role: somebody may look for a customer among the agents. If a similar name turns up, say so: \"I do not find Jon Smith, but there is a John Smith.\" Never answer for the similar one as if it were the one asked for.\n\nIf nothing fits, \"this name is not in our data\" is a complete answer. It is not the same as zero claims.",
+    "links": {
+     "Person": [
+      "FullName",
+      "FirstName",
+      "LastName",
+      "BirthDate",
+      "PersonNumber"
+     ]
+    },
+    "synonyms": [
+     "same name",
+     "namesake",
+     "two people called",
+     "which one",
+     "first name only",
+     "last name only",
+     "family name",
+     "not found",
+     "no such person",
+     "unknown customer",
+     "misspelled name",
+     "wrong spelling",
+     "typo in a name"
+    ]
+   },
+   {
+    "name": "Own policy",
+    "text": "A policy where the agent and the policy holder are the same person. That is a conflict of interest and somebody has to look at it.\n\nAn agent who sells a policy to themselves is on both sides of the deal. The number that proves it is the same in both roles: in the semantic layer, `agent_person_id` equals `policy_holder_person_id` for the same `policy_number`.\n\nBeing an agent and a customer is not enough. If a colleague sold the policy, it is a normal sale.\n\nAn own policy counts in every number like any other. It is on the list of things to check, but it is not proof that anybody did something wrong.",
+    "links": {
+     "Policy": [],
+     "Person": [
+      "PersonNumber"
+     ]
+    },
+    "title": "Own policy (sold to themselves)",
+    "synonyms": [
+     "self-dealing",
+     "sold to themselves",
+     "sold to himself",
+     "sold to herself",
+     "bought from themselves",
+     "own policies",
+     "conflict of interest",
+     "insider policy",
+     "agent insured himself"
+    ],
+    "link_relationships": [
+     "has policy holder",
+     "was sold by agent"
+    ]
+   },
+   {
+    "name": "Who sold to whom",
+    "text": "Two people are connected when one sold the other a policy, or when a line of such sales leads from one to the other. It shows who stands behind whom, and who sold to the seller.\n\nOne sale connects the agent and the policy holder directly. The line can go on: A sold to B, B is an agent too and sold to C. Then A and C are connected through B, and the direction does not matter.\n\nFor \"who stands behind\", it does matter, from seller to buyer: A stands behind B and C, C behind nobody.\n\nIn the semantic layer, take `agent` and `policy_holder` with `agent_person_id` and `policy_holder_person_id`, and go on step by step. Up: who sold to this agent? Down: which buyers are agents themselves, and whom did they sell to?\n\nSay how two people are connected, not only that they are. This is about sales alone. We do not know who is family, friend or boss.",
+    "links": {
+     "Person": [],
+     "Policy": []
+    },
+    "title": "Who sold to whom (connected people)",
+    "synonyms": [
+     "connected",
+     "connection",
+     "connections",
+     "linked to",
+     "related to",
+     "relationship",
+     "link between two people",
+     "sales chain",
+     "chain of sales",
+     "line of sales",
+     "network",
+     "stands behind",
+     "who is behind",
+     "upline",
+     "downline",
+     "indirectly sold"
+    ],
+    "link_relationships": [
+     "has policy holder",
+     "was sold by agent"
+    ]
+   },
+   {
+    "name": "Active policy",
+    "text": "A policy that has cover on a given day. Always name the day.\n\nActive depends on the day. A policy is active on a day when one of its coverage years holds then: `coverage_start_date` is on or before the day and `coverage_end_date` is on or after it. Both days are covered.\n\nIf no day is given, take 31 December 2024, the last day in our data, and say so. We cannot tell what is active today, because nothing after that day is recorded.\n\nDo not confuse this with `policy_count` for a year, which counts coverage years starting in that year. The source has no usable status for policies, so the dates decide. An active customer is one with an active policy.",
+    "links": {
+     "Policy": [],
+     "Coverage Year": [
+      "CoverageStartDate",
+      "CoverageEndDate"
+     ]
+    },
+    "synonyms": [
+     "active",
+     "in force",
+     "live policies",
+     "running policies",
+     "current policies",
+     "active customers",
+     "valid",
+     "still insured",
+     "policies in force",
+     "PIF",
+     "existing customers"
+    ],
+    "link_relationships": [
+     "belongs to policy"
+    ]
+   },
+   {
+    "name": "New business",
+    "text": "Policies sold for the first time, as opposed to renewals. New deals, in everyday words.\n\n\"Sold in 2021\" or \"new in 2021\" means policies whose first coverage year starts in 2021. In the semantic layer that is `policy_count` with `policy_year_number` 1 for that `coverage_year`, or `policy_start_date` in that year. Without this, renewals come along.\n\n\"Sales\" can also mean money. Then it is `total_premium`. For a year, that includes the premium of renewals, unless only first years are asked for. Name the reading you took.\n\nA new policy is not always a new customer: the person may have had another policy before. We have no quotes, offers or leads, so there is no win rate.",
+    "links": {
+     "Policy": [
+      "PolicyStartDate"
+     ],
+     "Coverage Year": [
+      "StartYear",
+      "PolicyYearNumber",
+      "Premium"
+     ]
+    },
+    "synonyms": [
+     "new policies",
+     "new customers",
+     "newly sold",
+     "sold this year",
+     "policies sold in",
+     "sales",
+     "new sales",
+     "new deals",
+     "first year policies",
+     "signed"
+    ]
+   },
+   {
+    "name": "Renewal retention and lapse",
+    "text": "Customers who stay and customers who leave. A renewal is one more coverage year of the same policy. When no further year follows, the policy has ended.\n\nThere is no ready number for retention or churn. A policy has ended when its `policy_end_date`, the last day of its last year, is over.\n\nCareful at the end of the data: after 31 December 2024 no renewal is recorded. A policy that ends on that day or later is not lost, we just cannot know yet.\n\nWe do not know why somebody did not renew. A cancellation in the middle of a year is not recorded either, so \"lapsed\", \"cancelled\" and \"left us\" cannot be told apart.",
+    "links": {
+     "Policy": [
+      "PolicyEndDate",
+      "NumberOfCoverageYears"
+     ],
+     "Coverage Year": [
+      "PolicyYearNumber"
+     ]
+    },
+    "title": "Renewal, retention and lapse",
+    "synonyms": [
+     "renewed",
+     "renewals",
+     "renewal rate",
+     "retention",
+     "retention rate",
+     "churn",
+     "lapsed",
+     "not renewed",
+     "cancelled",
+     "canceled",
+     "lost customers",
+     "customers who left",
+     "left us",
+     "walked away",
+     "expired",
+     "ended policies",
+     "loyal customers",
+     "stayed with us"
+    ],
+    "link_relationships": [
+     "belongs to policy"
+    ]
+   },
+   {
+    "name": "Which year is meant",
+    "text": "\"In 2022\" can be the coverage year, or the year a claim happened, was opened or was closed. The coverage year is the usual one here.\n\nFor premium, losses, loss ratio and the plain number of claims, a year means the coverage year.\n\nWhen the words point to the claim itself, use its own day:\n- \"happened in\", \"accidents in\", \"accident year\": `claims_by_event_date`\n- \"opened in\", \"filed in\", \"came in\": `claims_by_opened_date`\n- \"closed in\", \"settled in\": `claims_by_closed_date`\n\n\"Claims in 2022\" with nothing else is open to both. Take `claim_count` for the coverage year first, and name it. The numbers differ, because a coverage year that starts in 2022 mostly runs on into 2023.",
+    "links": {
+     "Coverage Year": [
+      "StartYear"
+     ],
+     "Claim": [
+      "EventDate",
+      "OpenedDate",
+      "ClosedDate"
+     ]
+    },
+    "synonyms": [
+     "year",
+     "in the year",
+     "accident year",
+     "loss year",
+     "calendar year",
+     "claims in",
+     "happened in",
+     "opened in",
+     "filed in",
+     "closed in",
+     "by year",
+     "per year",
+     "claims this year",
+     "date basis"
+    ],
+    "link_relationships": [
+     "is recorded against"
+    ]
+   },
+   {
+    "name": "Last year this year lately",
+    "text": "Words for time that count from today. Our data ends on 31 December 2024, so they often point to days we do not have.\n\nRead these words from today's date first. If the time they point to lies after 31 December 2024, we have nothing for it. Say that, and never report it as zero.\n\nThen help on with the nearest thing we do have, and name it clearly: \"The last year in our data is 2024\". For claims, losses and loss ratio, 2023 is the last year that is reasonably complete, because the claims for 2024 are not all in.\n\n\"Now\" and \"currently\" mean the state on 31 December 2024. The last twelve months in the data are the calendar year 2024.",
+    "links": {
+     "Coverage Year": [
+      "CoverageStartDate",
+      "CoverageEndDate"
+     ],
+     "Claim": [
+      "EventDate",
+      "OpenedDate",
+      "ClosedDate"
+     ]
+    },
+    "title": "Last year, this year, lately",
+    "synonyms": [
+     "last year",
+     "this year",
+     "recent",
+     "recently",
+     "lately",
+     "current",
+     "currently",
+     "now",
+     "today",
+     "last month",
+     "last quarter",
+     "year to date",
+     "YTD",
+     "so far this year",
+     "latest",
+     "past 12 months"
+    ]
+   },
+   {
+    "name": "Where our data begins and ends",
+    "text": "The first day is 1 January 2015, the last day is 31 December 2024. Nothing before or after is recorded.\n\nNo sale, renewal, event or claim after 31 December 2024 is in the data, and no policy from before 1 January 2015.\n\nSome coverage years that began in 2024 run on into 2025. That is their end date, not data from 2025.\n\nFor a question about 2014 or 2025, the right answer is \"we have no data for that time\", not zero. A trend may only use the years in between. We keep no forecasts, budgets or targets for the time after.",
+    "links": {
+     "Policy": [],
+     "Coverage Year": [
+      "CoverageStartDate",
+      "CoverageEndDate"
+     ],
+     "Claim": [
+      "EventDate",
+      "OpenedDate",
+      "ClosedDate"
+     ]
+    },
+    "synonyms": [
+     "data range",
+     "time range",
+     "first date",
+     "last date",
+     "how far back",
+     "how old is the data",
+     "data until",
+     "latest data",
+     "cut-off",
+     "up to date",
+     "last update",
+     "2014",
+     "2025",
+     "2026",
+     "forecast"
+    ]
+   },
+   {
+    "name": "The year 2024 is not final",
+    "text": "Claims for coverage years that started in 2024 are still missing, so their losses and loss ratio look too good.\n\nMost coverage years that started in 2024 run on into 2025, and a claim is often opened later than it happened. Our data stops on 31 December 2024. So part of the claims for 2024 cannot be in it yet.\n\nPremium for 2024 is there in full, but `total_loss`, `claim_count` and `loss_ratio` for 2024 are not final. Give the number if asked, and add this warning in the same breath.\n\nNever say that 2024 is better than earlier years. Compare up to 2023 instead. The trade calls the missing part IBNR, incurred but not reported. We have no estimate for it.",
+    "links": {
+     "Coverage Year": [
+      "StartYear"
+     ],
+     "Claim": [],
+     "Loss Payment": [],
+     "Loss Reserve": [],
+     "Expense Payment": [],
+     "Expense Reserve": []
+    },
+    "title": "2024 is not final",
+    "synonyms": [
+     "incomplete year",
+     "latest year",
+     "not complete",
+     "immature year",
+     "undeveloped",
+     "still developing",
+     "2024 loss ratio",
+     "claims for 2024",
+     "IBNR"
+    ]
+   },
+   {
+    "name": "Average premium",
+    "text": "Can mean the premium of one year of cover, or everything a policy brings in over its life. Two different numbers.\n\nTwo fair readings:\n- What a customer pays for one year: `average_premium_per_coverage_year`. This is what most people mean when they say \"a year\", \"annual\" or name a year.\n- What a policy brings in over all its years: `average_policy_size`. This is what we call the size of a policy.\n\nWith a year in the question, take the first one. `average_policy_size` for a chosen year still counts the whole life of the policies, which surprises people.\n\nWithout a year, both are fair. Say which one you give, best with the words \"per year of cover\" or \"over the whole life\".",
+    "links": {
+     "Coverage Year": [
+      "Premium"
+     ],
+     "Policy": []
+    },
+    "worked_out": "average_premium_per_coverage_year for one year of cover, average_policy_size for the whole life",
+    "synonyms": [
+     "avg premium",
+     "mean premium",
+     "average price",
+     "typical premium",
+     "price of a policy",
+     "how much does a policy cost",
+     "what do people pay",
+     "premium per policy",
+     "premium per year",
+     "average annual premium"
+    ]
+   },
+   {
+    "name": "Size big and small",
+    "text": "What big and small mean here, and who our top or most important clients are. The size of a policy is the premium it brings in over its whole life.\n\n- Policy: premium over its whole life, renewals included. The average is `average_policy_size`, ended policies too. For one policy, take `total_premium` for its `policy_number` without a year. The cover limit is another fair reading.\n- Customer or agent: `total_premium` of all their policies.\n- Claim: `total_loss`.\n- State, city or our company: `total_premium`, with `policy_count` beside it.\n\nAlways put the measure into the answer: \"the largest by premium\". There is no fixed amount from which something counts as big. If somebody asks for \"all large claims\", ask for the amount or show the highest ones.\n\nLifetime value in the sense of profit per customer is not something we have.",
+    "links": {
+     "Policy": [],
+     "Coverage Year": [
+      "Premium"
+     ],
+     "Person": [],
+     "Claim": [],
+     "Place": []
+    },
+    "title": "Size: big and small",
+    "synonyms": [
+     "policy size",
+     "size",
+     "big",
+     "bigger",
+     "biggest",
+     "large",
+     "largest",
+     "small",
+     "smallest",
+     "big policy",
+     "top customers",
+     "top clients",
+     "big customers",
+     "key accounts",
+     "most important customers",
+     "how big are we",
+     "what a policy is worth",
+     "lifetime premium",
+     "lifetime value",
+     "CLV"
+    ]
+   },
+   {
+    "name": "Total loss",
+    "text": "All money for claims: paid and set aside, for the damage and for the handling. Our usual meaning of what claims cost us.\n\nThe word cost, without more, means `total_loss`: loss payments, loss reserves, expense payments and expense reserves together. The trade says incurred. A missing part counts as zero, and several amounts of one kind all count.\n\nPeople who say \"paid out\" often want only the money that has left the house, without the reserves. Then `total_loss` is too high.\n\nOther meanings of cost: what a policy costs the customer is premium. What it costs us to handle a claim is only the expense part. What the company costs to run is not in our data.\n\n\"Total loss\" does not mean a house or car that is beyond repair.",
+    "links": {
+     "Claim": [],
+     "Loss Payment": [
+      "PaidAmount"
+     ],
+     "Loss Reserve": [
+      "ReservedAmount"
+     ],
+     "Expense Payment": [
+      "PaidAmount"
+     ],
+     "Expense Reserve": [
+      "ReservedAmount"
+     ]
+    },
+    "worked_out": "total_loss = loss_payments + loss_reserves + expense_payments + expense_reserves",
+    "synonyms": [
+     "claims cost",
+     "cost of claims",
+     "claim costs",
+     "losses",
+     "incurred",
+     "incurred loss",
+     "total incurred",
+     "damage",
+     "what claims cost us",
+     "how much did we lose",
+     "burn",
+     "expensive claims",
+     "cost"
+    ],
+    "link_relationships": [
+     "pays for damage of",
+     "is set aside for damage of",
+     "pays for handling of",
+     "is set aside for handling of"
+    ]
+   },
+   {
+    "name": "Paid out",
+    "text": "Money that has already left the house, as opposed to money set aside.\n\nPaid is the two payments: `loss_payments` for the damage and `expense_payments` for handling the claim. Together they are `total_loss` where `paid_or_reserved` is Paid.\n\nIf somebody asks what customers received, only `loss_payments` is right, because handling costs go to others. If somebody asks what we have paid on claims, both count. Name the one you took.\n\nWe do not know the day a payment was made. \"Paid in 2022\" can only be answered as \"paid on claims of the coverage year 2022\", and that has to be said. We also do not know to whom the money went.",
+    "links": {
+     "Loss Payment": [
+      "PaidAmount"
+     ],
+     "Expense Payment": [
+      "PaidAmount"
+     ]
+    },
+    "worked_out": "loss_payments + expense_payments",
+    "synonyms": [
+     "paid",
+     "payout",
+     "payouts",
+     "payments",
+     "paid losses",
+     "paid claims",
+     "money out",
+     "what we paid",
+     "actually paid",
+     "claims paid",
+     "disbursed",
+     "cash out"
+    ]
+   },
+   {
+    "name": "Reserves",
+    "text": "Money set aside for claims: what we still expect to pay but have not paid yet.\n\nThere are two: `loss_reserves` for the damage and `expense_reserves` for the handling. Without more, reserves means both together, which is `total_loss` where `paid_or_reserved` is Reserved.\n\nReserves are part of the total loss, not something on top of it. Reserves for open claims need the filter `claim_status` Open. A closed claim can still show a reserve in the records, so say whether you took all claims or only the open ones.\n\nWe only have the amount as it stands at the end of the data. How a reserve went up or down over time is not kept. There is no general reserve for claims nobody has reported yet.",
+    "links": {
+     "Loss Reserve": [
+      "ReservedAmount"
+     ],
+     "Expense Reserve": [
+      "ReservedAmount"
+     ],
+     "Claim": [
+      "ClaimStatus"
+     ]
+    },
+    "worked_out": "loss_reserves + expense_reserves",
+    "synonyms": [
+     "reserve",
+     "set aside",
+     "put aside",
+     "money held back",
+     "outstanding",
+     "outstanding losses",
+     "case reserves",
+     "still to pay",
+     "provisions",
+     "O/S",
+     "not paid yet",
+     "future payments"
+    ]
+   },
+   {
+    "name": "Claim expenses",
+    "text": "The cost of handling a claim, such as experts and lawyers. Not the money for the damage itself.\n\nExpense always belongs to a claim here. It has a paid part, `expense_payments`, and a part set aside, `expense_reserves`. Together they are `total_loss` where `loss_or_expense` is Expense. The other half, Loss, is for the damage itself.\n\nWhat the money was spent on, for example a lawyer or an expert, is not recorded.\n\nIf somebody asks for \"our expenses\" and means salaries, rent or marketing, we do not have that. Say so, and offer the claim expenses as what they are.",
+    "links": {
+     "Expense Payment": [
+      "PaidAmount"
+     ],
+     "Expense Reserve": [
+      "ReservedAmount"
+     ]
+    },
+    "worked_out": "expense_payments + expense_reserves",
+    "synonyms": [
+     "expense",
+     "expenses",
+     "handling costs",
+     "handling cost",
+     "LAE",
+     "ALAE",
+     "loss adjustment expense",
+     "adjustment costs",
+     "admin cost of claims",
+     "lawyer fees",
+     "adjuster fees",
+     "claim handling"
+    ]
+   },
+   {
+    "name": "Severity and frequency",
+    "text": "How expensive a claim is on average (severity), and how often claims happen (frequency).\n\nSeverity is `average_loss_per_claim`. It includes reserves and handling costs. If only paid money is wanted, divide the payments by the number of claims, and say so.\n\nFrequency is `claims_per_coverage_year`. It is the fair way to compare states or agents, because a bigger one has more claims anyway. It cannot be split by kind of catastrophe: for \"how many fires\", count claims. Claims per policy is something else, because an old policy had more time for a claim.\n\n\"Risky\" can mean frequent, expensive or a high loss ratio. The loss ratio brings them together, so take it first and name it.",
+    "links": {
+     "Claim": [],
+     "Coverage Year": [],
+     "Loss Payment": [],
+     "Loss Reserve": [],
+     "Expense Payment": [],
+     "Expense Reserve": []
+    },
+    "worked_out": "average_loss_per_claim = total_loss / claim_count, claims_per_coverage_year = claim_count / coverage_year_count",
+    "synonyms": [
+     "severity",
+     "average claim",
+     "average claim size",
+     "claim size",
+     "cost per claim",
+     "loss per claim",
+     "typical claim",
+     "biggest claim",
+     "frequency",
+     "claim rate",
+     "claim frequency",
+     "how often",
+     "claims per policy",
+     "chance of a claim",
+     "risk",
+     "risky"
+    ],
+    "link_relationships": [
+     "is recorded against"
+    ]
+   },
+   {
+    "name": "Loss ratio",
+    "text": "Total loss divided by premium: how much of each dollar of premium goes to claims. Lower is better for us.\n\n0.43 means that 43 cents of every dollar of premium go to claims. Above 1, claims cost more than the premium brought in. The number is `loss_ratio`.\n\nFor a group, divide the total loss of the group by the premium of the group. Never take the average of separate ratios. Without a year, it covers the whole life of the policies. With a year, it goes by coverage year.\n\nThere is no loss ratio by kind of catastrophe, because nobody pays premium for fire alone.\n\nIt is the nearest thing we have to profitability, but it is not profit: only the costs of claims are in it. We have no combined ratio and no expense ratio.",
+    "links": {
+     "Coverage Year": [
+      "Premium"
+     ],
+     "Loss Payment": [
+      "PaidAmount"
+     ],
+     "Loss Reserve": [
+      "ReservedAmount"
+     ],
+     "Expense Payment": [
+      "PaidAmount"
+     ],
+     "Expense Reserve": [
+      "ReservedAmount"
+     ],
+     "Catastrophe": []
+    },
+    "worked_out": "loss_ratio = total_loss / total_premium",
+    "synonyms": [
+     "LR",
+     "loss ratios",
+     "claims ratio",
+     "loss to premium",
+     "burning cost",
+     "profitability",
+     "profitable",
+     "performance of the book",
+     "how well are we doing",
+     "unprofitable",
+     "losses vs premium"
+    ]
+   },
+   {
+    "name": "Policies without claims",
+    "text": "Policies where nobody ever filed a claim. They stay in every list, with a loss of zero.\n\nThe number is `policies_without_claims`, and the detail `has_claims` is No. With no year chosen, it means no claim in the whole life of the policy. For a year, it means no claim against that coverage year. These are different, so name the one you took.\n\nTheir total loss and loss ratio are zero, not empty and not unknown. Leaving them out would make a group look worse than it is.\n\nA customer without claims is one where none of the policies has a claim. There is no no-claims bonus or discount in our data.",
+    "links": {
+     "Policy": [],
+     "Claim": []
+    },
+    "worked_out": "policies_without_claims = policy_count - policies_with_claims",
+    "synonyms": [
+     "claim free",
+     "claims-free",
+     "no claims",
+     "clean policies",
+     "never had a claim",
+     "without a claim",
+     "zero claims",
+     "good customers",
+     "loss free",
+     "no claim bonus"
+    ],
+    "link_relationships": [
+     "is recorded against"
+    ]
+   },
+   {
+    "name": "Storm and weather",
+    "text": "A storm is a hurricane or a tornado. Weather is a storm or a flood. Fire is neither.\n\nNeither word is written in the data. Add up the kinds of `catastrophe`:\n- Storm: Hurricane and Tornado. A flood is not a storm here, even if a storm brought the water.\n- Weather: Hurricane, Tornado and Flood. Not Fire, and not \"No catastrophe\".\n\nSay in the answer which kinds you counted, because others may think of hail, frost or lightning. We have no entries for those, and none for other wind damage.\n\nWater damage is not a clear word. A burst pipe is not a flood and cannot be told apart. Give the floods and say so.\n\nNames such as Harvey, and how strong a storm was, are not recorded. Hurricane season is June to November in the Atlantic. For that, go by the day it happened, with `claims_by_event_date`.",
+    "links": {
+     "Catastrophe": [
+      "CatastropheKind"
+     ],
+     "Claim": [
+      "EventDate"
+     ]
+    },
+    "synonyms": [
+     "storm",
+     "storms",
+     "storm damage",
+     "hurricane",
+     "hurricanes",
+     "tornado",
+     "tornadoes",
+     "twister",
+     "twisters",
+     "tornado damage",
+     "gale",
+     "wind",
+     "wind damage",
+     "windstorm",
+     "weather",
+     "weather related",
+     "bad weather",
+     "flood",
+     "floods",
+     "flooding",
+     "water damage",
+     "hurricane season",
+     "hail"
+    ],
+    "link_relationships": [
+     "is linked to catastrophe"
+    ]
+   },
+   {
+    "name": "Claims to check",
+    "text": "A claim must keep three rules. If it breaks one, it is probably recorded wrongly and somebody has to look at it.\n\n1. The event happened within the coverage year the claim is recorded against. See `outside_coverage_dates`.\n2. The property the claim names is the property of its policy. The semantic layer has no detail for this one, so say that it was not checked.\n3. The days are in order: `event_date`, then `opened_date`, then `closed_date`. The same day is fine.\n\nA claim that breaks a rule still counts in every number until it is corrected.\n\nOwn policies, where an agent sold to themselves, also need a look. None of this is proof of fraud. We have no mark for fraud, so say \"to check\" and not \"fraudulent\".",
+    "links": {
+     "Claim": [
+      "OutsideCoverageDates",
+      "EventDate",
+      "OpenedDate",
+      "ClosedDate"
+     ],
+     "Policy": []
+    },
+    "title": "Claims to check (three rules)",
+    "synonyms": [
+     "claim rules",
+     "data quality",
+     "wrong claims",
+     "suspicious claims",
+     "suspicious",
+     "fraud",
+     "errors",
+     "mistakes in the data",
+     "irregular",
+     "red flags",
+     "validation",
+     "audit",
+     "anything odd",
+     "claims that break a rule"
+    ],
+    "link_relationships": [
+     "is recorded against"
+    ]
+   },
+   {
+    "name": "Best and worst",
+    "text": "Best has no fixed meaning here. For agents it usually means the most premium, but a good loss ratio is just as fair.\n\nWhich measure fits depends on who asks:\n- Sales: most premium sold, `total_premium`, or most policies, `policy_count`.\n- Claims and finance: lowest `loss_ratio`.\n\nFor the best agent, take `total_premium` first, say so, and offer the loss ratio next to it. The two can point to different people. For the best or worst state or year, take `loss_ratio` first.\n\nA very small group can have a loss ratio of zero just by luck, so mention how many policies stand behind it. \"Worst\" is the other end of the same measure. If much hangs on the answer, ask back which one is meant.",
+    "links": {
+     "Person": [],
+     "Coverage Year": [
+      "Premium"
+     ],
+     "Place": []
+    },
+    "synonyms": [
+     "best",
+     "top",
+     "best agent",
+     "top agent",
+     "top performer",
+     "best performing",
+     "worst",
+     "worst agent",
+     "ranking",
+     "rank",
+     "most successful",
+     "number one",
+     "star seller",
+     "weakest",
+     "leader",
+     "top 10"
+    ],
+    "link_relationships": [
+     "was sold by agent"
+    ]
+   },
+   {
+    "name": "Profit and running costs",
+    "text": "We only have the costs of claims. Salaries, commission, tax and everything else is missing, so there is no profit.\n\nProfit cannot be calculated from our data. We know what customers pay and what claims cost, but not what we pay agents, staff, offices, reinsurers or the tax office. So there is no combined ratio and no commission of any agent.\n\nThe nearest honest answer is `loss_ratio`, or premium minus total loss. Call the second one \"premium left after claims\", never profit.\n\nBudgets, targets and plans are not in the data either, so nobody can say from it whether an agent reached the goal. Say plainly what is missing, then offer what we have.",
+    "links": {
+     "Coverage Year": [
+      "Premium"
+     ],
+     "Person": []
+    },
+    "synonyms": [
+     "profit",
+     "profits",
+     "margin",
+     "net income",
+     "bottom line",
+     "earnings",
+     "EBIT",
+     "commission",
+     "commissions",
+     "bonus",
+     "salary",
+     "salaries",
+     "overhead",
+     "operating costs",
+     "combined ratio",
+     "expense ratio",
+     "reinsurance",
+     "budget",
+     "target",
+     "made money",
+     "did we make money"
+    ]
+   },
+   {
+    "name": "What we do not know about a claim",
+    "text": "Details of claims that people ask for but that are not recorded.\n\nNot in our data:\n- the day a claim was reported to us, and the day it was paid\n- a description of what happened, or a cause other than the four kinds of catastrophe\n- whether a claim was reopened, denied, disputed or went to court\n- who handled it, who received the money, whether anybody was hurt\n\nWhat comes closest: the day it happened, the day it was opened, the day it was closed, and the four kinds of amounts. The day of opening is not the day of reporting. Offer it, but say what it is.\n\n\"Not recorded\" is the answer here. Do not turn it into \"none\".",
+    "links": {
+     "Claim": [
+      "ReportedDate",
+      "EventDate",
+      "OpenedDate",
+      "ClosedDate"
+     ],
+     "Loss Payment": [],
+     "Expense Payment": []
+    },
+    "synonyms": [
+     "reported date",
+     "date reported",
+     "notified",
+     "reporting delay",
+     "paid date",
+     "payment date",
+     "claim description",
+     "what happened",
+     "claimant",
+     "adjuster",
+     "claims handler",
+     "reopened",
+     "reopen",
+     "denied",
+     "rejected",
+     "declined",
+     "litigation",
+     "injuries"
+    ]
+   },
+   {
+    "name": "What we do not know about people and policies",
+    "text": "Details of customers, agents, policies and insured property that people ask for but that are not recorded.\n\nOf a person we know the name, the birth date of almost all, and which policies they sold or bought. Not gender, contact details, home address, family or satisfaction.\n\nOf a policy we know the number, days, premium, cover limit, place, agent and holder. Not the deductible, discounts, payment status or why it was not renewed.\n\nThere are no products or lines of business. Every policy insures one property, but not what kind: home, shop or car. \"Home against auto\" cannot be answered. Do not guess it from the premium.\n\nUnderwriter is a role in the system that nobody has, so we cannot say who approved a policy.",
+    "links": {
+     "Person": [],
+     "Policy": [],
+     "Place": []
+    },
+    "synonyms": [
+     "gender",
+     "phone",
+     "email",
+     "contact details",
+     "home address",
+     "family",
+     "complaints",
+     "satisfaction",
+     "reason for leaving",
+     "deductible",
+     "discount",
+     "quotes",
+     "underwriter",
+     "line of business",
+     "LOB",
+     "product",
+     "product line",
+     "type of insurance",
+     "home or auto",
+     "car",
+     "house",
+     "property value"
+    ]
+   },
+   {
+    "name": "Zero none and not known",
+    "text": "Three different answers. Zero is a fact, not known is a gap in our data.\n\n- Zero or none: the thing is recorded and there is none of it. A policy without claims has a loss of zero.\n- Not recorded: we never kept it, for example the day a claim was paid.\n- Outside our time: before 2015 or after 2024.\n\nSay which of the three it is. \"There are none\" is wrong when we just do not know.\n\nAn empty result can also come from a word that is written differently in the data, such as storm, which is kept as Hurricane and Tornado. Check that before saying none. An average over nothing is empty, not zero.",
+    "links": {
+     "Policy": [],
+     "Claim": [
+      "ClosedDate"
+     ],
+     "Catastrophe": []
+    },
+    "title": "Zero, none and not known",
+    "synonyms": [
+     "zero",
+     "none",
+     "nothing",
+     "no result",
+     "empty",
+     "blank",
+     "missing",
+     "null",
+     "no data",
+     "not available",
+     "n/a",
+     "why is it empty",
+     "do we have"
+    ]
+   }
+  ]
+ }
+}

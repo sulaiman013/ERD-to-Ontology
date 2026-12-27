@@ -1,0 +1,33 @@
+/// One row is one of the four kinds of claim amount.
+table amount_type
+
+	/// Loss payment, Loss reserve, Expense payment or Expense reserve.
+	column amount_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: amount_type
+
+	/// Paid for the two payments. Reserved for the two reserves, money set aside.
+	column paid_or_reserved
+		dataType: string
+		summarizeBy: none
+		sourceColumn: paid_or_reserved
+
+	/// Loss for what happened. Expense for the cost of handling the claim.
+	column loss_or_expense
+		dataType: string
+		summarizeBy: none
+		sourceColumn: loss_or_expense
+
+	column amount_type_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: amount_type_key
+
+	partition amount_type = entity
+		mode: directLake
+		source
+			entityName: dim_amount_type
+			schemaName: acme_star
+			expressionSource: OneLake

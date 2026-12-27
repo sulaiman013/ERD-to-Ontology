@@ -1,0 +1,39 @@
+/// One row is one day. The calendar goes by the first day of the coverage year. It reaches further than the data: the last events and claims are from the end of December 2024.
+table coverage_calendar
+
+	/// The calendar year the coverage year starts in. June 2019 to May 2020 is 2019.
+	column coverage_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	/// The quarter, Q1 to Q4 of any year, of the first day of the coverage year.
+	column coverage_quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter
+
+	/// The name of the month, of any year, of the first day of the coverage year.
+	column coverage_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+
+	/// Year and month together, for example 2019-06, of the first day of the coverage year.
+	column coverage_year_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column calendar_date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+	partition coverage_calendar = entity
+		mode: directLake
+		source
+			entityName: calendar
+			schemaName: acme_parts
+			expressionSource: OneLake

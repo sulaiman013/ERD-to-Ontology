@@ -1,0 +1,921 @@
+{
+ "tables": {
+  "acme_raw": {
+   "agreement": {
+    "name": "Agreement",
+    "columns": [
+     "Agreement_Identifier",
+     "Agreement_Name",
+     "Agreement_Original_Inception_Date",
+     "Product_Identifier",
+     "Agreement_Type_Code"
+    ],
+    "dates": [
+     "agreement_original_inception_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "agreement_party_role": {
+    "name": "Agreement_Party_Role",
+    "columns": [
+     "Agreement_Identifier",
+     "Party_Identifier",
+     "Party_Role_Code",
+     "Effective_Date",
+     "Expiration_Date"
+    ],
+    "dates": [
+     "effective_date",
+     "expiration_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "catastrophe": {
+    "name": "Catastrophe",
+    "columns": [
+     "Catastrophe_Identifier",
+     "Catastrophe_Type_Code",
+     "Catastrophe_Name",
+     "Industry_Catastrophe_Code",
+     "Company_Catastrophe_Code"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "claim": {
+    "name": "Claim",
+    "columns": [
+     "Claim_Identifier",
+     "Catastrophe_Identifier",
+     "Claim_Description",
+     "Claims_Made_Date",
+     "Company_Claim_Number",
+     "Company_Subclaim_Number",
+     "Insurable_Object_Identifier",
+     "Occurrence_Identifier",
+     "Entry_Into_Claims_Made_Program_Date",
+     "Claim_Open_Date",
+     "Claim_Close_Date",
+     "Claim_Reopen_Date",
+     "Claim_Status_Code",
+     "Claim_Reported_Date"
+    ],
+    "dates": [
+     "claims_made_date",
+     "entry_into_claims_made_program_date",
+     "claim_open_date",
+     "claim_close_date",
+     "claim_reopen_date",
+     "claim_reported_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "claim_amount": {
+    "name": "Claim_Amount",
+    "columns": [
+     "Claim_Amount_Identifier",
+     "Claim_Identifier",
+     "Claim_Offer_Identifier",
+     "Amount_Type_Code",
+     "Event_Date",
+     "Claim_Amount",
+     "Insurance_Type_Code"
+    ],
+    "dates": [
+     "event_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "claim_coverage": {
+    "name": "Claim_Coverage",
+    "columns": [
+     "Claim_Identifier",
+     "Effective_Date",
+     "Policy_Coverage_Detail_Identifier"
+    ],
+    "dates": [
+     "effective_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "expense_payment": {
+    "name": "Expense_Payment",
+    "columns": [
+     "Claim_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "expense_reserve": {
+    "name": "Expense_Reserve",
+    "columns": [
+     "Claim_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "geographic_location": {
+    "name": "Geographic_Location",
+    "columns": [
+     "Geographic_Location_Identifier",
+     "Parent_Geographic_Location_Identifier",
+     "Geographic_Location_Type_Code",
+     "Location_Code",
+     "Location_Name",
+     "Location_Number",
+     "State_Code",
+     "Location_Address_Identifier",
+     "Physical_Location_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "insurable_object": {
+    "name": "Insurable_Object",
+    "columns": [
+     "Insurable_Object_Identifier",
+     "Geographic_Location_Identifier",
+     "Insurable_Object_Type_Code"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "location_address": {
+    "name": "Location_Address",
+    "columns": [
+     "Location_Address_Identifier",
+     "Line_1_Address",
+     "Municipality_Name",
+     "Line_2_Address",
+     "Postal_Code",
+     "Country_Code",
+     "State_Code",
+     "Begin_Date",
+     "End_Date"
+    ],
+    "dates": [
+     "begin_date",
+     "end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "loss_payment": {
+    "name": "Loss_Payment",
+    "columns": [
+     "Claim_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "loss_reserve": {
+    "name": "Loss_Reserve",
+    "columns": [
+     "Claim_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "occurrence": {
+    "name": "Occurrence",
+    "columns": [
+     "Occurrence_Identifier",
+     "Catastrophic_Event_Indicator",
+     "Geographic_Location_Identifier",
+     "Occurrence_Begin_Date",
+     "Occurrence_End_Date",
+     "Occurrence_Begin_Time",
+     "Occurrence_End_Time",
+     "Occurrence_Name"
+    ],
+    "dates": [
+     "occurrence_begin_date",
+     "occurrence_end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "party": {
+    "name": "Party",
+    "columns": [
+     "Party_Identifier",
+     "Party_Name",
+     "Begin_Date",
+     "End_Date",
+     "Party_Type_Code"
+    ],
+    "dates": [
+     "begin_date",
+     "end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "party_role": {
+    "name": "Party_Role",
+    "columns": [
+     "Party_Role_Code",
+     "Party_Role_Name",
+     "Party_Role_Description"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "person": {
+    "name": "Person",
+    "columns": [
+     "Person_Identifier",
+     "First_Name",
+     "Middle_Name",
+     "Last_Name",
+     "Full_Legal_Name",
+     "Nickname",
+     "Suffix_Name",
+     "Birth_Date",
+     "Birth_Place_Name",
+     "Gender_Code",
+     "Prefix_Name"
+    ],
+    "dates": [
+     "birth_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "physical_location": {
+    "name": "Physical_Location",
+    "columns": [
+     "Physical_Location_Identifier",
+     "Physical_Location_Name",
+     "Latitude_Value",
+     "Longitude_Value",
+     "Altitude_Value",
+     "Altitude_Mean_Sea_Level_Value",
+     "Horizontal_Accuracy_Value",
+     "Vertical_Accuracy_Value",
+     "Travel_Direction_Description",
+     "Location_Address_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "policy": {
+    "name": "Policy",
+    "columns": [
+     "Policy_Identifier",
+     "Effective_Date",
+     "Expiration_Date",
+     "Policy_Number",
+     "Status_Code",
+     "Geographic_Location_Identifier"
+    ],
+    "dates": [
+     "effective_date",
+     "expiration_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "policy_amount": {
+    "name": "Policy_Amount",
+    "columns": [
+     "Policy_Amount_Identifier",
+     "Geographic_Location_Identifier",
+     "Policy_Identifier",
+     "Effective_Date",
+     "Amount_Type_Code",
+     "Earning_Begin_Date",
+     "Earning_End_Date",
+     "Policy_Coverage_Detail_Identifier",
+     "Policy_Amount",
+     "Insurable_Object_Identifier",
+     "Insurance_Type_Code"
+    ],
+    "dates": [
+     "effective_date",
+     "earning_begin_date",
+     "earning_end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "policy_coverage_detail": {
+    "name": "Policy_Coverage_Detail",
+    "columns": [
+     "Effective_Date",
+     "Policy_Coverage_Detail_Identifier",
+     "Coverage_Identifier",
+     "Insurable_Object_Identifier",
+     "Policy_Identifier",
+     "Coverage_Part_Code",
+     "Coverage_Description",
+     "Expiration_Date",
+     "Coverage_Inclusion_Exclusion_Code"
+    ],
+    "dates": [
+     "effective_date",
+     "expiration_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "premium": {
+    "name": "Premium",
+    "columns": [
+     "Policy_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   }
+  },
+  "acme_clean": {
+   "catastrophe": {
+    "name": "catastrophe",
+    "columns": [
+     "catastrophe_id",
+     "catastrophe"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "claim": {
+    "name": "claim",
+    "columns": [
+     "claim_id",
+     "claim_number",
+     "coverage_year_id",
+     "property_id",
+     "catastrophe_id",
+     "event_location_id",
+     "event_date",
+     "reported_date",
+     "opened_date",
+     "closed_date"
+    ],
+    "dates": [
+     "event_date",
+     "reported_date",
+     "opened_date",
+     "closed_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "claim_amount": {
+    "name": "claim_amount",
+    "columns": [
+     "claim_amount_id",
+     "claim_id",
+     "amount_type",
+     "amount",
+     "recorded_date"
+    ],
+    "dates": [
+     "recorded_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "coverage_year": {
+    "name": "coverage_year",
+    "columns": [
+     "coverage_year_id",
+     "policy_id",
+     "property_id",
+     "start_date",
+     "end_date",
+     "premium",
+     "coverage_limit"
+    ],
+    "dates": [
+     "start_date",
+     "end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "location": {
+    "name": "location",
+    "columns": [
+     "location_id",
+     "city",
+     "state_code",
+     "state",
+     "street_address",
+     "postal_code",
+     "country_code",
+     "latitude",
+     "longitude"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "person": {
+    "name": "person",
+    "columns": [
+     "source_person_number",
+     "person_number",
+     "first_name",
+     "middle_name",
+     "last_name",
+     "birth_date"
+    ],
+    "dates": [
+     "birth_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "policy": {
+    "name": "policy",
+    "columns": [
+     "policy_id",
+     "policy_number",
+     "start_date",
+     "end_date",
+     "location_id"
+    ],
+    "dates": [
+     "start_date",
+     "end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "policy_role": {
+    "name": "policy_role",
+    "columns": [
+     "policy_id",
+     "source_person_number",
+     "role",
+     "start_date"
+    ],
+    "dates": [
+     "start_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "property": {
+    "name": "property",
+    "columns": [
+     "property_id",
+     "location_id"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   }
+  },
+  "acme_star": {
+   "dim_agent": {
+    "name": "dim_agent",
+    "columns": [
+     "agent_key",
+     "person_number",
+     "full_name",
+     "first_name",
+     "last_name",
+     "birth_date"
+    ],
+    "dates": [
+     "birth_date"
+    ],
+    "primary": [
+     "agent_key"
+    ],
+    "foreign": []
+   },
+   "dim_amount_type": {
+    "name": "dim_amount_type",
+    "columns": [
+     "amount_type_key",
+     "amount_type",
+     "loss_or_expense",
+     "paid_or_reserved"
+    ],
+    "dates": [],
+    "primary": [
+     "amount_type_key"
+    ],
+    "foreign": []
+   },
+   "dim_catastrophe": {
+    "name": "dim_catastrophe",
+    "columns": [
+     "catastrophe_key",
+     "catastrophe"
+    ],
+    "dates": [],
+    "primary": [
+     "catastrophe_key"
+    ],
+    "foreign": []
+   },
+   "dim_date": {
+    "name": "dim_date",
+    "columns": [
+     "calendar_date",
+     "year",
+     "quarter",
+     "month_number",
+     "month_name",
+     "year_month"
+    ],
+    "dates": [
+     "calendar_date"
+    ],
+    "primary": [
+     "calendar_date"
+    ],
+    "foreign": []
+   },
+   "dim_location": {
+    "name": "dim_location",
+    "columns": [
+     "location_key",
+     "city",
+     "state",
+     "state_code",
+     "street_address",
+     "postal_code"
+    ],
+    "dates": [],
+    "primary": [
+     "location_key"
+    ],
+    "foreign": []
+   },
+   "dim_policy": {
+    "name": "dim_policy",
+    "columns": [
+     "policy_key",
+     "policy_number",
+     "policy_start_date",
+     "policy_end_date",
+     "number_of_coverage_years"
+    ],
+    "dates": [
+     "policy_start_date",
+     "policy_end_date"
+    ],
+    "primary": [
+     "policy_key"
+    ],
+    "foreign": []
+   },
+   "dim_policy_holder": {
+    "name": "dim_policy_holder",
+    "columns": [
+     "policy_holder_key",
+     "person_number",
+     "full_name",
+     "first_name",
+     "last_name",
+     "birth_date"
+    ],
+    "dates": [
+     "birth_date"
+    ],
+    "primary": [
+     "policy_holder_key"
+    ],
+    "foreign": []
+   },
+   "fact_claim": {
+    "name": "fact_claim",
+    "columns": [
+     "claim_key",
+     "claim_number",
+     "policy_key",
+     "policy_holder_key",
+     "agent_key",
+     "location_key",
+     "coverage_start_date",
+     "catastrophe_key",
+     "event_date",
+     "reported_date",
+     "opened_date",
+     "closed_date",
+     "claim_status",
+     "days_to_close",
+     "is_outside_coverage_dates"
+    ],
+    "dates": [
+     "coverage_start_date",
+     "event_date",
+     "reported_date",
+     "opened_date",
+     "closed_date"
+    ],
+    "primary": [
+     "claim_key"
+    ],
+    "foreign": [
+     {
+      "column": "agent_key",
+      "table": "dim_agent",
+      "to": "agent_key"
+     },
+     {
+      "column": "catastrophe_key",
+      "table": "dim_catastrophe",
+      "to": "catastrophe_key"
+     },
+     {
+      "column": "closed_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "coverage_start_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "event_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "location_key",
+      "table": "dim_location",
+      "to": "location_key"
+     },
+     {
+      "column": "opened_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "policy_holder_key",
+      "table": "dim_policy_holder",
+      "to": "policy_holder_key"
+     },
+     {
+      "column": "policy_key",
+      "table": "dim_policy",
+      "to": "policy_key"
+     }
+    ]
+   },
+   "fact_claim_amount": {
+    "name": "fact_claim_amount",
+    "columns": [
+     "claim_amount_key",
+     "claim_key",
+     "policy_key",
+     "policy_holder_key",
+     "agent_key",
+     "location_key",
+     "coverage_start_date",
+     "catastrophe_key",
+     "amount_type_key",
+     "amount"
+    ],
+    "dates": [
+     "coverage_start_date"
+    ],
+    "primary": [
+     "claim_amount_key"
+    ],
+    "foreign": [
+     {
+      "column": "agent_key",
+      "table": "dim_agent",
+      "to": "agent_key"
+     },
+     {
+      "column": "amount_type_key",
+      "table": "dim_amount_type",
+      "to": "amount_type_key"
+     },
+     {
+      "column": "catastrophe_key",
+      "table": "dim_catastrophe",
+      "to": "catastrophe_key"
+     },
+     {
+      "column": "claim_key",
+      "table": "fact_claim",
+      "to": "claim_key"
+     },
+     {
+      "column": "coverage_start_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "location_key",
+      "table": "dim_location",
+      "to": "location_key"
+     },
+     {
+      "column": "policy_holder_key",
+      "table": "dim_policy_holder",
+      "to": "policy_holder_key"
+     },
+     {
+      "column": "policy_key",
+      "table": "dim_policy",
+      "to": "policy_key"
+     }
+    ]
+   },
+   "fact_coverage_year": {
+    "name": "fact_coverage_year",
+    "columns": [
+     "coverage_year_key",
+     "policy_key",
+     "policy_holder_key",
+     "agent_key",
+     "location_key",
+     "coverage_start_date",
+     "coverage_end_date",
+     "policy_year_number",
+     "premium",
+     "coverage_limit"
+    ],
+    "dates": [
+     "coverage_start_date",
+     "coverage_end_date"
+    ],
+    "primary": [
+     "coverage_year_key"
+    ],
+    "foreign": [
+     {
+      "column": "agent_key",
+      "table": "dim_agent",
+      "to": "agent_key"
+     },
+     {
+      "column": "coverage_start_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "location_key",
+      "table": "dim_location",
+      "to": "location_key"
+     },
+     {
+      "column": "policy_holder_key",
+      "table": "dim_policy_holder",
+      "to": "policy_holder_key"
+     },
+     {
+      "column": "policy_key",
+      "table": "dim_policy",
+      "to": "policy_key"
+     }
+    ]
+   }
+  }
+ },
+ "comments": {
+  "dim_agent": {
+   "description": "One row for each real person who sold at least one policy. A person who was entered twice in the source is one row here.",
+   "columns": {
+    "agent_key": "Number of the agent, used to join the fact tables. It is the same as person_number.",
+    "person_number": "Number of the real person. The same number in dim_policy_holder is the same person, who then both sold and bought policies.",
+    "full_name": "First and last name. A few agents share their full name with a policy holder who is somebody else, with another birth date.",
+    "first_name": "First name. Different agents can share a first name.",
+    "last_name": "Last name. Different people can share a last name.",
+    "birth_date": "Birth date. Empty for one person."
+   }
+  },
+  "dim_amount_type": {
+   "description": "The four kinds of money recorded for a claim, one row each. Each kind is about the damage or about the handling of the claim, and is either paid or set aside.",
+   "columns": {
+    "amount_type_key": "Number of the kind of amount, from 1 to 4, used to join fact_claim_amount.",
+    "amount_type": "Loss payment, Loss reserve, Expense payment or Expense reserve.",
+    "loss_or_expense": "Loss is money for what happened. Expense is the cost of handling the claim.",
+    "paid_or_reserved": "Paid is money that has gone out. Reserved is money set aside that we expect to pay, so it has not been paid."
+   }
+  },
+  "dim_catastrophe": {
+   "description": "One row for each kind of catastrophe that can be behind a claim, plus one row for claims without a catastrophe. A row is a kind, such as hurricane, and not a single named storm.",
+   "columns": {
+    "catastrophe_key": "Number of the kind of catastrophe, used to join the claim tables. 0 means no catastrophe.",
+    "catastrophe": "Hurricane, Tornado, Flood, Fire or No catastrophe. No catastrophe means the claim is not linked to one."
+   }
+  },
+  "dim_date": {
+   "description": "Calendar with one row for each day from 1 January 2015 to 31 December 2025. It reaches further than the data: the last events and claims are from the end of December 2024.",
+   "columns": {
+    "calendar_date": "The day. The date columns of the fact tables point here.",
+    "year": "Calendar year, for example 2019.",
+    "quarter": "Quarter within the year, as a number from 1 to 4.",
+    "month_number": "Month as a number from 1 to 12.",
+    "month_name": "Full English name of the month, for example January. It does not say which year.",
+    "year_month": "Year and month together as text, for example 2019-06."
+   }
+  },
+  "dim_location": {
+   "description": "One row for each place in the United States. A place is a whole city or, for a few, a street address in a city, so one city can have several rows. Not every place has an insured property.",
+   "columns": {
+    "location_key": "Number of the place, used to join the fact tables.",
+    "city": "Name of the city.",
+    "state": "Full name of the US state, for example Texas.",
+    "state_code": "Two letter code of the same state, for example TX.",
+    "street_address": "Street and house number. Empty when the place is only known as a city, which is the case for almost all policies.",
+    "postal_code": "Postal code of the street address, as text. Empty when there is no street address."
+   }
+  },
+  "dim_policy": {
+   "description": "One row for each insurance policy, running or ended. A renewal is the same policy, so it adds a coverage year to the policy and not a row here.",
+   "columns": {
+    "policy_key": "Number of the policy, used to join the fact tables. It is not the number on the contract.",
+    "policy_number": "The number on the contract, as text. It stays the same when the policy is renewed.",
+    "policy_start_date": "First day of the first coverage year of the policy.",
+    "policy_end_date": "Last day of the last coverage year of the policy, renewals included. This day is still covered.",
+    "number_of_coverage_years": "How many coverage years the policy has in its whole life, from the first to the last renewal. 1 means never renewed."
+   }
+  },
+  "dim_policy_holder": {
+   "description": "One row for each real person who bought at least one policy. Another word for policy holder is customer. A person who was entered twice in the source is one row here.",
+   "columns": {
+    "policy_holder_key": "Number of the policy holder, used to join the fact tables. It is the same as person_number.",
+    "person_number": "Number of the real person. The same number in dim_agent is the same person, who then both bought and sold policies.",
+    "full_name": "First and last name. A few policy holders share their full name with an agent who is somebody else, with another birth date.",
+    "first_name": "First name. Many different people share a first name.",
+    "last_name": "Last name. Different people can share a last name.",
+    "birth_date": "Birth date. Empty for one person."
+   }
+  },
+  "fact_claim": {
+   "description": "One row for each claim, a request for us to pay for something that happened. The policy, the people, the place and the coverage start all come from the coverage year the claim is recorded against. Money is in fact_claim_amount.",
+   "columns": {
+    "claim_key": "Number of the claim, used to join fact_claim_amount. It is not the claim number people use.",
+    "claim_number": "The number of the claim that people use, as text.",
+    "policy_key": "Number of the policy the claim is recorded against, in dim_policy. A policy can have several claims.",
+    "policy_holder_key": "Number of the person who bought the policy, in dim_policy_holder.",
+    "agent_key": "Number of the person who sold the policy, in dim_agent.",
+    "location_key": "Place of the property insured in the coverage year the claim is recorded against, in dim_location.",
+    "coverage_start_date": "First day of the coverage year the claim is recorded against, in dim_date. This is not the day it happened.",
+    "catastrophe_key": "Kind of catastrophe behind the claim, in dim_catastrophe. 0 means no catastrophe.",
+    "event_date": "The day it happened. It can lie in another calendar year than coverage_start_date.",
+    "reported_date": "The day the claim was reported to us. It was never recorded: the column is empty in every row. The day a claim was opened is not the day it was reported.",
+    "opened_date": "The day the claim was opened. This is on or after the day it happened.",
+    "closed_date": "The day the claim was closed. Empty while the claim is open.",
+    "claim_status": "Open if the claim has no closed date, Closed if it has one.",
+    "days_to_close": "Number of days from the day the claim was opened to the day it was closed. Empty while the claim is open.",
+    "is_outside_coverage_dates": "True if it happened before the first day or after the last day of the coverage year the claim is recorded against. Both of those days are covered, and the day the claim was opened plays no role."
+   }
+  },
+  "fact_claim_amount": {
+   "description": "One row for each amount of money recorded for a claim. A claim has several rows, can lack one of the four kinds and can have several amounts of the same kind.",
+   "columns": {
+    "claim_amount_key": "Number of the amount.",
+    "claim_key": "The claim the amount belongs to, in fact_claim. The same claim appears on several rows.",
+    "policy_key": "Number of the policy the claim is recorded against, in dim_policy.",
+    "policy_holder_key": "Number of the person who bought the policy, in dim_policy_holder.",
+    "agent_key": "Number of the person who sold the policy, in dim_agent.",
+    "location_key": "Place of the property insured in the coverage year the claim is recorded against, in dim_location.",
+    "coverage_start_date": "First day of the coverage year the claim is recorded against, in dim_date. This is not the day it happened. The day an amount was paid is not in the data.",
+    "catastrophe_key": "Kind of catastrophe behind the claim, in dim_catastrophe. 0 means no catastrophe.",
+    "amount_type_key": "Kind of amount, in dim_amount_type. It tells payments from reserves and loss from expense.",
+    "amount": "The amount of money. It can be a payment that has gone out or a reserve that is only set aside, depending on amount_type_key. The source names no currency."
+   }
+  },
+  "fact_coverage_year": {
+   "description": "One row for each year of cover within a policy, with its premium and its coverage limit. A policy that was renewed has several rows, and a year without claims has a row as well.",
+   "columns": {
+    "coverage_year_key": "Number of the coverage year. The claim tables do not carry it. There, policy_key and coverage_start_date together name the coverage year.",
+    "policy_key": "Number of the policy in dim_policy.",
+    "policy_holder_key": "Number of the person who bought the policy, in dim_policy_holder.",
+    "agent_key": "Number of the person who sold the policy, in dim_agent.",
+    "location_key": "Place of the insured property, in dim_location.",
+    "coverage_start_date": "First day of the coverage year, in dim_date. This day is covered. A coverage year is named after the calendar year of this day, even if it runs into the next one.",
+    "coverage_end_date": "Last day of the coverage year. This day is still covered. It often falls in the next calendar year.",
+    "policy_year_number": "Which year of its policy this is. 1 is the first year, 2 the first renewal. It is not a calendar year.",
+    "premium": "What the customer pays for this one coverage year. The source names no currency. It is not the coverage limit.",
+    "coverage_limit": "The most we would pay out in this coverage year. It is not premium and not money that was paid. It is stored again for every year of a policy, as the same promise renewed and not as an extra amount."
+   }
+  }
+ },
+ "reported_date": "The day the claim was reported to us. It was never recorded: the column is empty in every row. The day a claim was opened is not the day it was reported.",
+ "views": {
+  "acme_model": "/// One row is one policy, renewals included.\ntable policy\n\n\t/// Average premium a policy brings in over its whole life. If you choose a year, it takes the policies with cover in that year and still counts their whole life. Not by claim details. Do not add up its rows.\n\tmeasure average_policy_size = CALCULATE(AVERAGE(policy[whole_life_premium]), CROSSFILTER(coverage[policy_key], policy[policy_key], BOTH))\n\n\t/// The number on the contract. It stays the same when the policy is renewed.\n\tcolumn policy_number\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_number\n\n\t/// First day of the first coverage year of the policy.\n\tcolumn policy_start_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_start_date\n\n\t/// Last day of the last coverage year of the policy.\n\tcolumn policy_end_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_end_date\n\n\t/// How many coverage years the policy has in its whole life. 1 means never renewed.\n\tcolumn number_of_coverage_years\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: number_of_coverage_years\n\n\t/// Yes if the policy ever had a claim, in its whole life. No if it never had one.\n\tcolumn has_claims\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: has_claims\n\n\tcolumn policy_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_key\n\n\tcolumn whole_life_premium\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: whole_life_premium\n\n\tpartition policy = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: policies\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one real person who bought a policy.\ntable policy_holder\n\n\t/// The person who bought the policy, first and last name. When two people share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\n\tcolumn policy_holder\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: unique_name\n\n\t/// First name of the policy holder. Use it together with policy_holder.\n\tcolumn policy_holder_first_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: first_name\n\n\t/// Last name of the policy holder. Use it together with policy_holder.\n\tcolumn policy_holder_last_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: last_name\n\n\t/// Birth date of the policy holder. Empty for one person.\n\tcolumn policy_holder_birth_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: birth_date\n\n\t/// Number of the person who bought the policy. The same number as agent_person_id means the same person.\n\tcolumn policy_holder_person_id\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: person_number\n\n\t/// Yes if this person also sold at least one policy. No if not.\n\tcolumn policy_holder_is_also_agent\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: sold_a_policy\n\n\tcolumn policy_holder_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_holder_key\n\n\tpartition policy_holder = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: policy_holders\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one real person who sold a policy.\ntable agent\n\n\t/// The person who sold the policy, first and last name. When two people share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\n\tcolumn agent\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: unique_name\n\n\t/// First name of the agent. Use it together with agent.\n\tcolumn agent_first_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: first_name\n\n\t/// Last name of the agent. Use it together with agent.\n\tcolumn agent_last_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: last_name\n\n\t/// Birth date of the agent. Empty for one person.\n\tcolumn agent_birth_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: birth_date\n\n\t/// Number of the person who sold the policy. The same number as policy_holder_person_id means the same person.\n\tcolumn agent_person_id\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: person_number\n\n\t/// Yes if this person also bought at least one policy. No if not.\n\tcolumn agent_is_also_policy_holder\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: bought_a_policy\n\n\tcolumn agent_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: agent_key\n\n\tpartition agent = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: agents\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one place, a city or a street address in it.\ntable place\n\n\t/// City of the insured property.\n\tcolumn city\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: city\n\n\t/// Full name of the US state of the insured property, for example Texas.\n\tcolumn state\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: state\n\n\t/// Two letter code of the same state, for example TX.\n\tcolumn state_code\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: state_code\n\n\t/// Street address of the insured property. Empty for almost all policies.\n\tcolumn street_address\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: street_address\n\n\t/// Postal code of the street address. Empty for almost all policies.\n\tcolumn postal_code\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: postal_code\n\n\tcolumn location_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: location_key\n\n\tpartition place = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: dim_location\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the first day of the coverage year.\ntable coverage_calendar\n\n\t/// The calendar year the coverage year starts in. June 2019 to May 2020 is 2019.\n\tcolumn coverage_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the first day of the coverage year.\n\tcolumn coverage_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the first day of the coverage year.\n\tcolumn coverage_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the first day of the coverage year.\n\tcolumn coverage_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition coverage_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one year of cover within a policy.\ntable coverage\n\n\t/// What customers pay for their cover. It is not the most we would pay out. Not by claim details.\n\tmeasure total_premium = SUM(coverage[premium])\n\n\t/// The most we would pay out. It is not premium. It is one promise that is renewed every year, so it is never added up over coverage years: each group shows its last state. Not by claim details. Do not add up its rows.\n\tmeasure total_coverage_limit = VAR last_first_day = MAX(coverage[coverage_start_date]) RETURN CALCULATE(SUM(coverage[coverage_limit]), KEEPFILTERS(coverage[coverage_end_date] >= last_first_day))\n\n\t/// Number of policies. A renewed policy counts once, and ended policies count. In a year, it is the policies with a coverage year that starts in that year. Split by a detail of a claim, it is the policies that have such a claim. Do not add up its rows.\n\tmeasure policy_count = CALCULATE(DISTINCTCOUNT(coverage[policy_key]), CROSSFILTER(claim[coverage_year_key], coverage[coverage_year_key], BOTH), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of coverage years, the single years of cover within policies. Split by a detail of a claim, it is the years that have such a claim.\n\tmeasure coverage_year_count = CALCULATE(COUNTROWS(coverage), CROSSFILTER(claim[coverage_year_key], coverage[coverage_year_key], BOTH), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Average premium of one single year of cover. It is not the policy size. Not by claim details. Do not add up its rows.\n\tmeasure average_premium_per_coverage_year = AVERAGE(coverage[premium])\n\n\t/// Number of policies with no claim. With no year chosen, that is no claim in their whole life. In a year, it is no claim recorded against that year. It is policy_count - policies_with_claims. Not by claim details. Do not add up its rows.\n\tmeasure policies_without_claims = [policy_count] - [policies_with_claims]\n\n\t/// First day of the coverage year. This day is covered.\n\tcolumn coverage_start_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_start_date\n\n\t/// Last day of the coverage year. This day is covered.\n\tcolumn coverage_end_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_end_date\n\n\t/// Which year of its policy this is. 1 is the first year, 2 the first renewal.\n\tcolumn policy_year_number\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_year_number\n\n\tcolumn coverage_year_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_year_key\n\n\tcolumn policy_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_key\n\n\tcolumn policy_holder_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_holder_key\n\n\tcolumn agent_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: agent_key\n\n\tcolumn location_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: location_key\n\n\tcolumn premium\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: premium\n\n\tcolumn coverage_limit\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_limit\n\n\tpartition coverage = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: fact_coverage_year\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one kind of catastrophe, or none.\ntable catastrophe\n\n\t/// The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood or Fire. No catastrophe means the claim is not linked to one.\n\tcolumn catastrophe\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: catastrophe\n\n\tcolumn catastrophe_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: catastrophe_key\n\n\tpartition catastrophe = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: dim_catastrophe\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the day it happened.\ntable event_calendar\n\n\t/// The calendar year of the day it happened.\n\tcolumn event_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the day it happened.\n\tcolumn event_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the day it happened.\n\tcolumn event_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the day it happened.\n\tcolumn event_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition event_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the day the claim was opened.\ntable opened_calendar\n\n\t/// The calendar year of the day the claim was opened.\n\tcolumn opened_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the day the claim was opened.\n\tcolumn opened_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the day the claim was opened.\n\tcolumn opened_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the day the claim was opened.\n\tcolumn opened_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition opened_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the day the claim was closed.\ntable closed_calendar\n\n\t/// The calendar year of the day the claim was closed.\n\tcolumn closed_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the day the claim was closed.\n\tcolumn closed_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the day the claim was closed.\n\tcolumn closed_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the day the claim was closed.\n\tcolumn closed_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition closed_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one claim.\ntable claim\n\n\t/// Number of claims, in the coverage year they are recorded against. Split by type of amount, a claim counts once under each type it has.\n\tmeasure claim_count = CALCULATE(COUNTROWS(claim), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims that have no closed date.\n\tmeasure open_claim_count = CALCULATE(COUNTROWS(claim), KEEPFILTERS(claim[claim_status] = \"Open\"), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims where it happened before the first day or after the last day of the coverage year they are recorded against. Both days are covered.\n\tmeasure claims_outside_coverage_dates = CALCULATE(COUNTROWS(claim), KEEPFILTERS(claim[is_outside_coverage_dates] = TRUE()), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of policies with at least one claim. A policy with several claims counts once. In a year, it is the policies with a claim recorded against that year. Do not add up its rows.\n\tmeasure policies_with_claims = CALCULATE(DISTINCTCOUNT(claim[policy_key]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims divided by number of coverage years. It shows how often a year of cover leads to a claim. It is claim_count / coverage_year_count. Not by claim details. Do not add up its rows.\n\tmeasure claims_per_coverage_year = DIVIDE([claim_count] + 0, [coverage_year_count])\n\n\t/// Average number of days from the day a claim was opened to the day it was closed. Claims that are still open are left out. Do not add up its rows.\n\tmeasure average_days_to_close = CALCULATE(AVERAGE(claim[days_to_close]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims, by the day it happened. Split it by event_year, event_quarter, event_month or event_year_month.\n\tmeasure claims_by_event_date = CALCULATE(COUNT(claim[event_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims, by the day the claim was opened. Split it by opened_year, opened_quarter, opened_month or opened_year_month.\n\tmeasure claims_by_opened_date = CALCULATE(COUNT(claim[opened_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of closed claims, by the day the claim was closed. Split it by closed_year, closed_quarter, closed_month or closed_year_month. Claims that are still open are left out.\n\tmeasure claims_by_closed_date = CALCULATE(COUNT(claim[closed_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// The number of the claim.\n\tcolumn claim_number\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_number\n\n\t/// The day it happened.\n\tcolumn event_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: event_date\n\n\t/// The day the claim was reported to us. It was never recorded: the column is empty in every row. The day a claim was opened is not the day it was reported.\n\tcolumn reported_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: reported_date\n\n\t/// The day the claim was opened.\n\tcolumn opened_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: opened_date\n\n\t/// The day the claim was closed. Empty while the claim is open.\n\tcolumn closed_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: closed_date\n\n\t/// Open if the claim has no closed date. Closed if it has one.\n\tcolumn claim_status\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_status\n\n\t/// Yes if it happened before the first day or after the last day of the coverage year the claim is recorded against. No if not.\n\tcolumn outside_coverage_dates\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: outside_coverage_dates\n\n\tcolumn claim_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_key\n\n\tcolumn coverage_year_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_year_key\n\n\tcolumn policy_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_key\n\n\tcolumn catastrophe_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: catastrophe_key\n\n\tcolumn days_to_close\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: days_to_close\n\n\tcolumn is_outside_coverage_dates\n\t\tdataType: boolean\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: is_outside_coverage_dates\n\n\tpartition claim = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: claims\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one of the four kinds of claim amount.\ntable amount_type\n\n\t/// Loss payment, Loss reserve, Expense payment or Expense reserve.\n\tcolumn amount_type\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount_type\n\n\t/// Paid for the two payments. Reserved for the two reserves, money set aside.\n\tcolumn paid_or_reserved\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: paid_or_reserved\n\n\t/// Loss for what happened. Expense for the cost of handling the claim.\n\tcolumn loss_or_expense\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: loss_or_expense\n\n\tcolumn amount_type_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount_type_key\n\n\tpartition amount_type = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: dim_amount_type\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one amount of one claim.\ntable claim_amount\n\n\t/// Loss payments, loss reserves, expense payments and expense reserves together. A policy without claims has a total loss of zero.\n\tmeasure total_loss = SUM(claim_amount[amount])\n\n\t/// Money paid out for what happened. One of the four parts of total loss.\n\tmeasure loss_payments = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Loss payment\"))\n\n\t/// Money set aside for what happened. One of the four parts of total loss.\n\tmeasure loss_reserves = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Loss reserve\"))\n\n\t/// Money paid for handling claims. One of the four parts of total loss.\n\tmeasure expense_payments = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Expense payment\"))\n\n\t/// Money set aside for handling claims. One of the four parts of total loss.\n\tmeasure expense_reserves = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Expense reserve\"))\n\n\t/// Total loss divided by the number of claims. Empty where there are no claims. It is total_loss / claim_count. Do not add up its rows.\n\tmeasure average_loss_per_claim = DIVIDE([total_loss] + 0, [claim_count])\n\n\t/// Total loss divided by premium, for the same coverage years. 0.43 means 43 percent. With no year chosen, it covers the whole life of the policies. A policy without claims has a loss ratio of zero. It is total_loss / total_premium. Not by claim details. Do not add up its rows.\n\tmeasure loss_ratio = DIVIDE([total_loss] + 0, [total_premium])\n\n\tcolumn claim_amount_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_amount_key\n\n\tcolumn claim_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_key\n\n\tcolumn amount_type_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount_type_key\n\n\tcolumn amount\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount\n\n\tpartition claim_amount = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: fact_claim_amount\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\nrelationship coverage_policy_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.policy_key\n\ttoColumn: policy.policy_key\n\nrelationship coverage_policy_holder_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.policy_holder_key\n\ttoColumn: policy_holder.policy_holder_key\n\nrelationship coverage_agent_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.agent_key\n\ttoColumn: agent.agent_key\n\nrelationship coverage_location_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.location_key\n\ttoColumn: place.location_key\n\nrelationship coverage_coverage_start_date\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.coverage_start_date\n\ttoColumn: coverage_calendar.calendar_date\n\nrelationship claim_coverage_year_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.coverage_year_key\n\ttoColumn: coverage.coverage_year_key\n\nrelationship claim_catastrophe_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.catastrophe_key\n\ttoColumn: catastrophe.catastrophe_key\n\nrelationship claim_event_date\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.event_date\n\ttoColumn: event_calendar.calendar_date\n\nrelationship claim_opened_date\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.opened_date\n\ttoColumn: opened_calendar.calendar_date\n\nrelationship claim_closed_date\n\tfromColumn: claim.closed_date\n\ttoColumn: closed_calendar.calendar_date\n\nrelationship claim_amount_claim_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim_amount.claim_key\n\ttoColumn: claim.claim_key\n\nrelationship claim_amount_amount_type_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim_amount.amount_type_key\n\ttoColumn: amount_type.amount_type_key",
+  "acme_model_extras": "/// One row is one policy, renewals included.\ntable policy\n\n\t/// Average premium a policy brings in over its whole life. If you choose a year, it takes the policies with cover in that year and still counts their whole life. Not by claim details. Do not add up its rows.\n\tmeasure average_policy_size = CALCULATE(AVERAGE(policy[whole_life_premium]), CROSSFILTER(coverage[policy_key], policy[policy_key], BOTH))\n\n\t/// The number on the contract. It stays the same when the policy is renewed.\n\tcolumn policy_number\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_number\n\n\t/// First day of the first coverage year of the policy.\n\tcolumn policy_start_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_start_date\n\n\t/// Last day of the last coverage year of the policy.\n\tcolumn policy_end_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_end_date\n\n\t/// How many coverage years the policy has in its whole life. 1 means never renewed.\n\tcolumn number_of_coverage_years\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: number_of_coverage_years\n\n\t/// Yes if the policy ever had a claim, in its whole life. No if it never had one.\n\tcolumn has_claims\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: has_claims\n\n\tcolumn policy_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_key\n\n\tcolumn whole_life_premium\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: whole_life_premium\n\n\tpartition policy = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: policies\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one real person who bought a policy.\ntable policy_holder\n\n\t/// The person who bought the policy, first and last name. When two people share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\n\tcolumn policy_holder\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: unique_name\n\n\t/// First name of the policy holder. Use it together with policy_holder.\n\tcolumn policy_holder_first_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: first_name\n\n\t/// Last name of the policy holder. Use it together with policy_holder.\n\tcolumn policy_holder_last_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: last_name\n\n\t/// Birth date of the policy holder. Empty for one person.\n\tcolumn policy_holder_birth_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: birth_date\n\n\t/// Number of the person who bought the policy. The same number as agent_person_id means the same person.\n\tcolumn policy_holder_person_id\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: person_number\n\n\t/// Yes if this person also sold at least one policy. No if not.\n\tcolumn policy_holder_is_also_agent\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: sold_a_policy\n\n\tcolumn policy_holder_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_holder_key\n\n\tpartition policy_holder = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: policy_holders\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one real person who sold a policy.\ntable agent\n\n\t/// The person who sold the policy, first and last name. When two people share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\n\tcolumn agent\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: unique_name\n\n\t/// First name of the agent. Use it together with agent.\n\tcolumn agent_first_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: first_name\n\n\t/// Last name of the agent. Use it together with agent.\n\tcolumn agent_last_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: last_name\n\n\t/// Birth date of the agent. Empty for one person.\n\tcolumn agent_birth_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: birth_date\n\n\t/// Number of the person who sold the policy. The same number as policy_holder_person_id means the same person.\n\tcolumn agent_person_id\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: person_number\n\n\t/// Yes if this person also bought at least one policy. No if not.\n\tcolumn agent_is_also_policy_holder\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: bought_a_policy\n\n\tcolumn agent_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: agent_key\n\n\tpartition agent = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: agents\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one place, a city or a street address in it.\ntable place\n\n\t/// City of the insured property.\n\tcolumn city\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: city\n\n\t/// Full name of the US state of the insured property, for example Texas.\n\tcolumn state\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: state\n\n\t/// Two letter code of the same state, for example TX.\n\tcolumn state_code\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: state_code\n\n\t/// Street address of the insured property. Empty for almost all policies.\n\tcolumn street_address\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: street_address\n\n\t/// Postal code of the street address. Empty for almost all policies.\n\tcolumn postal_code\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: postal_code\n\n\tcolumn location_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: location_key\n\n\tpartition place = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: dim_location\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the first day of the coverage year.\ntable coverage_calendar\n\n\t/// The calendar year the coverage year starts in. June 2019 to May 2020 is 2019.\n\tcolumn coverage_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the first day of the coverage year.\n\tcolumn coverage_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the first day of the coverage year.\n\tcolumn coverage_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the first day of the coverage year.\n\tcolumn coverage_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition coverage_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one year of cover within a policy.\ntable coverage\n\n\t/// What customers pay for their cover. It is not the most we would pay out. Not by claim details.\n\tmeasure total_premium = SUM(coverage[premium])\n\n\t/// The most we would pay out. It is not premium. It is one promise that is renewed every year, so it is never added up over coverage years: each group shows its last state. Not by claim details. Do not add up its rows.\n\tmeasure total_coverage_limit = VAR last_first_day = MAX(coverage[coverage_start_date]) RETURN CALCULATE(SUM(coverage[coverage_limit]), KEEPFILTERS(coverage[coverage_end_date] >= last_first_day))\n\n\t/// Number of policies. A renewed policy counts once, and ended policies count. In a year, it is the policies with a coverage year that starts in that year. Split by a detail of a claim, it is the policies that have such a claim. Do not add up its rows.\n\tmeasure policy_count = CALCULATE(DISTINCTCOUNT(coverage[policy_key]), CROSSFILTER(claim[coverage_year_key], coverage[coverage_year_key], BOTH), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of coverage years, the single years of cover within policies. Split by a detail of a claim, it is the years that have such a claim.\n\tmeasure coverage_year_count = CALCULATE(COUNTROWS(coverage), CROSSFILTER(claim[coverage_year_key], coverage[coverage_year_key], BOTH), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Average premium of one single year of cover. It is not the policy size. Not by claim details. Do not add up its rows.\n\tmeasure average_premium_per_coverage_year = AVERAGE(coverage[premium])\n\n\t/// Number of policies with no claim. With no year chosen, that is no claim in their whole life. In a year, it is no claim recorded against that year. It is policy_count - policies_with_claims. Not by claim details. Do not add up its rows.\n\tmeasure policies_without_claims = [policy_count] - [policies_with_claims]\n\n\t/// First day of the coverage year. This day is covered.\n\tcolumn coverage_start_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_start_date\n\n\t/// Last day of the coverage year. This day is covered.\n\tcolumn coverage_end_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_end_date\n\n\t/// Which year of its policy this is. 1 is the first year, 2 the first renewal.\n\tcolumn policy_year_number\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_year_number\n\n\tcolumn coverage_year_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_year_key\n\n\tcolumn policy_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_key\n\n\tcolumn policy_holder_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_holder_key\n\n\tcolumn agent_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: agent_key\n\n\tcolumn location_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: location_key\n\n\tcolumn premium\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: premium\n\n\tcolumn coverage_limit\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_limit\n\n\tpartition coverage = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: fact_coverage_year\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one kind of catastrophe, or none.\ntable catastrophe\n\n\t/// The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood or Fire. No catastrophe means the claim is not linked to one.\n\tcolumn catastrophe\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: catastrophe\n\n\tcolumn catastrophe_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: catastrophe_key\n\n\tpartition catastrophe = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: dim_catastrophe\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the day it happened.\ntable event_calendar\n\n\t/// The calendar year of the day it happened.\n\tcolumn event_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the day it happened.\n\tcolumn event_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the day it happened.\n\tcolumn event_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the day it happened.\n\tcolumn event_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition event_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the day the claim was opened.\ntable opened_calendar\n\n\t/// The calendar year of the day the claim was opened.\n\tcolumn opened_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the day the claim was opened.\n\tcolumn opened_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the day the claim was opened.\n\tcolumn opened_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the day the claim was opened.\n\tcolumn opened_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition opened_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the day the claim was closed.\ntable closed_calendar\n\n\t/// The calendar year of the day the claim was closed.\n\tcolumn closed_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the day the claim was closed.\n\tcolumn closed_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the day the claim was closed.\n\tcolumn closed_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the day the claim was closed.\n\tcolumn closed_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition closed_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one claim.\ntable claim\n\n\t/// Number of claims, in the coverage year they are recorded against. Split by type of amount, a claim counts once under each type it has.\n\tmeasure claim_count = CALCULATE(COUNTROWS(claim), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims that have no closed date.\n\tmeasure open_claim_count = CALCULATE(COUNTROWS(claim), KEEPFILTERS(claim[claim_status] = \"Open\"), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims where it happened before the first day or after the last day of the coverage year they are recorded against. Both days are covered.\n\tmeasure claims_outside_coverage_dates = CALCULATE(COUNTROWS(claim), KEEPFILTERS(claim[is_outside_coverage_dates] = TRUE()), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of policies with at least one claim. A policy with several claims counts once. In a year, it is the policies with a claim recorded against that year. Do not add up its rows.\n\tmeasure policies_with_claims = CALCULATE(DISTINCTCOUNT(claim[policy_key]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims divided by number of coverage years. It shows how often a year of cover leads to a claim. It is claim_count / coverage_year_count. Not by claim details. Do not add up its rows.\n\tmeasure claims_per_coverage_year = DIVIDE([claim_count] + 0, [coverage_year_count])\n\n\t/// Average number of days from the day a claim was opened to the day it was closed. Claims that are still open are left out. Do not add up its rows.\n\tmeasure average_days_to_close = CALCULATE(AVERAGE(claim[days_to_close]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims, by the day it happened. Split it by event_year, event_quarter, event_month or event_year_month.\n\tmeasure claims_by_event_date = CALCULATE(COUNT(claim[event_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims, by the day the claim was opened. Split it by opened_year, opened_quarter, opened_month or opened_year_month.\n\tmeasure claims_by_opened_date = CALCULATE(COUNT(claim[opened_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of closed claims, by the day the claim was closed. Split it by closed_year, closed_quarter, closed_month or closed_year_month. Claims that are still open are left out.\n\tmeasure claims_by_closed_date = CALCULATE(COUNT(claim[closed_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// The number of the claim.\n\tcolumn claim_number\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_number\n\n\t/// The day it happened.\n\tcolumn event_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: event_date\n\n\t/// The day the claim was reported to us. It was never recorded: the column is empty in every row. The day a claim was opened is not the day it was reported.\n\tcolumn reported_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: reported_date\n\n\t/// The day the claim was opened.\n\tcolumn opened_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: opened_date\n\n\t/// The day the claim was closed. Empty while the claim is open.\n\tcolumn closed_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: closed_date\n\n\t/// Open if the claim has no closed date. Closed if it has one.\n\tcolumn claim_status\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_status\n\n\t/// Yes if it happened before the first day or after the last day of the coverage year the claim is recorded against. No if not.\n\tcolumn outside_coverage_dates\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: outside_coverage_dates\n\n\tcolumn claim_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_key\n\n\tcolumn coverage_year_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_year_key\n\n\tcolumn policy_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_key\n\n\tcolumn catastrophe_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: catastrophe_key\n\n\tcolumn days_to_close\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: days_to_close\n\n\tcolumn is_outside_coverage_dates\n\t\tdataType: boolean\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: is_outside_coverage_dates\n\n\tpartition claim = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: claims\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one of the four kinds of claim amount.\ntable amount_type\n\n\t/// Loss payment, Loss reserve, Expense payment or Expense reserve.\n\tcolumn amount_type\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount_type\n\n\t/// Paid for the two payments. Reserved for the two reserves, money set aside.\n\tcolumn paid_or_reserved\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: paid_or_reserved\n\n\t/// Loss for what happened. Expense for the cost of handling the claim.\n\tcolumn loss_or_expense\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: loss_or_expense\n\n\tcolumn amount_type_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount_type_key\n\n\tpartition amount_type = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: dim_amount_type\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one amount of one claim.\ntable claim_amount\n\n\t/// Loss payments, loss reserves, expense payments and expense reserves together. A policy without claims has a total loss of zero.\n\tmeasure total_loss = SUM(claim_amount[amount])\n\n\t/// Money paid out for what happened. One of the four parts of total loss.\n\tmeasure loss_payments = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Loss payment\"))\n\n\t/// Money set aside for what happened. One of the four parts of total loss.\n\tmeasure loss_reserves = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Loss reserve\"))\n\n\t/// Money paid for handling claims. One of the four parts of total loss.\n\tmeasure expense_payments = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Expense payment\"))\n\n\t/// Money set aside for handling claims. One of the four parts of total loss.\n\tmeasure expense_reserves = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Expense reserve\"))\n\n\t/// Total loss divided by the number of claims. Empty where there are no claims. It is total_loss / claim_count. Do not add up its rows.\n\tmeasure average_loss_per_claim = DIVIDE([total_loss] + 0, [claim_count])\n\n\t/// Total loss divided by premium, for the same coverage years. 0.43 means 43 percent. With no year chosen, it covers the whole life of the policies. A policy without claims has a loss ratio of zero. It is total_loss / total_premium. Not by claim details. Do not add up its rows.\n\tmeasure loss_ratio = DIVIDE([total_loss] + 0, [total_premium])\n\t\tformatString: 0.0%\n\n\tcolumn claim_amount_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_amount_key\n\n\tcolumn claim_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_key\n\n\tcolumn amount_type_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount_type_key\n\n\tcolumn amount\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount\n\n\tpartition claim_amount = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: fact_claim_amount\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\nrelationship coverage_policy_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.policy_key\n\ttoColumn: policy.policy_key\n\nrelationship coverage_policy_holder_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.policy_holder_key\n\ttoColumn: policy_holder.policy_holder_key\n\nrelationship coverage_agent_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.agent_key\n\ttoColumn: agent.agent_key\n\nrelationship coverage_location_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.location_key\n\ttoColumn: place.location_key\n\nrelationship coverage_coverage_start_date\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.coverage_start_date\n\ttoColumn: coverage_calendar.calendar_date\n\nrelationship claim_coverage_year_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.coverage_year_key\n\ttoColumn: coverage.coverage_year_key\n\nrelationship claim_catastrophe_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.catastrophe_key\n\ttoColumn: catastrophe.catastrophe_key\n\nrelationship claim_event_date\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.event_date\n\ttoColumn: event_calendar.calendar_date\n\nrelationship claim_opened_date\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.opened_date\n\ttoColumn: opened_calendar.calendar_date\n\nrelationship claim_closed_date\n\tfromColumn: claim.closed_date\n\ttoColumn: closed_calendar.calendar_date\n\nrelationship claim_amount_claim_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim_amount.claim_key\n\ttoColumn: claim.claim_key\n\nrelationship claim_amount_amount_type_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim_amount.amount_type_key\n\ttoColumn: amount_type.amount_type_key\n\ncultureInfo en-US\n\n\tlinguisticMetadata =\n\t\t\t{\n\t\t\t  \"Version\": \"1.0.0\",\n\t\t\t  \"Language\": \"en-US\",\n\t\t\t  \"Entities\": {\n\t\t\t    \"total_premium\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"coverage\",\n\t\t\t          \"ConceptualProperty\": \"total_premium\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"total premium\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"premiums\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"prem\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"revenue\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"income\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"turnover\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"sales volume\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"gwp\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"gross written premium\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"written premium\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"what customers pay\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"money in\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"top line\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"annual premium\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"total_loss\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"claim_amount\",\n\t\t\t          \"ConceptualProperty\": \"total_loss\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"total loss\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"claims cost\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cost of claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"claim costs\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"losses\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"incurred\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"incurred loss\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"total incurred\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"damage\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"what claims cost us\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"how much did we lose\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"burn\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"expensive claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cost\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"total_coverage_limit\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"coverage\",\n\t\t\t          \"ConceptualProperty\": \"total_coverage_limit\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"total coverage limit\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"coverage limit\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"policy limit\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"limit\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"sum insured\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"insured value\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"insured amount\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"exposure\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"tiv\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"total insured value\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"maximum payout\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"max payout\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"worst case\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"how much are they covered for\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"coverage amount\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"max we pay\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"loss_ratio\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"claim_amount\",\n\t\t\t          \"ConceptualProperty\": \"loss_ratio\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"loss ratio\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"lr\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"loss ratios\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"claims ratio\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"loss to premium\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"burning cost\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"profitability\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"profitable\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"performance of the book\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"how well are we doing\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"unprofitable\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"losses vs premium\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"claim_count\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"claim\",\n\t\t\t          \"ConceptualProperty\": \"claim_count\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"claim count\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"case\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cases\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"clm\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"damage report\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"claim file\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"file\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"loss event\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"incident\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"how many claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"accident\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"open_claim_count\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"claim\",\n\t\t\t          \"ConceptualProperty\": \"open_claim_count\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"open claim count\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"open\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"open claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"pending\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"pending claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"outstanding claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"unresolved\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"unsettled\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"still open\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"backlog\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"not closed\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"in progress\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"open cases\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"claim status\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"closed claim\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"settled\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"average_days_to_close\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"claim\",\n\t\t\t          \"ConceptualProperty\": \"average_days_to_close\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"average days to close\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"days to close\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"how long do claims take\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"claim duration\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"processing time\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"handling time\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"turnaround\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cycle time\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"settlement time\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"speed of claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"slow claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"time to settle\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"time to pay\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"policy_count\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"coverage\",\n\t\t\t          \"ConceptualProperty\": \"policy_count\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"policy count\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"policies\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"contract\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"contracts\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"insurance\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"pol\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"policy number\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"insurance contract\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"our book\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"portfolio\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"book of business\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"policies_without_claims\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"coverage\",\n\t\t\t          \"ConceptualProperty\": \"policies_without_claims\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"policies without claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"claim free\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"claims-free\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"no claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"clean policies\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"never had a claim\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"without a claim\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"zero claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"good customers\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"loss free\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"no claim bonus\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"claims_outside_coverage_dates\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"claim\",\n\t\t\t          \"ConceptualProperty\": \"claims_outside_coverage_dates\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"claims outside coverage dates\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"not covered\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"outside coverage\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"out of cover\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"before the policy started\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"after the policy ran out\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"after it expired\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"expired contract\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"happened too late\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"happened too early\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"uncovered claim\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"late event\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"outside policy period\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"coverage gap\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"should not have been paid\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"invalid claim\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"policy_holder\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"policy_holder\",\n\t\t\t          \"ConceptualProperty\": \"policy_holder\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"policy holder\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"customer\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"customers\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"policyholder\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"policy holders\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"client\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"clients\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"insured\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"the insured\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"buyer\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"ph\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cust\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"agent\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"agent\",\n\t\t\t          \"ConceptualProperty\": \"agent\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"agent\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"agents\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"seller\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"sales rep\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"rep\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"salesperson\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"salesman\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"producer\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"broker\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"sales team\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"ag\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"coverage_year\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"coverage_calendar\",\n\t\t\t          \"ConceptualProperty\": \"coverage_year\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"coverage year\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cover year\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"policy year\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cy\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"coverage period\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"policy period\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"term\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"policy term\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"year of cover\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"insurance year\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"underwriting year\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    },\n\t\t\t    \"catastrophe\": {\n\t\t\t      \"Definition\": {\n\t\t\t        \"Binding\": {\n\t\t\t          \"ConceptualEntity\": \"catastrophe\",\n\t\t\t          \"ConceptualProperty\": \"catastrophe\"\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"State\": \"Authored\",\n\t\t\t      \"Terms\": [\n\t\t\t        {\n\t\t\t          \"catastrophe\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cat\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cats\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cat claim\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cat claims\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cat loss\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"disaster\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"disasters\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"natural disaster\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"nat cat\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"cause of loss\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"peril\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"perils\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"what caused it\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"non-cat\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"fire\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"fires\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"fire damage\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"blaze\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"blazes\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"burned down\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        },\n\t\t\t        {\n\t\t\t          \"wildfire\": {\n\t\t\t            \"State\": \"Authored\"\n\t\t\t          }\n\t\t\t        }\n\t\t\t      ]\n\t\t\t    }\n\t\t\t  }\n\t\t\t}\n\t\tcontentType: json",
+  "acme_model_note": "/// One row is one policy, renewals included.\ntable policy\n\n\t/// Average premium a policy brings in over its whole life. If you choose a year, it takes the policies with cover in that year and still counts their whole life. Not by claim details. Do not add up its rows.\n\tmeasure average_policy_size = CALCULATE(AVERAGE(policy[whole_life_premium]), CROSSFILTER(coverage[policy_key], policy[policy_key], BOTH))\n\n\t/// The number on the contract. It stays the same when the policy is renewed.\n\tcolumn policy_number\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_number\n\n\t/// First day of the first coverage year of the policy.\n\tcolumn policy_start_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_start_date\n\n\t/// Last day of the last coverage year of the policy.\n\tcolumn policy_end_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_end_date\n\n\t/// How many coverage years the policy has in its whole life. 1 means never renewed.\n\tcolumn number_of_coverage_years\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: number_of_coverage_years\n\n\t/// Yes if the policy ever had a claim, in its whole life. No if it never had one.\n\tcolumn has_claims\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: has_claims\n\n\tcolumn policy_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_key\n\n\tcolumn whole_life_premium\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: whole_life_premium\n\n\tpartition policy = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: policies\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one real person who bought a policy.\ntable policy_holder\n\n\t/// The person who bought the policy, first and last name. When two people share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\n\tcolumn policy_holder\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: unique_name\n\n\t/// First name of the policy holder. Use it together with policy_holder.\n\tcolumn policy_holder_first_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: first_name\n\n\t/// Last name of the policy holder. Use it together with policy_holder.\n\tcolumn policy_holder_last_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: last_name\n\n\t/// Birth date of the policy holder. Empty for one person.\n\tcolumn policy_holder_birth_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: birth_date\n\n\t/// Number of the person who bought the policy. The same number as agent_person_id means the same person.\n\tcolumn policy_holder_person_id\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: person_number\n\n\t/// Yes if this person also sold at least one policy. No if not.\n\tcolumn policy_holder_is_also_agent\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: sold_a_policy\n\n\tcolumn policy_holder_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_holder_key\n\n\tpartition policy_holder = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: policy_holders\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one real person who sold a policy.\ntable agent\n\n\t/// The person who sold the policy, first and last name. When two people share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\n\tcolumn agent\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: unique_name\n\n\t/// First name of the agent. Use it together with agent.\n\tcolumn agent_first_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: first_name\n\n\t/// Last name of the agent. Use it together with agent.\n\tcolumn agent_last_name\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: last_name\n\n\t/// Birth date of the agent. Empty for one person.\n\tcolumn agent_birth_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: birth_date\n\n\t/// Number of the person who sold the policy. The same number as policy_holder_person_id means the same person.\n\tcolumn agent_person_id\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: person_number\n\n\t/// Yes if this person also bought at least one policy. No if not.\n\tcolumn agent_is_also_policy_holder\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: bought_a_policy\n\n\tcolumn agent_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: agent_key\n\n\tpartition agent = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: agents\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one place, a city or a street address in it.\ntable place\n\n\t/// City of the insured property.\n\tcolumn city\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: city\n\n\t/// Full name of the US state of the insured property, for example Texas.\n\tcolumn state\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: state\n\n\t/// Two letter code of the same state, for example TX.\n\tcolumn state_code\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: state_code\n\n\t/// Street address of the insured property. Empty for almost all policies.\n\tcolumn street_address\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: street_address\n\n\t/// Postal code of the street address. Empty for almost all policies.\n\tcolumn postal_code\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: postal_code\n\n\tcolumn location_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: location_key\n\n\tpartition place = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: dim_location\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the first day of the coverage year. It reaches further than the data: the last events and claims are from the end of December 2024.\ntable coverage_calendar\n\n\t/// The calendar year the coverage year starts in. June 2019 to May 2020 is 2019.\n\tcolumn coverage_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the first day of the coverage year.\n\tcolumn coverage_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the first day of the coverage year.\n\tcolumn coverage_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the first day of the coverage year.\n\tcolumn coverage_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition coverage_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one year of cover within a policy.\ntable coverage\n\n\t/// What customers pay for their cover. It is not the most we would pay out. Not by claim details.\n\tmeasure total_premium = SUM(coverage[premium])\n\n\t/// The most we would pay out. It is not premium. It is one promise that is renewed every year, so it is never added up over coverage years: each group shows its last state. Not by claim details. Do not add up its rows.\n\tmeasure total_coverage_limit = VAR last_first_day = MAX(coverage[coverage_start_date]) RETURN CALCULATE(SUM(coverage[coverage_limit]), KEEPFILTERS(coverage[coverage_end_date] >= last_first_day))\n\n\t/// Number of policies. A renewed policy counts once, and ended policies count. In a year, it is the policies with a coverage year that starts in that year. Split by a detail of a claim, it is the policies that have such a claim. Do not add up its rows.\n\tmeasure policy_count = CALCULATE(DISTINCTCOUNT(coverage[policy_key]), CROSSFILTER(claim[coverage_year_key], coverage[coverage_year_key], BOTH), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of coverage years, the single years of cover within policies. Split by a detail of a claim, it is the years that have such a claim.\n\tmeasure coverage_year_count = CALCULATE(COUNTROWS(coverage), CROSSFILTER(claim[coverage_year_key], coverage[coverage_year_key], BOTH), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Average premium of one single year of cover. It is not the policy size. Not by claim details. Do not add up its rows.\n\tmeasure average_premium_per_coverage_year = AVERAGE(coverage[premium])\n\n\t/// Number of policies with no claim. With no year chosen, that is no claim in their whole life. In a year, it is no claim recorded against that year. It is policy_count - policies_with_claims. Not by claim details. Do not add up its rows.\n\tmeasure policies_without_claims = [policy_count] - [policies_with_claims]\n\n\t/// First day of the coverage year. This day is covered.\n\tcolumn coverage_start_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_start_date\n\n\t/// Last day of the coverage year. This day is covered.\n\tcolumn coverage_end_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_end_date\n\n\t/// Which year of its policy this is. 1 is the first year, 2 the first renewal.\n\tcolumn policy_year_number\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_year_number\n\n\tcolumn coverage_year_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_year_key\n\n\tcolumn policy_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_key\n\n\tcolumn policy_holder_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_holder_key\n\n\tcolumn agent_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: agent_key\n\n\tcolumn location_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: location_key\n\n\tcolumn premium\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: premium\n\n\tcolumn coverage_limit\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_limit\n\n\tpartition coverage = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: fact_coverage_year\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one kind of catastrophe, or none.\ntable catastrophe\n\n\t/// The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood or Fire. No catastrophe means the claim is not linked to one.\n\tcolumn catastrophe\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: catastrophe\n\n\tcolumn catastrophe_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: catastrophe_key\n\n\tpartition catastrophe = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: dim_catastrophe\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the day it happened.\ntable event_calendar\n\n\t/// The calendar year of the day it happened.\n\tcolumn event_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the day it happened.\n\tcolumn event_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the day it happened.\n\tcolumn event_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the day it happened.\n\tcolumn event_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition event_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the day the claim was opened.\ntable opened_calendar\n\n\t/// The calendar year of the day the claim was opened.\n\tcolumn opened_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the day the claim was opened.\n\tcolumn opened_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the day the claim was opened.\n\tcolumn opened_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the day the claim was opened.\n\tcolumn opened_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition opened_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one day. The calendar goes by the day the claim was closed.\ntable closed_calendar\n\n\t/// The calendar year of the day the claim was closed.\n\tcolumn closed_year\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: year\n\n\t/// The quarter, Q1 to Q4 of any year, of the day the claim was closed.\n\tcolumn closed_quarter\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: quarter\n\n\t/// The name of the month, of any year, of the day the claim was closed.\n\tcolumn closed_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: month\n\n\t/// Year and month together, for example 2019-06, of the day the claim was closed.\n\tcolumn closed_year_month\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: year_month\n\n\tcolumn calendar_date\n\t\tdataType: dateTime\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: calendar_date\n\n\tpartition closed_calendar = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: calendar\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one claim.\ntable claim\n\n\t/// Number of claims, in the coverage year they are recorded against. Split by type of amount, a claim counts once under each type it has.\n\tmeasure claim_count = CALCULATE(COUNTROWS(claim), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims that have no closed date.\n\tmeasure open_claim_count = CALCULATE(COUNTROWS(claim), KEEPFILTERS(claim[claim_status] = \"Open\"), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims where it happened before the first day or after the last day of the coverage year they are recorded against. Both days are covered.\n\tmeasure claims_outside_coverage_dates = CALCULATE(COUNTROWS(claim), KEEPFILTERS(claim[is_outside_coverage_dates] = TRUE()), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of policies with at least one claim. A policy with several claims counts once. In a year, it is the policies with a claim recorded against that year. Do not add up its rows.\n\tmeasure policies_with_claims = CALCULATE(DISTINCTCOUNT(claim[policy_key]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims divided by number of coverage years. It shows how often a year of cover leads to a claim. It is claim_count / coverage_year_count. Not by claim details. Do not add up its rows.\n\tmeasure claims_per_coverage_year = DIVIDE([claim_count] + 0, [coverage_year_count])\n\n\t/// Average number of days from the day a claim was opened to the day it was closed. Claims that are still open are left out. Do not add up its rows.\n\tmeasure average_days_to_close = CALCULATE(AVERAGE(claim[days_to_close]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims, by the day it happened. Split it by event_year, event_quarter, event_month or event_year_month.\n\tmeasure claims_by_event_date = CALCULATE(COUNT(claim[event_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of claims, by the day the claim was opened. Split it by opened_year, opened_quarter, opened_month or opened_year_month.\n\tmeasure claims_by_opened_date = CALCULATE(COUNT(claim[opened_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// Number of closed claims, by the day the claim was closed. Split it by closed_year, closed_quarter, closed_month or closed_year_month. Claims that are still open are left out.\n\tmeasure claims_by_closed_date = CALCULATE(COUNT(claim[closed_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))\n\n\t/// The number of the claim.\n\tcolumn claim_number\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_number\n\n\t/// The day it happened.\n\tcolumn event_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: event_date\n\n\t/// The day the claim was reported to us. It was never recorded: the column is empty in every row. The day a claim was opened is not the day it was reported.\n\tcolumn reported_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: reported_date\n\n\t/// The day the claim was opened.\n\tcolumn opened_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: opened_date\n\n\t/// The day the claim was closed. Empty while the claim is open.\n\tcolumn closed_date\n\t\tdataType: dateTime\n\t\tformatString: yyyy-mm-dd\n\t\tsummarizeBy: none\n\t\tsourceColumn: closed_date\n\n\t/// Open if the claim has no closed date. Closed if it has one.\n\tcolumn claim_status\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_status\n\n\t/// Yes if it happened before the first day or after the last day of the coverage year the claim is recorded against. No if not.\n\tcolumn outside_coverage_dates\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: outside_coverage_dates\n\n\tcolumn claim_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_key\n\n\tcolumn coverage_year_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: coverage_year_key\n\n\tcolumn policy_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: policy_key\n\n\tcolumn catastrophe_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: catastrophe_key\n\n\tcolumn days_to_close\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: days_to_close\n\n\tcolumn is_outside_coverage_dates\n\t\tdataType: boolean\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: is_outside_coverage_dates\n\n\tpartition claim = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: claims\n\t\t\tschemaName: acme_parts\n\t\t\texpressionSource: OneLake\n\n/// One row is one of the four kinds of claim amount.\ntable amount_type\n\n\t/// Loss payment, Loss reserve, Expense payment or Expense reserve.\n\tcolumn amount_type\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount_type\n\n\t/// Paid for the two payments. Reserved for the two reserves, money set aside.\n\tcolumn paid_or_reserved\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: paid_or_reserved\n\n\t/// Loss for what happened. Expense for the cost of handling the claim.\n\tcolumn loss_or_expense\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: loss_or_expense\n\n\tcolumn amount_type_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount_type_key\n\n\tpartition amount_type = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: dim_amount_type\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\n/// One row is one amount of one claim.\ntable claim_amount\n\n\t/// Loss payments, loss reserves, expense payments and expense reserves together. A policy without claims has a total loss of zero.\n\tmeasure total_loss = SUM(claim_amount[amount])\n\n\t/// Money paid out for what happened. One of the four parts of total loss.\n\tmeasure loss_payments = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Loss payment\"))\n\n\t/// Money set aside for what happened. One of the four parts of total loss.\n\tmeasure loss_reserves = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Loss reserve\"))\n\n\t/// Money paid for handling claims. One of the four parts of total loss.\n\tmeasure expense_payments = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Expense payment\"))\n\n\t/// Money set aside for handling claims. One of the four parts of total loss.\n\tmeasure expense_reserves = CALCULATE(SUM(claim_amount[amount]), KEEPFILTERS(amount_type[amount_type] = \"Expense reserve\"))\n\n\t/// Total loss divided by the number of claims. Empty where there are no claims. It is total_loss / claim_count. Do not add up its rows.\n\tmeasure average_loss_per_claim = DIVIDE([total_loss] + 0, [claim_count])\n\n\t/// Total loss divided by premium, for the same coverage years. 0.43 means 43 percent. With no year chosen, it covers the whole life of the policies. A policy without claims has a loss ratio of zero. It is total_loss / total_premium. Not by claim details. Do not add up its rows.\n\tmeasure loss_ratio = DIVIDE([total_loss] + 0, [total_premium])\n\n\tcolumn claim_amount_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_amount_key\n\n\tcolumn claim_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: claim_key\n\n\tcolumn amount_type_key\n\t\tdataType: int64\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount_type_key\n\n\tcolumn amount\n\t\tdataType: decimal\n\t\tisHidden\n\t\tsummarizeBy: none\n\t\tsourceColumn: amount\n\n\tpartition claim_amount = entity\n\t\tmode: directLake\n\t\tsource\n\t\t\tentityName: fact_claim_amount\n\t\t\tschemaName: acme_star\n\t\t\texpressionSource: OneLake\n\nrelationship coverage_policy_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.policy_key\n\ttoColumn: policy.policy_key\n\nrelationship coverage_policy_holder_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.policy_holder_key\n\ttoColumn: policy_holder.policy_holder_key\n\nrelationship coverage_agent_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.agent_key\n\ttoColumn: agent.agent_key\n\nrelationship coverage_location_key\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.location_key\n\ttoColumn: place.location_key\n\nrelationship coverage_coverage_start_date\n\trelyOnReferentialIntegrity\n\tfromColumn: coverage.coverage_start_date\n\ttoColumn: coverage_calendar.calendar_date\n\nrelationship claim_coverage_year_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.coverage_year_key\n\ttoColumn: coverage.coverage_year_key\n\nrelationship claim_catastrophe_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.catastrophe_key\n\ttoColumn: catastrophe.catastrophe_key\n\nrelationship claim_event_date\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.event_date\n\ttoColumn: event_calendar.calendar_date\n\nrelationship claim_opened_date\n\trelyOnReferentialIntegrity\n\tfromColumn: claim.opened_date\n\ttoColumn: opened_calendar.calendar_date\n\nrelationship claim_closed_date\n\tfromColumn: claim.closed_date\n\ttoColumn: closed_calendar.calendar_date\n\nrelationship claim_amount_claim_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim_amount.claim_key\n\ttoColumn: claim.claim_key\n\nrelationship claim_amount_amount_type_key\n\trelyOnReferentialIntegrity\n\tfromColumn: claim_amount.amount_type_key\n\ttoColumn: amount_type.amount_type_key"
+ }
+}

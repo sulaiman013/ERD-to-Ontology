@@ -1,0 +1,58 @@
+relationship coverage_policy_key
+	fromColumn: coverage.policy_key
+	toColumn: policy.policy_key
+	relyOnReferentialIntegrity
+
+relationship coverage_policy_holder_key
+	fromColumn: coverage.policy_holder_key
+	toColumn: policy_holder.policy_holder_key
+	relyOnReferentialIntegrity
+
+relationship coverage_agent_key
+	fromColumn: coverage.agent_key
+	toColumn: agent.agent_key
+	relyOnReferentialIntegrity
+
+relationship coverage_location_key
+	fromColumn: coverage.location_key
+	toColumn: place.location_key
+	relyOnReferentialIntegrity
+
+relationship coverage_coverage_start_date
+	fromColumn: coverage.coverage_start_date
+	toColumn: coverage_calendar.calendar_date
+	relyOnReferentialIntegrity
+
+relationship claim_coverage_year_key
+	fromColumn: claim.coverage_year_key
+	toColumn: coverage.coverage_year_key
+	relyOnReferentialIntegrity
+
+relationship claim_catastrophe_key
+	fromColumn: claim.catastrophe_key
+	toColumn: catastrophe.catastrophe_key
+	relyOnReferentialIntegrity
+
+relationship claim_event_date
+	fromColumn: claim.event_date
+	toColumn: event_calendar.calendar_date
+	relyOnReferentialIntegrity
+
+relationship claim_opened_date
+	fromColumn: claim.opened_date
+	toColumn: opened_calendar.calendar_date
+	relyOnReferentialIntegrity
+
+relationship claim_closed_date
+	fromColumn: claim.closed_date
+	toColumn: closed_calendar.calendar_date
+
+relationship claim_amount_claim_key
+	fromColumn: claim_amount.claim_key
+	toColumn: claim.claim_key
+	relyOnReferentialIntegrity
+
+relationship claim_amount_amount_type_key
+	fromColumn: claim_amount.amount_type_key
+	toColumn: amount_type.amount_type_key
+	relyOnReferentialIntegrity

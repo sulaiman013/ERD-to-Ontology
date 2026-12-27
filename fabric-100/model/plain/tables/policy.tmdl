@@ -1,0 +1,56 @@
+/// One row is one policy, renewals included.
+table policy
+
+	/// Average premium a policy brings in over its whole life. If you choose a year, it takes the policies with cover in that year and still counts their whole life. Not by claim details. Do not add up its rows.
+	measure average_policy_size = CALCULATE(AVERAGE(policy[whole_life_premium]), CROSSFILTER(coverage[policy_key], policy[policy_key], BOTH))
+
+	/// The number on the contract. It stays the same when the policy is renewed.
+	column policy_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: policy_number
+
+	/// First day of the first coverage year of the policy.
+	column policy_start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: policy_start_date
+
+	/// Last day of the last coverage year of the policy.
+	column policy_end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: policy_end_date
+
+	/// How many coverage years the policy has in its whole life. 1 means never renewed.
+	column number_of_coverage_years
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: number_of_coverage_years
+
+	/// Yes if the policy ever had a claim, in its whole life. No if it never had one.
+	column has_claims
+		dataType: string
+		summarizeBy: none
+		sourceColumn: has_claims
+
+	column policy_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_key
+
+	column whole_life_premium
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: whole_life_premium
+
+	partition policy = entity
+		mode: directLake
+		source
+			entityName: policies
+			schemaName: acme_parts
+			expressionSource: OneLake

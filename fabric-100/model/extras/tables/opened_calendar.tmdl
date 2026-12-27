@@ -1,0 +1,39 @@
+/// One row is one day. The calendar goes by the day the claim was opened.
+table opened_calendar
+
+	/// The calendar year of the day the claim was opened.
+	column opened_year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	/// The quarter, Q1 to Q4 of any year, of the day the claim was opened.
+	column opened_quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter
+
+	/// The name of the month, of any year, of the day the claim was opened.
+	column opened_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+
+	/// Year and month together, for example 2019-06, of the day the claim was opened.
+	column opened_year_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column calendar_date
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+	partition opened_calendar = entity
+		mode: directLake
+		source
+			entityName: calendar
+			schemaName: acme_parts
+			expressionSource: OneLake

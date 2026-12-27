@@ -1,0 +1,89 @@
+/// One row is one year of cover within a policy.
+table coverage
+
+	/// What customers pay for their cover. It is not the most we would pay out. Not by claim details.
+	measure total_premium = SUM(coverage[premium])
+
+	/// The most we would pay out. It is not premium. It is one promise that is renewed every year, so it is never added up over coverage years: each group shows its last state. Not by claim details. Do not add up its rows.
+	measure total_coverage_limit = VAR last_first_day = MAX(coverage[coverage_start_date]) RETURN CALCULATE(SUM(coverage[coverage_limit]), KEEPFILTERS(coverage[coverage_end_date] >= last_first_day))
+
+	/// Number of policies. A renewed policy counts once, and ended policies count. In a year, it is the policies with a coverage year that starts in that year. Split by a detail of a claim, it is the policies that have such a claim. Do not add up its rows.
+	measure policy_count = CALCULATE(DISTINCTCOUNT(coverage[policy_key]), CROSSFILTER(claim[coverage_year_key], coverage[coverage_year_key], BOTH), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// Number of coverage years, the single years of cover within policies. Split by a detail of a claim, it is the years that have such a claim.
+	measure coverage_year_count = CALCULATE(COUNTROWS(coverage), CROSSFILTER(claim[coverage_year_key], coverage[coverage_year_key], BOTH), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// Average premium of one single year of cover. It is not the policy size. Not by claim details. Do not add up its rows.
+	measure average_premium_per_coverage_year = AVERAGE(coverage[premium])
+
+	/// Number of policies with no claim. With no year chosen, that is no claim in their whole life. In a year, it is no claim recorded against that year. It is policy_count - policies_with_claims. Not by claim details. Do not add up its rows.
+	measure policies_without_claims = [policy_count] - [policies_with_claims]
+
+	/// First day of the coverage year. This day is covered.
+	column coverage_start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: coverage_start_date
+
+	/// Last day of the coverage year. This day is covered.
+	column coverage_end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: coverage_end_date
+
+	/// Which year of its policy this is. 1 is the first year, 2 the first renewal.
+	column policy_year_number
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: policy_year_number
+
+	column coverage_year_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: coverage_year_key
+
+	column policy_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_key
+
+	column policy_holder_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_holder_key
+
+	column agent_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: agent_key
+
+	column location_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: location_key
+
+	column premium
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: premium
+
+	column coverage_limit
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: coverage_limit
+
+	partition coverage = entity
+		mode: directLake
+		source
+			entityName: fact_coverage_year
+			schemaName: acme_star
+			expressionSource: OneLake

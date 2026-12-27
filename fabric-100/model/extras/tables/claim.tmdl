@@ -1,0 +1,118 @@
+/// One row is one claim.
+table claim
+
+	/// Number of claims, in the coverage year they are recorded against. Split by type of amount, a claim counts once under each type it has.
+	measure claim_count = CALCULATE(COUNTROWS(claim), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// Number of claims that have no closed date.
+	measure open_claim_count = CALCULATE(COUNTROWS(claim), KEEPFILTERS(claim[claim_status] = "Open"), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// Number of claims where it happened before the first day or after the last day of the coverage year they are recorded against. Both days are covered.
+	measure claims_outside_coverage_dates = CALCULATE(COUNTROWS(claim), KEEPFILTERS(claim[is_outside_coverage_dates] = TRUE()), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// Number of policies with at least one claim. A policy with several claims counts once. In a year, it is the policies with a claim recorded against that year. Do not add up its rows.
+	measure policies_with_claims = CALCULATE(DISTINCTCOUNT(claim[policy_key]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// Number of claims divided by number of coverage years. It shows how often a year of cover leads to a claim. It is claim_count / coverage_year_count. Not by claim details. Do not add up its rows.
+	measure claims_per_coverage_year = DIVIDE([claim_count] + 0, [coverage_year_count])
+
+	/// Average number of days from the day a claim was opened to the day it was closed. Claims that are still open are left out. Do not add up its rows.
+	measure average_days_to_close = CALCULATE(AVERAGE(claim[days_to_close]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// Number of claims, by the day it happened. Split it by event_year, event_quarter, event_month or event_year_month.
+	measure claims_by_event_date = CALCULATE(COUNT(claim[event_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// Number of claims, by the day the claim was opened. Split it by opened_year, opened_quarter, opened_month or opened_year_month.
+	measure claims_by_opened_date = CALCULATE(COUNT(claim[opened_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// Number of closed claims, by the day the claim was closed. Split it by closed_year, closed_quarter, closed_month or closed_year_month. Claims that are still open are left out.
+	measure claims_by_closed_date = CALCULATE(COUNT(claim[closed_date]), CROSSFILTER(claim_amount[claim_key], claim[claim_key], BOTH))
+
+	/// The number of the claim.
+	column claim_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_number
+
+	/// The day it happened.
+	column event_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: event_date
+
+	/// The day the claim was reported to us. It was never recorded: the column is empty in every row. The day a claim was opened is not the day it was reported.
+	column reported_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: reported_date
+
+	/// The day the claim was opened.
+	column opened_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: opened_date
+
+	/// The day the claim was closed. Empty while the claim is open.
+	column closed_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: closed_date
+
+	/// Open if the claim has no closed date. Closed if it has one.
+	column claim_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_status
+
+	/// Yes if it happened before the first day or after the last day of the coverage year the claim is recorded against. No if not.
+	column outside_coverage_dates
+		dataType: string
+		summarizeBy: none
+		sourceColumn: outside_coverage_dates
+
+	column claim_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: claim_key
+
+	column coverage_year_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: coverage_year_key
+
+	column policy_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: policy_key
+
+	column catastrophe_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: catastrophe_key
+
+	column days_to_close
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: days_to_close
+
+	column is_outside_coverage_dates
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_outside_coverage_dates
+
+	partition claim = entity
+		mode: directLake
+		source
+			entityName: claims
+			schemaName: acme_parts
+			expressionSource: OneLake

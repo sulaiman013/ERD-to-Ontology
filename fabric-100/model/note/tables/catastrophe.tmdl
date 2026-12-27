@@ -1,0 +1,21 @@
+/// One row is one kind of catastrophe, or none.
+table catastrophe
+
+	/// The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood or Fire. No catastrophe means the claim is not linked to one.
+	column catastrophe
+		dataType: string
+		summarizeBy: none
+		sourceColumn: catastrophe
+
+	column catastrophe_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: catastrophe_key
+
+	partition catastrophe = entity
+		mode: directLake
+		source
+			entityName: dim_catastrophe
+			schemaName: acme_star
+			expressionSource: OneLake

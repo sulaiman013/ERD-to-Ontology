@@ -1,0 +1,17 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"values\":[]}"
+   }
+  ],
+  "structuredContent": {
+   "values": []
+  },
+  "isError": false,
+  "resultType": "complete"
+ },
+ "id": 7,
+ "jsonrpc": "2.0"
+}

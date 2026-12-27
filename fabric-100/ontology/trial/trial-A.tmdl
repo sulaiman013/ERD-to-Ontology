@@ -1,0 +1,405 @@
+==== .platform
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Ontology",
+    "displayName": "acme_trial_A",
+    "description": "A trial with made-up data."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "<id>"
+  }
+}
+
+==== database.tmdl
+database
+	compatibilityLevel: 1000000
+
+==== entities/Coverage Year.tmdl
+/// One year of cover within a policy, with its own first day, last day and premium. It is named after the calendar year it starts in.
+/// 
+/// A coverage year that runs from June 2019 to May 2020 is the coverage year 2019. This is the usual meaning of a year in our numbers: `coverage_year` in the semantic layer. Premium and losses both go by it, so they fit together.
+/// 
+/// It is close to what the trade calls policy year or underwriting year. It is not the accident year, which goes by the day of the event.
+/// 
+/// Do not mix it up with `policy_year_number`, which says whether it is the first, second or third year of that policy.
+entity 'Coverage Year'
+	lineageTag: <id>
+	backingTable: coverage_year
+	keyProperty: CoverageYearNumber
+
+	/// A number that only tells one coverage year from another.
+	property CoverageYearNumber
+		dataType: int64
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: coverage_year.coverage_year_number
+
+	/// The calendar year the coverage year starts in, and the year it is named after.
+	property StartYear
+		dataType: int64
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: coverage_year.start_year
+
+	/// First day of the coverage year. This day is covered.
+	property CoverageStartDate
+		dataType: dateTime
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: coverage_year.coverage_start_date
+
+	/// Last day of the coverage year. This day is still covered. It often falls in the next calendar year.
+	property CoverageEndDate
+		dataType: dateTime
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: coverage_year.coverage_end_date
+
+	/// Which year of its policy this is. It is not a calendar year. `policy_year_number` is 1 for the first year, 2 for the first renewal and so on.
+	property PolicyYearNumber
+		dataType: int64
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: coverage_year.policy_year_number
+
+	/// What customers pay for their cover: our income, revenue or turnover. It is not the most we would pay out.
+	/// 
+	/// Revenue, income and turnover mean premium here: `total_premium` in the semantic layer. Each coverage year has its own premium, and it belongs to the year in which that cover starts.
+	/// 
+	/// Written premium, or GWP, is the nearest trade word. We do not spread premium over the months it covers, so there is no earned premium. We also do not know whether or when the customer really paid.
+	/// 
+	/// Premium is for the whole year of cover. It cannot be split by kind of catastrophe or by anything else about a claim. There is no "fire premium".
+	property Premium
+		dataType: double
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: coverage_year.premium
+
+		synonym premiums
+
+		synonym prem
+
+		synonym revenue
+
+		synonym income
+
+		synonym turnover
+
+		synonym 'sales volume'
+
+		synonym GWP
+
+		synonym 'gross written premium'
+
+		synonym 'written premium'
+
+		synonym 'what customers pay'
+
+		synonym 'money in'
+
+		synonym 'top line'
+
+		synonym 'annual premium'
+
+		annotation unit = money, the source names no currency
+
+		annotation worked_out = total_premium
+
+	/// The maximum we would pay out on a policy if the worst happens. It is a promise, not money that has moved.
+	/// 
+	/// The limit is stored again for every coverage year, but it is one promise that is renewed. So never add up the years of one policy.
+	/// 
+	/// - One policy: take the limit of its latest coverage year.
+	/// - Many policies: name a day, and add up the coverage years that hold on that day, one for each policy. In the semantic layer that is `total_coverage_limit` with `coverage_start_date` on or before the day and `coverage_end_date` on or after it, split by `policy_number` and then added up.
+	/// 
+	/// Without a day, 31 December 2024 is a good one. That is what `total_coverage_limit` gives when nothing is chosen. The limit is never premium.
+	property CoverLimit
+		dataType: double
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: coverage_year.cover_limit
+
+		synonym 'coverage limit'
+
+		synonym 'policy limit'
+
+		synonym limit
+
+		synonym 'sum insured'
+
+		synonym 'insured value'
+
+		synonym 'insured amount'
+
+		synonym exposure
+
+		synonym TIV
+
+		synonym 'total insured value'
+
+		synonym 'maximum payout'
+
+		synonym 'max payout'
+
+		synonym 'worst case'
+
+		synonym 'how much are they covered for'
+
+		synonym 'coverage amount'
+
+		synonym 'max we pay'
+
+		annotation title = Cover limit
+
+		annotation unit = money, the source names no currency
+
+		annotation worked_out = total_coverage_limit
+
+	synonym 'cover year'
+
+	synonym 'policy year'
+
+	synonym CY
+
+	synonym 'coverage period'
+
+	synonym 'policy period'
+
+	synonym term
+
+	synonym 'policy term'
+
+	synonym 'year of cover'
+
+	synonym 'insurance year'
+
+	synonym 'underwriting year'
+
+	annotation one_is = one year of cover within one policy
+
+==== entities/Policy.tmdl
+/// The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.
+/// 
+/// A renewed policy keeps its number and gets one more coverage year. So `policy_count` counts it once, however often it was renewed. If somebody wants to count renewals too, that is `coverage_year_count`.
+/// 
+/// "How many policies do we have" has two fair readings: all policies ever sold, or the ones that are running. The usual one here is all of them, ended ones included. Say so in the answer, and offer the number that is active on a day.
+/// 
+/// "How many in 2022" means the policies with a coverage year that starts in 2022, new and renewed together.
+entity Policy
+	lineageTag: <id>
+	backingTable: policy
+	keyProperty: PolicyNumber
+
+	/// The number on the contract. It stays the same when the policy is renewed.
+	property PolicyNumber
+		dataType: string
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: policy.policy_number
+
+	/// First day of the first coverage year of the policy.
+	property PolicyStartDate
+		dataType: dateTime
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: policy.policy_start_date
+
+	/// Last day of the last coverage year of the policy, renewals included. This day is still covered.
+	property PolicyEndDate
+		dataType: dateTime
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: policy.policy_end_date
+
+	/// How many coverage years the policy has in its whole life. 1 means never renewed. `number_of_coverage_years` shows how long a policy has lasted in all.
+	property NumberOfCoverageYears
+		dataType: int64
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: policy.number_of_coverage_years
+
+	synonym policies
+
+	synonym contract
+
+	synonym contracts
+
+	synonym insurance
+
+	synonym pol
+
+	synonym 'policy number'
+
+	synonym 'insurance contract'
+
+	synonym 'our book'
+
+	synonym portfolio
+
+	synonym 'book of business'
+
+	annotation one_is = one contract with its own number, all its renewals included
+
+==== entityRelationships.tmdl
+/// The policy that this year of cover is a part of.
+entityRelationship 'belongs to policy'
+	lineageTag: <id>
+	fromEntity: 'Coverage Year'
+	toEntity: Policy
+
+	backingConfiguration
+		relationship: belongs_to_policy
+
+	annotation how_many = Every coverage year belongs to one policy. A policy has one or more coverage years.
+
+	annotation reads_back = has coverage year
+
+==== expressions.tmdl
+expression LakehouseSource =
+		let
+		    Source = AzureStorage.DataLake("<workspace>", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: <id>
+
+==== model.tmdl
+model Model
+
+ref table policy
+ref table coverage_year
+
+ref entity Policy
+ref entity 'Coverage Year'
+
+ref namespace default
+
+ref rule 'Active policy'
+
+==== namespaces/default.tmdl
+namespace default
+	lineageTag: default
+
+==== relationships.tmdl
+relationship belongs_to_policy
+	fromColumn: coverage_year.policy_number
+	toColumn: policy.policy_number
+
+==== rules/Active policy.tmdl
+rule 'Active policy'
+	statement =
+		A policy that has cover on a given day. Always name the day.
+		
+		Active depends on the day. A policy is active on a day when one of its coverage years holds then: `coverage_start_date` is on or before the day and `coverage_end_date` is on or after it. Both days are covered.
+		
+		If no day is given, take 31 December 2024, the last day in our data, and say so. We cannot tell what is active today, because nothing after that day is recorded.
+		
+		Do not confuse this with `policy_count` for a year, which counts coverage years starting in that year. The source has no usable status for policies, so the dates decide. An active customer is one with an active policy.
+	lineageTag: <id>
+
+	ruleReferencedEntity Policy
+
+	ruleReferencedEntity 'Coverage Year'
+		propertyScope: specific
+
+		ruleReferencedProperty CoverageStartDate
+
+		ruleReferencedProperty CoverageEndDate
+
+	ruleReferencedRelationship 'belongs to policy'
+
+	annotation also_called = active; in force; live policies; running policies; current policies; active customers; valid; still insured; policies in force; PIF; existing customers
+
+==== tables/coverage_year.tmdl
+table coverage_year
+	lineageTag: <id>
+
+	column coverage_year_number
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: coverage_year_number
+
+	column start_year
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: start_year
+
+	column coverage_start_date
+		dataType: dateTime
+		lineageTag: <id>
+		sourceColumn: coverage_start_date
+
+	column coverage_end_date
+		dataType: dateTime
+		lineageTag: <id>
+		sourceColumn: coverage_end_date
+
+	column policy_year_number
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: policy_year_number
+
+	column premium
+		dataType: double
+		lineageTag: <id>
+		sourceColumn: premium
+
+	column cover_limit
+		dataType: double
+		lineageTag: <id>
+		sourceColumn: cover_limit
+
+	column policy_number
+		dataType: string
+		lineageTag: <id>
+		sourceColumn: policy_number
+
+	partition coverage_year = entity
+		mode: directLake
+		source
+			entityName: coverage_year
+			schemaName: acme_things
+			expressionSource: LakehouseSource
+
+==== tables/policy.tmdl
+table policy
+	lineageTag: <id>
+
+	column policy_number
+		dataType: string
+		lineageTag: <id>
+		sourceColumn: policy_number
+
+	column policy_start_date
+		dataType: dateTime
+		lineageTag: <id>
+		sourceColumn: policy_start_date
+
+	column policy_end_date
+		dataType: dateTime
+		lineageTag: <id>
+		sourceColumn: policy_end_date
+
+	column number_of_coverage_years
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: number_of_coverage_years
+
+	partition policy = entity
+		mode: directLake
+		source
+			entityName: policy
+			schemaName: acme_things
+			expressionSource: LakehouseSource

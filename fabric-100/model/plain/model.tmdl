@@ -1,0 +1,19 @@
+/// What our numbers mean.
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table policy
+ref table policy_holder
+ref table agent
+ref table place
+ref table coverage_calendar
+ref table coverage
+ref table catastrophe
+ref table event_calendar
+ref table opened_calendar
+ref table closed_calendar
+ref table claim
+ref table amount_type
+ref table claim_amount

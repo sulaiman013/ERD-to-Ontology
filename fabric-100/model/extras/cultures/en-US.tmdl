@@ -1,0 +1,1119 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "1.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "total_premium": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "coverage",
+			          "ConceptualProperty": "total_premium"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "total premium": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "premiums": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "prem": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "revenue": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "income": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "turnover": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "sales volume": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "gwp": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "gross written premium": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "written premium": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "what customers pay": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "money in": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "top line": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "annual premium": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "total_loss": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "claim_amount",
+			          "ConceptualProperty": "total_loss"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "total loss": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "claims cost": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cost of claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "claim costs": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "losses": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "incurred": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "incurred loss": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "total incurred": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "damage": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "what claims cost us": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "how much did we lose": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "burn": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "expensive claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cost": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "total_coverage_limit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "coverage",
+			          "ConceptualProperty": "total_coverage_limit"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "total coverage limit": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "coverage limit": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "policy limit": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "limit": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "sum insured": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "insured value": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "insured amount": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "exposure": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "tiv": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "total insured value": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "maximum payout": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "max payout": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "worst case": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "how much are they covered for": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "coverage amount": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "max we pay": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "loss_ratio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "claim_amount",
+			          "ConceptualProperty": "loss_ratio"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "loss ratio": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "lr": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "loss ratios": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "claims ratio": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "loss to premium": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "burning cost": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "profitability": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "profitable": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "performance of the book": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "how well are we doing": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "unprofitable": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "losses vs premium": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "claim_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "claim",
+			          "ConceptualProperty": "claim_count"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "claim count": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "case": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cases": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "clm": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "damage report": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "claim file": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "file": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "loss event": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "incident": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "how many claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "accident": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "open_claim_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "claim",
+			          "ConceptualProperty": "open_claim_count"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "open claim count": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "open": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "open claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "pending": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "pending claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "outstanding claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "unresolved": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "unsettled": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "still open": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "backlog": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "not closed": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "in progress": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "open cases": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "claim status": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "closed claim": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "settled": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "average_days_to_close": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "claim",
+			          "ConceptualProperty": "average_days_to_close"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "average days to close": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "days to close": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "how long do claims take": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "claim duration": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "processing time": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "handling time": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "turnaround": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cycle time": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "settlement time": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "speed of claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "slow claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "time to settle": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "time to pay": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "policy_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "coverage",
+			          "ConceptualProperty": "policy_count"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "policy count": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "policies": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "contract": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "contracts": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "insurance": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "pol": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "policy number": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "insurance contract": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "our book": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "portfolio": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "book of business": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "policies_without_claims": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "coverage",
+			          "ConceptualProperty": "policies_without_claims"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "policies without claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "claim free": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "claims-free": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "no claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "clean policies": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "never had a claim": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "without a claim": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "zero claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "good customers": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "loss free": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "no claim bonus": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "claims_outside_coverage_dates": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "claim",
+			          "ConceptualProperty": "claims_outside_coverage_dates"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "claims outside coverage dates": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "not covered": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "outside coverage": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "out of cover": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "before the policy started": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "after the policy ran out": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "after it expired": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "expired contract": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "happened too late": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "happened too early": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "uncovered claim": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "late event": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "outside policy period": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "coverage gap": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "should not have been paid": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "invalid claim": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "policy_holder": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "policy_holder",
+			          "ConceptualProperty": "policy_holder"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "policy holder": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "customer": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "customers": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "policyholder": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "policy holders": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "client": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "clients": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "insured": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "the insured": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "buyer": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "ph": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cust": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "agent": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "agent",
+			          "ConceptualProperty": "agent"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "agent": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "agents": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "seller": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "sales rep": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "rep": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "salesperson": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "salesman": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "producer": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "broker": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "sales team": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "ag": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "coverage_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "coverage_calendar",
+			          "ConceptualProperty": "coverage_year"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "coverage year": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cover year": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "policy year": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cy": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "coverage period": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "policy period": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "term": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "policy term": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "year of cover": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "insurance year": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "underwriting year": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    },
+			    "catastrophe": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "catastrophe",
+			          "ConceptualProperty": "catastrophe"
+			        }
+			      },
+			      "State": "Authored",
+			      "Terms": [
+			        {
+			          "catastrophe": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cat": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cats": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cat claim": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cat claims": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cat loss": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "disaster": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "disasters": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "natural disaster": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "nat cat": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "cause of loss": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "peril": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "perils": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "what caused it": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "non-cat": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "fire": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "fires": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "fire damage": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "blaze": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "blazes": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "burned down": {
+			            "State": "Authored"
+			          }
+			        },
+			        {
+			          "wildfire": {
+			            "State": "Authored"
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json

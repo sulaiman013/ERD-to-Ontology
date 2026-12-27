@@ -1,0 +1,189 @@
+==== .platform
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Ontology",
+    "displayName": "acme_ontology_trial",
+    "description": "A tiny trial with made-up data. Not the real one."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "<id>"
+  }
+}
+
+==== database.tmdl
+database
+	compatibilityLevel: 1000000
+
+==== entities/Policy.tmdl
+/// One contract between a customer and the company. It stays the same policy when it is renewed.
+entity Policy
+	lineageTag: <id>
+	backingTable: dim_policy
+	keyProperty: PolicyKey
+
+	property PolicyKey
+		dataType: int64
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: dim_policy.policy_key
+
+	property PolicyNumber
+		dataType: string
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: dim_policy.policy_number
+
+	property StartDate
+		dataType: dateTime
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: dim_policy.policy_start_date
+
+==== entities/PolicyHolder.tmdl
+entity PolicyHolder
+	lineageTag: <id>
+	backingTable: dim_policy_holder
+	keyProperty: PolicyHolderKey
+
+	property PolicyHolderKey
+		dataType: int64
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: dim_policy_holder.policy_holder_key
+
+	property FullName
+		dataType: string
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: dim_policy_holder.full_name
+
+	synonym customer
+
+==== entityRelationships.tmdl
+entityRelationship holdsPolicy
+	lineageTag: <id>
+	fromEntity: PolicyHolder
+	toEntity: Policy
+
+	backingConfiguration
+		type: table
+		table: fact_coverage_year
+		fromRelationship: years_to_holder
+		toRelationship: years_to_policy
+
+==== expressions.tmdl
+expression LakehouseSource =
+		let
+		    Source = AzureStorage.DataLake("<workspace>", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: <id>
+
+==== model.tmdl
+model Model
+
+ref table dim_policy
+ref table dim_policy_holder
+ref table fact_coverage_year
+
+ref entity Policy
+ref entity PolicyHolder
+
+ref namespace default
+
+ref rule RenewalIsSamePolicy
+
+==== namespaces/default.tmdl
+namespace default
+	lineageTag: default
+
+==== relationships.tmdl
+relationship years_to_policy
+	fromColumn: fact_coverage_year.policy_key
+	toColumn: dim_policy.policy_key
+
+relationship years_to_holder
+	fromColumn: fact_coverage_year.policy_holder_key
+	toColumn: dim_policy_holder.policy_holder_key
+
+==== rules/RenewalIsSamePolicy.tmdl
+rule RenewalIsSamePolicy
+	statement: A renewed policy counts once, however many years it runs.
+	lineageTag: <id>
+
+	ruleReferencedEntity Policy
+
+==== tables/dim_policy.tmdl
+table dim_policy
+	lineageTag: <id>
+
+	column policy_key
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: policy_key
+
+	column policy_number
+		dataType: string
+		lineageTag: <id>
+		sourceColumn: policy_number
+
+	column policy_start_date
+		dataType: dateTime
+		lineageTag: <id>
+		sourceColumn: policy_start_date
+
+	partition dim_policy = entity
+		mode: directLake
+		source
+			entityName: dim_policy
+			schemaName: acme_star
+			expressionSource: LakehouseSource
+
+==== tables/dim_policy_holder.tmdl
+table dim_policy_holder
+	lineageTag: <id>
+
+	column policy_holder_key
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: policy_holder_key
+
+	column full_name
+		dataType: string
+		lineageTag: <id>
+		sourceColumn: full_name
+
+	partition dim_policy_holder = entity
+		mode: directLake
+		source
+			entityName: dim_policy_holder
+			schemaName: acme_star
+			expressionSource: LakehouseSource
+
+==== tables/fact_coverage_year.tmdl
+table fact_coverage_year
+	lineageTag: <id>
+
+	column policy_key
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: policy_key
+
+	column policy_holder_key
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: policy_holder_key
+
+	partition fact_coverage_year = entity
+		mode: directLake
+		source
+			entityName: fact_coverage_year
+			schemaName: acme_star
+			expressionSource: LakehouseSource

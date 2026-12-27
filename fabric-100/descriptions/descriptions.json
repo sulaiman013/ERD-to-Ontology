@@ -1,0 +1,122 @@
+{
+  "dim_date": {
+    "description": "Calendar with one row for each day from 1 January 2015 to 31 December 2025. It reaches further than the data: the last events and claims are from the end of December 2024.",
+    "columns": {
+      "calendar_date": "The day. The date columns of the fact tables point here.",
+      "year": "Calendar year, for example 2019.",
+      "quarter": "Quarter within the year, as a number from 1 to 4.",
+      "month_number": "Month as a number from 1 to 12.",
+      "month_name": "Full English name of the month, for example January. It does not say which year.",
+      "year_month": "Year and month together as text, for example 2019-06."
+    }
+  },
+  "dim_policy": {
+    "description": "One row for each insurance policy, running or ended. A renewal is the same policy, so it adds a coverage year to the policy and not a row here.",
+    "columns": {
+      "policy_key": "Number of the policy, used to join the fact tables. It is not the number on the contract.",
+      "policy_number": "The number on the contract, as text. It stays the same when the policy is renewed.",
+      "policy_start_date": "First day of the first coverage year of the policy.",
+      "policy_end_date": "Last day of the last coverage year of the policy, renewals included. This day is still covered.",
+      "number_of_coverage_years": "How many coverage years the policy has in its whole life, from the first to the last renewal. 1 means never renewed."
+    }
+  },
+  "dim_policy_holder": {
+    "description": "One row for each real person who bought at least one policy. Another word for policy holder is customer. A person who was entered twice in the source is one row here.",
+    "columns": {
+      "policy_holder_key": "Number of the policy holder, used to join the fact tables. It is the same as person_number.",
+      "person_number": "Number of the real person. The same number in dim_agent is the same person, who then both bought and sold policies.",
+      "full_name": "First and last name. A few policy holders share their full name with an agent who is somebody else, with another birth date.",
+      "first_name": "First name. Many different people share a first name.",
+      "last_name": "Last name. Different people can share a last name.",
+      "birth_date": "Birth date. Empty for one person."
+    }
+  },
+  "dim_agent": {
+    "description": "One row for each real person who sold at least one policy. A person who was entered twice in the source is one row here.",
+    "columns": {
+      "agent_key": "Number of the agent, used to join the fact tables. It is the same as person_number.",
+      "person_number": "Number of the real person. The same number in dim_policy_holder is the same person, who then both sold and bought policies.",
+      "full_name": "First and last name. A few agents share their full name with a policy holder who is somebody else, with another birth date.",
+      "first_name": "First name. Different agents can share a first name.",
+      "last_name": "Last name. Different people can share a last name.",
+      "birth_date": "Birth date. Empty for one person."
+    }
+  },
+  "dim_location": {
+    "description": "One row for each place in the United States. A place is a whole city or, for a few, a street address in a city, so one city can have several rows. Not every place has an insured property.",
+    "columns": {
+      "location_key": "Number of the place, used to join the fact tables.",
+      "city": "Name of the city.",
+      "state": "Full name of the US state, for example Texas.",
+      "state_code": "Two letter code of the same state, for example TX.",
+      "street_address": "Street and house number. Empty when the place is only known as a city, which is the case for almost all policies.",
+      "postal_code": "Postal code of the street address, as text. Empty when there is no street address."
+    }
+  },
+  "dim_catastrophe": {
+    "description": "One row for each kind of catastrophe that can be behind a claim, plus one row for claims without a catastrophe. A row is a kind, such as hurricane, and not a single named storm.",
+    "columns": {
+      "catastrophe_key": "Number of the kind of catastrophe, used to join the claim tables. 0 means no catastrophe.",
+      "catastrophe": "Hurricane, Tornado, Flood, Fire or No catastrophe. No catastrophe means the claim is not linked to one."
+    }
+  },
+  "dim_amount_type": {
+    "description": "The four kinds of money recorded for a claim, one row each. Each kind is about the damage or about the handling of the claim, and is either paid or set aside.",
+    "columns": {
+      "amount_type_key": "Number of the kind of amount, from 1 to 4, used to join fact_claim_amount.",
+      "amount_type": "Loss payment, Loss reserve, Expense payment or Expense reserve.",
+      "loss_or_expense": "Loss is money for what happened. Expense is the cost of handling the claim.",
+      "paid_or_reserved": "Paid is money that has gone out. Reserved is money set aside that we expect to pay, so it has not been paid."
+    }
+  },
+  "fact_coverage_year": {
+    "description": "One row for each year of cover within a policy, with its premium and its coverage limit. A policy that was renewed has several rows, and a year without claims has a row as well.",
+    "columns": {
+      "coverage_year_key": "Number of the coverage year. The claim tables do not carry it. There, policy_key and coverage_start_date together name the coverage year.",
+      "policy_key": "Number of the policy in dim_policy.",
+      "policy_holder_key": "Number of the person who bought the policy, in dim_policy_holder.",
+      "agent_key": "Number of the person who sold the policy, in dim_agent.",
+      "location_key": "Place of the insured property, in dim_location.",
+      "coverage_start_date": "First day of the coverage year, in dim_date. This day is covered. A coverage year is named after the calendar year of this day, even if it runs into the next one.",
+      "coverage_end_date": "Last day of the coverage year. This day is still covered. It often falls in the next calendar year.",
+      "policy_year_number": "Which year of its policy this is. 1 is the first year, 2 the first renewal. It is not a calendar year.",
+      "premium": "What the customer pays for this one coverage year. The source names no currency. It is not the coverage limit.",
+      "coverage_limit": "The most we would pay out in this coverage year. It is not premium and not money that was paid. It is stored again for every year of a policy, as the same promise renewed and not as an extra amount."
+    }
+  },
+  "fact_claim": {
+    "description": "One row for each claim, a request for us to pay for something that happened. The policy, the people, the place and the coverage start all come from the coverage year the claim is recorded against. Money is in fact_claim_amount.",
+    "columns": {
+      "claim_key": "Number of the claim, used to join fact_claim_amount. It is not the claim number people use.",
+      "claim_number": "The number of the claim that people use, as text.",
+      "policy_key": "Number of the policy the claim is recorded against, in dim_policy. A policy can have several claims.",
+      "policy_holder_key": "Number of the person who bought the policy, in dim_policy_holder.",
+      "agent_key": "Number of the person who sold the policy, in dim_agent.",
+      "location_key": "Place of the property insured in the coverage year the claim is recorded against, in dim_location.",
+      "coverage_start_date": "First day of the coverage year the claim is recorded against, in dim_date. This is not the day it happened.",
+      "catastrophe_key": "Kind of catastrophe behind the claim, in dim_catastrophe. 0 means no catastrophe.",
+      "event_date": "The day it happened. It can lie in another calendar year than coverage_start_date.",
+      "reported_date": "The day the claim was reported to us. It was never recorded: the column is empty in every row. The day a claim was opened is not the day it was reported.",
+      "opened_date": "The day the claim was opened. This is on or after the day it happened.",
+      "closed_date": "The day the claim was closed. Empty while the claim is open.",
+      "claim_status": "Open if the claim has no closed date, Closed if it has one.",
+      "days_to_close": "Number of days from the day the claim was opened to the day it was closed. Empty while the claim is open.",
+      "is_outside_coverage_dates": "True if it happened before the first day or after the last day of the coverage year the claim is recorded against. Both of those days are covered, and the day the claim was opened plays no role."
+    }
+  },
+  "fact_claim_amount": {
+    "description": "One row for each amount of money recorded for a claim. A claim has several rows, can lack one of the four kinds and can have several amounts of the same kind.",
+    "columns": {
+      "claim_amount_key": "Number of the amount.",
+      "claim_key": "The claim the amount belongs to, in fact_claim. The same claim appears on several rows.",
+      "policy_key": "Number of the policy the claim is recorded against, in dim_policy.",
+      "policy_holder_key": "Number of the person who bought the policy, in dim_policy_holder.",
+      "agent_key": "Number of the person who sold the policy, in dim_agent.",
+      "location_key": "Place of the property insured in the coverage year the claim is recorded against, in dim_location.",
+      "coverage_start_date": "First day of the coverage year the claim is recorded against, in dim_date. This is not the day it happened. The day an amount was paid is not in the data.",
+      "catastrophe_key": "Kind of catastrophe behind the claim, in dim_catastrophe. 0 means no catastrophe.",
+      "amount_type_key": "Kind of amount, in dim_amount_type. It tells payments from reserves and loss from expense.",
+      "amount": "The amount of money. It can be a payment that has gone out or a reserve that is only set aside, depending on amount_type_key. The source names no currency."
+    }
+  }
+}

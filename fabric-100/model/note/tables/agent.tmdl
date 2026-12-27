@@ -1,0 +1,52 @@
+/// One row is one real person who sold a policy.
+table agent
+
+	/// The person who sold the policy, first and last name. When two people share both names, the birth date is added, as in Ann Lee (born 1970-01-31).
+	column agent
+		dataType: string
+		summarizeBy: none
+		sourceColumn: unique_name
+
+	/// First name of the agent. Use it together with agent.
+	column agent_first_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: first_name
+
+	/// Last name of the agent. Use it together with agent.
+	column agent_last_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: last_name
+
+	/// Birth date of the agent. Empty for one person.
+	column agent_birth_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: birth_date
+
+	/// Number of the person who sold the policy. The same number as policy_holder_person_id means the same person.
+	column agent_person_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: person_number
+
+	/// Yes if this person also bought at least one policy. No if not.
+	column agent_is_also_policy_holder
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bought_a_policy
+
+	column agent_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: agent_key
+
+	partition agent = entity
+		mode: directLake
+		source
+			entityName: agents
+			schemaName: acme_parts
+			expressionSource: OneLake

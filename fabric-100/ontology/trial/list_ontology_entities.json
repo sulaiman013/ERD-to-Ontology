@@ -1,0 +1,126 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"values\":[{\"lineageTag\":\"<id>\",\"name\":\"Policy\",\"description\":\"One contract between a customer and the company. It stays the same policy when it is renewed.\",\"backingTable\":\"dim_policy\",\"overriddenMetadataFields\":[],\"keyProperties\":[\"PolicyKey\"],\"additionalBackingTables\":[],\"properties\":[{\"name\":\"PolicyKey\",\"lineageTag\":\"<id>\",\"dataType\":\"int64\",\"backingConfiguration\":{\"type\":\"default\",\"valueColumn\":{\"table\":\"dim_policy\",\"column\":\"policy_key\"}},\"overriddenMetadataFields\":[],\"synonyms\":[],\"annotations\":[]},{\"name\":\"PolicyNumber\",\"lineageTag\":\"<id>\",\"dataType\":\"string\",\"backingConfiguration\":{\"type\":\"default\",\"valueColumn\":{\"table\":\"dim_policy\",\"column\":\"policy_number\"}},\"overriddenMetadataFields\":[],\"synonyms\":[],\"annotations\":[]},{\"name\":\"StartDate\",\"lineageTag\":\"<id>\",\"dataType\":\"dateTime\",\"backingConfiguration\":{\"type\":\"default\",\"valueColumn\":{\"table\":\"dim_policy\",\"column\":\"policy_start_date\"}},\"overriddenMetadataFields\":[],\"synonyms\":[],\"annotations\":[]}],\"synonyms\":[],\"annotations\":[],\"resourceLinks\":[]},{\"lineageTag\":\"<id>\",\"name\":\"PolicyHolder\",\"backingTable\":\"dim_policy_holder\",\"overriddenMetadataFields\":[],\"keyProperties\":[\"PolicyHolderKey\"],\"additionalBackingTables\":[],\"properties\":[{\"name\":\"FullName\",\"lineageTag\":\"<id>\",\"dataType\":\"string\",\"backingConfiguration\":{\"type\":\"default\",\"valueColumn\":{\"table\":\"dim_policy_holder\",\"column\":\"full_name\"}},\"overriddenMetadataFields\":[],\"synonyms\":[],\"annotations\":[]},{\"name\":\"PolicyHolderKey\",\"lineageTag\":\"<id>\",\"dataType\":\"int64\",\"backingConfiguration\":{\"type\":\"default\",\"valueColumn\":{\"table\":\"dim_policy_holder\",\"column\":\"policy_holder_key\"}},\"overriddenMetadataFields\":[],\"synonyms\":[],\"annotations\":[]}],\"synonyms\":[\"customer\"],\"annotations\":[],\"resourceLinks\":[]}]}"
+   }
+  ],
+  "structuredContent": {
+   "values": [
+    {
+     "lineageTag": "<id>",
+     "name": "Policy",
+     "description": "One contract between a customer and the company. It stays the same policy when it is renewed.",
+     "backingTable": "dim_policy",
+     "overriddenMetadataFields": [],
+     "keyProperties": [
+      "PolicyKey"
+     ],
+     "additionalBackingTables": [],
+     "properties": [
+      {
+       "name": "PolicyKey",
+       "lineageTag": "<id>",
+       "dataType": "int64",
+       "backingConfiguration": {
+        "type": "default",
+        "valueColumn": {
+         "table": "dim_policy",
+         "column": "policy_key"
+        }
+       },
+       "overriddenMetadataFields": [],
+       "synonyms": [],
+       "annotations": []
+      },
+      {
+       "name": "PolicyNumber",
+       "lineageTag": "<id>",
+       "dataType": "string",
+       "backingConfiguration": {
+        "type": "default",
+        "valueColumn": {
+         "table": "dim_policy",
+         "column": "policy_number"
+        }
+       },
+       "overriddenMetadataFields": [],
+       "synonyms": [],
+       "annotations": []
+      },
+      {
+       "name": "StartDate",
+       "lineageTag": "<id>",
+       "dataType": "dateTime",
+       "backingConfiguration": {
+        "type": "default",
+        "valueColumn": {
+         "table": "dim_policy",
+         "column": "policy_start_date"
+        }
+       },
+       "overriddenMetadataFields": [],
+       "synonyms": [],
+       "annotations": []
+      }
+     ],
+     "synonyms": [],
+     "annotations": [],
+     "resourceLinks": []
+    },
+    {
+     "lineageTag": "<id>",
+     "name": "PolicyHolder",
+     "backingTable": "dim_policy_holder",
+     "overriddenMetadataFields": [],
+     "keyProperties": [
+      "PolicyHolderKey"
+     ],
+     "additionalBackingTables": [],
+     "properties": [
+      {
+       "name": "FullName",
+       "lineageTag": "<id>",
+       "dataType": "string",
+       "backingConfiguration": {
+        "type": "default",
+        "valueColumn": {
+         "table": "dim_policy_holder",
+         "column": "full_name"
+        }
+       },
+       "overriddenMetadataFields": [],
+       "synonyms": [],
+       "annotations": []
+      },
+      {
+       "name": "PolicyHolderKey",
+       "lineageTag": "<id>",
+       "dataType": "int64",
+       "backingConfiguration": {
+        "type": "default",
+        "valueColumn": {
+         "table": "dim_policy_holder",
+         "column": "policy_holder_key"
+        }
+       },
+       "overriddenMetadataFields": [],
+       "synonyms": [],
+       "annotations": []
+      }
+     ],
+     "synonyms": [
+      "customer"
+     ],
+     "annotations": [],
+     "resourceLinks": []
+    }
+   ]
+  },
+  "isError": false,
+  "resultType": "complete"
+ },
+ "id": 3,
+ "jsonrpc": "2.0"
+}

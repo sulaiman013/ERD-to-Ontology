@@ -1,0 +1,7 @@
+{
+ "id": "<id>",
+ "type": "Ontology",
+ "displayName": "acme_ontology_trial",
+ "description": "A tiny trial with made-up data. Not the real one.",
+ "workspaceId": "<id>"
+}

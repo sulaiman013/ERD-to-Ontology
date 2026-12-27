@@ -1,0 +1,358 @@
+==== .platform
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Ontology",
+    "displayName": "acme_trial_B",
+    "description": "A trial with made-up data."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "<id>"
+  }
+}
+
+==== database.tmdl
+database
+	compatibilityLevel: 1000000
+
+==== entities/Person.tmdl
+/// Somebody who bought a policy from us, sold one, or both. Policy holder and agent are roles that a person has in a policy.
+entity Person
+	lineageTag: <id>
+	backingTable: person
+	keyProperty: PersonNumber
+
+	/// Some people were entered twice under different numbers. Same first name, last name and birth date means one person.
+	/// 
+	/// Two records are one person when the first name, the last name and the birth date are all the same. The semantic layer has already put these records together: everything they bought or sold counts under one number, `policy_holder_person_id` or `agent_person_id`. So a list from the layer has no doubles left.
+	/// 
+	/// Same name but another birth date means two different people. If the birth date is missing, nobody can say, and we do not merge.
+	/// 
+	/// The layer shows the result of the merging, not the old records behind it. Which record numbers were joined cannot be seen there.
+	property PersonNumber
+		dataType: int64
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: person.person_number
+
+		synonym duplicate
+
+		synonym duplicates
+
+		synonym 'double records'
+
+		synonym 'double entry'
+
+		synonym 'entered twice'
+
+		synonym 'same person'
+
+		synonym 'duplicate customers'
+
+		synonym dedupe
+
+		synonym 'two records one person'
+
+		synonym 'merged people'
+
+		annotation title = Same person, entered twice
+
+	/// First and last name.
+	property FullName
+		dataType: string
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: person.full_name
+
+	/// Given name.
+	property FirstName
+		dataType: string
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: person.first_name
+
+	/// Family name.
+	property LastName
+		dataType: string
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: person.last_name
+
+	/// The day the person was born. Empty when it is not known. Age can be worked out from the birth date: name the day you count from.
+	property BirthDate
+		dataType: dateTime
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: person.birth_date
+
+	annotation one_is = one real person, however often they were entered
+
+==== entities/Policy.tmdl
+/// The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.
+/// 
+/// A renewed policy keeps its number and gets one more coverage year. So `policy_count` counts it once, however often it was renewed. If somebody wants to count renewals too, that is `coverage_year_count`.
+/// 
+/// "How many policies do we have" has two fair readings: all policies ever sold, or the ones that are running. The usual one here is all of them, ended ones included. Say so in the answer, and offer the number that is active on a day.
+/// 
+/// "How many in 2022" means the policies with a coverage year that starts in 2022, new and renewed together.
+entity Policy
+	lineageTag: <id>
+	backingTable: policy
+	keyProperty: PolicyNumber
+
+	/// The number on the contract. It stays the same when the policy is renewed.
+	property PolicyNumber
+		dataType: string
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: policy.policy_number
+
+	/// First day of the first coverage year of the policy.
+	property PolicyStartDate
+		dataType: dateTime
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: policy.policy_start_date
+
+	/// Last day of the last coverage year of the policy, renewals included. This day is still covered.
+	property PolicyEndDate
+		dataType: dateTime
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: policy.policy_end_date
+
+	/// How many coverage years the policy has in its whole life. 1 means never renewed. `number_of_coverage_years` shows how long a policy has lasted in all.
+	property NumberOfCoverageYears
+		dataType: int64
+		lineageTag: <id>
+
+		backingConfiguration
+			valueColumn: policy.number_of_coverage_years
+
+	synonym policies
+
+	synonym contract
+
+	synonym contracts
+
+	synonym insurance
+
+	synonym pol
+
+	synonym 'policy number'
+
+	synonym 'insurance contract'
+
+	synonym 'our book'
+
+	synonym portfolio
+
+	synonym 'book of business'
+
+	annotation one_is = one contract with its own number, all its renewals included
+
+==== entityRelationships.tmdl
+/// The person who bought a policy from us. Customer is the everyday word for the same thing.
+/// 
+/// Customer, client, insured and policy holder all mean the person who bought the policy. In the source the role code is PH. In the semantic layer the detail is `policy_holder`, with `policy_holder_person_id` as the number of the person.
+/// 
+/// A customer can have several policies, so the number of customers is not the number of policies. There is no ready number for customers: list them by `policy_holder_person_id` and count the lines.
+/// 
+/// Policy holder is a role, not a kind of person. The same person can also be an agent of ours.
+entityRelationship 'has policy holder'
+	lineageTag: <id>
+	fromEntity: Policy
+	toEntity: Person
+
+	backingConfiguration
+		relationship: has_policy_holder
+
+	synonym customer
+
+	synonym customers
+
+	synonym policyholder
+
+	synonym 'policy holders'
+
+	synonym client
+
+	synonym clients
+
+	synonym insured
+
+	synonym 'the insured'
+
+	synonym buyer
+
+	synonym PH
+
+	synonym cust
+
+	annotation title = Policy holder (customer)
+
+	annotation how_many = Every policy has one policy holder. A person can have bought none, one or several policies.
+
+	annotation reads_back = is policy holder of
+
+/// The person who sold a policy. People also say seller, rep, producer or broker.
+/// 
+/// Whoever sold the policy is its agent. In the source the role code is AG. In the semantic layer the detail is `agent`, with `agent_person_id` as the number of the person. "Kim's policies", "Kim's book" and "Kim's numbers" usually mean the policies that Kim sold, if Kim is an agent.
+/// 
+/// We keep no difference between broker, producer and employee: all of them are agents here. There are no teams, managers, offices or territories in the data.
+/// 
+/// An agent can also be a customer. If a name appears in both roles, say which role your answer is about.
+entityRelationship 'was sold by agent'
+	lineageTag: <id>
+	fromEntity: Policy
+	toEntity: Person
+
+	backingConfiguration
+		relationship: was_sold_by_agent
+
+	synonym agent
+
+	synonym agents
+
+	synonym seller
+
+	synonym 'sales rep'
+
+	synonym rep
+
+	synonym salesperson
+
+	synonym salesman
+
+	synonym producer
+
+	synonym broker
+
+	synonym 'sales team'
+
+	synonym AG
+
+	annotation title = Agent (who sold it)
+
+	annotation how_many = Every policy has one agent. A person can have sold none, one or several policies.
+
+	annotation reads_back = is agent of
+
+==== expressions.tmdl
+expression LakehouseSource =
+		let
+		    Source = AzureStorage.DataLake("<workspace>", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: <id>
+
+==== model.tmdl
+model Model
+
+ref table person
+ref table policy
+
+ref entity Person
+ref entity Policy
+
+ref namespace default
+
+==== namespaces/default.tmdl
+namespace default
+	lineageTag: default
+
+==== relationships.tmdl
+relationship has_policy_holder
+	fromColumn: policy.policy_holder_number
+	toColumn: person.person_number
+
+relationship was_sold_by_agent
+	isActive: false
+	fromColumn: policy.agent_number
+	toColumn: person.person_number
+
+==== tables/person.tmdl
+table person
+	lineageTag: <id>
+
+	column person_number
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: person_number
+
+	column full_name
+		dataType: string
+		lineageTag: <id>
+		sourceColumn: full_name
+
+	column first_name
+		dataType: string
+		lineageTag: <id>
+		sourceColumn: first_name
+
+	column last_name
+		dataType: string
+		lineageTag: <id>
+		sourceColumn: last_name
+
+	column birth_date
+		dataType: dateTime
+		lineageTag: <id>
+		sourceColumn: birth_date
+
+	partition person = entity
+		mode: directLake
+		source
+			entityName: person
+			schemaName: acme_things
+			expressionSource: LakehouseSource
+
+==== tables/policy.tmdl
+table policy
+	lineageTag: <id>
+
+	column policy_number
+		dataType: string
+		lineageTag: <id>
+		sourceColumn: policy_number
+
+	column policy_start_date
+		dataType: dateTime
+		lineageTag: <id>
+		sourceColumn: policy_start_date
+
+	column policy_end_date
+		dataType: dateTime
+		lineageTag: <id>
+		sourceColumn: policy_end_date
+
+	column number_of_coverage_years
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: number_of_coverage_years
+
+	column policy_holder_number
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: policy_holder_number
+
+	column agent_number
+		dataType: int64
+		lineageTag: <id>
+		sourceColumn: agent_number
+
+	partition policy = entity
+		mode: directLake
+		source
+			entityName: policy
+			schemaName: acme_things
+			expressionSource: LakehouseSource
