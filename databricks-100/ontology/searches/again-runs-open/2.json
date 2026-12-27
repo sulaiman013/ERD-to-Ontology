@@ -1,0 +1,232 @@
+{
+ "from": "2026-12-27T16:32",
+ "found": {
+  "policies sold in a year": [
+   "new business",
+   "policy",
+   "own policy (sold to themselves)"
+  ],
+  "payout on a claim average": [
+   "severity and frequency",
+   "paid out",
+   "claim"
+  ],
+  "in force policies": [
+   "active policy",
+   "policy",
+   "policies without claims"
+  ],
+  "customer who is a policy holder": [
+   "policy holder (customer)",
+   "person with two roles",
+   "active policy"
+  ],
+  "gender of policy holder": [
+   "policy holder (customer)",
+   "active policy",
+   "person with two roles"
+  ],
+  "gender": [],
+  "data we do not have gender demographic": [],
+  "what the company does not have, unavailable data, missing details about people": [
+   "zero, none and not known",
+   "what we do not know about people and policies",
+   "what we do not know about a claim"
+  ],
+  "Kansas": [],
+  "flood claims in Houston meaning of flood claim and how location is associated with claims": [
+   "claim",
+   "claim expenses",
+   "severity and frequency"
+  ],
+  "flood peril catastrophe type and claim counting rules Houston geographic location": [
+   "catastrophe",
+   "claim expenses",
+   "claims to check (three rules)"
+  ],
+  "Houston geographic location and how a claim is linked to a location": [
+   "claim",
+   "place (state and city)",
+   "severity and frequency"
+  ],
+  "premium total written premium policy amount": [
+   "premium",
+   "average premium",
+   "policy"
+  ],
+  "Amount_Type_Code Policy_Amount premium code years Effective_Date Earning_Begin_Date": [
+   "average premium",
+   "active policy",
+   "policies without claims"
+  ],
+  "Amount_Type_Code Year Policy_Amount what does Amount_Type_Code Year mean": [
+   "average premium",
+   "active policy",
+   "coverage year"
+  ],
+  "policy sold date — what does 'sold' mean for a policy, which date marks when a policy was sold": [
+   "new business",
+   "agent (who sold it)",
+   "own policy (sold to themselves)"
+  ],
+  "policy effective date, original inception date, first coverage year start — which table/column marks a policy's first coverage year": [
+   "coverage year",
+   "active policy",
+   "outside the coverage dates"
+  ],
+  "policy year number — how to tell whether a coverage year is the first year of a policy, and what column marks the first coverage year": [
+   "coverage year",
+   "active policy",
+   "new business"
+  ],
+  "hurricane catastrophe type code": [
+   "catastrophe",
+   "storm and weather",
+   "severity and frequency"
+  ],
+  "claim payout paid amount loss payment average payout": [
+   "paid out",
+   "severity and frequency",
+   "policies without claims"
+  ],
+  "policy in force status code": [
+   "active policy",
+   "policy",
+   "policies without claims"
+  ],
+  "customer party role claim fire flood peril cause of loss": [
+   "catastrophe",
+   "policies without claims",
+   "total loss"
+  ],
+  "how is a claim linked to a policy and to the customer policyholder party": [
+   "policies without claims",
+   "open claim",
+   "severity and frequency"
+  ],
+  "how claims belong to a policy, policy coverage detail, agreement, policyholder party role link": [
+   "policies without claims",
+   "policy",
+   "claim"
+  ],
+  "customer": [
+   "policy holder (customer)",
+   "person with two roles",
+   "renewal, retention and lapse"
+  ],
+  "how is a Party linked to a Person, and what does Gender_Code mean": [
+   "finding a person by name",
+   "same person, entered twice",
+   "active policy"
+  ],
+  "Party and Person how are they linked by identifier, Party_Role_Code PH, Gender_Code values meaning": [
+   "finding a person by name",
+   "active policy",
+   "same person, entered twice"
+  ],
+  "gender of a person, Gender_Code values, is gender available for customers": [
+   "active policy",
+   "what we do not know about people and policies",
+   "finding a person by name"
+  ],
+  "state geographic region performance": [
+   "place (state and city)",
+   "severity and frequency"
+  ],
+  "flood claims in Houston how counted so far": [
+   "claim",
+   "severity and frequency",
+   "claim expenses"
+  ],
+  "policies sold in a year, what does sold mean for a policy": [
+   "new business",
+   "policy",
+   "agent (who sold it)"
+  ],
+  "payout on a claim hurricane average": [
+   "severity and frequency",
+   "paid out",
+   "claim"
+  ],
+  "in force policy": [
+   "active policy",
+   "policy",
+   "policies without claims"
+  ],
+  "fire claim and flood claim meaning catastrophe kind behind a claim": [
+   "claim",
+   "catastrophe",
+   "claim expenses"
+  ],
+  "customer gender": [
+   "same person, entered twice",
+   "active policy",
+   "finding a person by name"
+  ],
+  "gender of policy holders, is gender recorded": [
+   "active policy",
+   "policy holder (customer)",
+   "policy"
+  ],
+  "what data does the company not have, missing attributes like gender or age": [
+   "where our data begins and ends",
+   "what we do not know about a claim",
+   "zero, none and not known"
+  ],
+  "what we do not know about a policy holder, demographics, gender, age, personal details": [
+   "what we do not know about people and policies",
+   "active policy",
+   "what we do not know about a claim"
+  ],
+  "how did a state do performance Kansas": [],
+  "performance of a state": [
+   "place (state and city)",
+   "open claim",
+   "severity and frequency"
+  ],
+  "results by state, how did we do, premium and claims by state": [
+   "what we do not know about a claim",
+   "severity and frequency",
+   "loss ratio"
+  ],
+  "policies sold in a year, sold date, when was a policy sold": [
+   "active policy",
+   "new business",
+   "policies without claims"
+  ],
+  "payout average claim": [
+   "paid out",
+   "severity and frequency",
+   "claim expenses"
+  ],
+  "policies in force active policies": [
+   "active policy",
+   "policy",
+   "policies without claims"
+  ],
+  "customers who had both a fire claim and a flood claim, catastrophe": [
+   "catastrophe",
+   "policies without claims",
+   "claim"
+  ],
+  "gender of policy holder or customer": [
+   "policy holder (customer)",
+   "person with two roles",
+   "active policy"
+  ],
+  "what data we do not have about policy holders, gender, demographics": [
+   "what we do not know about people and policies",
+   "active policy",
+   "what we do not know about a claim"
+  ],
+  "how did a state do, performance of the book, profitability by state": [
+   "loss ratio"
+  ],
+  "loss ratio": [
+   "loss ratio",
+   "2024 is not final",
+   "total loss"
+  ]
+ },
+ "to": "2026-12-27T16:33"
+}

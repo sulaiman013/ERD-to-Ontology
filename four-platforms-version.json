@@ -26,7 +26,7 @@
   "opus": "claude-opus-5-6"
  },
  "effort": "medium",
- "what changed since the first version": "ontology/plain.py is new. The loop: only Bench.dates, which now knows the cleaned tables. Copy Bench.dates from part-7/runner/runner.py word for word.",
+ "what changed since the first version": "ontology/plain.py is new. The loop: only Bench.dates, which now knows the cleaned tables. Copy Bench.dates from part-7/runner/runner.py word for word. After round 4 (2026-12-27, 18:30): packets.py, tally.py and judge_b.py can also do round 4 and find the anchors of their own platform, judge_clean.py is the isolated judge A. For the twelve setups they do the same as before.",
  "prompts that differ only in the name of the SQL dialect": {
   "raw": "a2f8cb57095aa2df46bf120d964ebda048beb421c1fe18672ce41f4a371e861d",
   "clean": "42706d3ce5856231611b8ff29a42221e37cd00209ed875bf886ddbc74bb4e0b5",
@@ -38,12 +38,13 @@
  },
  "judging, the same files on every platform": {
   "judging/bare.py": "ad5d09ba8c51863c676abeac69371d0e2d8ef896656b8f1086476dc0c0fd213e",
-  "judging/judge_b.py": "20d1b006e0172b8309edcf4697b963b373d3dc5f8eaed84172a4546686e7a8bc",
+  "judging/judge_b.py": "d5032c90e0072a04ebb93b0d80a5a15a2e90aab7ceefe467e37886c92f928b17",
   "judging/program_c.py": "678b83a1dbe076a3f473bf903d0b077a7384fe44873a6fc0948508429296b156",
   "judging/compare.py": "d1ddf72768c7474570066e1d6fa12d3e45a5452dc3c4ed4b0ac0c25f6f97e4ec",
-  "runner/packets.py": "b9783bb8537dcc1bdb29ac00d19a0a4b63c50fedfad77b82fbd68c48bed95bb0",
-  "runner/tally.py": "62176d3b70aef4d31ed6378e20a1ca95bf87a651a8b306044e69f2f205f97d68",
-  "judging/hints.py": "def2d0e4462c9bfa92f6ab713219e086d3baf754486f3121053419f84a6da12a"
+  "runner/packets.py": "6579f54604a19344c4e172bb22884a69fd118fc6c836cc2a2b075d95b402b586",
+  "runner/tally.py": "ea601e58c1e16809abd1e5b0ee4649bd13235b8d3db879b0328045f89f624f18",
+  "judging/hints.py": "def2d0e4462c9bfa92f6ab713219e086d3baf754486f3121053419f84a6da12a",
+  "judging/judge_clean.py": "1da64bf14e205b8883971a6e7ec7709ea357fb577a77f491ebc59239a838386d"
  },
  "setups": [
   "raw",

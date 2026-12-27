@@ -1,4 +1,6 @@
-# Part 6: all of it together, in Databricks
+# Part 6, the first test: all of it together, in Databricks
+
+**This test was asked again** with the 100 questions that every platform gets, and with the two faults below repaired: see [databricks-100](../databricks-100). The post shows the new numbers. Please do not put the two side by side: most of the questions are others.
 
 **The question:** one chatbot climbs from raw tables to an ontology. Which step helps it most with questions as people really type them?
 

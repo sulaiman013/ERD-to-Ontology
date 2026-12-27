@@ -1,0 +1,31 @@
+{
+ "words": [
+  "premium",
+  "loss ratio",
+  "total loss",
+  "claim",
+  "open claim",
+  "policy",
+  "policy holder",
+  "agent",
+  "catastrophe",
+  "coverage limit",
+  "coverage year",
+  "reserve",
+  "payment",
+  "expense",
+  "city",
+  "state",
+  "renewal",
+  "person",
+  "how tables are joined",
+  "acme_star",
+  "acme_raw",
+  "fact_claim",
+  "fact_coverage_year",
+  "dim_policy",
+  "data quality"
+ ],
+ "pages found": 34,
+ "snippets": []
+}

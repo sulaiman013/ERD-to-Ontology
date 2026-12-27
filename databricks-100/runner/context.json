@@ -1,0 +1,933 @@
+{
+ "tables": {
+  "acme_raw": {
+   "agreement": {
+    "name": "Agreement",
+    "columns": [
+     "Agreement_Identifier",
+     "Agreement_Name",
+     "Agreement_Original_Inception_Date",
+     "Product_Identifier",
+     "Agreement_Type_Code"
+    ],
+    "dates": [
+     "agreement_original_inception_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "agreement_party_role": {
+    "name": "Agreement_Party_Role",
+    "columns": [
+     "Agreement_Identifier",
+     "Party_Identifier",
+     "Party_Role_Code",
+     "Effective_Date",
+     "Expiration_Date"
+    ],
+    "dates": [
+     "effective_date",
+     "expiration_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "catastrophe": {
+    "name": "Catastrophe",
+    "columns": [
+     "Catastrophe_Identifier",
+     "Catastrophe_Type_Code",
+     "Catastrophe_Name",
+     "Industry_Catastrophe_Code",
+     "Company_Catastrophe_Code"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "claim": {
+    "name": "Claim",
+    "columns": [
+     "Claim_Identifier",
+     "Catastrophe_Identifier",
+     "Claim_Description",
+     "Claims_Made_Date",
+     "Company_Claim_Number",
+     "Company_Subclaim_Number",
+     "Insurable_Object_Identifier",
+     "Occurrence_Identifier",
+     "Entry_Into_Claims_Made_Program_Date",
+     "Claim_Open_Date",
+     "Claim_Close_Date",
+     "Claim_Reopen_Date",
+     "Claim_Status_Code",
+     "Claim_Reported_Date"
+    ],
+    "dates": [
+     "claims_made_date",
+     "entry_into_claims_made_program_date",
+     "claim_open_date",
+     "claim_close_date",
+     "claim_reopen_date",
+     "claim_reported_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "claim_amount": {
+    "name": "Claim_Amount",
+    "columns": [
+     "Claim_Amount_Identifier",
+     "Claim_Identifier",
+     "Claim_Offer_Identifier",
+     "Amount_Type_Code",
+     "Event_Date",
+     "Claim_Amount",
+     "Insurance_Type_Code"
+    ],
+    "dates": [
+     "event_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "claim_coverage": {
+    "name": "Claim_Coverage",
+    "columns": [
+     "Claim_Identifier",
+     "Effective_Date",
+     "Policy_Coverage_Detail_Identifier"
+    ],
+    "dates": [
+     "effective_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "expense_payment": {
+    "name": "Expense_Payment",
+    "columns": [
+     "Claim_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "expense_reserve": {
+    "name": "Expense_Reserve",
+    "columns": [
+     "Claim_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "geographic_location": {
+    "name": "Geographic_Location",
+    "columns": [
+     "Geographic_Location_Identifier",
+     "Parent_Geographic_Location_Identifier",
+     "Geographic_Location_Type_Code",
+     "Location_Code",
+     "Location_Name",
+     "Location_Number",
+     "State_Code",
+     "Location_Address_Identifier",
+     "Physical_Location_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "insurable_object": {
+    "name": "Insurable_Object",
+    "columns": [
+     "Insurable_Object_Identifier",
+     "Geographic_Location_Identifier",
+     "Insurable_Object_Type_Code"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "location_address": {
+    "name": "Location_Address",
+    "columns": [
+     "Location_Address_Identifier",
+     "Line_1_Address",
+     "Municipality_Name",
+     "Line_2_Address",
+     "Postal_Code",
+     "Country_Code",
+     "State_Code",
+     "Begin_Date",
+     "End_Date"
+    ],
+    "dates": [
+     "begin_date",
+     "end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "loss_payment": {
+    "name": "Loss_Payment",
+    "columns": [
+     "Claim_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "loss_reserve": {
+    "name": "Loss_Reserve",
+    "columns": [
+     "Claim_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "occurrence": {
+    "name": "Occurrence",
+    "columns": [
+     "Occurrence_Identifier",
+     "Catastrophic_Event_Indicator",
+     "Geographic_Location_Identifier",
+     "Occurrence_Begin_Date",
+     "Occurrence_End_Date",
+     "Occurrence_Begin_Time",
+     "Occurrence_End_Time",
+     "Occurrence_Name"
+    ],
+    "dates": [
+     "occurrence_begin_date",
+     "occurrence_end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "party": {
+    "name": "Party",
+    "columns": [
+     "Party_Identifier",
+     "Party_Name",
+     "Begin_Date",
+     "End_Date",
+     "Party_Type_Code"
+    ],
+    "dates": [
+     "begin_date",
+     "end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "party_role": {
+    "name": "Party_Role",
+    "columns": [
+     "Party_Role_Code",
+     "Party_Role_Name",
+     "Party_Role_Description"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "person": {
+    "name": "Person",
+    "columns": [
+     "Person_Identifier",
+     "First_Name",
+     "Middle_Name",
+     "Last_Name",
+     "Full_Legal_Name",
+     "Nickname",
+     "Suffix_Name",
+     "Birth_Date",
+     "Birth_Place_Name",
+     "Gender_Code",
+     "Prefix_Name"
+    ],
+    "dates": [
+     "birth_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "physical_location": {
+    "name": "Physical_Location",
+    "columns": [
+     "Physical_Location_Identifier",
+     "Physical_Location_Name",
+     "Latitude_Value",
+     "Longitude_Value",
+     "Altitude_Value",
+     "Altitude_Mean_Sea_Level_Value",
+     "Horizontal_Accuracy_Value",
+     "Vertical_Accuracy_Value",
+     "Travel_Direction_Description",
+     "Location_Address_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "policy": {
+    "name": "Policy",
+    "columns": [
+     "Policy_Identifier",
+     "Effective_Date",
+     "Expiration_Date",
+     "Policy_Number",
+     "Status_Code",
+     "Geographic_Location_Identifier"
+    ],
+    "dates": [
+     "effective_date",
+     "expiration_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "policy_amount": {
+    "name": "Policy_Amount",
+    "columns": [
+     "Policy_Amount_Identifier",
+     "Geographic_Location_Identifier",
+     "Policy_Identifier",
+     "Effective_Date",
+     "Amount_Type_Code",
+     "Earning_Begin_Date",
+     "Earning_End_Date",
+     "Policy_Coverage_Detail_Identifier",
+     "Policy_Amount",
+     "Insurable_Object_Identifier",
+     "Insurance_Type_Code"
+    ],
+    "dates": [
+     "effective_date",
+     "earning_begin_date",
+     "earning_end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "policy_coverage_detail": {
+    "name": "Policy_Coverage_Detail",
+    "columns": [
+     "Effective_Date",
+     "Policy_Coverage_Detail_Identifier",
+     "Coverage_Identifier",
+     "Insurable_Object_Identifier",
+     "Policy_Identifier",
+     "Coverage_Part_Code",
+     "Coverage_Description",
+     "Expiration_Date",
+     "Coverage_Inclusion_Exclusion_Code"
+    ],
+    "dates": [
+     "effective_date",
+     "expiration_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "premium": {
+    "name": "Premium",
+    "columns": [
+     "Policy_Amount_Identifier"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   }
+  },
+  "acme_clean": {
+   "catastrophe": {
+    "name": "catastrophe",
+    "columns": [
+     "catastrophe_id",
+     "catastrophe"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "claim": {
+    "name": "claim",
+    "columns": [
+     "claim_id",
+     "claim_number",
+     "coverage_year_id",
+     "property_id",
+     "catastrophe_id",
+     "event_location_id",
+     "event_date",
+     "reported_date",
+     "opened_date",
+     "closed_date"
+    ],
+    "dates": [
+     "event_date",
+     "reported_date",
+     "opened_date",
+     "closed_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "claim_amount": {
+    "name": "claim_amount",
+    "columns": [
+     "claim_amount_id",
+     "claim_id",
+     "amount_type",
+     "amount",
+     "recorded_date"
+    ],
+    "dates": [
+     "recorded_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "coverage_year": {
+    "name": "coverage_year",
+    "columns": [
+     "coverage_year_id",
+     "policy_id",
+     "property_id",
+     "start_date",
+     "end_date",
+     "premium",
+     "coverage_limit"
+    ],
+    "dates": [
+     "start_date",
+     "end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "location": {
+    "name": "location",
+    "columns": [
+     "location_id",
+     "city",
+     "state_code",
+     "state",
+     "street_address",
+     "postal_code",
+     "country_code",
+     "latitude",
+     "longitude"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   },
+   "person": {
+    "name": "person",
+    "columns": [
+     "source_person_number",
+     "person_number",
+     "first_name",
+     "middle_name",
+     "last_name",
+     "birth_date"
+    ],
+    "dates": [
+     "birth_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "policy": {
+    "name": "policy",
+    "columns": [
+     "policy_id",
+     "policy_number",
+     "start_date",
+     "end_date",
+     "location_id"
+    ],
+    "dates": [
+     "start_date",
+     "end_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "policy_role": {
+    "name": "policy_role",
+    "columns": [
+     "policy_id",
+     "source_person_number",
+     "role",
+     "start_date"
+    ],
+    "dates": [
+     "start_date"
+    ],
+    "primary": [],
+    "foreign": []
+   },
+   "property": {
+    "name": "property",
+    "columns": [
+     "property_id",
+     "location_id"
+    ],
+    "dates": [],
+    "primary": [],
+    "foreign": []
+   }
+  },
+  "acme_star": {
+   "dim_agent": {
+    "name": "dim_agent",
+    "columns": [
+     "agent_key",
+     "person_number",
+     "full_name",
+     "first_name",
+     "last_name",
+     "birth_date"
+    ],
+    "dates": [
+     "birth_date"
+    ],
+    "primary": [
+     "agent_key"
+    ],
+    "foreign": []
+   },
+   "dim_amount_type": {
+    "name": "dim_amount_type",
+    "columns": [
+     "amount_type_key",
+     "amount_type",
+     "loss_or_expense",
+     "paid_or_reserved"
+    ],
+    "dates": [],
+    "primary": [
+     "amount_type_key"
+    ],
+    "foreign": []
+   },
+   "dim_catastrophe": {
+    "name": "dim_catastrophe",
+    "columns": [
+     "catastrophe_key",
+     "catastrophe"
+    ],
+    "dates": [],
+    "primary": [
+     "catastrophe_key"
+    ],
+    "foreign": []
+   },
+   "dim_date": {
+    "name": "dim_date",
+    "columns": [
+     "calendar_date",
+     "year",
+     "quarter",
+     "month_number",
+     "month_name",
+     "year_month"
+    ],
+    "dates": [
+     "calendar_date"
+    ],
+    "primary": [
+     "calendar_date"
+    ],
+    "foreign": []
+   },
+   "dim_location": {
+    "name": "dim_location",
+    "columns": [
+     "location_key",
+     "city",
+     "state",
+     "state_code",
+     "street_address",
+     "postal_code"
+    ],
+    "dates": [],
+    "primary": [
+     "location_key"
+    ],
+    "foreign": []
+   },
+   "dim_policy": {
+    "name": "dim_policy",
+    "columns": [
+     "policy_key",
+     "policy_number",
+     "policy_start_date",
+     "policy_end_date",
+     "number_of_coverage_years"
+    ],
+    "dates": [
+     "policy_start_date",
+     "policy_end_date"
+    ],
+    "primary": [
+     "policy_key"
+    ],
+    "foreign": []
+   },
+   "dim_policy_holder": {
+    "name": "dim_policy_holder",
+    "columns": [
+     "policy_holder_key",
+     "person_number",
+     "full_name",
+     "first_name",
+     "last_name",
+     "birth_date"
+    ],
+    "dates": [
+     "birth_date"
+    ],
+    "primary": [
+     "policy_holder_key"
+    ],
+    "foreign": []
+   },
+   "fact_claim": {
+    "name": "fact_claim",
+    "columns": [
+     "claim_key",
+     "claim_number",
+     "policy_key",
+     "policy_holder_key",
+     "agent_key",
+     "location_key",
+     "coverage_start_date",
+     "catastrophe_key",
+     "event_date",
+     "reported_date",
+     "opened_date",
+     "closed_date",
+     "claim_status",
+     "days_to_close",
+     "is_outside_coverage_dates"
+    ],
+    "dates": [
+     "coverage_start_date",
+     "event_date",
+     "reported_date",
+     "opened_date",
+     "closed_date"
+    ],
+    "primary": [
+     "claim_key"
+    ],
+    "foreign": [
+     {
+      "column": "agent_key",
+      "table": "dim_agent",
+      "to": "agent_key"
+     },
+     {
+      "column": "catastrophe_key",
+      "table": "dim_catastrophe",
+      "to": "catastrophe_key"
+     },
+     {
+      "column": "closed_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "coverage_start_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "event_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "location_key",
+      "table": "dim_location",
+      "to": "location_key"
+     },
+     {
+      "column": "opened_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "policy_holder_key",
+      "table": "dim_policy_holder",
+      "to": "policy_holder_key"
+     },
+     {
+      "column": "policy_key",
+      "table": "dim_policy",
+      "to": "policy_key"
+     }
+    ]
+   },
+   "fact_claim_amount": {
+    "name": "fact_claim_amount",
+    "columns": [
+     "claim_amount_key",
+     "claim_key",
+     "policy_key",
+     "policy_holder_key",
+     "agent_key",
+     "location_key",
+     "coverage_start_date",
+     "catastrophe_key",
+     "amount_type_key",
+     "amount"
+    ],
+    "dates": [
+     "coverage_start_date"
+    ],
+    "primary": [
+     "claim_amount_key"
+    ],
+    "foreign": [
+     {
+      "column": "agent_key",
+      "table": "dim_agent",
+      "to": "agent_key"
+     },
+     {
+      "column": "amount_type_key",
+      "table": "dim_amount_type",
+      "to": "amount_type_key"
+     },
+     {
+      "column": "catastrophe_key",
+      "table": "dim_catastrophe",
+      "to": "catastrophe_key"
+     },
+     {
+      "column": "claim_key",
+      "table": "fact_claim",
+      "to": "claim_key"
+     },
+     {
+      "column": "coverage_start_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "location_key",
+      "table": "dim_location",
+      "to": "location_key"
+     },
+     {
+      "column": "policy_holder_key",
+      "table": "dim_policy_holder",
+      "to": "policy_holder_key"
+     },
+     {
+      "column": "policy_key",
+      "table": "dim_policy",
+      "to": "policy_key"
+     }
+    ]
+   },
+   "fact_coverage_year": {
+    "name": "fact_coverage_year",
+    "columns": [
+     "coverage_year_key",
+     "policy_key",
+     "policy_holder_key",
+     "agent_key",
+     "location_key",
+     "coverage_start_date",
+     "coverage_end_date",
+     "policy_year_number",
+     "premium",
+     "coverage_limit"
+    ],
+    "dates": [
+     "coverage_start_date",
+     "coverage_end_date"
+    ],
+    "primary": [
+     "coverage_year_key"
+    ],
+    "foreign": [
+     {
+      "column": "agent_key",
+      "table": "dim_agent",
+      "to": "agent_key"
+     },
+     {
+      "column": "coverage_start_date",
+      "table": "dim_date",
+      "to": "calendar_date"
+     },
+     {
+      "column": "location_key",
+      "table": "dim_location",
+      "to": "location_key"
+     },
+     {
+      "column": "policy_holder_key",
+      "table": "dim_policy_holder",
+      "to": "policy_holder_key"
+     },
+     {
+      "column": "policy_key",
+      "table": "dim_policy",
+      "to": "policy_key"
+     }
+    ]
+   }
+  }
+ },
+ "comments": {
+  "dim_agent": {
+   "description": "One row for each real person who sold at least one policy. A person who was entered twice in the source is one row here.",
+   "columns": {
+    "agent_key": "Number of the agent, used to join the fact tables. It is the same as person_number.",
+    "person_number": "Number of the real person. The same number in dim_policy_holder is the same person, who then both sold and bought policies.",
+    "full_name": "First and last name. A few agents share their full name with a policy holder who is somebody else, with another birth date.",
+    "first_name": "First name. Different agents can share a first name.",
+    "last_name": "Last name. Different people can share a last name.",
+    "birth_date": "Birth date. Empty for one person."
+   }
+  },
+  "dim_amount_type": {
+   "description": "The four kinds of money recorded for a claim, one row each. Each kind is about the damage or about the handling of the claim, and is either paid or set aside.",
+   "columns": {
+    "amount_type_key": "Number of the kind of amount, from 1 to 4, used to join fact_claim_amount.",
+    "amount_type": "Loss payment, Loss reserve, Expense payment or Expense reserve.",
+    "loss_or_expense": "Loss is money for what happened. Expense is the cost of handling the claim.",
+    "paid_or_reserved": "Paid is money that has gone out. Reserved is money set aside that we expect to pay, so it has not been paid."
+   }
+  },
+  "dim_catastrophe": {
+   "description": "One row for each kind of catastrophe that can be behind a claim, plus one row for claims without a catastrophe. A row is a kind, such as hurricane, and not a single named storm.",
+   "columns": {
+    "catastrophe_key": "Number of the kind of catastrophe, used to join the claim tables. 0 means no catastrophe.",
+    "catastrophe": "Hurricane, Tornado, Flood, Fire or No catastrophe. No catastrophe means the claim is not linked to one."
+   }
+  },
+  "dim_date": {
+   "description": "Calendar with one row for each day from 1 January 2015 to 31 December 2025. It reaches further than the data: the last events and claims are from the end of December 2024.",
+   "columns": {
+    "calendar_date": "The day. The date columns of the fact tables point here.",
+    "year": "Calendar year, for example 2019.",
+    "quarter": "Quarter within the year, as a number from 1 to 4.",
+    "month_number": "Month as a number from 1 to 12.",
+    "month_name": "Full English name of the month, for example January. It does not say which year.",
+    "year_month": "Year and month together as text, for example 2019-06."
+   }
+  },
+  "dim_location": {
+   "description": "One row for each place in the United States. A place is a whole city or, for a few, a street address in a city, so one city can have several rows. Not every place has an insured property.",
+   "columns": {
+    "location_key": "Number of the place, used to join the fact tables.",
+    "city": "Name of the city.",
+    "state": "Full name of the US state, for example Texas.",
+    "state_code": "Two letter code of the same state, for example TX.",
+    "street_address": "Street and house number. Empty when the place is only known as a city, which is the case for almost all policies.",
+    "postal_code": "Postal code of the street address, as text. Empty when there is no street address."
+   }
+  },
+  "dim_policy": {
+   "description": "One row for each insurance policy, running or ended. A renewal is the same policy, so it adds a coverage year to the policy and not a row here.",
+   "columns": {
+    "policy_key": "Number of the policy, used to join the fact tables. It is not the number on the contract.",
+    "policy_number": "The number on the contract, as text. It stays the same when the policy is renewed.",
+    "policy_start_date": "First day of the first coverage year of the policy.",
+    "policy_end_date": "Last day of the last coverage year of the policy, renewals included. This day is still covered.",
+    "number_of_coverage_years": "How many coverage years the policy has in its whole life, from the first to the last renewal. 1 means never renewed."
+   }
+  },
+  "dim_policy_holder": {
+   "description": "One row for each real person who bought at least one policy. Another word for policy holder is customer. A person who was entered twice in the source is one row here.",
+   "columns": {
+    "policy_holder_key": "Number of the policy holder, used to join the fact tables. It is the same as person_number.",
+    "person_number": "Number of the real person. The same number in dim_agent is the same person, who then both bought and sold policies.",
+    "full_name": "First and last name. A few policy holders share their full name with an agent who is somebody else, with another birth date.",
+    "first_name": "First name. Many different people share a first name.",
+    "last_name": "Last name. Different people can share a last name.",
+    "birth_date": "Birth date. Empty for one person."
+   }
+  },
+  "fact_claim": {
+   "description": "One row for each claim, a request for us to pay for something that happened. The policy, the people, the place and the coverage start all come from the coverage year the claim is recorded against. Money is in fact_claim_amount.",
+   "columns": {
+    "claim_key": "Number of the claim, used to join fact_claim_amount. It is not the claim number people use.",
+    "claim_number": "The number of the claim that people use, as text.",
+    "policy_key": "Number of the policy the claim is recorded against, in dim_policy. A policy can have several claims.",
+    "policy_holder_key": "Number of the person who bought the policy, in dim_policy_holder.",
+    "agent_key": "Number of the person who sold the policy, in dim_agent.",
+    "location_key": "Place of the property insured in the coverage year the claim is recorded against, in dim_location.",
+    "coverage_start_date": "First day of the coverage year the claim is recorded against, in dim_date. This is not the day it happened.",
+    "catastrophe_key": "Kind of catastrophe behind the claim, in dim_catastrophe. 0 means no catastrophe.",
+    "event_date": "The day it happened. It can lie in another calendar year than coverage_start_date.",
+    "reported_date": "The day the claim was reported to us. It was never recorded: the column is empty in every row. The day a claim was opened is not the day it was reported.",
+    "opened_date": "The day the claim was opened. This is on or after the day it happened.",
+    "closed_date": "The day the claim was closed. Empty while the claim is open.",
+    "claim_status": "Open if the claim has no closed date, Closed if it has one.",
+    "days_to_close": "Number of days from the day the claim was opened to the day it was closed. Empty while the claim is open.",
+    "is_outside_coverage_dates": "True if it happened before the first day or after the last day of the coverage year the claim is recorded against. Both of those days are covered, and the day the claim was opened plays no role."
+   }
+  },
+  "fact_claim_amount": {
+   "description": "One row for each amount of money recorded for a claim. A claim has several rows, can lack one of the four kinds and can have several amounts of the same kind.",
+   "columns": {
+    "claim_amount_key": "Number of the amount.",
+    "claim_key": "The claim the amount belongs to, in fact_claim. The same claim appears on several rows.",
+    "policy_key": "Number of the policy the claim is recorded against, in dim_policy.",
+    "policy_holder_key": "Number of the person who bought the policy, in dim_policy_holder.",
+    "agent_key": "Number of the person who sold the policy, in dim_agent.",
+    "location_key": "Place of the property insured in the coverage year the claim is recorded against, in dim_location.",
+    "coverage_start_date": "First day of the coverage year the claim is recorded against, in dim_date. This is not the day it happened. The day an amount was paid is not in the data.",
+    "catastrophe_key": "Kind of catastrophe behind the claim, in dim_catastrophe. 0 means no catastrophe.",
+    "amount_type_key": "Kind of amount, in dim_amount_type. It tells payments from reserves and loss from expense.",
+    "amount": "The amount of money. It can be a payment that has gone out or a reserve that is only set aside, depending on amount_type_key. The source names no currency."
+   }
+  },
+  "fact_coverage_year": {
+   "description": "One row for each year of cover within a policy, with its premium and its coverage limit. A policy that was renewed has several rows, and a year without claims has a row as well.",
+   "columns": {
+    "coverage_year_key": "Number of the coverage year. The claim tables do not carry it. There, policy_key and coverage_start_date together name the coverage year.",
+    "policy_key": "Number of the policy in dim_policy.",
+    "policy_holder_key": "Number of the person who bought the policy, in dim_policy_holder.",
+    "agent_key": "Number of the person who sold the policy, in dim_agent.",
+    "location_key": "Place of the insured property, in dim_location.",
+    "coverage_start_date": "First day of the coverage year, in dim_date. This day is covered. A coverage year is named after the calendar year of this day, even if it runs into the next one.",
+    "coverage_end_date": "Last day of the coverage year. This day is still covered. It often falls in the next calendar year.",
+    "policy_year_number": "Which year of its policy this is. 1 is the first year, 2 the first renewal. It is not a calendar year.",
+    "premium": "What the customer pays for this one coverage year. The source names no currency. It is not the coverage limit.",
+    "coverage_limit": "The most we would pay out in this coverage year. It is not premium and not money that was paid. It is stored again for every year of a policy, as the same promise renewed and not as an extra amount."
+   }
+  }
+ },
+ "reported_date": "The day the claim was reported to us. It was never recorded: the column is empty in every row. The day a claim was opened is not the day it was reported.",
+ "views": {
+  "acme_view": {
+   "insurance": "version: 1.1\n\nsource: acme.acme_star.fact_coverage_year\n\njoins:\n  - name: dim_policy\n    source: acme.acme_parts.policies\n    \"on\": source.policy_key = dim_policy.policy_key\n    rely:\n      at_most_one_match: true\n  - name: dim_policy_holder\n    source: acme.acme_parts.policy_holders\n    \"on\": source.policy_holder_key = dim_policy_holder.policy_holder_key\n    rely:\n      at_most_one_match: true\n  - name: dim_agent\n    source: acme.acme_parts.agents\n    \"on\": source.agent_key = dim_agent.agent_key\n    rely:\n      at_most_one_match: true\n  - name: dim_location\n    source: acme.acme_star.dim_location\n    \"on\": source.location_key = dim_location.location_key\n    rely:\n      at_most_one_match: true\n  - name: coverage_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.coverage_start_date = coverage_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: fact_claim\n    source: acme.acme_star.fact_claim\n    \"on\": source.policy_key = fact_claim.policy_key AND source.coverage_start_date\n      = fact_claim.coverage_start_date\n    rely:\n      at_most_one_match: true\n    cardinality: one_to_many\n  - name: fact_claim_amount\n    source: acme.acme_parts.amounts\n    \"on\": source.policy_key = fact_claim_amount.policy_key AND source.coverage_start_date\n      = fact_claim_amount.coverage_start_date\n    rely:\n      at_most_one_match: true\n    cardinality: one_to_many\n\ncomment: \"What our numbers mean. All numbers by policy, people, place and coverage\\\n  \\ year: premium, cover, policies, claims, losses and loss ratio. One row behind\\\n  \\ it is one year of cover within a policy.\"\n\ndimensions:\n  - name: policy_number\n    expr: dim_policy.policy_number\n    comment: The number on the contract. It stays the same when the policy is renewed.\n\n  - name: policy_start_date\n    expr: dim_policy.policy_start_date\n    comment: First day of the first coverage year of the policy.\n\n  - name: policy_end_date\n    expr: dim_policy.policy_end_date\n    comment: Last day of the last coverage year of the policy.\n\n  - name: number_of_coverage_years\n    expr: dim_policy.number_of_coverage_years\n    comment: How many coverage years the policy has in its whole life. 1 means never\n      renewed.\n\n  - name: has_claims\n    expr: dim_policy.has_claims\n    comment: \"Yes if the policy ever had a claim, in its whole life. No if it never\\\n      \\ had one.\"\n\n  - name: policy_holder\n    expr: dim_policy_holder.unique_name\n    comment: \"The person who bought the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: policy_holder_first_name\n    expr: dim_policy_holder.first_name\n    comment: First name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_last_name\n    expr: dim_policy_holder.last_name\n    comment: Last name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_birth_date\n    expr: dim_policy_holder.birth_date\n    comment: Birth date of the policy holder. Empty for one person.\n\n  - name: policy_holder_person_id\n    expr: dim_policy_holder.person_number\n    comment: Number of the person who bought the policy. The same number as agent_person_id\n      means the same person.\n\n  - name: policy_holder_is_also_agent\n    expr: dim_policy_holder.sold_a_policy\n    comment: Yes if this person also sold at least one policy. No if not.\n\n  - name: agent\n    expr: dim_agent.unique_name\n    comment: \"The person who sold the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: agent_first_name\n    expr: dim_agent.first_name\n    comment: First name of the agent. Use it together with agent.\n\n  - name: agent_last_name\n    expr: dim_agent.last_name\n    comment: Last name of the agent. Use it together with agent.\n\n  - name: agent_birth_date\n    expr: dim_agent.birth_date\n    comment: Birth date of the agent. Empty for one person.\n\n  - name: agent_person_id\n    expr: dim_agent.person_number\n    comment: Number of the person who sold the policy. The same number as policy_holder_person_id\n      means the same person.\n\n  - name: agent_is_also_policy_holder\n    expr: dim_agent.bought_a_policy\n    comment: Yes if this person also bought at least one policy. No if not.\n\n  - name: city\n    expr: dim_location.city\n    comment: City of the insured property.\n\n  - name: state\n    expr: dim_location.state\n    comment: \"Full name of the US state of the insured property, for example Texas.\"\n\n  - name: state_code\n    expr: dim_location.state_code\n    comment: \"Two letter code of the same state, for example TX.\"\n\n  - name: street_address\n    expr: dim_location.street_address\n    comment: Street address of the insured property. Empty for almost all policies.\n\n  - name: postal_code\n    expr: dim_location.postal_code\n    comment: Postal code of the street address. Empty for almost all policies.\n\n  - name: coverage_year\n    expr: YEAR(source.coverage_start_date)\n    comment: The calendar year the coverage year starts in. June 2019 to May 2020\n      is 2019.\n\n  - name: coverage_start_date\n    expr: source.coverage_start_date\n    comment: First day of the coverage year. This day is covered.\n\n  - name: coverage_end_date\n    expr: source.coverage_end_date\n    comment: Last day of the coverage year. This day is covered.\n\n  - name: policy_year_number\n    expr: source.policy_year_number\n    comment: \"Which year of its policy this is. 1 is the first year, 2 the first renewal.\"\n\n  - name: coverage_quarter\n    expr: \"CONCAT('Q', coverage_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_month\n    expr: coverage_calendar.month_name\n    comment: \"The name of the month, of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_year_month\n    expr: coverage_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the first day of the\\\n      \\ coverage year.\"\n\nmeasures:\n  - name: total_premium\n    expr: SUM(source.premium)\n    comment: What customers pay for their cover. It is not the most we would pay out.\n      Not by claim details.\n\n  - name: total_coverage_limit\n    expr: SUM(source.coverage_limit)\n    window:\n      - order: coverage_year\n        semiadditive: last\n        range: current\n    comment: \"The most we would pay out. It is not premium. It is one promise that\\\n      \\ is renewed every year, so it is never added up over coverage years: each group\\\n      \\ shows its latest coverage year. For the cover on one day, take the coverage\\\n      \\ years that hold on that day, split them by policy_number and add up the rows.\\\n      \\ Not by claim details. Do not add up its rows.\"\n\n  - name: policy_count\n    expr: COUNT(DISTINCT source.policy_key)\n    comment: \"Number of policies. A renewed policy counts once, and ended policies\\\n      \\ count. In a year, it is the policies with a coverage year that starts in that\\\n      \\ year. For a detail of a claim, take policies_with_claims in the view claims.\\\n      \\ Do not add up its rows.\"\n\n  - name: coverage_year_count\n    expr: COUNT(source.coverage_year_key)\n    comment: \"Number of coverage years, the single years of cover within policies.\\\n      \\ It cannot be split by a detail of a claim.\"\n\n  - name: average_policy_size\n    expr: MAX(dim_policy.whole_life_premium)\n    partition:\n      include:\n        - policy_number\n      outer_aggregate: AVG\n    comment: \"Average premium a policy brings in over its whole life. If you choose\\\n      \\ a year, it takes the policies with cover in that year and still counts their\\\n      \\ whole life. Not by claim details. Do not add up its rows.\"\n\n  - name: average_premium_per_coverage_year\n    expr: AVG(source.premium)\n    comment: Average premium of one single year of cover. It is not the policy size.\n      Not by claim details. Do not add up its rows.\n\n  - name: claim_count\n    expr: COUNT(fact_claim.claim_key)\n    comment: \"Number of claims, in the coverage year they are recorded against. The\\\n      \\ view claims splits it by the details of a claim, the view claim_amounts by\\\n      \\ type of amount.\"\n\n  - name: open_claim_count\n    expr: COUNT(CASE WHEN fact_claim.claim_status = 'Open' THEN fact_claim.claim_key\n      END)\n    comment: Number of claims that have no closed date.\n\n  - name: claims_outside_coverage_dates\n    expr: COUNT(CASE WHEN fact_claim.is_outside_coverage_dates THEN fact_claim.claim_key\n      END)\n    comment: Number of claims where it happened before the first day or after the\n      last day of the coverage year they are recorded against. Both days are covered.\n\n  - name: policies_with_claims\n    expr: COUNT(DISTINCT fact_claim.policy_key)\n    comment: \"Number of policies with at least one claim. A policy with several claims\\\n      \\ counts once. In a year, it is the policies with a claim recorded against that\\\n      \\ year. Do not add up its rows.\"\n\n  - name: policies_without_claims\n    expr: \"COALESCE(MEASURE(policy_count), 0) - COALESCE(MEASURE(policies_with_claims),\\\n      \\ 0)\"\n    comment: \"Number of policies with no claim. With no year chosen, that is no claim\\\n      \\ in their whole life. In a year, it is no claim recorded against that year.\\\n      \\ It is policy_count - policies_with_claims. Not by claim details. Do not add\\\n      \\ up its rows.\"\n\n  - name: claims_per_coverage_year\n    expr: \"COALESCE(MEASURE(claim_count), 0) / NULLIF(MEASURE(coverage_year_count),\\\n      \\ 0)\"\n    comment: Number of claims divided by number of coverage years. It shows how often\n      a year of cover leads to a claim. It is claim_count / coverage_year_count. Not\n      by claim details. Do not add up its rows.\n\n  - name: average_days_to_close\n    expr: AVG(fact_claim.days_to_close)\n    comment: Average number of days from the day a claim was opened to the day it\n      was closed. Claims that are still open are left out. Do not add up its rows.\n\n  - name: total_loss\n    expr: SUM(fact_claim_amount.amount)\n    comment: \"Loss payments, loss reserves, expense payments and expense reserves\\\n      \\ together. A policy without claims has a total loss of zero.\"\n\n  - name: loss_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid out for what happened. One of the four parts of total loss.\n\n  - name: loss_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for what happened. One of the four parts of total loss.\n\n  - name: expense_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid for handling claims. One of the four parts of total loss.\n\n  - name: expense_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for handling claims. One of the four parts of total loss.\n\n  - name: average_loss_per_claim\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(claim_count), 0)\"\n    comment: Total loss divided by the number of claims. Empty where there are no\n      claims. It is total_loss / claim_count. Do not add up its rows.\n\n  - name: loss_ratio\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(total_premium), 0)\"\n    comment: \"Total loss divided by premium, for the same coverage years. 0.43 means\\\n      \\ 43 percent. With no year chosen, it covers the whole life of the policies.\\\n      \\ A policy without claims has a loss ratio of zero. It is total_loss / total_premium.\\\n      \\ Not by claim details. Do not add up its rows.\"",
+   "claims": "version: 1.1\n\nsource: acme.acme_star.fact_claim\n\njoins:\n  - name: dim_policy\n    source: acme.acme_parts.policies\n    \"on\": source.policy_key = dim_policy.policy_key\n    rely:\n      at_most_one_match: true\n  - name: dim_policy_holder\n    source: acme.acme_parts.policy_holders\n    \"on\": source.policy_holder_key = dim_policy_holder.policy_holder_key\n    rely:\n      at_most_one_match: true\n  - name: dim_agent\n    source: acme.acme_parts.agents\n    \"on\": source.agent_key = dim_agent.agent_key\n    rely:\n      at_most_one_match: true\n  - name: dim_location\n    source: acme.acme_star.dim_location\n    \"on\": source.location_key = dim_location.location_key\n    rely:\n      at_most_one_match: true\n  - name: dim_catastrophe\n    source: acme.acme_star.dim_catastrophe\n    \"on\": source.catastrophe_key = dim_catastrophe.catastrophe_key\n    rely:\n      at_most_one_match: true\n  - name: fact_coverage_year\n    source: acme.acme_star.fact_coverage_year\n    \"on\": source.policy_key = fact_coverage_year.policy_key AND source.coverage_start_date\n      = fact_coverage_year.coverage_start_date\n    rely:\n      at_most_one_match: true\n  - name: coverage_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.coverage_start_date = coverage_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: event_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.event_date = event_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: opened_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.opened_date = opened_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: closed_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.closed_date = closed_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: fact_claim_amount\n    source: acme.acme_parts.amounts\n    \"on\": source.claim_key = fact_claim_amount.claim_key\n    rely:\n      at_most_one_match: true\n    cardinality: one_to_many\n\ncomment: \"What our numbers mean. The numbers on claims, also by the details of a claim:\\\n  \\ catastrophe, status, and the days it happened, was opened and was closed. One\\\n  \\ row behind it is one claim.\"\n\ndimensions:\n  - name: policy_number\n    expr: dim_policy.policy_number\n    comment: The number on the contract. It stays the same when the policy is renewed.\n\n  - name: policy_start_date\n    expr: dim_policy.policy_start_date\n    comment: First day of the first coverage year of the policy.\n\n  - name: policy_end_date\n    expr: dim_policy.policy_end_date\n    comment: Last day of the last coverage year of the policy.\n\n  - name: number_of_coverage_years\n    expr: dim_policy.number_of_coverage_years\n    comment: How many coverage years the policy has in its whole life. 1 means never\n      renewed.\n\n  - name: has_claims\n    expr: dim_policy.has_claims\n    comment: \"Yes if the policy ever had a claim, in its whole life. No if it never\\\n      \\ had one.\"\n\n  - name: policy_holder\n    expr: dim_policy_holder.unique_name\n    comment: \"The person who bought the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: policy_holder_first_name\n    expr: dim_policy_holder.first_name\n    comment: First name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_last_name\n    expr: dim_policy_holder.last_name\n    comment: Last name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_birth_date\n    expr: dim_policy_holder.birth_date\n    comment: Birth date of the policy holder. Empty for one person.\n\n  - name: policy_holder_person_id\n    expr: dim_policy_holder.person_number\n    comment: Number of the person who bought the policy. The same number as agent_person_id\n      means the same person.\n\n  - name: policy_holder_is_also_agent\n    expr: dim_policy_holder.sold_a_policy\n    comment: Yes if this person also sold at least one policy. No if not.\n\n  - name: agent\n    expr: dim_agent.unique_name\n    comment: \"The person who sold the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: agent_first_name\n    expr: dim_agent.first_name\n    comment: First name of the agent. Use it together with agent.\n\n  - name: agent_last_name\n    expr: dim_agent.last_name\n    comment: Last name of the agent. Use it together with agent.\n\n  - name: agent_birth_date\n    expr: dim_agent.birth_date\n    comment: Birth date of the agent. Empty for one person.\n\n  - name: agent_person_id\n    expr: dim_agent.person_number\n    comment: Number of the person who sold the policy. The same number as policy_holder_person_id\n      means the same person.\n\n  - name: agent_is_also_policy_holder\n    expr: dim_agent.bought_a_policy\n    comment: Yes if this person also bought at least one policy. No if not.\n\n  - name: city\n    expr: dim_location.city\n    comment: City of the insured property.\n\n  - name: state\n    expr: dim_location.state\n    comment: \"Full name of the US state of the insured property, for example Texas.\"\n\n  - name: state_code\n    expr: dim_location.state_code\n    comment: \"Two letter code of the same state, for example TX.\"\n\n  - name: street_address\n    expr: dim_location.street_address\n    comment: Street address of the insured property. Empty for almost all policies.\n\n  - name: postal_code\n    expr: dim_location.postal_code\n    comment: Postal code of the street address. Empty for almost all policies.\n\n  - name: coverage_year\n    expr: YEAR(source.coverage_start_date)\n    comment: The calendar year the coverage year starts in. June 2019 to May 2020\n      is 2019.\n\n  - name: coverage_start_date\n    expr: source.coverage_start_date\n    comment: First day of the coverage year. This day is covered.\n\n  - name: coverage_end_date\n    expr: fact_coverage_year.coverage_end_date\n    comment: Last day of the coverage year. This day is covered.\n\n  - name: policy_year_number\n    expr: fact_coverage_year.policy_year_number\n    comment: \"Which year of its policy this is. 1 is the first year, 2 the first renewal.\"\n\n  - name: claim_number\n    expr: source.claim_number\n    comment: The number of the claim.\n\n  - name: catastrophe\n    expr: dim_catastrophe.catastrophe\n    comment: \"The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood\\\n      \\ or Fire. No catastrophe means the claim is not linked to one.\"\n\n  - name: event_date\n    expr: source.event_date\n    comment: The day it happened.\n\n  - name: reported_date\n    expr: source.reported_date\n    comment: \"The day the claim was reported to us. It was never recorded: the column\\\n      \\ is empty in every row. The day a claim was opened is not the day it was reported.\"\n\n  - name: opened_date\n    expr: source.opened_date\n    comment: The day the claim was opened.\n\n  - name: closed_date\n    expr: source.closed_date\n    comment: The day the claim was closed. Empty while the claim is open.\n\n  - name: claim_status\n    expr: source.claim_status\n    comment: Open if the claim has no closed date. Closed if it has one.\n\n  - name: outside_coverage_dates\n    expr: CASE WHEN source.is_outside_coverage_dates THEN 'Yes' WHEN NOT source.is_outside_coverage_dates\n      THEN 'No' END\n    comment: Yes if it happened before the first day or after the last day of the\n      coverage year the claim is recorded against. No if not.\n\n  - name: coverage_quarter\n    expr: \"CONCAT('Q', coverage_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_month\n    expr: coverage_calendar.month_name\n    comment: \"The name of the month, of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_year_month\n    expr: coverage_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the first day of the\\\n      \\ coverage year.\"\n\n  - name: event_year\n    expr: event_calendar.year\n    comment: The calendar year of the day it happened.\n\n  - name: event_quarter\n    expr: \"CONCAT('Q', event_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the day it happened.\"\n\n  - name: event_month\n    expr: event_calendar.month_name\n    comment: \"The name of the month, of any year, of the day it happened.\"\n\n  - name: event_year_month\n    expr: event_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the day it happened.\"\n\n  - name: opened_year\n    expr: opened_calendar.year\n    comment: The calendar year of the day the claim was opened.\n\n  - name: opened_quarter\n    expr: \"CONCAT('Q', opened_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the day the claim was opened.\"\n\n  - name: opened_month\n    expr: opened_calendar.month_name\n    comment: \"The name of the month, of any year, of the day the claim was opened.\"\n\n  - name: opened_year_month\n    expr: opened_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the day the claim was\\\n      \\ opened.\"\n\n  - name: closed_year\n    expr: closed_calendar.year\n    comment: The calendar year of the day the claim was closed.\n\n  - name: closed_quarter\n    expr: \"CONCAT('Q', closed_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the day the claim was closed.\"\n\n  - name: closed_month\n    expr: closed_calendar.month_name\n    comment: \"The name of the month, of any year, of the day the claim was closed.\"\n\n  - name: closed_year_month\n    expr: closed_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the day the claim was\\\n      \\ closed.\"\n\nmeasures:\n  - name: claim_count\n    expr: COUNT(source.claim_key)\n    comment: \"Number of claims, in the coverage year they are recorded against. The\\\n      \\ view claim_amounts splits it by type of amount.\"\n\n  - name: open_claim_count\n    expr: COUNT_IF(source.claim_status = 'Open')\n    comment: Number of claims that have no closed date.\n\n  - name: claims_outside_coverage_dates\n    expr: COUNT_IF(source.is_outside_coverage_dates)\n    comment: Number of claims where it happened before the first day or after the\n      last day of the coverage year they are recorded against. Both days are covered.\n\n  - name: policies_with_claims\n    expr: COUNT(DISTINCT source.policy_key)\n    comment: \"Number of policies with at least one claim. A policy with several claims\\\n      \\ counts once. In a year, it is the policies with a claim recorded against that\\\n      \\ year. Do not add up its rows.\"\n\n  - name: average_days_to_close\n    expr: AVG(source.days_to_close)\n    comment: Average number of days from the day a claim was opened to the day it\n      was closed. Claims that are still open are left out. Do not add up its rows.\n\n  - name: total_loss\n    expr: SUM(fact_claim_amount.amount)\n    comment: \"Loss payments, loss reserves, expense payments and expense reserves\\\n      \\ together. A policy without claims has a total loss of zero.\"\n\n  - name: loss_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid out for what happened. One of the four parts of total loss.\n\n  - name: loss_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for what happened. One of the four parts of total loss.\n\n  - name: expense_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid for handling claims. One of the four parts of total loss.\n\n  - name: expense_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for handling claims. One of the four parts of total loss.\n\n  - name: average_loss_per_claim\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(claim_count), 0)\"\n    comment: Total loss divided by the number of claims. Empty where there are no\n      claims. It is total_loss / claim_count. Do not add up its rows.\n\n  - name: claims_by_event_date\n    expr: COUNT(source.event_date)\n    comment: \"Number of claims, by the day it happened. Split it by event_year, event_quarter,\\\n      \\ event_month or event_year_month.\"\n\n  - name: claims_by_opened_date\n    expr: COUNT(source.opened_date)\n    comment: \"Number of claims, by the day the claim was opened. Split it by opened_year,\\\n      \\ opened_quarter, opened_month or opened_year_month.\"\n\n  - name: claims_by_closed_date\n    expr: COUNT(source.closed_date)\n    comment: \"Number of closed claims, by the day the claim was closed. Split it by\\\n      \\ closed_year, closed_quarter, closed_month or closed_year_month. Claims that\\\n      \\ are still open are left out.\"",
+   "claim_amounts": "version: 1.1\n\nsource: acme.acme_star.fact_claim_amount\n\njoins:\n  - name: dim_policy\n    source: acme.acme_parts.policies\n    \"on\": source.policy_key = dim_policy.policy_key\n    rely:\n      at_most_one_match: true\n  - name: dim_policy_holder\n    source: acme.acme_parts.policy_holders\n    \"on\": source.policy_holder_key = dim_policy_holder.policy_holder_key\n    rely:\n      at_most_one_match: true\n  - name: dim_agent\n    source: acme.acme_parts.agents\n    \"on\": source.agent_key = dim_agent.agent_key\n    rely:\n      at_most_one_match: true\n  - name: dim_location\n    source: acme.acme_star.dim_location\n    \"on\": source.location_key = dim_location.location_key\n    rely:\n      at_most_one_match: true\n  - name: dim_catastrophe\n    source: acme.acme_star.dim_catastrophe\n    \"on\": source.catastrophe_key = dim_catastrophe.catastrophe_key\n    rely:\n      at_most_one_match: true\n  - name: dim_amount_type\n    source: acme.acme_star.dim_amount_type\n    \"on\": source.amount_type_key = dim_amount_type.amount_type_key\n    rely:\n      at_most_one_match: true\n  - name: fact_coverage_year\n    source: acme.acme_star.fact_coverage_year\n    \"on\": source.policy_key = fact_coverage_year.policy_key AND source.coverage_start_date\n      = fact_coverage_year.coverage_start_date\n    rely:\n      at_most_one_match: true\n  - name: fact_claim\n    source: acme.acme_star.fact_claim\n    \"on\": source.claim_key = fact_claim.claim_key\n    rely:\n      at_most_one_match: true\n  - name: coverage_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.coverage_start_date = coverage_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n\ncomment: \"What our numbers mean. The losses, also by type of amount: loss or expense,\\\n  \\ paid or reserved. One row behind it is one amount of one claim.\"\n\ndimensions:\n  - name: policy_number\n    expr: dim_policy.policy_number\n    comment: The number on the contract. It stays the same when the policy is renewed.\n\n  - name: policy_start_date\n    expr: dim_policy.policy_start_date\n    comment: First day of the first coverage year of the policy.\n\n  - name: policy_end_date\n    expr: dim_policy.policy_end_date\n    comment: Last day of the last coverage year of the policy.\n\n  - name: number_of_coverage_years\n    expr: dim_policy.number_of_coverage_years\n    comment: How many coverage years the policy has in its whole life. 1 means never\n      renewed.\n\n  - name: has_claims\n    expr: dim_policy.has_claims\n    comment: \"Yes if the policy ever had a claim, in its whole life. No if it never\\\n      \\ had one.\"\n\n  - name: policy_holder\n    expr: dim_policy_holder.unique_name\n    comment: \"The person who bought the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: policy_holder_first_name\n    expr: dim_policy_holder.first_name\n    comment: First name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_last_name\n    expr: dim_policy_holder.last_name\n    comment: Last name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_birth_date\n    expr: dim_policy_holder.birth_date\n    comment: Birth date of the policy holder. Empty for one person.\n\n  - name: policy_holder_person_id\n    expr: dim_policy_holder.person_number\n    comment: Number of the person who bought the policy. The same number as agent_person_id\n      means the same person.\n\n  - name: policy_holder_is_also_agent\n    expr: dim_policy_holder.sold_a_policy\n    comment: Yes if this person also sold at least one policy. No if not.\n\n  - name: agent\n    expr: dim_agent.unique_name\n    comment: \"The person who sold the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: agent_first_name\n    expr: dim_agent.first_name\n    comment: First name of the agent. Use it together with agent.\n\n  - name: agent_last_name\n    expr: dim_agent.last_name\n    comment: Last name of the agent. Use it together with agent.\n\n  - name: agent_birth_date\n    expr: dim_agent.birth_date\n    comment: Birth date of the agent. Empty for one person.\n\n  - name: agent_person_id\n    expr: dim_agent.person_number\n    comment: Number of the person who sold the policy. The same number as policy_holder_person_id\n      means the same person.\n\n  - name: agent_is_also_policy_holder\n    expr: dim_agent.bought_a_policy\n    comment: Yes if this person also bought at least one policy. No if not.\n\n  - name: city\n    expr: dim_location.city\n    comment: City of the insured property.\n\n  - name: state\n    expr: dim_location.state\n    comment: \"Full name of the US state of the insured property, for example Texas.\"\n\n  - name: state_code\n    expr: dim_location.state_code\n    comment: \"Two letter code of the same state, for example TX.\"\n\n  - name: street_address\n    expr: dim_location.street_address\n    comment: Street address of the insured property. Empty for almost all policies.\n\n  - name: postal_code\n    expr: dim_location.postal_code\n    comment: Postal code of the street address. Empty for almost all policies.\n\n  - name: coverage_year\n    expr: YEAR(source.coverage_start_date)\n    comment: The calendar year the coverage year starts in. June 2019 to May 2020\n      is 2019.\n\n  - name: coverage_start_date\n    expr: source.coverage_start_date\n    comment: First day of the coverage year. This day is covered.\n\n  - name: coverage_end_date\n    expr: fact_coverage_year.coverage_end_date\n    comment: Last day of the coverage year. This day is covered.\n\n  - name: policy_year_number\n    expr: fact_coverage_year.policy_year_number\n    comment: \"Which year of its policy this is. 1 is the first year, 2 the first renewal.\"\n\n  - name: claim_number\n    expr: fact_claim.claim_number\n    comment: The number of the claim.\n\n  - name: catastrophe\n    expr: dim_catastrophe.catastrophe\n    comment: \"The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood\\\n      \\ or Fire. No catastrophe means the claim is not linked to one.\"\n\n  - name: event_date\n    expr: fact_claim.event_date\n    comment: The day it happened.\n\n  - name: reported_date\n    expr: fact_claim.reported_date\n    comment: \"The day the claim was reported to us. It was never recorded: the column\\\n      \\ is empty in every row. The day a claim was opened is not the day it was reported.\"\n\n  - name: opened_date\n    expr: fact_claim.opened_date\n    comment: The day the claim was opened.\n\n  - name: closed_date\n    expr: fact_claim.closed_date\n    comment: The day the claim was closed. Empty while the claim is open.\n\n  - name: claim_status\n    expr: fact_claim.claim_status\n    comment: Open if the claim has no closed date. Closed if it has one.\n\n  - name: outside_coverage_dates\n    expr: CASE WHEN fact_claim.is_outside_coverage_dates THEN 'Yes' WHEN NOT fact_claim.is_outside_coverage_dates\n      THEN 'No' END\n    comment: Yes if it happened before the first day or after the last day of the\n      coverage year the claim is recorded against. No if not.\n\n  - name: amount_type\n    expr: dim_amount_type.amount_type\n    comment: \"Loss payment, Loss reserve, Expense payment or Expense reserve.\"\n\n  - name: paid_or_reserved\n    expr: dim_amount_type.paid_or_reserved\n    comment: \"Paid for the two payments. Reserved for the two reserves, money set\\\n      \\ aside.\"\n\n  - name: loss_or_expense\n    expr: dim_amount_type.loss_or_expense\n    comment: Loss for what happened. Expense for the cost of handling the claim.\n\n  - name: coverage_quarter\n    expr: \"CONCAT('Q', coverage_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_month\n    expr: coverage_calendar.month_name\n    comment: \"The name of the month, of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_year_month\n    expr: coverage_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the first day of the\\\n      \\ coverage year.\"\n\nmeasures:\n  - name: claim_count\n    expr: COUNT(DISTINCT source.claim_key)\n    comment: \"Number of claims, in the coverage year they are recorded against. Split\\\n      \\ by type of amount, a claim counts once under each type it has.\"\n\n  - name: open_claim_count\n    expr: COUNT(DISTINCT CASE WHEN fact_claim.claim_status = 'Open' THEN source.claim_key\n      END)\n    comment: Number of claims that have no closed date.\n\n  - name: claims_outside_coverage_dates\n    expr: COUNT(DISTINCT CASE WHEN fact_claim.is_outside_coverage_dates THEN source.claim_key\n      END)\n    comment: Number of claims where it happened before the first day or after the\n      last day of the coverage year they are recorded against. Both days are covered.\n\n  - name: policies_with_claims\n    expr: COUNT(DISTINCT source.policy_key)\n    comment: \"Number of policies with at least one claim. A policy with several claims\\\n      \\ counts once. In a year, it is the policies with a claim recorded against that\\\n      \\ year. Do not add up its rows.\"\n\n  - name: total_loss\n    expr: SUM(source.amount)\n    comment: \"Loss payments, loss reserves, expense payments and expense reserves\\\n      \\ together. A policy without claims has a total loss of zero.\"\n\n  - name: loss_payments\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Loss payment' THEN source.amount\n      END)\n    comment: Money paid out for what happened. One of the four parts of total loss.\n\n  - name: loss_reserves\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Loss reserve' THEN source.amount\n      END)\n    comment: Money set aside for what happened. One of the four parts of total loss.\n\n  - name: expense_payments\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Expense payment' THEN source.amount\n      END)\n    comment: Money paid for handling claims. One of the four parts of total loss.\n\n  - name: expense_reserves\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Expense reserve' THEN source.amount\n      END)\n    comment: Money set aside for handling claims. One of the four parts of total loss.\n\n  - name: average_loss_per_claim\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(claim_count), 0)\"\n    comment: Total loss divided by the number of claims. Empty where there are no\n      claims. It is total_loss / claim_count. Do not add up its rows."
+  },
+  "acme_view_extras": {
+   "insurance": "version: 1.1\n\nsource: acme.acme_star.fact_coverage_year\n\njoins:\n  - name: dim_policy\n    source: acme.acme_parts.policies\n    \"on\": source.policy_key = dim_policy.policy_key\n    rely:\n      at_most_one_match: true\n  - name: dim_policy_holder\n    source: acme.acme_parts.policy_holders\n    \"on\": source.policy_holder_key = dim_policy_holder.policy_holder_key\n    rely:\n      at_most_one_match: true\n  - name: dim_agent\n    source: acme.acme_parts.agents\n    \"on\": source.agent_key = dim_agent.agent_key\n    rely:\n      at_most_one_match: true\n  - name: dim_location\n    source: acme.acme_star.dim_location\n    \"on\": source.location_key = dim_location.location_key\n    rely:\n      at_most_one_match: true\n  - name: coverage_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.coverage_start_date = coverage_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: fact_claim\n    source: acme.acme_star.fact_claim\n    \"on\": source.policy_key = fact_claim.policy_key AND source.coverage_start_date\n      = fact_claim.coverage_start_date\n    rely:\n      at_most_one_match: true\n    cardinality: one_to_many\n  - name: fact_claim_amount\n    source: acme.acme_parts.amounts\n    \"on\": source.policy_key = fact_claim_amount.policy_key AND source.coverage_start_date\n      = fact_claim_amount.coverage_start_date\n    rely:\n      at_most_one_match: true\n    cardinality: one_to_many\n\ncomment: \"What our numbers mean. All numbers by policy, people, place and coverage\\\n  \\ year: premium, cover, policies, claims, losses and loss ratio. One row behind\\\n  \\ it is one year of cover within a policy.\"\n\ndimensions:\n  - name: policy_number\n    expr: dim_policy.policy_number\n    comment: The number on the contract. It stays the same when the policy is renewed.\n    display_name: Policy number\n\n  - name: policy_start_date\n    expr: dim_policy.policy_start_date\n    comment: First day of the first coverage year of the policy.\n    display_name: Policy start date\n\n  - name: policy_end_date\n    expr: dim_policy.policy_end_date\n    comment: Last day of the last coverage year of the policy.\n    display_name: Policy end date\n\n  - name: number_of_coverage_years\n    expr: dim_policy.number_of_coverage_years\n    comment: How many coverage years the policy has in its whole life. 1 means never\n      renewed.\n    display_name: Number of coverage years\n\n  - name: has_claims\n    expr: dim_policy.has_claims\n    comment: \"Yes if the policy ever had a claim, in its whole life. No if it never\\\n      \\ had one.\"\n    display_name: Has claims\n\n  - name: policy_holder\n    expr: dim_policy_holder.unique_name\n    comment: \"The person who bought the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n    display_name: Policy holder\n    synonyms:\n      - customer\n      - customers\n      - policyholder\n      - policy holders\n      - client\n      - clients\n      - insured\n      - the insured\n      - buyer\n      - PH\n\n  - name: policy_holder_first_name\n    expr: dim_policy_holder.first_name\n    comment: First name of the policy holder. Use it together with policy_holder.\n    display_name: Policy holder first name\n\n  - name: policy_holder_last_name\n    expr: dim_policy_holder.last_name\n    comment: Last name of the policy holder. Use it together with policy_holder.\n    display_name: Policy holder last name\n\n  - name: policy_holder_birth_date\n    expr: dim_policy_holder.birth_date\n    comment: Birth date of the policy holder. Empty for one person.\n    display_name: Policy holder birth date\n\n  - name: policy_holder_person_id\n    expr: dim_policy_holder.person_number\n    comment: Number of the person who bought the policy. The same number as agent_person_id\n      means the same person.\n    display_name: Policy holder person id\n\n  - name: policy_holder_is_also_agent\n    expr: dim_policy_holder.sold_a_policy\n    comment: Yes if this person also sold at least one policy. No if not.\n    display_name: Policy holder is also agent\n\n  - name: agent\n    expr: dim_agent.unique_name\n    comment: \"The person who sold the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n    display_name: Agent\n    synonyms:\n      - agent\n      - agents\n      - seller\n      - sales rep\n      - rep\n      - salesperson\n      - salesman\n      - producer\n      - broker\n      - sales team\n\n  - name: agent_first_name\n    expr: dim_agent.first_name\n    comment: First name of the agent. Use it together with agent.\n    display_name: Agent first name\n\n  - name: agent_last_name\n    expr: dim_agent.last_name\n    comment: Last name of the agent. Use it together with agent.\n    display_name: Agent last name\n\n  - name: agent_birth_date\n    expr: dim_agent.birth_date\n    comment: Birth date of the agent. Empty for one person.\n    display_name: Agent birth date\n\n  - name: agent_person_id\n    expr: dim_agent.person_number\n    comment: Number of the person who sold the policy. The same number as policy_holder_person_id\n      means the same person.\n    display_name: Agent person id\n\n  - name: agent_is_also_policy_holder\n    expr: dim_agent.bought_a_policy\n    comment: Yes if this person also bought at least one policy. No if not.\n    display_name: Agent is also policy holder\n\n  - name: city\n    expr: dim_location.city\n    comment: City of the insured property.\n    display_name: City\n\n  - name: state\n    expr: dim_location.state\n    comment: \"Full name of the US state of the insured property, for example Texas.\"\n    display_name: State\n\n  - name: state_code\n    expr: dim_location.state_code\n    comment: \"Two letter code of the same state, for example TX.\"\n    display_name: State code\n\n  - name: street_address\n    expr: dim_location.street_address\n    comment: Street address of the insured property. Empty for almost all policies.\n    display_name: Street address\n\n  - name: postal_code\n    expr: dim_location.postal_code\n    comment: Postal code of the street address. Empty for almost all policies.\n    display_name: Postal code\n\n  - name: coverage_year\n    expr: YEAR(source.coverage_start_date)\n    comment: The calendar year the coverage year starts in. June 2019 to May 2020\n      is 2019.\n    display_name: Coverage year\n    synonyms:\n      - cover year\n      - policy year\n      - CY\n      - coverage period\n      - policy period\n      - term\n      - policy term\n      - year of cover\n      - insurance year\n      - underwriting year\n\n  - name: coverage_start_date\n    expr: source.coverage_start_date\n    comment: First day of the coverage year. This day is covered.\n    display_name: Coverage start date\n\n  - name: coverage_end_date\n    expr: source.coverage_end_date\n    comment: Last day of the coverage year. This day is covered.\n    display_name: Coverage end date\n\n  - name: policy_year_number\n    expr: source.policy_year_number\n    comment: \"Which year of its policy this is. 1 is the first year, 2 the first renewal.\"\n    display_name: Policy year number\n\n  - name: coverage_quarter\n    expr: \"CONCAT('Q', coverage_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the first day of the coverage\\\n      \\ year.\"\n    display_name: Coverage quarter\n\n  - name: coverage_month\n    expr: coverage_calendar.month_name\n    comment: \"The name of the month, of any year, of the first day of the coverage\\\n      \\ year.\"\n    display_name: Coverage month\n\n  - name: coverage_year_month\n    expr: coverage_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the first day of the\\\n      \\ coverage year.\"\n    display_name: Coverage year month\n\nmeasures:\n  - name: total_premium\n    expr: SUM(source.premium)\n    comment: What customers pay for their cover. It is not the most we would pay out.\n      Not by claim details.\n    display_name: Total premium\n    synonyms:\n      - premiums\n      - prem\n      - revenue\n      - income\n      - turnover\n      - sales volume\n      - GWP\n      - gross written premium\n      - written premium\n      - what customers pay\n\n  - name: total_coverage_limit\n    expr: SUM(source.coverage_limit)\n    window:\n      - order: coverage_year\n        semiadditive: last\n        range: current\n    comment: \"The most we would pay out. It is not premium. It is one promise that\\\n      \\ is renewed every year, so it is never added up over coverage years: each group\\\n      \\ shows its latest coverage year. For the cover on one day, take the coverage\\\n      \\ years that hold on that day, split them by policy_number and add up the rows.\\\n      \\ Not by claim details. Do not add up its rows.\"\n    display_name: Total coverage limit\n    synonyms:\n      - coverage limit\n      - policy limit\n      - limit\n      - sum insured\n      - insured value\n      - insured amount\n      - exposure\n      - TIV\n      - total insured value\n      - maximum payout\n\n  - name: policy_count\n    expr: COUNT(DISTINCT source.policy_key)\n    comment: \"Number of policies. A renewed policy counts once, and ended policies\\\n      \\ count. In a year, it is the policies with a coverage year that starts in that\\\n      \\ year. For a detail of a claim, take policies_with_claims in the view claims.\\\n      \\ Do not add up its rows.\"\n    display_name: Policy count\n    synonyms:\n      - policies\n      - contract\n      - contracts\n      - insurance\n      - pol\n      - policy number\n      - insurance contract\n      - our book\n      - portfolio\n      - book of business\n\n  - name: coverage_year_count\n    expr: COUNT(source.coverage_year_key)\n    comment: \"Number of coverage years, the single years of cover within policies.\\\n      \\ It cannot be split by a detail of a claim.\"\n    display_name: Coverage year count\n\n  - name: average_policy_size\n    expr: MAX(dim_policy.whole_life_premium)\n    partition:\n      include:\n        - policy_number\n      outer_aggregate: AVG\n    comment: \"Average premium a policy brings in over its whole life. If you choose\\\n      \\ a year, it takes the policies with cover in that year and still counts their\\\n      \\ whole life. Not by claim details. Do not add up its rows.\"\n    display_name: Average policy size\n\n  - name: average_premium_per_coverage_year\n    expr: AVG(source.premium)\n    comment: Average premium of one single year of cover. It is not the policy size.\n      Not by claim details. Do not add up its rows.\n    display_name: Average premium per coverage year\n\n  - name: claim_count\n    expr: COUNT(fact_claim.claim_key)\n    comment: \"Number of claims, in the coverage year they are recorded against. The\\\n      \\ view claims splits it by the details of a claim, the view claim_amounts by\\\n      \\ type of amount.\"\n    display_name: Claim count\n    synonyms:\n      - claims\n      - case\n      - cases\n      - clm\n      - damage report\n      - claim file\n      - file\n      - loss event\n      - incident\n      - how many claims\n\n  - name: open_claim_count\n    expr: COUNT(CASE WHEN fact_claim.claim_status = 'Open' THEN fact_claim.claim_key\n      END)\n    comment: Number of claims that have no closed date.\n    display_name: Open claim count\n    synonyms:\n      - open\n      - open claims\n      - pending\n      - pending claims\n      - outstanding claims\n      - unresolved\n      - unsettled\n      - still open\n      - backlog\n      - not closed\n\n  - name: claims_outside_coverage_dates\n    expr: COUNT(CASE WHEN fact_claim.is_outside_coverage_dates THEN fact_claim.claim_key\n      END)\n    comment: Number of claims where it happened before the first day or after the\n      last day of the coverage year they are recorded against. Both days are covered.\n    display_name: Claims outside coverage dates\n    synonyms:\n      - not covered\n      - outside coverage\n      - out of cover\n      - before the policy started\n      - after the policy ran out\n      - after it expired\n      - expired contract\n      - happened too late\n      - happened too early\n      - uncovered claim\n\n  - name: policies_with_claims\n    expr: COUNT(DISTINCT fact_claim.policy_key)\n    comment: \"Number of policies with at least one claim. A policy with several claims\\\n      \\ counts once. In a year, it is the policies with a claim recorded against that\\\n      \\ year. Do not add up its rows.\"\n    display_name: Policies with claims\n\n  - name: policies_without_claims\n    expr: \"COALESCE(MEASURE(policy_count), 0) - COALESCE(MEASURE(policies_with_claims),\\\n      \\ 0)\"\n    comment: \"Number of policies with no claim. With no year chosen, that is no claim\\\n      \\ in their whole life. In a year, it is no claim recorded against that year.\\\n      \\ It is policy_count - policies_with_claims. Not by claim details. Do not add\\\n      \\ up its rows.\"\n    display_name: Policies without claims\n    synonyms:\n      - claim free\n      - claims-free\n      - no claims\n      - clean policies\n      - never had a claim\n      - without a claim\n      - zero claims\n      - good customers\n      - loss free\n      - no claim bonus\n\n  - name: claims_per_coverage_year\n    expr: \"COALESCE(MEASURE(claim_count), 0) / NULLIF(MEASURE(coverage_year_count),\\\n      \\ 0)\"\n    comment: Number of claims divided by number of coverage years. It shows how often\n      a year of cover leads to a claim. It is claim_count / coverage_year_count. Not\n      by claim details. Do not add up its rows.\n    display_name: Claims per coverage year\n\n  - name: average_days_to_close\n    expr: AVG(fact_claim.days_to_close)\n    comment: Average number of days from the day a claim was opened to the day it\n      was closed. Claims that are still open are left out. Do not add up its rows.\n    display_name: Average days to close\n    synonyms:\n      - days to close\n      - how long do claims take\n      - claim duration\n      - processing time\n      - handling time\n      - turnaround\n      - cycle time\n      - settlement time\n      - speed of claims\n      - slow claims\n\n  - name: total_loss\n    expr: SUM(fact_claim_amount.amount)\n    comment: \"Loss payments, loss reserves, expense payments and expense reserves\\\n      \\ together. A policy without claims has a total loss of zero.\"\n    display_name: Total loss\n    synonyms:\n      - claims cost\n      - cost of claims\n      - claim costs\n      - losses\n      - incurred\n      - incurred loss\n      - total incurred\n      - damage\n      - what claims cost us\n      - how much did we lose\n\n  - name: loss_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid out for what happened. One of the four parts of total loss.\n    display_name: Loss payments\n\n  - name: loss_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for what happened. One of the four parts of total loss.\n    display_name: Loss reserves\n\n  - name: expense_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid for handling claims. One of the four parts of total loss.\n    display_name: Expense payments\n\n  - name: expense_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for handling claims. One of the four parts of total loss.\n    display_name: Expense reserves\n\n  - name: average_loss_per_claim\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(claim_count), 0)\"\n    comment: Total loss divided by the number of claims. Empty where there are no\n      claims. It is total_loss / claim_count. Do not add up its rows.\n    display_name: Average loss per claim\n\n  - name: loss_ratio\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(total_premium), 0)\"\n    comment: \"Total loss divided by premium, for the same coverage years. 0.43 means\\\n      \\ 43 percent. With no year chosen, it covers the whole life of the policies.\\\n      \\ A policy without claims has a loss ratio of zero. It is total_loss / total_premium.\\\n      \\ Not by claim details. Do not add up its rows.\"\n    display_name: Loss ratio\n    format:\n      type: percentage\n      decimal_places:\n        type: max\n        places: 1\n    synonyms:\n      - LR\n      - loss ratios\n      - claims ratio\n      - loss to premium\n      - burning cost\n      - profitability\n      - profitable\n      - performance of the book\n      - how well are we doing\n      - unprofitable",
+   "claims": "version: 1.1\n\nsource: acme.acme_star.fact_claim\n\njoins:\n  - name: dim_policy\n    source: acme.acme_parts.policies\n    \"on\": source.policy_key = dim_policy.policy_key\n    rely:\n      at_most_one_match: true\n  - name: dim_policy_holder\n    source: acme.acme_parts.policy_holders\n    \"on\": source.policy_holder_key = dim_policy_holder.policy_holder_key\n    rely:\n      at_most_one_match: true\n  - name: dim_agent\n    source: acme.acme_parts.agents\n    \"on\": source.agent_key = dim_agent.agent_key\n    rely:\n      at_most_one_match: true\n  - name: dim_location\n    source: acme.acme_star.dim_location\n    \"on\": source.location_key = dim_location.location_key\n    rely:\n      at_most_one_match: true\n  - name: dim_catastrophe\n    source: acme.acme_star.dim_catastrophe\n    \"on\": source.catastrophe_key = dim_catastrophe.catastrophe_key\n    rely:\n      at_most_one_match: true\n  - name: fact_coverage_year\n    source: acme.acme_star.fact_coverage_year\n    \"on\": source.policy_key = fact_coverage_year.policy_key AND source.coverage_start_date\n      = fact_coverage_year.coverage_start_date\n    rely:\n      at_most_one_match: true\n  - name: coverage_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.coverage_start_date = coverage_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: event_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.event_date = event_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: opened_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.opened_date = opened_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: closed_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.closed_date = closed_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: fact_claim_amount\n    source: acme.acme_parts.amounts\n    \"on\": source.claim_key = fact_claim_amount.claim_key\n    rely:\n      at_most_one_match: true\n    cardinality: one_to_many\n\ncomment: \"What our numbers mean. The numbers on claims, also by the details of a claim:\\\n  \\ catastrophe, status, and the days it happened, was opened and was closed. One\\\n  \\ row behind it is one claim.\"\n\ndimensions:\n  - name: policy_number\n    expr: dim_policy.policy_number\n    comment: The number on the contract. It stays the same when the policy is renewed.\n    display_name: Policy number\n\n  - name: policy_start_date\n    expr: dim_policy.policy_start_date\n    comment: First day of the first coverage year of the policy.\n    display_name: Policy start date\n\n  - name: policy_end_date\n    expr: dim_policy.policy_end_date\n    comment: Last day of the last coverage year of the policy.\n    display_name: Policy end date\n\n  - name: number_of_coverage_years\n    expr: dim_policy.number_of_coverage_years\n    comment: How many coverage years the policy has in its whole life. 1 means never\n      renewed.\n    display_name: Number of coverage years\n\n  - name: has_claims\n    expr: dim_policy.has_claims\n    comment: \"Yes if the policy ever had a claim, in its whole life. No if it never\\\n      \\ had one.\"\n    display_name: Has claims\n\n  - name: policy_holder\n    expr: dim_policy_holder.unique_name\n    comment: \"The person who bought the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n    display_name: Policy holder\n    synonyms:\n      - customer\n      - customers\n      - policyholder\n      - policy holders\n      - client\n      - clients\n      - insured\n      - the insured\n      - buyer\n      - PH\n\n  - name: policy_holder_first_name\n    expr: dim_policy_holder.first_name\n    comment: First name of the policy holder. Use it together with policy_holder.\n    display_name: Policy holder first name\n\n  - name: policy_holder_last_name\n    expr: dim_policy_holder.last_name\n    comment: Last name of the policy holder. Use it together with policy_holder.\n    display_name: Policy holder last name\n\n  - name: policy_holder_birth_date\n    expr: dim_policy_holder.birth_date\n    comment: Birth date of the policy holder. Empty for one person.\n    display_name: Policy holder birth date\n\n  - name: policy_holder_person_id\n    expr: dim_policy_holder.person_number\n    comment: Number of the person who bought the policy. The same number as agent_person_id\n      means the same person.\n    display_name: Policy holder person id\n\n  - name: policy_holder_is_also_agent\n    expr: dim_policy_holder.sold_a_policy\n    comment: Yes if this person also sold at least one policy. No if not.\n    display_name: Policy holder is also agent\n\n  - name: agent\n    expr: dim_agent.unique_name\n    comment: \"The person who sold the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n    display_name: Agent\n    synonyms:\n      - agent\n      - agents\n      - seller\n      - sales rep\n      - rep\n      - salesperson\n      - salesman\n      - producer\n      - broker\n      - sales team\n\n  - name: agent_first_name\n    expr: dim_agent.first_name\n    comment: First name of the agent. Use it together with agent.\n    display_name: Agent first name\n\n  - name: agent_last_name\n    expr: dim_agent.last_name\n    comment: Last name of the agent. Use it together with agent.\n    display_name: Agent last name\n\n  - name: agent_birth_date\n    expr: dim_agent.birth_date\n    comment: Birth date of the agent. Empty for one person.\n    display_name: Agent birth date\n\n  - name: agent_person_id\n    expr: dim_agent.person_number\n    comment: Number of the person who sold the policy. The same number as policy_holder_person_id\n      means the same person.\n    display_name: Agent person id\n\n  - name: agent_is_also_policy_holder\n    expr: dim_agent.bought_a_policy\n    comment: Yes if this person also bought at least one policy. No if not.\n    display_name: Agent is also policy holder\n\n  - name: city\n    expr: dim_location.city\n    comment: City of the insured property.\n    display_name: City\n\n  - name: state\n    expr: dim_location.state\n    comment: \"Full name of the US state of the insured property, for example Texas.\"\n    display_name: State\n\n  - name: state_code\n    expr: dim_location.state_code\n    comment: \"Two letter code of the same state, for example TX.\"\n    display_name: State code\n\n  - name: street_address\n    expr: dim_location.street_address\n    comment: Street address of the insured property. Empty for almost all policies.\n    display_name: Street address\n\n  - name: postal_code\n    expr: dim_location.postal_code\n    comment: Postal code of the street address. Empty for almost all policies.\n    display_name: Postal code\n\n  - name: coverage_year\n    expr: YEAR(source.coverage_start_date)\n    comment: The calendar year the coverage year starts in. June 2019 to May 2020\n      is 2019.\n    display_name: Coverage year\n    synonyms:\n      - cover year\n      - policy year\n      - CY\n      - coverage period\n      - policy period\n      - term\n      - policy term\n      - year of cover\n      - insurance year\n      - underwriting year\n\n  - name: coverage_start_date\n    expr: source.coverage_start_date\n    comment: First day of the coverage year. This day is covered.\n    display_name: Coverage start date\n\n  - name: coverage_end_date\n    expr: fact_coverage_year.coverage_end_date\n    comment: Last day of the coverage year. This day is covered.\n    display_name: Coverage end date\n\n  - name: policy_year_number\n    expr: fact_coverage_year.policy_year_number\n    comment: \"Which year of its policy this is. 1 is the first year, 2 the first renewal.\"\n    display_name: Policy year number\n\n  - name: claim_number\n    expr: source.claim_number\n    comment: The number of the claim.\n    display_name: Claim number\n\n  - name: catastrophe\n    expr: dim_catastrophe.catastrophe\n    comment: \"The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood\\\n      \\ or Fire. No catastrophe means the claim is not linked to one.\"\n    display_name: Catastrophe\n    synonyms:\n      - cat\n      - cats\n      - cat claim\n      - cat claims\n      - CAT loss\n      - disaster\n      - disasters\n      - natural disaster\n      - nat cat\n      - cause of loss\n\n  - name: event_date\n    expr: source.event_date\n    comment: The day it happened.\n    display_name: Event date\n\n  - name: reported_date\n    expr: source.reported_date\n    comment: \"The day the claim was reported to us. It was never recorded: the column\\\n      \\ is empty in every row. The day a claim was opened is not the day it was reported.\"\n    display_name: Reported date\n\n  - name: opened_date\n    expr: source.opened_date\n    comment: The day the claim was opened.\n    display_name: Opened date\n\n  - name: closed_date\n    expr: source.closed_date\n    comment: The day the claim was closed. Empty while the claim is open.\n    display_name: Closed date\n\n  - name: claim_status\n    expr: source.claim_status\n    comment: Open if the claim has no closed date. Closed if it has one.\n    display_name: Claim status\n\n  - name: outside_coverage_dates\n    expr: CASE WHEN source.is_outside_coverage_dates THEN 'Yes' WHEN NOT source.is_outside_coverage_dates\n      THEN 'No' END\n    comment: Yes if it happened before the first day or after the last day of the\n      coverage year the claim is recorded against. No if not.\n    display_name: Outside coverage dates\n\n  - name: coverage_quarter\n    expr: \"CONCAT('Q', coverage_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the first day of the coverage\\\n      \\ year.\"\n    display_name: Coverage quarter\n\n  - name: coverage_month\n    expr: coverage_calendar.month_name\n    comment: \"The name of the month, of any year, of the first day of the coverage\\\n      \\ year.\"\n    display_name: Coverage month\n\n  - name: coverage_year_month\n    expr: coverage_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the first day of the\\\n      \\ coverage year.\"\n    display_name: Coverage year month\n\n  - name: event_year\n    expr: event_calendar.year\n    comment: The calendar year of the day it happened.\n    display_name: Event year\n\n  - name: event_quarter\n    expr: \"CONCAT('Q', event_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the day it happened.\"\n    display_name: Event quarter\n\n  - name: event_month\n    expr: event_calendar.month_name\n    comment: \"The name of the month, of any year, of the day it happened.\"\n    display_name: Event month\n\n  - name: event_year_month\n    expr: event_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the day it happened.\"\n    display_name: Event year month\n\n  - name: opened_year\n    expr: opened_calendar.year\n    comment: The calendar year of the day the claim was opened.\n    display_name: Opened year\n\n  - name: opened_quarter\n    expr: \"CONCAT('Q', opened_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the day the claim was opened.\"\n    display_name: Opened quarter\n\n  - name: opened_month\n    expr: opened_calendar.month_name\n    comment: \"The name of the month, of any year, of the day the claim was opened.\"\n    display_name: Opened month\n\n  - name: opened_year_month\n    expr: opened_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the day the claim was\\\n      \\ opened.\"\n    display_name: Opened year month\n\n  - name: closed_year\n    expr: closed_calendar.year\n    comment: The calendar year of the day the claim was closed.\n    display_name: Closed year\n\n  - name: closed_quarter\n    expr: \"CONCAT('Q', closed_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the day the claim was closed.\"\n    display_name: Closed quarter\n\n  - name: closed_month\n    expr: closed_calendar.month_name\n    comment: \"The name of the month, of any year, of the day the claim was closed.\"\n    display_name: Closed month\n\n  - name: closed_year_month\n    expr: closed_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the day the claim was\\\n      \\ closed.\"\n    display_name: Closed year month\n\nmeasures:\n  - name: claim_count\n    expr: COUNT(source.claim_key)\n    comment: \"Number of claims, in the coverage year they are recorded against. The\\\n      \\ view claim_amounts splits it by type of amount.\"\n    display_name: Claim count\n    synonyms:\n      - claims\n      - case\n      - cases\n      - clm\n      - damage report\n      - claim file\n      - file\n      - loss event\n      - incident\n      - how many claims\n\n  - name: open_claim_count\n    expr: COUNT_IF(source.claim_status = 'Open')\n    comment: Number of claims that have no closed date.\n    display_name: Open claim count\n    synonyms:\n      - open\n      - open claims\n      - pending\n      - pending claims\n      - outstanding claims\n      - unresolved\n      - unsettled\n      - still open\n      - backlog\n      - not closed\n\n  - name: claims_outside_coverage_dates\n    expr: COUNT_IF(source.is_outside_coverage_dates)\n    comment: Number of claims where it happened before the first day or after the\n      last day of the coverage year they are recorded against. Both days are covered.\n    display_name: Claims outside coverage dates\n    synonyms:\n      - not covered\n      - outside coverage\n      - out of cover\n      - before the policy started\n      - after the policy ran out\n      - after it expired\n      - expired contract\n      - happened too late\n      - happened too early\n      - uncovered claim\n\n  - name: policies_with_claims\n    expr: COUNT(DISTINCT source.policy_key)\n    comment: \"Number of policies with at least one claim. A policy with several claims\\\n      \\ counts once. In a year, it is the policies with a claim recorded against that\\\n      \\ year. Do not add up its rows.\"\n    display_name: Policies with claims\n\n  - name: average_days_to_close\n    expr: AVG(source.days_to_close)\n    comment: Average number of days from the day a claim was opened to the day it\n      was closed. Claims that are still open are left out. Do not add up its rows.\n    display_name: Average days to close\n    synonyms:\n      - days to close\n      - how long do claims take\n      - claim duration\n      - processing time\n      - handling time\n      - turnaround\n      - cycle time\n      - settlement time\n      - speed of claims\n      - slow claims\n\n  - name: total_loss\n    expr: SUM(fact_claim_amount.amount)\n    comment: \"Loss payments, loss reserves, expense payments and expense reserves\\\n      \\ together. A policy without claims has a total loss of zero.\"\n    display_name: Total loss\n    synonyms:\n      - claims cost\n      - cost of claims\n      - claim costs\n      - losses\n      - incurred\n      - incurred loss\n      - total incurred\n      - damage\n      - what claims cost us\n      - how much did we lose\n\n  - name: loss_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid out for what happened. One of the four parts of total loss.\n    display_name: Loss payments\n\n  - name: loss_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for what happened. One of the four parts of total loss.\n    display_name: Loss reserves\n\n  - name: expense_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid for handling claims. One of the four parts of total loss.\n    display_name: Expense payments\n\n  - name: expense_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for handling claims. One of the four parts of total loss.\n    display_name: Expense reserves\n\n  - name: average_loss_per_claim\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(claim_count), 0)\"\n    comment: Total loss divided by the number of claims. Empty where there are no\n      claims. It is total_loss / claim_count. Do not add up its rows.\n    display_name: Average loss per claim\n\n  - name: claims_by_event_date\n    expr: COUNT(source.event_date)\n    comment: \"Number of claims, by the day it happened. Split it by event_year, event_quarter,\\\n      \\ event_month or event_year_month.\"\n    display_name: Claims by event date\n\n  - name: claims_by_opened_date\n    expr: COUNT(source.opened_date)\n    comment: \"Number of claims, by the day the claim was opened. Split it by opened_year,\\\n      \\ opened_quarter, opened_month or opened_year_month.\"\n    display_name: Claims by opened date\n\n  - name: claims_by_closed_date\n    expr: COUNT(source.closed_date)\n    comment: \"Number of closed claims, by the day the claim was closed. Split it by\\\n      \\ closed_year, closed_quarter, closed_month or closed_year_month. Claims that\\\n      \\ are still open are left out.\"\n    display_name: Claims by closed date",
+   "claim_amounts": "version: 1.1\n\nsource: acme.acme_star.fact_claim_amount\n\njoins:\n  - name: dim_policy\n    source: acme.acme_parts.policies\n    \"on\": source.policy_key = dim_policy.policy_key\n    rely:\n      at_most_one_match: true\n  - name: dim_policy_holder\n    source: acme.acme_parts.policy_holders\n    \"on\": source.policy_holder_key = dim_policy_holder.policy_holder_key\n    rely:\n      at_most_one_match: true\n  - name: dim_agent\n    source: acme.acme_parts.agents\n    \"on\": source.agent_key = dim_agent.agent_key\n    rely:\n      at_most_one_match: true\n  - name: dim_location\n    source: acme.acme_star.dim_location\n    \"on\": source.location_key = dim_location.location_key\n    rely:\n      at_most_one_match: true\n  - name: dim_catastrophe\n    source: acme.acme_star.dim_catastrophe\n    \"on\": source.catastrophe_key = dim_catastrophe.catastrophe_key\n    rely:\n      at_most_one_match: true\n  - name: dim_amount_type\n    source: acme.acme_star.dim_amount_type\n    \"on\": source.amount_type_key = dim_amount_type.amount_type_key\n    rely:\n      at_most_one_match: true\n  - name: fact_coverage_year\n    source: acme.acme_star.fact_coverage_year\n    \"on\": source.policy_key = fact_coverage_year.policy_key AND source.coverage_start_date\n      = fact_coverage_year.coverage_start_date\n    rely:\n      at_most_one_match: true\n  - name: fact_claim\n    source: acme.acme_star.fact_claim\n    \"on\": source.claim_key = fact_claim.claim_key\n    rely:\n      at_most_one_match: true\n  - name: coverage_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.coverage_start_date = coverage_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n\ncomment: \"What our numbers mean. The losses, also by type of amount: loss or expense,\\\n  \\ paid or reserved. One row behind it is one amount of one claim.\"\n\ndimensions:\n  - name: policy_number\n    expr: dim_policy.policy_number\n    comment: The number on the contract. It stays the same when the policy is renewed.\n    display_name: Policy number\n\n  - name: policy_start_date\n    expr: dim_policy.policy_start_date\n    comment: First day of the first coverage year of the policy.\n    display_name: Policy start date\n\n  - name: policy_end_date\n    expr: dim_policy.policy_end_date\n    comment: Last day of the last coverage year of the policy.\n    display_name: Policy end date\n\n  - name: number_of_coverage_years\n    expr: dim_policy.number_of_coverage_years\n    comment: How many coverage years the policy has in its whole life. 1 means never\n      renewed.\n    display_name: Number of coverage years\n\n  - name: has_claims\n    expr: dim_policy.has_claims\n    comment: \"Yes if the policy ever had a claim, in its whole life. No if it never\\\n      \\ had one.\"\n    display_name: Has claims\n\n  - name: policy_holder\n    expr: dim_policy_holder.unique_name\n    comment: \"The person who bought the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n    display_name: Policy holder\n    synonyms:\n      - customer\n      - customers\n      - policyholder\n      - policy holders\n      - client\n      - clients\n      - insured\n      - the insured\n      - buyer\n      - PH\n\n  - name: policy_holder_first_name\n    expr: dim_policy_holder.first_name\n    comment: First name of the policy holder. Use it together with policy_holder.\n    display_name: Policy holder first name\n\n  - name: policy_holder_last_name\n    expr: dim_policy_holder.last_name\n    comment: Last name of the policy holder. Use it together with policy_holder.\n    display_name: Policy holder last name\n\n  - name: policy_holder_birth_date\n    expr: dim_policy_holder.birth_date\n    comment: Birth date of the policy holder. Empty for one person.\n    display_name: Policy holder birth date\n\n  - name: policy_holder_person_id\n    expr: dim_policy_holder.person_number\n    comment: Number of the person who bought the policy. The same number as agent_person_id\n      means the same person.\n    display_name: Policy holder person id\n\n  - name: policy_holder_is_also_agent\n    expr: dim_policy_holder.sold_a_policy\n    comment: Yes if this person also sold at least one policy. No if not.\n    display_name: Policy holder is also agent\n\n  - name: agent\n    expr: dim_agent.unique_name\n    comment: \"The person who sold the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n    display_name: Agent\n    synonyms:\n      - agent\n      - agents\n      - seller\n      - sales rep\n      - rep\n      - salesperson\n      - salesman\n      - producer\n      - broker\n      - sales team\n\n  - name: agent_first_name\n    expr: dim_agent.first_name\n    comment: First name of the agent. Use it together with agent.\n    display_name: Agent first name\n\n  - name: agent_last_name\n    expr: dim_agent.last_name\n    comment: Last name of the agent. Use it together with agent.\n    display_name: Agent last name\n\n  - name: agent_birth_date\n    expr: dim_agent.birth_date\n    comment: Birth date of the agent. Empty for one person.\n    display_name: Agent birth date\n\n  - name: agent_person_id\n    expr: dim_agent.person_number\n    comment: Number of the person who sold the policy. The same number as policy_holder_person_id\n      means the same person.\n    display_name: Agent person id\n\n  - name: agent_is_also_policy_holder\n    expr: dim_agent.bought_a_policy\n    comment: Yes if this person also bought at least one policy. No if not.\n    display_name: Agent is also policy holder\n\n  - name: city\n    expr: dim_location.city\n    comment: City of the insured property.\n    display_name: City\n\n  - name: state\n    expr: dim_location.state\n    comment: \"Full name of the US state of the insured property, for example Texas.\"\n    display_name: State\n\n  - name: state_code\n    expr: dim_location.state_code\n    comment: \"Two letter code of the same state, for example TX.\"\n    display_name: State code\n\n  - name: street_address\n    expr: dim_location.street_address\n    comment: Street address of the insured property. Empty for almost all policies.\n    display_name: Street address\n\n  - name: postal_code\n    expr: dim_location.postal_code\n    comment: Postal code of the street address. Empty for almost all policies.\n    display_name: Postal code\n\n  - name: coverage_year\n    expr: YEAR(source.coverage_start_date)\n    comment: The calendar year the coverage year starts in. June 2019 to May 2020\n      is 2019.\n    display_name: Coverage year\n    synonyms:\n      - cover year\n      - policy year\n      - CY\n      - coverage period\n      - policy period\n      - term\n      - policy term\n      - year of cover\n      - insurance year\n      - underwriting year\n\n  - name: coverage_start_date\n    expr: source.coverage_start_date\n    comment: First day of the coverage year. This day is covered.\n    display_name: Coverage start date\n\n  - name: coverage_end_date\n    expr: fact_coverage_year.coverage_end_date\n    comment: Last day of the coverage year. This day is covered.\n    display_name: Coverage end date\n\n  - name: policy_year_number\n    expr: fact_coverage_year.policy_year_number\n    comment: \"Which year of its policy this is. 1 is the first year, 2 the first renewal.\"\n    display_name: Policy year number\n\n  - name: claim_number\n    expr: fact_claim.claim_number\n    comment: The number of the claim.\n    display_name: Claim number\n\n  - name: catastrophe\n    expr: dim_catastrophe.catastrophe\n    comment: \"The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood\\\n      \\ or Fire. No catastrophe means the claim is not linked to one.\"\n    display_name: Catastrophe\n    synonyms:\n      - cat\n      - cats\n      - cat claim\n      - cat claims\n      - CAT loss\n      - disaster\n      - disasters\n      - natural disaster\n      - nat cat\n      - cause of loss\n\n  - name: event_date\n    expr: fact_claim.event_date\n    comment: The day it happened.\n    display_name: Event date\n\n  - name: reported_date\n    expr: fact_claim.reported_date\n    comment: \"The day the claim was reported to us. It was never recorded: the column\\\n      \\ is empty in every row. The day a claim was opened is not the day it was reported.\"\n    display_name: Reported date\n\n  - name: opened_date\n    expr: fact_claim.opened_date\n    comment: The day the claim was opened.\n    display_name: Opened date\n\n  - name: closed_date\n    expr: fact_claim.closed_date\n    comment: The day the claim was closed. Empty while the claim is open.\n    display_name: Closed date\n\n  - name: claim_status\n    expr: fact_claim.claim_status\n    comment: Open if the claim has no closed date. Closed if it has one.\n    display_name: Claim status\n\n  - name: outside_coverage_dates\n    expr: CASE WHEN fact_claim.is_outside_coverage_dates THEN 'Yes' WHEN NOT fact_claim.is_outside_coverage_dates\n      THEN 'No' END\n    comment: Yes if it happened before the first day or after the last day of the\n      coverage year the claim is recorded against. No if not.\n    display_name: Outside coverage dates\n\n  - name: amount_type\n    expr: dim_amount_type.amount_type\n    comment: \"Loss payment, Loss reserve, Expense payment or Expense reserve.\"\n    display_name: Amount type\n\n  - name: paid_or_reserved\n    expr: dim_amount_type.paid_or_reserved\n    comment: \"Paid for the two payments. Reserved for the two reserves, money set\\\n      \\ aside.\"\n    display_name: Paid or reserved\n\n  - name: loss_or_expense\n    expr: dim_amount_type.loss_or_expense\n    comment: Loss for what happened. Expense for the cost of handling the claim.\n    display_name: Loss or expense\n\n  - name: coverage_quarter\n    expr: \"CONCAT('Q', coverage_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the first day of the coverage\\\n      \\ year.\"\n    display_name: Coverage quarter\n\n  - name: coverage_month\n    expr: coverage_calendar.month_name\n    comment: \"The name of the month, of any year, of the first day of the coverage\\\n      \\ year.\"\n    display_name: Coverage month\n\n  - name: coverage_year_month\n    expr: coverage_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the first day of the\\\n      \\ coverage year.\"\n    display_name: Coverage year month\n\nmeasures:\n  - name: claim_count\n    expr: COUNT(DISTINCT source.claim_key)\n    comment: \"Number of claims, in the coverage year they are recorded against. Split\\\n      \\ by type of amount, a claim counts once under each type it has.\"\n    display_name: Claim count\n    synonyms:\n      - claims\n      - case\n      - cases\n      - clm\n      - damage report\n      - claim file\n      - file\n      - loss event\n      - incident\n      - how many claims\n\n  - name: open_claim_count\n    expr: COUNT(DISTINCT CASE WHEN fact_claim.claim_status = 'Open' THEN source.claim_key\n      END)\n    comment: Number of claims that have no closed date.\n    display_name: Open claim count\n    synonyms:\n      - open\n      - open claims\n      - pending\n      - pending claims\n      - outstanding claims\n      - unresolved\n      - unsettled\n      - still open\n      - backlog\n      - not closed\n\n  - name: claims_outside_coverage_dates\n    expr: COUNT(DISTINCT CASE WHEN fact_claim.is_outside_coverage_dates THEN source.claim_key\n      END)\n    comment: Number of claims where it happened before the first day or after the\n      last day of the coverage year they are recorded against. Both days are covered.\n    display_name: Claims outside coverage dates\n    synonyms:\n      - not covered\n      - outside coverage\n      - out of cover\n      - before the policy started\n      - after the policy ran out\n      - after it expired\n      - expired contract\n      - happened too late\n      - happened too early\n      - uncovered claim\n\n  - name: policies_with_claims\n    expr: COUNT(DISTINCT source.policy_key)\n    comment: \"Number of policies with at least one claim. A policy with several claims\\\n      \\ counts once. In a year, it is the policies with a claim recorded against that\\\n      \\ year. Do not add up its rows.\"\n    display_name: Policies with claims\n\n  - name: total_loss\n    expr: SUM(source.amount)\n    comment: \"Loss payments, loss reserves, expense payments and expense reserves\\\n      \\ together. A policy without claims has a total loss of zero.\"\n    display_name: Total loss\n    synonyms:\n      - claims cost\n      - cost of claims\n      - claim costs\n      - losses\n      - incurred\n      - incurred loss\n      - total incurred\n      - damage\n      - what claims cost us\n      - how much did we lose\n\n  - name: loss_payments\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Loss payment' THEN source.amount\n      END)\n    comment: Money paid out for what happened. One of the four parts of total loss.\n    display_name: Loss payments\n\n  - name: loss_reserves\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Loss reserve' THEN source.amount\n      END)\n    comment: Money set aside for what happened. One of the four parts of total loss.\n    display_name: Loss reserves\n\n  - name: expense_payments\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Expense payment' THEN source.amount\n      END)\n    comment: Money paid for handling claims. One of the four parts of total loss.\n    display_name: Expense payments\n\n  - name: expense_reserves\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Expense reserve' THEN source.amount\n      END)\n    comment: Money set aside for handling claims. One of the four parts of total loss.\n    display_name: Expense reserves\n\n  - name: average_loss_per_claim\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(claim_count), 0)\"\n    comment: Total loss divided by the number of claims. Empty where there are no\n      claims. It is total_loss / claim_count. Do not add up its rows.\n    display_name: Average loss per claim"
+  },
+  "acme_view_note": {
+   "insurance": "version: 1.1\n\nsource: acme.acme_star.fact_coverage_year\n\njoins:\n  - name: dim_policy\n    source: acme.acme_parts.policies\n    \"on\": source.policy_key = dim_policy.policy_key\n    rely:\n      at_most_one_match: true\n  - name: dim_policy_holder\n    source: acme.acme_parts.policy_holders\n    \"on\": source.policy_holder_key = dim_policy_holder.policy_holder_key\n    rely:\n      at_most_one_match: true\n  - name: dim_agent\n    source: acme.acme_parts.agents\n    \"on\": source.agent_key = dim_agent.agent_key\n    rely:\n      at_most_one_match: true\n  - name: dim_location\n    source: acme.acme_star.dim_location\n    \"on\": source.location_key = dim_location.location_key\n    rely:\n      at_most_one_match: true\n  - name: coverage_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.coverage_start_date = coverage_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: fact_claim\n    source: acme.acme_star.fact_claim\n    \"on\": source.policy_key = fact_claim.policy_key AND source.coverage_start_date\n      = fact_claim.coverage_start_date\n    rely:\n      at_most_one_match: true\n    cardinality: one_to_many\n  - name: fact_claim_amount\n    source: acme.acme_parts.amounts\n    \"on\": source.policy_key = fact_claim_amount.policy_key AND source.coverage_start_date\n      = fact_claim_amount.coverage_start_date\n    rely:\n      at_most_one_match: true\n    cardinality: one_to_many\n\ncomment: \"What our numbers mean. All numbers by policy, people, place and coverage\\\n  \\ year: premium, cover, policies, claims, losses and loss ratio. One row behind\\\n  \\ it is one year of cover within a policy.\"\n\ndimensions:\n  - name: policy_number\n    expr: dim_policy.policy_number\n    comment: The number on the contract. It stays the same when the policy is renewed.\n\n  - name: policy_start_date\n    expr: dim_policy.policy_start_date\n    comment: First day of the first coverage year of the policy.\n\n  - name: policy_end_date\n    expr: dim_policy.policy_end_date\n    comment: Last day of the last coverage year of the policy.\n\n  - name: number_of_coverage_years\n    expr: dim_policy.number_of_coverage_years\n    comment: How many coverage years the policy has in its whole life. 1 means never\n      renewed.\n\n  - name: has_claims\n    expr: dim_policy.has_claims\n    comment: \"Yes if the policy ever had a claim, in its whole life. No if it never\\\n      \\ had one.\"\n\n  - name: policy_holder\n    expr: dim_policy_holder.unique_name\n    comment: \"The person who bought the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: policy_holder_first_name\n    expr: dim_policy_holder.first_name\n    comment: First name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_last_name\n    expr: dim_policy_holder.last_name\n    comment: Last name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_birth_date\n    expr: dim_policy_holder.birth_date\n    comment: Birth date of the policy holder. Empty for one person.\n\n  - name: policy_holder_person_id\n    expr: dim_policy_holder.person_number\n    comment: Number of the person who bought the policy. The same number as agent_person_id\n      means the same person.\n\n  - name: policy_holder_is_also_agent\n    expr: dim_policy_holder.sold_a_policy\n    comment: Yes if this person also sold at least one policy. No if not.\n\n  - name: agent\n    expr: dim_agent.unique_name\n    comment: \"The person who sold the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: agent_first_name\n    expr: dim_agent.first_name\n    comment: First name of the agent. Use it together with agent.\n\n  - name: agent_last_name\n    expr: dim_agent.last_name\n    comment: Last name of the agent. Use it together with agent.\n\n  - name: agent_birth_date\n    expr: dim_agent.birth_date\n    comment: Birth date of the agent. Empty for one person.\n\n  - name: agent_person_id\n    expr: dim_agent.person_number\n    comment: Number of the person who sold the policy. The same number as policy_holder_person_id\n      means the same person.\n\n  - name: agent_is_also_policy_holder\n    expr: dim_agent.bought_a_policy\n    comment: Yes if this person also bought at least one policy. No if not.\n\n  - name: city\n    expr: dim_location.city\n    comment: City of the insured property.\n\n  - name: state\n    expr: dim_location.state\n    comment: \"Full name of the US state of the insured property, for example Texas.\"\n\n  - name: state_code\n    expr: dim_location.state_code\n    comment: \"Two letter code of the same state, for example TX.\"\n\n  - name: street_address\n    expr: dim_location.street_address\n    comment: Street address of the insured property. Empty for almost all policies.\n\n  - name: postal_code\n    expr: dim_location.postal_code\n    comment: Postal code of the street address. Empty for almost all policies.\n\n  - name: coverage_year\n    expr: YEAR(source.coverage_start_date)\n    comment: The calendar year the coverage year starts in. June 2019 to May 2020\n      is 2019.\n\n  - name: coverage_start_date\n    expr: source.coverage_start_date\n    comment: First day of the coverage year. This day is covered.\n\n  - name: coverage_end_date\n    expr: source.coverage_end_date\n    comment: Last day of the coverage year. This day is covered.\n\n  - name: policy_year_number\n    expr: source.policy_year_number\n    comment: \"Which year of its policy this is. 1 is the first year, 2 the first renewal.\"\n\n  - name: coverage_quarter\n    expr: \"CONCAT('Q', coverage_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_month\n    expr: coverage_calendar.month_name\n    comment: \"The name of the month, of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_year_month\n    expr: coverage_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the first day of the\\\n      \\ coverage year. The calendar reaches further than the data: the last events\\\n      \\ and claims are from the end of December 2024.\"\n\nmeasures:\n  - name: total_premium\n    expr: SUM(source.premium)\n    comment: What customers pay for their cover. It is not the most we would pay out.\n      Not by claim details.\n\n  - name: total_coverage_limit\n    expr: SUM(source.coverage_limit)\n    window:\n      - order: coverage_year\n        semiadditive: last\n        range: current\n    comment: \"The most we would pay out. It is not premium. It is one promise that\\\n      \\ is renewed every year, so it is never added up over coverage years: each group\\\n      \\ shows its latest coverage year. For the cover on one day, take the coverage\\\n      \\ years that hold on that day, split them by policy_number and add up the rows.\\\n      \\ Not by claim details. Do not add up its rows.\"\n\n  - name: policy_count\n    expr: COUNT(DISTINCT source.policy_key)\n    comment: \"Number of policies. A renewed policy counts once, and ended policies\\\n      \\ count. In a year, it is the policies with a coverage year that starts in that\\\n      \\ year. For a detail of a claim, take policies_with_claims in the view claims.\\\n      \\ Do not add up its rows.\"\n\n  - name: coverage_year_count\n    expr: COUNT(source.coverage_year_key)\n    comment: \"Number of coverage years, the single years of cover within policies.\\\n      \\ It cannot be split by a detail of a claim.\"\n\n  - name: average_policy_size\n    expr: MAX(dim_policy.whole_life_premium)\n    partition:\n      include:\n        - policy_number\n      outer_aggregate: AVG\n    comment: \"Average premium a policy brings in over its whole life. If you choose\\\n      \\ a year, it takes the policies with cover in that year and still counts their\\\n      \\ whole life. Not by claim details. Do not add up its rows.\"\n\n  - name: average_premium_per_coverage_year\n    expr: AVG(source.premium)\n    comment: Average premium of one single year of cover. It is not the policy size.\n      Not by claim details. Do not add up its rows.\n\n  - name: claim_count\n    expr: COUNT(fact_claim.claim_key)\n    comment: \"Number of claims, in the coverage year they are recorded against. The\\\n      \\ view claims splits it by the details of a claim, the view claim_amounts by\\\n      \\ type of amount.\"\n\n  - name: open_claim_count\n    expr: COUNT(CASE WHEN fact_claim.claim_status = 'Open' THEN fact_claim.claim_key\n      END)\n    comment: Number of claims that have no closed date.\n\n  - name: claims_outside_coverage_dates\n    expr: COUNT(CASE WHEN fact_claim.is_outside_coverage_dates THEN fact_claim.claim_key\n      END)\n    comment: Number of claims where it happened before the first day or after the\n      last day of the coverage year they are recorded against. Both days are covered.\n\n  - name: policies_with_claims\n    expr: COUNT(DISTINCT fact_claim.policy_key)\n    comment: \"Number of policies with at least one claim. A policy with several claims\\\n      \\ counts once. In a year, it is the policies with a claim recorded against that\\\n      \\ year. Do not add up its rows.\"\n\n  - name: policies_without_claims\n    expr: \"COALESCE(MEASURE(policy_count), 0) - COALESCE(MEASURE(policies_with_claims),\\\n      \\ 0)\"\n    comment: \"Number of policies with no claim. With no year chosen, that is no claim\\\n      \\ in their whole life. In a year, it is no claim recorded against that year.\\\n      \\ It is policy_count - policies_with_claims. Not by claim details. Do not add\\\n      \\ up its rows.\"\n\n  - name: claims_per_coverage_year\n    expr: \"COALESCE(MEASURE(claim_count), 0) / NULLIF(MEASURE(coverage_year_count),\\\n      \\ 0)\"\n    comment: Number of claims divided by number of coverage years. It shows how often\n      a year of cover leads to a claim. It is claim_count / coverage_year_count. Not\n      by claim details. Do not add up its rows.\n\n  - name: average_days_to_close\n    expr: AVG(fact_claim.days_to_close)\n    comment: Average number of days from the day a claim was opened to the day it\n      was closed. Claims that are still open are left out. Do not add up its rows.\n\n  - name: total_loss\n    expr: SUM(fact_claim_amount.amount)\n    comment: \"Loss payments, loss reserves, expense payments and expense reserves\\\n      \\ together. A policy without claims has a total loss of zero.\"\n\n  - name: loss_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid out for what happened. One of the four parts of total loss.\n\n  - name: loss_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for what happened. One of the four parts of total loss.\n\n  - name: expense_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid for handling claims. One of the four parts of total loss.\n\n  - name: expense_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for handling claims. One of the four parts of total loss.\n\n  - name: average_loss_per_claim\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(claim_count), 0)\"\n    comment: Total loss divided by the number of claims. Empty where there are no\n      claims. It is total_loss / claim_count. Do not add up its rows.\n\n  - name: loss_ratio\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(total_premium), 0)\"\n    comment: \"Total loss divided by premium, for the same coverage years. 0.43 means\\\n      \\ 43 percent. With no year chosen, it covers the whole life of the policies.\\\n      \\ A policy without claims has a loss ratio of zero. It is total_loss / total_premium.\\\n      \\ Not by claim details. Do not add up its rows.\"",
+   "claims": "version: 1.1\n\nsource: acme.acme_star.fact_claim\n\njoins:\n  - name: dim_policy\n    source: acme.acme_parts.policies\n    \"on\": source.policy_key = dim_policy.policy_key\n    rely:\n      at_most_one_match: true\n  - name: dim_policy_holder\n    source: acme.acme_parts.policy_holders\n    \"on\": source.policy_holder_key = dim_policy_holder.policy_holder_key\n    rely:\n      at_most_one_match: true\n  - name: dim_agent\n    source: acme.acme_parts.agents\n    \"on\": source.agent_key = dim_agent.agent_key\n    rely:\n      at_most_one_match: true\n  - name: dim_location\n    source: acme.acme_star.dim_location\n    \"on\": source.location_key = dim_location.location_key\n    rely:\n      at_most_one_match: true\n  - name: dim_catastrophe\n    source: acme.acme_star.dim_catastrophe\n    \"on\": source.catastrophe_key = dim_catastrophe.catastrophe_key\n    rely:\n      at_most_one_match: true\n  - name: fact_coverage_year\n    source: acme.acme_star.fact_coverage_year\n    \"on\": source.policy_key = fact_coverage_year.policy_key AND source.coverage_start_date\n      = fact_coverage_year.coverage_start_date\n    rely:\n      at_most_one_match: true\n  - name: coverage_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.coverage_start_date = coverage_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: event_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.event_date = event_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: opened_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.opened_date = opened_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: closed_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.closed_date = closed_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n  - name: fact_claim_amount\n    source: acme.acme_parts.amounts\n    \"on\": source.claim_key = fact_claim_amount.claim_key\n    rely:\n      at_most_one_match: true\n    cardinality: one_to_many\n\ncomment: \"What our numbers mean. The numbers on claims, also by the details of a claim:\\\n  \\ catastrophe, status, and the days it happened, was opened and was closed. One\\\n  \\ row behind it is one claim.\"\n\ndimensions:\n  - name: policy_number\n    expr: dim_policy.policy_number\n    comment: The number on the contract. It stays the same when the policy is renewed.\n\n  - name: policy_start_date\n    expr: dim_policy.policy_start_date\n    comment: First day of the first coverage year of the policy.\n\n  - name: policy_end_date\n    expr: dim_policy.policy_end_date\n    comment: Last day of the last coverage year of the policy.\n\n  - name: number_of_coverage_years\n    expr: dim_policy.number_of_coverage_years\n    comment: How many coverage years the policy has in its whole life. 1 means never\n      renewed.\n\n  - name: has_claims\n    expr: dim_policy.has_claims\n    comment: \"Yes if the policy ever had a claim, in its whole life. No if it never\\\n      \\ had one.\"\n\n  - name: policy_holder\n    expr: dim_policy_holder.unique_name\n    comment: \"The person who bought the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: policy_holder_first_name\n    expr: dim_policy_holder.first_name\n    comment: First name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_last_name\n    expr: dim_policy_holder.last_name\n    comment: Last name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_birth_date\n    expr: dim_policy_holder.birth_date\n    comment: Birth date of the policy holder. Empty for one person.\n\n  - name: policy_holder_person_id\n    expr: dim_policy_holder.person_number\n    comment: Number of the person who bought the policy. The same number as agent_person_id\n      means the same person.\n\n  - name: policy_holder_is_also_agent\n    expr: dim_policy_holder.sold_a_policy\n    comment: Yes if this person also sold at least one policy. No if not.\n\n  - name: agent\n    expr: dim_agent.unique_name\n    comment: \"The person who sold the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: agent_first_name\n    expr: dim_agent.first_name\n    comment: First name of the agent. Use it together with agent.\n\n  - name: agent_last_name\n    expr: dim_agent.last_name\n    comment: Last name of the agent. Use it together with agent.\n\n  - name: agent_birth_date\n    expr: dim_agent.birth_date\n    comment: Birth date of the agent. Empty for one person.\n\n  - name: agent_person_id\n    expr: dim_agent.person_number\n    comment: Number of the person who sold the policy. The same number as policy_holder_person_id\n      means the same person.\n\n  - name: agent_is_also_policy_holder\n    expr: dim_agent.bought_a_policy\n    comment: Yes if this person also bought at least one policy. No if not.\n\n  - name: city\n    expr: dim_location.city\n    comment: City of the insured property.\n\n  - name: state\n    expr: dim_location.state\n    comment: \"Full name of the US state of the insured property, for example Texas.\"\n\n  - name: state_code\n    expr: dim_location.state_code\n    comment: \"Two letter code of the same state, for example TX.\"\n\n  - name: street_address\n    expr: dim_location.street_address\n    comment: Street address of the insured property. Empty for almost all policies.\n\n  - name: postal_code\n    expr: dim_location.postal_code\n    comment: Postal code of the street address. Empty for almost all policies.\n\n  - name: coverage_year\n    expr: YEAR(source.coverage_start_date)\n    comment: The calendar year the coverage year starts in. June 2019 to May 2020\n      is 2019.\n\n  - name: coverage_start_date\n    expr: source.coverage_start_date\n    comment: First day of the coverage year. This day is covered.\n\n  - name: coverage_end_date\n    expr: fact_coverage_year.coverage_end_date\n    comment: Last day of the coverage year. This day is covered.\n\n  - name: policy_year_number\n    expr: fact_coverage_year.policy_year_number\n    comment: \"Which year of its policy this is. 1 is the first year, 2 the first renewal.\"\n\n  - name: claim_number\n    expr: source.claim_number\n    comment: The number of the claim.\n\n  - name: catastrophe\n    expr: dim_catastrophe.catastrophe\n    comment: \"The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood\\\n      \\ or Fire. No catastrophe means the claim is not linked to one.\"\n\n  - name: event_date\n    expr: source.event_date\n    comment: The day it happened.\n\n  - name: reported_date\n    expr: source.reported_date\n    comment: \"The day the claim was reported to us. It was never recorded: the column\\\n      \\ is empty in every row. The day a claim was opened is not the day it was reported.\"\n\n  - name: opened_date\n    expr: source.opened_date\n    comment: The day the claim was opened.\n\n  - name: closed_date\n    expr: source.closed_date\n    comment: The day the claim was closed. Empty while the claim is open.\n\n  - name: claim_status\n    expr: source.claim_status\n    comment: Open if the claim has no closed date. Closed if it has one.\n\n  - name: outside_coverage_dates\n    expr: CASE WHEN source.is_outside_coverage_dates THEN 'Yes' WHEN NOT source.is_outside_coverage_dates\n      THEN 'No' END\n    comment: Yes if it happened before the first day or after the last day of the\n      coverage year the claim is recorded against. No if not.\n\n  - name: coverage_quarter\n    expr: \"CONCAT('Q', coverage_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_month\n    expr: coverage_calendar.month_name\n    comment: \"The name of the month, of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_year_month\n    expr: coverage_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the first day of the\\\n      \\ coverage year. The calendar reaches further than the data: the last events\\\n      \\ and claims are from the end of December 2024.\"\n\n  - name: event_year\n    expr: event_calendar.year\n    comment: The calendar year of the day it happened.\n\n  - name: event_quarter\n    expr: \"CONCAT('Q', event_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the day it happened.\"\n\n  - name: event_month\n    expr: event_calendar.month_name\n    comment: \"The name of the month, of any year, of the day it happened.\"\n\n  - name: event_year_month\n    expr: event_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the day it happened.\"\n\n  - name: opened_year\n    expr: opened_calendar.year\n    comment: The calendar year of the day the claim was opened.\n\n  - name: opened_quarter\n    expr: \"CONCAT('Q', opened_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the day the claim was opened.\"\n\n  - name: opened_month\n    expr: opened_calendar.month_name\n    comment: \"The name of the month, of any year, of the day the claim was opened.\"\n\n  - name: opened_year_month\n    expr: opened_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the day the claim was\\\n      \\ opened.\"\n\n  - name: closed_year\n    expr: closed_calendar.year\n    comment: The calendar year of the day the claim was closed.\n\n  - name: closed_quarter\n    expr: \"CONCAT('Q', closed_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the day the claim was closed.\"\n\n  - name: closed_month\n    expr: closed_calendar.month_name\n    comment: \"The name of the month, of any year, of the day the claim was closed.\"\n\n  - name: closed_year_month\n    expr: closed_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the day the claim was\\\n      \\ closed.\"\n\nmeasures:\n  - name: claim_count\n    expr: COUNT(source.claim_key)\n    comment: \"Number of claims, in the coverage year they are recorded against. The\\\n      \\ view claim_amounts splits it by type of amount.\"\n\n  - name: open_claim_count\n    expr: COUNT_IF(source.claim_status = 'Open')\n    comment: Number of claims that have no closed date.\n\n  - name: claims_outside_coverage_dates\n    expr: COUNT_IF(source.is_outside_coverage_dates)\n    comment: Number of claims where it happened before the first day or after the\n      last day of the coverage year they are recorded against. Both days are covered.\n\n  - name: policies_with_claims\n    expr: COUNT(DISTINCT source.policy_key)\n    comment: \"Number of policies with at least one claim. A policy with several claims\\\n      \\ counts once. In a year, it is the policies with a claim recorded against that\\\n      \\ year. Do not add up its rows.\"\n\n  - name: average_days_to_close\n    expr: AVG(source.days_to_close)\n    comment: Average number of days from the day a claim was opened to the day it\n      was closed. Claims that are still open are left out. Do not add up its rows.\n\n  - name: total_loss\n    expr: SUM(fact_claim_amount.amount)\n    comment: \"Loss payments, loss reserves, expense payments and expense reserves\\\n      \\ together. A policy without claims has a total loss of zero.\"\n\n  - name: loss_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid out for what happened. One of the four parts of total loss.\n\n  - name: loss_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Loss reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for what happened. One of the four parts of total loss.\n\n  - name: expense_payments\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense payment' THEN fact_claim_amount.amount\n      END)\n    comment: Money paid for handling claims. One of the four parts of total loss.\n\n  - name: expense_reserves\n    expr: SUM(CASE WHEN fact_claim_amount.amount_type = 'Expense reserve' THEN fact_claim_amount.amount\n      END)\n    comment: Money set aside for handling claims. One of the four parts of total loss.\n\n  - name: average_loss_per_claim\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(claim_count), 0)\"\n    comment: Total loss divided by the number of claims. Empty where there are no\n      claims. It is total_loss / claim_count. Do not add up its rows.\n\n  - name: claims_by_event_date\n    expr: COUNT(source.event_date)\n    comment: \"Number of claims, by the day it happened. Split it by event_year, event_quarter,\\\n      \\ event_month or event_year_month.\"\n\n  - name: claims_by_opened_date\n    expr: COUNT(source.opened_date)\n    comment: \"Number of claims, by the day the claim was opened. Split it by opened_year,\\\n      \\ opened_quarter, opened_month or opened_year_month.\"\n\n  - name: claims_by_closed_date\n    expr: COUNT(source.closed_date)\n    comment: \"Number of closed claims, by the day the claim was closed. Split it by\\\n      \\ closed_year, closed_quarter, closed_month or closed_year_month. Claims that\\\n      \\ are still open are left out.\"",
+   "claim_amounts": "version: 1.1\n\nsource: acme.acme_star.fact_claim_amount\n\njoins:\n  - name: dim_policy\n    source: acme.acme_parts.policies\n    \"on\": source.policy_key = dim_policy.policy_key\n    rely:\n      at_most_one_match: true\n  - name: dim_policy_holder\n    source: acme.acme_parts.policy_holders\n    \"on\": source.policy_holder_key = dim_policy_holder.policy_holder_key\n    rely:\n      at_most_one_match: true\n  - name: dim_agent\n    source: acme.acme_parts.agents\n    \"on\": source.agent_key = dim_agent.agent_key\n    rely:\n      at_most_one_match: true\n  - name: dim_location\n    source: acme.acme_star.dim_location\n    \"on\": source.location_key = dim_location.location_key\n    rely:\n      at_most_one_match: true\n  - name: dim_catastrophe\n    source: acme.acme_star.dim_catastrophe\n    \"on\": source.catastrophe_key = dim_catastrophe.catastrophe_key\n    rely:\n      at_most_one_match: true\n  - name: dim_amount_type\n    source: acme.acme_star.dim_amount_type\n    \"on\": source.amount_type_key = dim_amount_type.amount_type_key\n    rely:\n      at_most_one_match: true\n  - name: fact_coverage_year\n    source: acme.acme_star.fact_coverage_year\n    \"on\": source.policy_key = fact_coverage_year.policy_key AND source.coverage_start_date\n      = fact_coverage_year.coverage_start_date\n    rely:\n      at_most_one_match: true\n  - name: fact_claim\n    source: acme.acme_star.fact_claim\n    \"on\": source.claim_key = fact_claim.claim_key\n    rely:\n      at_most_one_match: true\n  - name: coverage_calendar\n    source: acme.acme_star.dim_date\n    \"on\": source.coverage_start_date = coverage_calendar.calendar_date\n    rely:\n      at_most_one_match: true\n\ncomment: \"What our numbers mean. The losses, also by type of amount: loss or expense,\\\n  \\ paid or reserved. One row behind it is one amount of one claim.\"\n\ndimensions:\n  - name: policy_number\n    expr: dim_policy.policy_number\n    comment: The number on the contract. It stays the same when the policy is renewed.\n\n  - name: policy_start_date\n    expr: dim_policy.policy_start_date\n    comment: First day of the first coverage year of the policy.\n\n  - name: policy_end_date\n    expr: dim_policy.policy_end_date\n    comment: Last day of the last coverage year of the policy.\n\n  - name: number_of_coverage_years\n    expr: dim_policy.number_of_coverage_years\n    comment: How many coverage years the policy has in its whole life. 1 means never\n      renewed.\n\n  - name: has_claims\n    expr: dim_policy.has_claims\n    comment: \"Yes if the policy ever had a claim, in its whole life. No if it never\\\n      \\ had one.\"\n\n  - name: policy_holder\n    expr: dim_policy_holder.unique_name\n    comment: \"The person who bought the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: policy_holder_first_name\n    expr: dim_policy_holder.first_name\n    comment: First name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_last_name\n    expr: dim_policy_holder.last_name\n    comment: Last name of the policy holder. Use it together with policy_holder.\n\n  - name: policy_holder_birth_date\n    expr: dim_policy_holder.birth_date\n    comment: Birth date of the policy holder. Empty for one person.\n\n  - name: policy_holder_person_id\n    expr: dim_policy_holder.person_number\n    comment: Number of the person who bought the policy. The same number as agent_person_id\n      means the same person.\n\n  - name: policy_holder_is_also_agent\n    expr: dim_policy_holder.sold_a_policy\n    comment: Yes if this person also sold at least one policy. No if not.\n\n  - name: agent\n    expr: dim_agent.unique_name\n    comment: \"The person who sold the policy, first and last name. When two people\\\n      \\ share both names, the birth date is added, as in Ann Lee (born 1970-01-31).\"\n\n  - name: agent_first_name\n    expr: dim_agent.first_name\n    comment: First name of the agent. Use it together with agent.\n\n  - name: agent_last_name\n    expr: dim_agent.last_name\n    comment: Last name of the agent. Use it together with agent.\n\n  - name: agent_birth_date\n    expr: dim_agent.birth_date\n    comment: Birth date of the agent. Empty for one person.\n\n  - name: agent_person_id\n    expr: dim_agent.person_number\n    comment: Number of the person who sold the policy. The same number as policy_holder_person_id\n      means the same person.\n\n  - name: agent_is_also_policy_holder\n    expr: dim_agent.bought_a_policy\n    comment: Yes if this person also bought at least one policy. No if not.\n\n  - name: city\n    expr: dim_location.city\n    comment: City of the insured property.\n\n  - name: state\n    expr: dim_location.state\n    comment: \"Full name of the US state of the insured property, for example Texas.\"\n\n  - name: state_code\n    expr: dim_location.state_code\n    comment: \"Two letter code of the same state, for example TX.\"\n\n  - name: street_address\n    expr: dim_location.street_address\n    comment: Street address of the insured property. Empty for almost all policies.\n\n  - name: postal_code\n    expr: dim_location.postal_code\n    comment: Postal code of the street address. Empty for almost all policies.\n\n  - name: coverage_year\n    expr: YEAR(source.coverage_start_date)\n    comment: The calendar year the coverage year starts in. June 2019 to May 2020\n      is 2019.\n\n  - name: coverage_start_date\n    expr: source.coverage_start_date\n    comment: First day of the coverage year. This day is covered.\n\n  - name: coverage_end_date\n    expr: fact_coverage_year.coverage_end_date\n    comment: Last day of the coverage year. This day is covered.\n\n  - name: policy_year_number\n    expr: fact_coverage_year.policy_year_number\n    comment: \"Which year of its policy this is. 1 is the first year, 2 the first renewal.\"\n\n  - name: claim_number\n    expr: fact_claim.claim_number\n    comment: The number of the claim.\n\n  - name: catastrophe\n    expr: dim_catastrophe.catastrophe\n    comment: \"The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood\\\n      \\ or Fire. No catastrophe means the claim is not linked to one.\"\n\n  - name: event_date\n    expr: fact_claim.event_date\n    comment: The day it happened.\n\n  - name: reported_date\n    expr: fact_claim.reported_date\n    comment: \"The day the claim was reported to us. It was never recorded: the column\\\n      \\ is empty in every row. The day a claim was opened is not the day it was reported.\"\n\n  - name: opened_date\n    expr: fact_claim.opened_date\n    comment: The day the claim was opened.\n\n  - name: closed_date\n    expr: fact_claim.closed_date\n    comment: The day the claim was closed. Empty while the claim is open.\n\n  - name: claim_status\n    expr: fact_claim.claim_status\n    comment: Open if the claim has no closed date. Closed if it has one.\n\n  - name: outside_coverage_dates\n    expr: CASE WHEN fact_claim.is_outside_coverage_dates THEN 'Yes' WHEN NOT fact_claim.is_outside_coverage_dates\n      THEN 'No' END\n    comment: Yes if it happened before the first day or after the last day of the\n      coverage year the claim is recorded against. No if not.\n\n  - name: amount_type\n    expr: dim_amount_type.amount_type\n    comment: \"Loss payment, Loss reserve, Expense payment or Expense reserve.\"\n\n  - name: paid_or_reserved\n    expr: dim_amount_type.paid_or_reserved\n    comment: \"Paid for the two payments. Reserved for the two reserves, money set\\\n      \\ aside.\"\n\n  - name: loss_or_expense\n    expr: dim_amount_type.loss_or_expense\n    comment: Loss for what happened. Expense for the cost of handling the claim.\n\n  - name: coverage_quarter\n    expr: \"CONCAT('Q', coverage_calendar.quarter)\"\n    comment: \"The quarter, Q1 to Q4 of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_month\n    expr: coverage_calendar.month_name\n    comment: \"The name of the month, of any year, of the first day of the coverage\\\n      \\ year.\"\n\n  - name: coverage_year_month\n    expr: coverage_calendar.year_month\n    comment: \"Year and month together, for example 2019-06, of the first day of the\\\n      \\ coverage year. The calendar reaches further than the data: the last events\\\n      \\ and claims are from the end of December 2024.\"\n\nmeasures:\n  - name: claim_count\n    expr: COUNT(DISTINCT source.claim_key)\n    comment: \"Number of claims, in the coverage year they are recorded against. Split\\\n      \\ by type of amount, a claim counts once under each type it has.\"\n\n  - name: open_claim_count\n    expr: COUNT(DISTINCT CASE WHEN fact_claim.claim_status = 'Open' THEN source.claim_key\n      END)\n    comment: Number of claims that have no closed date.\n\n  - name: claims_outside_coverage_dates\n    expr: COUNT(DISTINCT CASE WHEN fact_claim.is_outside_coverage_dates THEN source.claim_key\n      END)\n    comment: Number of claims where it happened before the first day or after the\n      last day of the coverage year they are recorded against. Both days are covered.\n\n  - name: policies_with_claims\n    expr: COUNT(DISTINCT source.policy_key)\n    comment: \"Number of policies with at least one claim. A policy with several claims\\\n      \\ counts once. In a year, it is the policies with a claim recorded against that\\\n      \\ year. Do not add up its rows.\"\n\n  - name: total_loss\n    expr: SUM(source.amount)\n    comment: \"Loss payments, loss reserves, expense payments and expense reserves\\\n      \\ together. A policy without claims has a total loss of zero.\"\n\n  - name: loss_payments\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Loss payment' THEN source.amount\n      END)\n    comment: Money paid out for what happened. One of the four parts of total loss.\n\n  - name: loss_reserves\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Loss reserve' THEN source.amount\n      END)\n    comment: Money set aside for what happened. One of the four parts of total loss.\n\n  - name: expense_payments\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Expense payment' THEN source.amount\n      END)\n    comment: Money paid for handling claims. One of the four parts of total loss.\n\n  - name: expense_reserves\n    expr: SUM(CASE WHEN dim_amount_type.amount_type = 'Expense reserve' THEN source.amount\n      END)\n    comment: Money set aside for handling claims. One of the four parts of total loss.\n\n  - name: average_loss_per_claim\n    expr: \"COALESCE(MEASURE(total_loss), 0) / NULLIF(MEASURE(claim_count), 0)\"\n    comment: Total loss divided by the number of claims. Empty where there are no\n      claims. It is total_loss / claim_count. Do not add up its rows."
+  }
+ }
+}

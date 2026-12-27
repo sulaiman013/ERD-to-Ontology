@@ -14,12 +14,12 @@ It is the code behind a blog series on [sulaimanahmed.dev](https://sulaimanahmed
 | [3](part-3) | A semantic layer in two files | 47% at first, 82% with a small calculator. Power BI with one check for empty results: 79% | [read](https://sulaimanahmed.dev/blog/build-your-own-semantic-layer) |
 | [4](part-4) | An ontology | page 75%, Power BI 73%, ontology 71%: a draw. The same data without the meaning: 36% | [read](https://sulaimanahmed.dev/blog/what-an-ontology-adds) |
 | 5 | What Fabric, Databricks and Snowflake call an ontology | a comparison from their documentation, no code here | [read](https://sulaimanahmed.dev/blog/fabric-databricks-snowflake-ontology) |
-| [6](part-6) | All of it together in Databricks: star schema, descriptions, semantic layer, ontology | good answers of a cheap model: raw tables 51%, star 67%, layer 75%, with the ontology 87%, with the same pages as text 89% | [read](https://sulaimanahmed.dev/blog/databricks-ontology-chatbot) |
+| [6](databricks-100) | Every piece of data work alone and mixed, in Databricks, with 100 questions ([first test](part-6) with 36 others) | good answers of 100, cheap model and expensive model: raw data 43 and 81, cleaned data 53 and 91, star schema with descriptions 58 and 93, with the ontology 62 and 96 | [read](https://sulaimanahmed.dev/blog/databricks-ontology-chatbot) |
 | [7](part-7) | Every piece of data work alone and mixed, in Snowflake, with 100 questions | good answers of 100, cheap model and expensive model: raw data 44 and 80, cleaned data 55 and 88, star schema with descriptions 59 and 92, with the ontology 69 and 97 | [read](https://sulaimanahmed.dev/blog/snowflake-chatbot-data-model-semantic-layer-ontology) |
 
 **[The 100 questions](question%20bank.md)**, with their answers and four levels. **[How the test works](METHODOLOGY.md)**, with its weak spots.
 
-Do not compare the parts with each other: the questions get harder and the models change.
+Do not compare the parts with each other: the questions get harder and the models change. The exception is Part 6 and Part 7. They got the same 100 questions, and up to five points between them mean nothing.
 
 ## What is in here
 
@@ -28,9 +28,9 @@ Do not compare the parts with each other: the questions get harder and the model
 | `data/csv` | The insurance company: 22 tables, 3,000 policies, 60 agents, 2,397 claims. No person in it is real |
 | `scripts` | Makes the data from the public benchmark, loads it into DuckDB, works out the answer key in two independent ways |
 | `questions`, `answer_key` | The ten questions of Parts 1 and 2, their right answers, and 55 typical wrong ones, so that a mistake can be traced to its cause |
-| `question bank.md`, `questions-100` | The 100 questions of Part 7, to read and as a file for a program. The next platforms get the same ones |
-| `part-1` to `part-4`, `part-6`, `part-7` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
-| `part-*/raw-answers.zip` | Every single answer, with the query, the rows that came back, the time and the cost |
+| `question bank.md`, `questions-100` | The 100 questions of Parts 6 and 7, to read and as a file for a program. The next platforms get the same ones |
+| `part-1` to `part-4`, `part-6`, `databricks-100`, `part-7` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
+| `raw-answers.zip` in each of them | Every single answer, with the query, the rows that came back, the time and the cost |
 
 ## Set it up
 
@@ -84,11 +84,11 @@ Unpack `raw-answers.zip` inside its part, then run the scorer named in the READM
 
 ### For Databricks (Part 6)
 
-The layer can be tested without it. For the rest you need a workspace of your own: see [part-6](part-6).
+The layer can be tested without it. For the rest you need a workspace of your own: see [databricks-100](databricks-100) and [part-6](part-6).
 
 ## How far you can trust this
 
-It is a pilot, not a benchmark. One tidy, made-up company, 10 to 28 questions per part, one builder for each form. The questions, the layers and the verdicts of Parts 3 and 4 were made with AI models. The judges were not told which setup an answer came from, and a second judge agreed on more than 90 percent. The guesses in the `PREDICTIONS.md` files were written before the runs, and about half of them were wrong. Every `RESULTS.md` ends with what to be careful with.
+It is a pilot, not a benchmark. One tidy, made-up company, 10 to 100 questions per part, one builder for each form. The questions, the layers and the verdicts of Parts 3 and 4 were made with AI models. The judges were not told which setup an answer came from, and a second judge agreed on more than 90 percent. The guesses in the `PREDICTIONS.md` files were written before the runs, and about half of them were wrong. Every `RESULTS.md` ends with what to be careful with.
 
 If you find a mistake, please open an issue.
 

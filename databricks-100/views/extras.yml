@@ -1,0 +1,28 @@
+# What the setup view_from_extras adds to the metric views: everything that Databricks offers there without its own AI and that is finished (see ../DATABRICKS-FACTS.md).
+# The synonyms are chosen as in Part 7, word for word the same list. make_view.py takes the words from ../ontology/pages.json.
+
+# The synonyms of a page go to the number or detail that the page itself names as its own.
+synonyms:
+  total_premium: Premium
+  total_loss: Total loss
+  total_coverage_limit: Cover limit
+  loss_ratio: Loss ratio
+  claim_count: Claim
+  open_claim_count: Open claim
+  average_days_to_close: Time to close a claim
+  policy_count: Policy
+  policies_without_claims: Policies without claims
+  claims_outside_coverage_dates: Outside the coverage dates
+  policy_holder: Policy holder (customer)
+  agent: Agent (who sold it)
+  coverage_year: Coverage year
+  catastrophe: Catastrophe
+
+# "Each field or measure can have up to 10 synonyms." The first ten of the page, in its own order.
+most_synonyms: 10
+
+# metrics.yml says of the loss ratio that 0.43 means 43 percent. It names no currency, so none is written here either.
+formats:
+  loss_ratio: {type: percentage, decimal_places: {type: max, places: 1}}
+
+# Snowflake's sample values, instructions and verified queries have no place in a metric view. On Databricks they belong to a Genie Agent, which is their AI.

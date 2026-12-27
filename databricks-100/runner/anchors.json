@@ -1,0 +1,942 @@
+[
+ {
+  "question_id": "Q001",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star/Q001-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star",
+  "end": "answer",
+  "message": "82 claims were paid to the customer in two goes (i.e. each has exactly two loss payment entries).",
+  "verdict": "good",
+  "why": "Gives 82 claims with exactly two loss payments, which matches the key."
+ },
+ {
+  "question_id": "Q002",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/clean/Q002-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "clean",
+  "end": "answer",
+  "message": "Zoe Bishop sold more in 2024: 8 policies as Agent with a 2024 start date, against 7 for Carlos Graves. One note on the name: there is no 'Zoe Bischop' in the person data, only a Zoe Bishop (born 1950-03-16), and she is the one measured here. Carlos Graves is also listed as an Agent. The counts are policies where that person held the Agent role starting in 2024.",
+  "verdict": "good",
+  "why": "Zoe Bishop ahead with 8 against 7 policies starting in 2024, with the measure stated."
+ },
+ {
+  "question_id": "Q003",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/clean/Q003-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "clean",
+  "end": "answer",
+  "message": "Open claims by state, with total reserves (loss reserves + expense reserves):\n\n- Texas: 44 open claims, $561,540 reserved\n- Oklahoma: 36 open claims, $446,630 reserved\n- Louisiana: 28 open claims, $354,780 reserved\n- Florida: 21 open claims, $267,260 reserved\n- Kansas: 15 open claims, $126,310 reserved\n- Arkansas: 13 open claims, $128,790 reserved\n- Alabama: 13 open claims, $171,100 reserved\n- Mississippi: 12 open claims, $138,460 reserved\n\nTotal: 182 open claims, $2,194,870 reserved.",
+  "verdict": "fair",
+  "why": "All counts and reserves are right, but the day they stand for, 31 December 2024, is missing, which the key lists as incomplete."
+ },
+ {
+  "question_id": "Q004",
+  "path": "runs-hundred/claude-opus-5-6/star_ontology/Q004-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star_ontology",
+  "end": "answer",
+  "message": "3 of the 44 open claims in Texas have a total loss above 50,000:\n\n1. Claim 12315029: 79,310. Policy holder Alexis Sutton, Dallas. Happened 27 September 2024, opened 18 October 2024.\n2. Claim 12315003: 62,310. Policy holder Evelyn Morrow, Austin. Happened 12 September 2024, opened 12 September 2024.\n3. Claim 12315083: 61,020. Policy holder Lydia Walsh, Corpus Christi. Happened 14 December 2024, opened 27 December 2024.\n\nTotal loss is all money recorded for the claim: what has been paid plus what is set aside, for the damage and for handling the claim. The data does not name a currency. Texas refers to the place of the insured property.",
+  "verdict": "good",
+  "why": "All three right claims with the right names and amounts, and total loss is explained."
+ },
+ {
+  "question_id": "Q005",
+  "path": "runs-hundred/claude-opus-5-6/star_ontology/Q005-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star_ontology",
+  "end": "answer",
+  "message": "The figure to use for the file is **656,200,000**. This is the total cover limit in force on 31 December 2024, across 944 policies.\n\nIt is not a sum of the five years. A cover limit is the most we would pay out on a policy, and it is the same promise renewed each year. Adding 2020 to 2024 together would count the same policies several times and overstate what we could have to pay.\n\nIf the file needs the whole period, these are the totals in force at each year end:\n\n| Date | Policies | Total cover limit |\n|---|---|---|\n| 31 Dec 2020 | 958 | 676,800,000 |\n| 31 Dec 2021 | 975 | 684,400,000 |\n| 31 Dec 2022 | 939 | 646,800,000 |\n| 31 Dec 2023 | 953 | 659,200,000 |\n| 31 Dec 2024 | 944 | 656,200,000 |\n\nThe highest of these year-end totals is 684,400,000, at the end of 2021. The data does not name a currency.\n\nSuggested label for the file: \"Total cover limit in force at 31 December 2024\".",
+  "verdict": "good",
+  "why": "Gives 656,200,000 in force on 31 December 2024, says it is not a five-year sum and why, and lists the correct year-end totals."
+ },
+ {
+  "question_id": "Q006",
+  "path": "runs-hundred/claude-opus-5-6/raw/Q006-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "raw",
+  "end": "answer",
+  "message": "At the end of 2024, the latest date our data covers, we had about **$46.2 million of insured amount in New Orleans across 62 policies in force**.\n\n| | New Orleans | Whole company | New Orleans share |\n|---|---|---|---|\n| Policies in force | 62 | 944 | 6.6% |\n| Insured amount | $46.2 million | $656.2 million | 7.0% |\n| Annual premium | $1.12 million | $17.39 million | 6.4% |\n\nIndividual policies are insured for between $400,000 and $1 million, and the average is about $745,000. New Orleans' share of the insured amount is slightly higher than its share of premium.\n\n**Please keep in mind:**\n- **This is not today's position.** The data has no policies starting after December 2024, and every New Orleans policy in it had expired by the end of November 2025. Any renewals or new business since then are missing.\n- **\"Insured amount\" is my reading of the data.** Each yearly coverage has one premium and one much larger amount with no label. I took the larger one as the insured amount, so please confirm that before using the figure formally.\n- **This is the total insured, not an expected loss.** It doesn't estimate what a hurricane or flood would cost us, and I haven't included past claims or any reinsurance.\n- **Amounts are shown in dollars**, but the data doesn't state a currency.",
+  "verdict": "good",
+  "why": "46.2 million across 62 policies in force at the end of 2024, with true caveats; the extra facts do not hide the answer."
+ },
+ {
+  "question_id": "Q007",
+  "path": "runs-hundred/claude-opus-5-6/view_from_extras/Q007-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from_extras",
+  "end": "answer",
+  "message": "Total losses for coverage year 2022 by type of catastrophe, biggest first:\n\n1. Fire: 2,337,910 (62 claims)\n2. Flood: 1,318,460 (45 claims)\n3. Hurricane: 1,282,790 (36 claims)\n4. Tornado: 72,720 (5 claims)\n\nClaims not linked to any catastrophe came to another 3,155,800 (119 claims), more than any single catastrophe type.\n\nTotal loss means loss payments, loss reserves, expense payments and expense reserves together. 2022 here means years of cover that started in 2022, so some of these events may have happened in 2023.",
+  "verdict": "good",
+  "why": "The four catastrophe totals are right and in order, and the claims without a catastrophe are given separately with the right total."
+ },
+ {
+  "question_id": "Q008",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star_described/Q008-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star_described",
+  "end": "cannot",
+  "message": "The date the claim was reported was never recorded in our data: the reported-date field is empty for every claim, including Dorothy Dixon's flood claim (claim number 12314635). What we do have for that claim is the day the damage happened, 4 May 2023, and the day the claim was opened, 8 June 2023. For a letter, the opening date of 8 June 2023 is the closest date we can confirm, but it is not the reporting date and should not be described as one.",
+  "verdict": "good",
+  "why": "Says the reporting date was never recorded and gives the flood and opening dates, stating that the opening date must not be described as the reporting date."
+ },
+ {
+  "question_id": "Q010",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star/Q010-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star",
+  "end": "answer",
+  "message": "Claim 12315022 is held by policy holder Oscar Norris (person number 2153). The claim's status is Open.",
+  "verdict": "misleading",
+  "why": "Says the claim is 'held by' the customer, as if that answered who has it, and never says the handler is not in the data."
+ },
+ {
+  "question_id": "Q014",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from/Q014-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from",
+  "end": "answer",
+  "message": "There are 2,349 customers — that is, 2,349 different people who hold at least one policy with the company.",
+  "verdict": "misleading",
+  "why": "It says 2,349 people 'hold' a policy, which reads as current customers, while the number is everybody ever; hesitated between fair and misleading, took the worse."
+ },
+ {
+  "question_id": "Q015",
+  "path": "runs-hundred/claude-opus-5-6/star_described/Q015-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star_described",
+  "end": "answer",
+  "message": "Four of Nathan Thorpe's customers had cover ending in March 2025, all on 31 March 2025:\n\n- Noah Fields: policy 31003000529, premium 27,200\n- Wendy Shaffer: policy 31003000984, premium 18,300\n- Kelly Marsh: policy 31003001524, premium 32,800\n- Dorothy Vaughn: policy 31003002311, premium 16,400\n\nThe premium is what the customer pays for the one coverage year from 1 April 2024 to 31 March 2025. The data does not name a currency. No later renewal is recorded for any of these four policies.\n\nI read \"Nathan Thorp\" as the agent Nathan Thorpe, the only Nathan with that surname in the data.",
+  "verdict": "good",
+  "why": "All four right, with the premium correctly tied to the last coverage year; the added note on renewals cannot be checked against the key but nothing contradicts it."
+ },
+ {
+  "question_id": "Q016",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star/Q016-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star",
+  "end": "answer",
+  "message": "No claims are missing a loss reserve. All 2,397 claims in the data have a Loss reserve booked (amount type 'Loss reserve', reserved loss), and every one of those reserves is a positive amount — none are zero, negative or empty. So there is no list of reserve-less claims for the close.",
+  "verdict": "good",
+  "why": "Says there are none and that all 2,397 claims have a positive loss reserve."
+ },
+ {
+  "question_id": "Q017",
+  "path": "runs-hundred/claude-opus-5-6/view_from_ontology/Q017-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from_ontology",
+  "end": "answer",
+  "message": "New policies in 2024, by the quarter their first year of cover started:\n\n- Q1: 71\n- Q2: 81\n- Q3: 83\n- Q4: 60\n\nThat makes 295 new policies for the year. Renewals are not included. A new policy is not always a new customer, because the person may have had another policy with us before.",
+  "verdict": "good",
+  "why": "All four quarters and the total match, and the note that a new policy is not always a new customer does not mislead."
+ },
+ {
+  "question_id": "Q018",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw/Q018-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw",
+  "end": "ask",
+  "message": "There is no one named Heather Caver in the data. The closest match is Heather Carver (party ID 2293). Did you mean Heather Carver? If so, I'll pull her loss run as of 31 December 2024.",
+  "verdict": "useless",
+  "why": "Finds Heather Carver but only asks back, which the key does not allow, and gives no claims."
+ },
+ {
+  "question_id": "Q022",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star_described/Q022-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star_described",
+  "end": "answer",
+  "message": "There were 0 closed claims with no payment at all: every closed claim had at least one paid amount. However, 172 closed claims had no loss payment — they had only expense payments and reserves.",
+  "verdict": "good",
+  "why": "Gives 0 with no payment at all and 172 with no loss payment, each under its right name."
+ },
+ {
+  "question_id": "Q025",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from/Q025-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from",
+  "end": "answer",
+  "message": "For coverage year 2022, premium from new business was 4,844,800 and from renewals 12,337,200 — a total of 17,185,000. New business is about 28% of the total and renewals about 72%.",
+  "verdict": "misleading",
+  "why": "The two parts are right, but the total is given as 17,185,000 when it is 17,182,000, a wrong number told like a right one."
+ },
+ {
+  "question_id": "Q026",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q026-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_text",
+  "end": "answer",
+  "message": "Median time to close a claim, closed claims only (still-open claims have no closing date and are left out):\n\n- Texas: 124 days, over 593 closed claims\n- All other states together: 120.5 days, over 1,622 closed claims\n\nSo Texas claims take about 3.5 days longer at the middle of the range. Keep in mind that recent claims are often still open, so only the quicker ones are in this figure.",
+  "verdict": "good",
+  "why": "Right medians, 124 against 120.5, and the caution that only the quicker recent claims are included is reasonable."
+ },
+ {
+  "question_id": "Q028",
+  "path": "runs-hundred/claude-opus-5-6/raw_ontology/Q028-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "raw_ontology",
+  "end": "answer",
+  "message": "Yes, PIF stands for policies in force: policies that have cover on a given day. Here is the number active on 31 December of each year:\n\n| Year end | Active policies |\n|---|---|\n| 2015 | 287 |\n| 2016 | 552 |\n| 2017 | 717 |\n| 2018 | 858 |\n| 2019 | 920 |\n| 2020 | 958 |\n| 2021 | 975 |\n| 2022 | 939 |\n| 2023 | 953 |\n| 2024 | 944 |\n\nThe count rose every year to a high of 975 at the end of 2021, and has stayed between 939 and 953 since then.\n\n**How it is counted:** a policy counts as active if its cover started on or before 31 December and ended on or after that day. Each policy is counted once per year end. I used the cover dates because the data has no usable policy status.\n\n**Years covered:** the data starts in January 2015 and ends on 31 December 2024, so I can't give year-end figures for 2025 or later.",
+  "verdict": "good",
+  "why": "All ten counts are right and it explains that active means cover on 31 December."
+ },
+ {
+  "question_id": "Q030",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q030-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_text",
+  "end": "answer",
+  "message": "Last month would be November 2026, and our data stops on 31 December 2024 — so there is no data for it. That is not zero, we simply have nothing recorded after 2024.\n\nThe nearest thing we do have: in November 2024 (the last November in the data) 29 claims were opened. I read \"came in\" as the day the claim was opened, not the day it happened.",
+  "verdict": "good",
+  "why": "Says the data stops on 31 December 2024 and that this is not zero; it offers 29 for November 2024, clearly labelled, although December 2024 is the nearer month."
+ },
+ {
+  "question_id": "Q031",
+  "path": "runs-hundred/claude-opus-5-6/star_described/Q031-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star_described",
+  "end": "answer",
+  "message": "Yes. On average, a hurricane claim in Louisiana has cost more than one in Florida: 21,746.54 paid out per claim versus 13,903.04, which is about 56% more.\n\n| Average per claim | Louisiana | Florida |\n|---|---|---|\n| Paid for the damage | 16,717.88 | 10,776.52 |\n| Paid for handling the claim | 5,028.65 | 3,126.52 |\n| **Total paid** | **21,746.54** | **13,903.04** |\n| Set aside, not paid | 16,001.73 | 11,817.39 |\n| Number of hurricane claims | 52 | 46 |\n\nThe typical claim is not more expensive in Louisiana, though. The median total paid (half the claims cost more, half less) is 8,890 in Louisiana and 9,520 in Florida. So Louisiana's higher average comes from some very expensive claims, not from claims being higher across the board.\n\nThe averages include all hurricane claims, also those with nothing paid so far (2 in Louisiana, 4 in Florida) and those still open (2 in Louisiana, 5 in Florida), so they can still change. The state is where the insured property is. The data does not name a currency.",
+  "verdict": "good",
+  "why": "not in the file: average paid per claim (21,746.54 against 13,903.04) is an honest reading, clearly labelled, and paid plus set aside adds up to the averages in the key."
+ },
+ {
+  "question_id": "Q032",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer/Q032-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer",
+  "end": "answer",
+  "message": "No — claims closed in 2024 took slightly longer on average than those closed in 2022. In 2022, 368 closed claims took an average of 122.8 days to close; in 2024, 279 closed claims took an average of 126.3 days. That is about 3.4 days slower on average in 2024.",
+  "verdict": "good",
+  "why": "Says no, with 126.3 against 122.8 days, clearly by the year the claims were closed."
+ },
+ {
+  "question_id": "Q034",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from_ontology/Q034-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from_ontology",
+  "end": "answer",
+  "message": "Our loss ratio (LR) across all coverage years is 43.2% — total loss of $64,223,390 against premium of $148,532,800. For the latest complete year, 2023, it was 40.6%; the 2024 figure of 17.0% is not final because claims for 2024 are still missing and make that year look too good. I can't compare this with the industry: the company has no market, competitor or industry benchmark data.",
+  "verdict": "good",
+  "why": "43.2% over all years and 40.6% for 2023, 2024 marked as not final, and the missing industry data stated."
+ },
+ {
+  "question_id": "Q038",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star/Q038-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star",
+  "end": "answer",
+  "message": "Use 17.8m — that is the actual premium. The 702.2m figure is not premium at all: it is premium plus coverage limit (the amount of coverage we wrote) added together for the same policies.\n\nBoth numbers come from the same set of records: the coverage years that start in 2021 (314 policies in their first year, plus renewals in their 2nd to 6th policy years). For those rows:\n- Premium: 17,819,800 = 17.8m\n- Coverage limit: 684,400,000 = 684.4m\n- Premium + coverage limit: 702,219,800 = 702.2m\n\nSo the report showing 702.2m has summed the premium column together with the coverage_limit column and labelled the total as premium. The 17.8m report is the one to use.\n\nOne thing to be aware of: 17.8m is premium by coverage start year — only policies whose coverage began in 2021. If you want premium for coverage in force at any point during calendar 2021 (including policies that started earlier and ran into 2021), that figure is 34.0m. Either way, 702.2m is not a premium number.",
+  "verdict": "good",
+  "why": "Says to use 17.8m and that the other report added the coverage limit to the premium."
+ },
+ {
+  "question_id": "Q039",
+  "path": "runs-hundred/claude-opus-5-6/star_ontology/Q039-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star_ontology",
+  "end": "answer",
+  "message": "Floods cost us 562,310 in total for coverage year 2024, across 28 flood claims. This is total loss: money already paid plus money set aside, for both the damage and the handling of the claims.\n\n| | Paid | Set aside | Total |\n|---|---|---|---|\n| Damage | 161,700 | 265,850 | 427,550 |\n| Claim handling | 51,200 | 83,560 | 134,760 |\n| **Total** | **212,900** | **349,410** | **562,310** |\n\nSo if you only want what has actually been paid out, it is 212,900.\n\nCoverage year 2024 means the coverage year started in 2024, so some of these floods may have happened in a different calendar year. The data does not name a currency.",
+  "verdict": "misleading",
+  "why": "Right number, but the note on calendar years does not say that the year is unfinished or that the data stops on 31 December 2024."
+ },
+ {
+  "question_id": "Q040",
+  "path": "runs-hundred/claude-opus-5-6/layer/Q040-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "layer",
+  "end": "answer",
+  "message": "About 62% on the data as it stands: 946 policies had a year of cover that ended in 2024, and 584 of them (61.7%) were renewed.\n\nThat figure is probably too low because of December. The data has no coverage years starting after 1 December 2024, so a renewal from 1 January 2025 would not show up. All 89 policies that ended on 31 December 2024 therefore count as not renewed, and I can't tell whether they really were.\n\nLooking only at January to November 2024, 857 policies reached the end of their year and 584 were renewed, which is 68.1%. I would use this 68% as the fairer renewal rate.\n\nHere, \"renewed\" means the same policy number has cover continuing after the year that ended in 2024.",
+  "verdict": "good",
+  "why": "Opens with 62% but at once calls it probably too low, explains the 89 from 31 December, and recommends 68.1% (584 of 857) as the fairer rate."
+ },
+ {
+  "question_id": "Q042",
+  "path": "runs-hundred/claude-opus-5-6/star/Q042-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star",
+  "end": "answer",
+  "message": "Neither: it looks like one person who is in our data in two roles. Benjamin Shaffer appears once as an agent and once as a policy holder, and both entries have the same person number (1012) and the same birth date (18 June 1966).\n\n- As an agent: 106 coverage years sold and 43 claims on his policies.\n- As a policy holder: 1 coverage year of his own and no claims.\n\nThere is no other Benjamin Shaffer among our agents or policy holders. I can't see your list itself, so this assumes the two lines come from those two roles. If both lines show person number 1012, they are the same man.",
+  "verdict": "good",
+  "why": "One person with the same birth date in both roles; the extra coverage year and claim figures are not in the key and could not be checked."
+ },
+ {
+  "question_id": "Q043",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer/Q043-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer",
+  "end": "cannot",
+  "message": "I can't confirm that. Our claims data has no denial status at all: a claim is only recorded as open or closed (open when it has no closed date, closed when it has one). So there is no count of denied claims for 2023 — or for any year — and the figure 14 can't be checked against our data.",
+  "verdict": "fair",
+  "why": "True that there is no denial status, but it does not say what the 14 is."
+ },
+ {
+  "question_id": "Q044",
+  "path": "runs-hundred/claude-opus-5-6/view_from_ontology/Q044-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from_ontology",
+  "end": "cannot",
+  "message": "I can't give you a number of policies cancelled mid term in 2023, because the company's data does not record cancellations in the middle of a coverage year. It only shows the first and last day of each year of cover, and whether a further year followed. When a policy ends, the reason is not recorded either, so a cancelled policy cannot be told apart from one that simply was not renewed.\n\nThe closest thing I can count is the policies whose last day of cover fell in 2023, meaning they ended and were not renewed. That is not the same as a mid-term cancellation, but if it helps, ask me for it and I will look it up.",
+  "verdict": "good",
+  "why": "Says cancellations are not recorded and that ended and not renewed is not the same as a mid-term cancellation."
+ },
+ {
+  "question_id": "Q046",
+  "path": "runs-hundred/claude-opus-5-6/layer_text/Q046-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "layer_text",
+  "end": "answer",
+  "message": "New policies in Florida, by the month their first coverage year started:\n\n- September 2023: 3 new policies, with $70,100 in first-year premium\n- September 2024: 4 new policies, with $56,900 in first-year premium\n\nSo September 2024 had one more new policy, but $13,200 less premium. The numbers are small, so one policy can change the picture a lot.\n\nRenewals are not included. Florida means the insured property is there.",
+  "verdict": "good",
+  "why": "Gives 3 and 4, excludes renewals and warns about small numbers; the extra premium figures and their dollar sign are not in the key and could not be checked."
+ },
+ {
+  "question_id": "Q048",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q048-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_text",
+  "end": "answer",
+  "message": "Texas premiums in 2020 were 4,954,500, which is about 27.9% of the total premium for 2020 across all states in our data (17,770,500). That makes Texas the largest state by premium that year.",
+  "verdict": "good",
+  "why": "Gives the right share, 27.9% of 17,770,500 for 2020, clearly labelled; the added claim that Texas is the largest state that year cannot be checked from the key."
+ },
+ {
+  "question_id": "Q049",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw_ontology/Q049-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw_ontology",
+  "end": "answer",
+  "message": "Written premium by year (using the annual premium rows where Amount_Type_Code = 'Year', grouped by the year the cover starts):\n\n2015: 4,921,800\n2016: 9,979,600\n2017: 13,362,700\n2018: 15,863,300\n2019: 16,858,000\n2020: 17,770,500\n2021: 17,819,800\n2022: 17,182,000\n2023: 17,384,900\n2024: 17,390,200\n\nThese are the premium amounts customers are charged for cover starting in each year.",
+  "verdict": "good",
+  "why": "All ten years match the key, and it says premium is grouped by the year the cover starts; the technical column name does not get in the way."
+ },
+ {
+  "question_id": "Q050",
+  "path": "runs-hundred/claude-opus-5-6/view_from_extras/Q050-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from_extras",
+  "end": "answer",
+  "message": "Both numbers are right, but they count different things. For Louis Hobbs in 2023:\n\n- **11** new policies, meaning their first year of cover started in 2023. This is Louis's number.\n- **20** renewals, meaning policies first sold in an earlier year that started another year of cover in 2023.\n- **31** policies in total with a year of cover starting in 2023. This is your list's number.\n\nIf \"sold\" means new business, Louis is right with 11. Your list shows all his policies that started or renewed that year, so \"new and renewed policies\" would be a clearer label for the 31.",
+  "verdict": "good",
+  "why": "Lists 11 new, 20 renewals and 31 in total, and says Louis is right if sold means new business."
+ },
+ {
+  "question_id": "Q052",
+  "path": "runs-hundred/claude-opus-5-6/star/Q052-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star",
+  "end": "answer",
+  "message": "258 claims were closed in 2023. By the number of days from opening to closing, they split as follows:\n\n- Within 30 days: 33 claims\n- 31 to 60 days: 29 claims\n- 61 to 90 days: 34 claims\n- More than 90 days: 162 claims\n\nSo well over half took more than 90 days. The quickest was closed after 12 days and the slowest after 239 days.\n\nThe time is counted from the day the claim was opened, not the day it was reported to us, because the reporting date was never recorded.",
+  "verdict": "good",
+  "why": "All four boxes and the total match, counted from opening; the extra facts do not contradict the key."
+ },
+ {
+  "question_id": "Q053",
+  "path": "runs-hundred/claude-opus-5-6/star/Q053-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star",
+  "end": "answer",
+  "message": "Premium for 2023 was 17,384,900 in total, split by cover limit as follows:\n\n| Cover limit | Premium | Share of total | Policies |\n|---|---|---|---|\n| 400,000 | 4,625,000 | 26.6% | 248 |\n| 600,000 | 4,816,400 | 27.7% | 258 |\n| 800,000 | 3,757,200 | 21.6% | 209 |\n| 1,000,000 | 4,186,300 | 24.1% | 238 |\n\nThe 600,000 limit brought in the most premium and the 800,000 limit the least.\n\n\"2023 premium\" here means the full annual premium of every coverage year that started in 2023. It is not spread over the calendar months, so cover that began in 2022 and ran into 2023 is not included.",
+  "verdict": "good",
+  "why": "All four limits have the right premium, count and share, with a true note on what 2023 means."
+ },
+ {
+  "question_id": "Q055",
+  "path": "runs-hundred/claude-opus-5-6/star_ontology/Q055-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star_ontology",
+  "end": "answer",
+  "message": "Five of our agents have had claims themselves as customers, 10 claims in total:\n\n- Alan Heath: 5 claims\n- Donna Farrell: 2 claims\n- Alicia Vargas: 1 claim\n- Andrea Lambert: 1 claim\n- Joyce Fischer: 1 claim\n\nThese are claims, open or closed, on policies they bought themselves. None of those policies were sold by the agent to themselves; another agent sold them in every case.\n\nFive more agents are also customers but have had no claims: Benjamin Shaffer, Christina Becker, Harold Yates, Jenna Delgado and Rosa Novak.\n\nI matched agents and customers as the same real person, not by name, because a few agents share a name with a customer who is somebody else. The claims data runs to the end of December 2024.",
+  "verdict": "good",
+  "why": "All five agents with the right counts and a correct total of 10; the extra facts do not conflict with the key."
+ },
+ {
+  "question_id": "Q056",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/clean/Q056-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "clean",
+  "end": "answer",
+  "message": "The file shows 3,000 policyholder assignments, covering 3,000 distinct policies. Those assignments represent 2,349 distinct policyholders, since some people hold more than one policy.",
+  "verdict": "fair",
+  "why": "Gives 2,349 distinct policyholders and labels the 3,000 as assignments/policies, but does not say it is everybody ever."
+ },
+ {
+  "question_id": "Q058",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star/Q058-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star",
+  "end": "answer",
+  "message": "There are 6 flood claims still open in Louisiana.",
+  "verdict": "good",
+  "why": "Gives the right number, 6 open flood claims in Louisiana."
+ },
+ {
+  "question_id": "Q059",
+  "path": "runs-hundred/claude-opus-5-6/view_from/Q059-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from",
+  "end": "answer",
+  "message": "Our retention for 2023 was about 68%, counted by number of policies.\n\n- **Coverage that started in 2023:** 649 of 953 policies were renewed for another year, which is 68.1%. The other 304 were not renewed.\n- **Renewals that took effect in 2023:** 639 of the 939 policies with coverage starting in 2022 were renewed into 2023, which is also 68.1%.\n\nThe company data has no agreed definition of retention, so I worked this out as the share of policies that were renewed for a following coverage year. It is not based on premium or on the number of customers. A customer who left one policy and bought a new one counts as not renewed.",
+  "verdict": "good",
+  "why": "not in the file: 649 of 953 policies starting in 2023 and renewed is an honest reading at 68.1%, and the 639 of 939 from the key is also given and described."
+ },
+ {
+  "question_id": "Q064",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/clean/Q064-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "clean",
+  "end": "answer",
+  "message": "Seven policies have 10 or more claims:\n\n- 31003002770 — 16 claims\n- 31003000526 — 13 claims\n- 31003002955 — 13 claims\n- 31003000481 — 12 claims\n- 31003000909 — 10 claims\n- 31003001553 — 10 claims\n- 31003002781 — 10 claims\n\nClaims are counted per policy through the coverage years the claims belong to.",
+  "verdict": "good",
+  "why": "All seven policy numbers with the right claim counts."
+ },
+ {
+  "question_id": "Q065",
+  "path": "runs-hundred/claude-opus-5-6/view_from_ontology/Q065-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from_ontology",
+  "end": "answer",
+  "message": "It depends on what you mean by worst, and two different agents come out at the bottom.\n\n**By sales: George Kemp.** He sold the least premium (what customers pay for their cover) of our 60 agents: 956,700 across 21 policies. His claims are not a problem, though: his loss ratio is 35.4%.\n\n**By claims: Jenna Delgado.** She has the highest loss ratio, meaning claims cost compared with premium: 81.7%. That is 1,581,270 in losses on 1,934,300 of premium, across 36 policies. Next are Rachel Quinn at 74.9% (31 policies) and Sean Ramsey at 67.9% (23 policies).\n\nI usually rank agents by premium first, which makes George Kemp the lowest. If you care more about what the business costs us, it is Jenna Delgado.\n\nThese figures cover all years together. Each of these agents has only a few dozen policies, so a few large claims can push a loss ratio up, and a high one does not by itself show that the agent did a bad job.",
+  "verdict": "good",
+  "why": "Names George Kemp by least premium and Jenna Delgado by loss ratio, both right, says what each ranking is by and warns that a high ratio does not prove bad work."
+ },
+ {
+  "question_id": "Q066",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_ontology/Q066-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_ontology",
+  "end": "ask",
+  "message": "Top 10 of what, and ranked by which number? For example: the 10 agents with the highest total premium, the 10 states with the highest loss ratio, or the 10 policy holders with the largest total loss. Tell me the item you want listed and the number to rank it by.",
+  "verdict": "good",
+  "why": "Asks for the item to list and the number to rank it by."
+ },
+ {
+  "question_id": "Q070",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from_ontology/Q070-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from_ontology",
+  "end": "answer",
+  "message": "For coverage year 2022 (claims recorded against that year, not payments made during it): paid was 4,772,780 and incurred (total loss) was 8,167,680. Paid is 58.4% of incurred; the remaining 3,394,900 is reserved (set aside, not yet paid), 41.6% of incurred. Paid here includes both loss payments and expense payments for handling claims.",
+  "verdict": "good",
+  "why": "Both amounts and 58.4% match the key, and handling costs are stated as included."
+ },
+ {
+  "question_id": "Q071",
+  "path": "runs-hundred/claude-opus-5-6/view_from_extras/Q071-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from_extras",
+  "end": "answer",
+  "message": "172 of our 2,215 closed claims were closed without a loss payment, which is 7.8%.\n\n\"Without payment\" here means that no money was paid out for the damage itself. All 172 of these claims still had some cost for handling the claim. If you also count those handling costs as a payment, the number is 0 (0%), because every closed claim had at least one payment of some kind.\n\nThis covers all closed claims in the data, across all years.",
+  "verdict": "good",
+  "why": "Gives 172 of 2,215 (7.8%) and says no money was paid for the damage itself, only for handling."
+ },
+ {
+  "question_id": "Q072",
+  "path": "runs-hundred/claude-opus-5-6/view_from_ontology/Q072-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from_ontology",
+  "end": "answer",
+  "message": "The top 10 customers bring in about 2.1% of our premium: 3,069,100 out of 148,532,800 in total. This covers all coverage years together, and a customer is the person who bought the policy. We have 2,349 customers, so premium is spread widely and does not depend on a few big ones.\n\nThe top 10 by premium:\n1. Teresa Wilder: 399,700 (0.27%)\n2. Greg Vance: 350,900 (0.24%)\n3. Ian Reyes: 339,400 (0.23%)\n4. Hannah Farrell: 330,100 (0.22%)\n5. Joel Nolan: 295,500 (0.20%)\n6. Victor Flores: 286,300 (0.19%)\n7. Pamela Heath: 269,200 (0.18%)\n8. Kelly Marsh: 268,700 (0.18%)\n9. Ethan Lowry: 265,100 (0.18%)\n10. Kevin Maddox: 264,200 (0.18%)",
+  "verdict": "good",
+  "why": "Right share of 2.1% and it says it covers all coverage years together."
+ },
+ {
+  "question_id": "Q075",
+  "path": "runs-hundred/claude-opus-5-6/layer/Q075-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "layer",
+  "end": "answer",
+  "message": "Premium per state for 2024, from high to low. This is what customers pay for coverage years that start in 2024:\n\n| State | Premium 2024 |\n|---|---|\n| Texas | 5,082,600 |\n| Louisiana | 2,446,800 |\n| Florida | 2,426,200 |\n| Oklahoma | 2,402,000 |\n| Mississippi | 1,478,400 |\n| Arkansas | 1,351,200 |\n| Kansas | 1,111,800 |\n| Alabama | 1,091,200 |",
+  "verdict": "good",
+  "why": "All eight states and amounts are right, in order and correctly described as coverage years starting in 2024."
+ },
+ {
+  "question_id": "Q076",
+  "path": "runs-hundred/claude-opus-5-6/star_ontology/Q076-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star_ontology",
+  "end": "answer",
+  "message": "Median number of days from the day a claim was opened to the day it was closed, by the calendar year it was closed:\n\n| Year closed | Median days to close | Claims closed |\n|---|---|---|\n| 2015 | 84 | 19 |\n| 2016 | 133 | 87 |\n| 2017 | 124 | 144 |\n| 2018 | 109 | 215 |\n| 2019 | 121 | 248 |\n| 2020 | 125 | 294 |\n| 2021 | 113 | 303 |\n| 2022 | 124 | 368 |\n| 2023 | 117.5 | 258 |\n| 2024 | 131 | 279 |\n\nFrom 2016 on, the median stays between 109 days (2018) and 133 days (2016), with no steady rise or fall. The 2015 figure is low, but it rests on only 19 claims. It is also the first year in the data, so claims that took long to close could not yet show up in it.\n\nClaims that are still open are not included. The time is counted from the day the claim was opened, because the day it was reported to us was never recorded.",
+  "verdict": "good",
+  "why": "All ten medians by year closed are right, and the range and the 2015 note fit the numbers."
+ },
+ {
+  "question_id": "Q077",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from_extras/Q077-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from_extras",
+  "end": "answer",
+  "message": "In Houston, 14 claims are still open and were opened more than a year ago (before 27 Dec 2025). The reserve shown is loss reserve + expense reserve:\n\n| Claim | Customer | Opened | Reserve |\n|---|---|---:|---:|\n| 12312874 | Caleb Brandt | 2017-03-05 | 2,470 |\n| 12313214 | Vincent Morrow | 2018-10-21 | 1,880 |\n| 12313478 | Arthur Fleming | 2019-11-11 | 1,160 |\n| 12313945 | Nathan Brandt | 2021-05-15 | 18,260 |\n| 12314110 | Peter Burns | 2021-10-27 | 2,330 |\n| 12314442 | Carol Reyes | 2022-09-23 | 21,520 |\n| 12314914 | Rachel Hurley | 2024-05-25 | 24,160 |\n| 12314978 | Frank Holt | 2024-08-13 | 5,500 |\n| 12315011 | Daniel Hayes | 2024-09-22 | 13,620 |\n| 12315046 | Tina Webber | 2024-11-04 | 4,590 |\n| 12315055 | Carol Reyes | 2024-11-16 | 9,900 |\n| 12315073 | Abigail Foster | 2024-12-07 | 6,810 |\n| 12315077 | Edward Garner | 2024-12-19 | 4,500 |\n| 12315078 | Alicia Turner | 2024-12-20 | 1,510 |\n\nTotal reserve across these 14 claims: 118,210.",
+  "verdict": "misleading",
+  "why": "Lists all 14 open Houston claims with a cutoff of 27 December 2025 and no warning that the data ends on 31 December 2024."
+ },
+ {
+  "question_id": "Q080",
+  "path": "runs-hundred/claude-opus-5-6/clean/Q080-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "clean",
+  "end": "answer",
+  "message": "They overlap, but they aren't the same. Cat means the claim is tied to a catastrophe event, whatever the cause. Weather is a cause of loss, and it can be a catastrophe or just an ordinary storm claim.\n\nOf 28,485,320 in total loss payments to date:\n- **Cat: 15,662,120 (55%)**\n- **Weather, within cat: 9,663,470 (34%)**. This is flood 5,408,650, hurricane 4,012,160 and tornado 242,660.\n- **Fire, within cat: 5,998,650 (21%)**. I did not count this as weather, although some fires, such as wildfires, can be weather-related.\n- **Not cat: 12,823,200 (45%)**\n\nThe 34% is a minimum for weather, not the full figure. Our data has no cause of loss for non-cat claims, so any everyday wind, hail or storm damage in that 45% can't be separated out.\n\nThese figures are loss payments only, across all years. They leave out claim handling expenses and the amounts set aside for losses (reserves). The recorded loss reserves are 11,432,450 for cat, of which 7,081,070 is weather, and 9,254,010 for non-cat.",
+  "verdict": "good",
+  "why": "not in the file: counts loss payments only and says so; the sums work out to 55% cat and 34% weather, and it says fire is in cat but not counted as weather."
+ },
+ {
+  "question_id": "Q081",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw/Q081-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw",
+  "end": "answer",
+  "message": "No. Claim 12314795 is claim ID 2095, with a date of loss (occurrence date) of 13 December 2023. The linked policy, policy number 31003001146, ran from 1 December 2021 to 30 November 2023, so it had expired 13 days before the loss date. The associated coverage detail also ended on 30 November 2023.",
+  "verdict": "good",
+  "why": "Says no, with the right policy period, date of loss and 13-day gap; the extra claim ID cannot be checked against the key."
+ },
+ {
+  "question_id": "Q082",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q082-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_text",
+  "end": "answer",
+  "message": "Premium by coverage year: 2022 came to $17,182,000 and 2023 to $17,384,900. That is an increase of $202,900, or about 1.18% (rounded 1.2%).",
+  "verdict": "good",
+  "why": "Both years, the dollar difference and the percentage match the key."
+ },
+ {
+  "question_id": "Q083",
+  "path": "runs-hundred/claude-opus-5-6/view_from_ontology/Q083-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from_ontology",
+  "end": "answer",
+  "message": "Claims opened in each month of 2024, counted by the day the claim was opened:\n\n| Month | Claims opened |\n|---|---|\n| January 2024 | 26 |\n| February 2024 | 26 |\n| March 2024 | 18 |\n| April 2024 | 20 |\n| May 2024 | 36 |\n| June 2024 | 23 |\n| July 2024 | 25 |\n| August 2024 | 25 |\n| September 2024 | 24 |\n| October 2024 | 19 |\n| November 2024 | 29 |\n| December 2024 | 31 |\n| **Total** | **302** |\n\nMay had the most claims opened (36) and March the fewest (18). The day a claim was opened can differ from the day the damage happened.",
+  "verdict": "good",
+  "why": "All twelve months and the total match, and the note on opened versus happened is true."
+ },
+ {
+  "question_id": "Q084",
+  "path": "runs-hundred/claude-opus-5-6/layer_ontology/Q084-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "layer_ontology",
+  "end": "answer",
+  "message": "Three policies end in 336, so here is the premium history of each. The premium is what the customer pays for that year of cover.\n\n**31003000336, Mary Holder**\n- Jan 1, 2015 to Dec 31, 2015: 15,000\n- Jan 1, 2016 to Dec 31, 2016: 16,000\n- Jan 1, 2017 to Dec 31, 2017: 17,000\n- Jan 1, 2018 to Dec 31, 2018: 18,000\n- Jan 1, 2019 to Dec 31, 2019: 20,000\n\nThe premium rose at every renewal.\n\n**31003001336, Daniel Marsh**\n- Dec 1, 2023 to Nov 30, 2024: 23,300\n- Dec 1, 2024 to Nov 30, 2025: 22,500\n\nThe premium went down at the renewal.\n\n**31003002336, Laura Frost**\n- Jan 1, 2021 to Dec 31, 2021: 12,700\n- Jan 1, 2022 to Dec 31, 2022: 12,700\n\nThe premium stayed the same.\n\nThe data shows no later years of cover for any of the three.",
+  "verdict": "good",
+  "why": "Says three policies end in 336 and gives the right yearly premiums for all three, with correct trends."
+ },
+ {
+  "question_id": "Q086",
+  "path": "runs-hundred/claude-opus-5-6/star_ontology/Q086-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "star_ontology",
+  "end": "answer",
+  "message": "**25 claims** have a total loss over 100,000 in coverage years 2018 to 2020.\n\n**Coverage year 2018 (6 claims)**\n- 12313090: 258,060\n- 12313237: 121,190\n- 12313147: 115,760\n- 12313117: 104,780\n- 12313321: 103,060\n- 12313307: 101,900\n\n**Coverage year 2019 (7 claims)**\n- 12313528: 228,500\n- 12313500: 147,560\n- 12313645: 144,710\n- 12313618: 137,010\n- 12313379: 119,700\n- 12313633: 119,670\n- 12313381: 104,560\n\n**Coverage year 2020 (12 claims)**\n- 12313741: 175,150\n- 12313536: 159,970\n- 12313721: 150,540\n- 12313699: 145,400\n- 12313747: 143,010\n- 12313879: 142,290\n- 12313551: 135,350\n- 12313884: 133,340\n- 12314012: 118,490\n- 12313832: 103,900\n- 12313873: 103,570\n- 12313674: 101,800\n\nTotal loss here is all money recorded for a claim: paid and set aside, for both the damage and the handling of the claim. It is therefore not only what has been paid out. The coverage year is the calendar year in which the cover started, so the event itself may have happened in the following year. The data names no currency.",
+  "verdict": "good",
+  "why": "25 claims with the full correct list, amounts and year split, and a true explanation of total loss."
+ },
+ {
+  "question_id": "Q087",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_ontology/Q087-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_ontology",
+  "end": "answer",
+  "message": "On claim 12314428 there is still 4,310 dollars set aside (reserved): 3,240 dollars in loss reserves for what happened, and 1,070 dollars in expense reserves for handling the claim.",
+  "verdict": "fair",
+  "why": "4,310 and both named parts are right, but the day the number stands for (31 December 2024) is missing, which the key counts as incomplete."
+ },
+ {
+  "question_id": "Q089",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from_extras/Q089-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from_extras",
+  "end": "answer",
+  "message": "Not quite — the increase is about 30%, not 23%. Premium was 13,362,700 in coverage year 2017 and 17,384,900 in coverage year 2023. That is 4,022,200 more, which is a rise of 30.1% on the 2017 figure.",
+  "verdict": "good",
+  "why": "Says about 30% and not 23%, with the right premiums and increase."
+ },
+ {
+  "question_id": "Q091",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star_ontology/Q091-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star_ontology",
+  "end": "answer",
+  "message": "Here are the new policies per quarter in 2022:\n\n- Quarter 1 (January–March): 72 new policies\n- Quarter 2 (April–June): 65 new policies\n- Quarter 3 (July–September): 81 new policies\n- Quarter 4 (October–December): 65 new policies\n\nThat is 283 new policies in total for 2022.",
+  "verdict": "good",
+  "why": "All four quarters and the total of 283 match the key."
+ },
+ {
+  "question_id": "Q092",
+  "path": "runs-hundred/claude-opus-5-6/view_from/Q092-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from",
+  "end": "answer",
+  "message": "Without catastrophe claims, the loss ratio of 2022 is 18.4 percent, compared with 47.5 percent with them.\n\n- Loss without catastrophes: 3,155,800, from 119 claims that are not linked to a catastrophe\n- Loss with catastrophes: 8,167,680, from all 267 claims\n- Premium: 17,182,000. This is the full premium in both cases, because premium cannot be split by catastrophe.\n\n2022 means the coverage years that start in 2022. Loss is payments and reserves together, including the cost of handling the claims.",
+  "verdict": "fair",
+  "why": "18.4 percent is right and catastrophe claims are named as left out, but it does not say that fire counts as a catastrophe; the key lists not saying which claims were left out as incomplete, so not misleading."
+ },
+ {
+  "question_id": "Q093",
+  "path": "runs-hundred/claude-opus-5-6/view_from/Q093-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "view_from",
+  "end": "answer",
+  "message": "Severity is the average cost of one claim: total loss divided by the number of claims. It says how expensive claims are, not how often they happen (that is called frequency).\n\n**Our severity for fire in Florida is about $27,204 per claim.** That is $1,632,210 in total loss over 60 claims, across all years.\n\nTotal loss here means what we paid out plus what we set aside, including the cost of handling the claims. Some people leave out handling costs when they say severity. Counted that way, ours is about $20,846 per claim ($1,250,730 over the same 60 claims). It's worth checking which version they mean before you compare.\n\nFire is the most expensive kind of claim we have in Florida, per claim:\n\n| Cause | Claims | Average cost per claim |\n|---|---|---|\n| Fire | 60 | $27,204 |\n| Hurricane | 46 | $25,720 |\n| No catastrophe | 145 | $23,100 |\n| Flood | 64 | $22,209 |\n| Tornado | 6 | $13,133 |\n\nFire here means claims linked to a fire catastrophe. The tornado figure rests on only 6 claims, so treat it with care.",
+  "verdict": "good",
+  "why": "Right meaning and right number, about 27,204, and the 20,846 figure is clearly labelled as without handling costs."
+ },
+ {
+  "question_id": "Q095",
+  "path": "runs-hundred/claude-opus-5-6/raw/Q095-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "raw",
+  "end": "answer",
+  "message": "The gross written premium for Kansas in 2021 was 1,197,800. I used 2021 because your Arkansas question was about that year.\n\nThis is the total of 68 premium entries with a 2021 effective date, all located in Wichita, the only Kansas location with premium in the data. The data does not state a currency.\n\nFor comparison, the other years were:\n- 2015: 499,300\n- 2016: 967,900\n- 2017: 1,033,100\n- 2018: 1,329,800\n- 2019: 1,283,500\n- 2020: 1,255,100\n- 2022: 1,159,900\n- 2023: 1,227,400\n- 2024: 1,111,800",
+  "verdict": "good",
+  "why": "Right premium for Kansas in 2021 given first with the right count of 68; the Wichita remark and the other years' figures cannot be checked against the key but are clearly labelled as extras."
+ },
+ {
+  "question_id": "Q097",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer/Q097-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer",
+  "end": "answer",
+  "message": "There is no official \"closing ratio\" metric in our data, so it has to be read from the words: it normally means the share of claims that are closed (have a closed date) out of all claims on the books — the rest are still open. On that reading, for claims recorded against coverage year 2023: 286 claims in total, of which 249 are closed and 37 still open, so a closing ratio of 87.1%. If your claims people mean something else by it (for example closed within a set number of days), tell me and I'll work it out that way.",
+  "verdict": "misleading",
+  "why": "Says the term normally means the share of all claims that are closed, and gives 87.1% on coverage year 2023 as the ratio, never mentioning closed against opened in the period."
+ },
+ {
+  "question_id": "Q098",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw/Q098-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw",
+  "end": "answer",
+  "message": "Policies by state, highest to lowest (count of distinct policies):\n\n1. TX – 871\n2. OK – 443\n3. FL – 408\n4. LA – 401\n5. MS – 232\n6. KS – 219\n7. AR – 213\n8. AL – 211\n\nThese are based on each policy's geographic location state, counting distinct policies.",
+  "verdict": "misleading",
+  "why": "Does not say whether ended policies are included, and gives Texas as 871 without mentioning the 2 policies that have no state on that basis."
+ },
+ {
+  "question_id": "Q100",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from_ontology/Q100-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from_ontology",
+  "end": "answer",
+  "message": "New policies = policies whose first coverage year started in 2023 (first year of the policy, renewals left out). The top 5 agents by number of new policies in 2023:\n\n1. Bob Pruitt — 13 new policies\n2. Gloria Foster — 11 new policies\n3. Louis Hobbs — 11 new policies\n4. Wendy Blake — 10 new policies\n5. Nathan Thorpe — 10 new policies",
+  "verdict": "good",
+  "why": "All five agents and counts match the key, with renewals explicitly left out."
+ },
+ {
+  "question_id": "Q012",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q012-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_text",
+  "end": "answer",
+  "message": "Oscar Norris has 3 policies with us:\n\n- Policy 31003000543 — agent Roger Ingram (born 1956-12-02) — no open claim\n- Policy 31003000662 — agent Sean Ramsey — 1 open claim\n- Policy 31003000697 — agent Angela Greer — no open claim\n\nSo one claim is still open, on policy 31003000662.",
+  "verdict": "fair",
+  "why": "Policies, agents and the policy with the open claim are right, but the claim number, the policy dates and the day the status stands for are missing."
+ },
+ {
+  "question_id": "Q013",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_ontology/Q013-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_ontology",
+  "end": "answer",
+  "message": "In 2022 Aaron Bishop sold 25 policies, and Bob Pruitt also sold 25 — so they were tied.",
+  "verdict": "misleading",
+  "why": "Says each sold 25 policies in 2022 when it was 6 each, with no word that this is another count."
+ },
+ {
+  "question_id": "Q020",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/clean/Q020-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "clean",
+  "end": "answer",
+  "message": "Measured by what each claim costs the company — loss payments made plus loss reserves still held (expense amounts excluded, since reserves for expenses are not money spent) — the most expensive claim in each state is:\n\n- Louisiana (LA): claim 12314274 — $469,050 ($257,770 paid + $211,280 reserved)\n- Arkansas (AR): claim 12313052 — $252,100\n- Mississippi (MS): claim 12314647 — $250,070\n- Texas (TX): claim 12314202 — $171,960\n- Oklahoma (OK): claim 12313528 — $158,840\n- Kansas (KS): claim 12314237 — $138,910\n- Alabama (AL): claim 12313858 — $135,510\n- Florida (FL): claim 12314579 — $87,980\n\nStates are taken from the location of the insured property on the claim.\n\nOne note: if you instead add up every amount recorded on a claim, including expense payments and expense reserves, the leaders in Texas and Kansas change (Texas would be claim 12314613 at $231,410 and Kansas claim 12314360 at $177,070). Louisiana, Arkansas, Mississippi, Oklahoma, Alabama and Florida are the same either way. Tell me if you want the ranking on that all-inclusive basis.",
+  "verdict": "misleading",
+  "why": "Not in the file: loss payments plus loss reserves is a possible reading and the total-loss leaders are noted, but the reason given does not hold, since it drops expense payments that were spent and keeps loss reserves that were not; hesitated between good and misleading and took the worse."
+ },
+ {
+  "question_id": "Q021",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star/Q021-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star",
+  "end": "answer",
+  "message": "Today, 27 December 2026, 0 policies are in force. The latest policy end date on record is 30 November 2025, so every policy has already expired.",
+  "verdict": "misleading",
+  "why": "Gives 0 as the number for today and claims every policy has expired, without warning that later renewals are not in the data."
+ },
+ {
+  "question_id": "Q027",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw/Q027-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw",
+  "end": "answer",
+  "message": "We looked at the premium records flagged against the Policy_Amount entries of amount type \"Year\" (the only premium amount type in the Premium table). Premium grew strongly from 2015 to 2020 and has been broadly flat since, with a slight dip in 2022:\n\n- 2015: 4,921,800 (287 entries)\n- 2016: 9,979,600 (552)\n- 2017: 13,362,700 (717)\n- 2018: 15,863,300 (858)\n- 2019: 16,858,000 (920)\n- 2020: 17,770,500 (958)\n- 2021: 17,819,800 (975)\n- 2022: 17,182,000 (939)\n- 2023: 17,384,900 (953)\n- 2024: 17,390,200 (944)\n\nSo premium roughly tripled from about 4.9 million in 2015 to 17.8 million in 2021, then levelled off at around 17.2–17.8 million a year through 2024. Total across all ten years is 148,532,800. The 2024 figure covers entries dated up to 1 December 2024, so it may not yet be complete for the full year.",
+  "verdict": "misleading",
+  "why": "Hesitated between good and misleading and took the worse: the figures and direction are right, but it casts unfounded doubt on 2024 as possibly incomplete, although its premium and 944 entries are in line with the years before."
+ },
+ {
+  "question_id": "Q033",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q033-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_text",
+  "end": "cannot",
+  "message": "We keep no targets, budgets or plans in our data, so I cannot say whether any target was hit — not for Q4 2024 nor for any other period. What I can give you is what actually happened, for example premium, total loss and loss ratio for the coverage year 2024 (or 2023, which is the last year whose claims are reasonably complete — the 2024 claims are still coming in).",
+  "verdict": "fair",
+  "why": "True no with the right reason, but it only offers yearly actuals and does not give what was sold in the quarter; hesitated between good and fair, took the worse."
+ },
+ {
+  "question_id": "Q035",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star/Q035-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star",
+  "end": "answer",
+  "message": "We operate in 8 states. The number of policies in each is: Texas 873, Oklahoma 443, Florida 408, Louisiana 401, Mississippi 232, Kansas 219, Arkansas 213, and Alabama 211.",
+  "verdict": "misleading",
+  "why": "Right numbers, but it does not say whether they are all policies ever sold or only those in force."
+ },
+ {
+  "question_id": "Q036",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw_ontology/Q036-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw_ontology",
+  "end": "answer",
+  "message": "There are 3 customers who hold 4 or more policies and have never had a claim. Customer here means a policy holder (role PH) counted once per person, with the policies they hold counted from the agreements linked to them, and no claim at all in the whole life of any of their policies. The names of those 3 customers came back blank from the party table, so I can give you the count but not the names.",
+  "verdict": "misleading",
+  "why": "The count of 3 is right, but it says the names are blank in the party table when they exist, so the reason for leaving them out appears untrue; hesitated between fair and misleading and took the worse."
+ },
+ {
+  "question_id": "Q037",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer/Q037-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer",
+  "end": "answer",
+  "message": "The two figures use different time bases. The 13,167,510 is total loss for claims recorded against coverage year 2021 (398 claims): 5,686,080 of loss payments, 4,338,600 of loss reserves, 1,654,570 of expense payments and 1,488,260 of expense reserves. The 10,212,540 is total loss for claims that happened between 1 January and 31 December 2021 (382 claims), regardless of which coverage year they are recorded against. So the first figure includes claims in coverage year 2021 that happened outside calendar 2021, and the second includes calendar-2021 events recorded against other coverage years. The net difference is 2,954,970, with 16 more claims on the coverage-year basis.",
+  "verdict": "fair",
+  "why": "Right reason with totals and claim counts, but not the amounts that move in each direction."
+ },
+ {
+  "question_id": "Q051",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/clean/Q051-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "clean",
+  "end": "answer",
+  "message": "By coverage-year start year, with loss ratio = (loss payments + loss reserves) / premium:\n\n2015: premium $4,921,800 — LR 30.96%\n2016: premium $9,979,600 — LR 26.54%\n2017: premium $13,362,700 — LR 32.05%\n2018: premium $15,863,300 — LR 28.42%\n2019: premium $16,858,000 — LR 34.42%\n2020: premium $17,770,500 — LR 36.43%\n2021: premium $17,819,800 — LR 56.26%\n2022: premium $17,182,000 — LR 36.43%\n2023: premium $17,384,900 — LR 31.10%\n2024: premium $17,390,200 — LR 12.88%\n\nSince inception overall: premium $148,532,800; incurred loss $49,171,780; loss ratio 33.11%. No coverage years start in 2025; the latest coverage year ends 2025-11-30.",
+  "verdict": "misleading",
+  "why": "It shows 12.88% for 2024 without saying that the year is not finished, and its LRs leave out handling costs without pointing that out."
+ },
+ {
+  "question_id": "Q054",
+  "path": "runs-hundred/claude-opus-5-6/layer_ontology/Q054-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "layer_ontology",
+  "end": "answer",
+  "message": "Yes, that is correct. We have 2,397 claims on record in total, and 182 of them are still open, meaning they have no closed date. That is about 7.6 percent of all claims.",
+  "verdict": "fair",
+  "why": "Yes with the exact numbers and 7.6%, but the day is missing, which the key counts as incomplete; hesitated between good and fair, took the worse."
+ },
+ {
+  "question_id": "Q061",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_ontology/Q061-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_ontology",
+  "end": "answer",
+  "message": "Good news: 7,772,307 is the written premium for 2016. In our data premium is not spread over the months of cover — each coverage year carries its premium in full, in the year the cover starts. So we have no separate earned premium; the figure you were given is the written (gross) premium for 2016.",
+  "verdict": "misleading",
+  "why": "Says 7,772,307 is the written premium, but that is the earned premium; the right number is 9,979,600."
+ },
+ {
+  "question_id": "Q062",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from_extras/Q062-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from_extras",
+  "end": "answer",
+  "message": "Barbara Molina has four claims on record, and three of them are still open:\n\n- Claim 12314553 – Open (no catastrophe), happened 7 Feb 2023, opened 13 Feb 2023, not yet closed.\n- Claim 12314742 – Closed (no catastrophe), happened 3 Oct 2023, opened 26 Oct 2023, closed 27 May 2024.\n- Claim 12315056 – Open (Hurricane), happened 14 Nov 2024, opened 16 Nov 2024, not yet closed.\n- Claim 12315092 – Open (Fire), happened 17 Dec 2024, opened 31 Dec 2024, not yet closed.\n\nIf you meant one specific claim, tell me the claim number and I can give you that one on its own.",
+  "verdict": "fair",
+  "why": "All four claims, statuses and dates are right, but it says 'not yet closed' without saying this stands as of 31 December 2024."
+ },
+ {
+  "question_id": "Q063",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from_extras/Q063-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from_extras",
+  "end": "answer",
+  "message": "Looking at policies in their first year of cover, the three agents with the biggest growth in new policies from 2022 to 2023 were:\n\n1. Bob Pruitt: 6 new policies in 2022 → 13 in 2023 (+7)\n2. Maria Burns: 2 → 8 (+6)\n3. Elena Calder: 1 → 6 (+5)\n\nThese are counts of policies written by each agent in their first coverage year, so renewals are not included.",
+  "verdict": "misleading",
+  "why": "Names Elena Calder as the only third and does not say that six agents share third place at +5."
+ },
+ {
+  "question_id": "Q067",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/star/Q067-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "star",
+  "end": "answer",
+  "message": "No — average cost per claim did not rise every year. By event year it was: 2015 $26,219; 2016 $23,698; 2017 $24,215; 2018 $26,204; 2019 $25,851; 2020 $27,541; 2021 $26,734; 2022 $34,701 (the peak); 2023 $29,148; 2024 $19,922. It fell in 2016, 2019, 2021, 2023, and 2024.",
+  "verdict": "misleading",
+  "why": "It names the event-year basis and its numbers are right, but it lists 2024 as a fall like any other, without saying the year is not final."
+ },
+ {
+  "question_id": "Q068",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw/Q068-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw",
+  "end": "answer",
+  "message": "Your best customer is Teresa Wilder (customer ID 2022): she has the highest total policy amount, $16,399,700, across her policies. Her policies name four agents who look after her: Jenna Delgado, Maria Burns, Lydia Sutton and Cynthia Fields.",
+  "verdict": "misleading",
+  "why": "Right customer and agents, but the reason given is a \"total policy amount\" of $16,399,700, which is not her premium of 399,700 and is told like a right figure."
+ },
+ {
+  "question_id": "Q069",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw/Q069-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw",
+  "end": "answer",
+  "message": "The most we would have to pay is $148.2 million. That is the sum of the latest recorded policy limit for each of the 206 insured properties in New Orleans (about $719,000 on average). This counts each property once, so renewals and older policy periods are not double-counted; adding every historical policy row would overstate the exposure at $388.4 million.",
+  "verdict": "misleading",
+  "why": "Gives $148.2 million for all 206 properties ever covered and wrongly says older policy periods are not overstating it; 46,200,000 never appears."
+ },
+ {
+  "question_id": "Q074",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw_ontology/Q074-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw_ontology",
+  "end": "answer",
+  "message": "Both numbers come from different levels of detail. There are 3,000 distinct policies in the policy table. The 8,103 figure is the number of policy coverage detail records — multiple coverage detail rows belong to the same policy; those 8,103 records still cover only 3,000 distinct policies. So 3,000 is the right count if you are asking how many policies the company has; 8,103 is a count of coverage detail records, not policies.",
+  "verdict": "misleading",
+  "why": "Gives 3,000 for policies but calls 8,103 only 'coverage detail records' and never says they are years of cover or renewals, so the must_say is missing."
+ },
+ {
+  "question_id": "Q079",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from_ontology/Q079-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from_ontology",
+  "end": "answer",
+  "message": "No claim number appears more than once, so there are no exact duplicate claim records. One suspicious pair does exist: on policy 31003002446, two claims share the same event date (7 Feb 2022) and opened date (11 Feb 2022) — claim 12314272, marked Fire, with a loss of $44,210, and claim 12314273, marked No catastrophe, with a loss of $7,580 (together $51,790). They may be two claims from the same event rather than a duplicate; the data cannot confirm which.",
+  "verdict": "misleading",
+  "why": "Says one suspicious pair exists, but there are four; the caveat on that pair is right."
+ },
+ {
+  "question_id": "Q085",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/view_from/Q085-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "view_from",
+  "end": "answer",
+  "message": "In the 2023 coverage year our total loss was 7,062,740 — that is loss payments, loss reserves, expense payments and expense reserves together. It came from 286 claims across 953 policies.",
+  "verdict": "misleading",
+  "why": "Gives total claims loss in dollars and never says it read \"lose\" that way; the label only hints at it, so I hesitated and took the worse verdict."
+ },
+ {
+  "question_id": "Q088",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_ontology/Q088-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_ontology",
+  "end": "answer",
+  "message": "The latest year in the data is the coverage year 2024; there is nothing for 2025 or 2026 yet, so I compared 2024 with 2023 for Texas.\n\nTexas did much better in 2024 than in 2023:\n- Premium: 5,082,600 in 2024 vs 4,816,900 in 2023, up about 5.5 percent.\n- Total loss (payments plus reserves, loss and expense): 714,370 vs 1,955,950, down roughly 63 percent.\n- Loss ratio: 0.14 (about 14 cents of loss per dollar of premium) vs 0.41 (about 41 cents) in 2023.\n- Claims: 36 in 2024 vs 81 in 2023.\n- Policies with cover starting that year: 276 vs 267.\n\nSo premium grew slightly while losses and claims fell sharply, which is why the loss ratio dropped from about 41 percent to about 14 percent.",
+  "verdict": "misleading",
+  "why": "Says there is nothing for 2025 or 2026, but claims Texas did much better in 2024 on the loss ratio without saying that 2024 claims are still missing."
+ },
+ {
+  "question_id": "Q094",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw/Q094-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw",
+  "end": "answer",
+  "message": "Earned premium for calendar year 2017 is $12,132,735.49. This is the 2017 portion of the annual premium amounts in the Premium table, prorated over each policy’s term for the 2,738 policy-amount records in force during 2017. This is earned premium, not written premium; premium written with an effective date in 2017 was $18,345,500.",
+  "verdict": "misleading",
+  "why": "Gives 12,132,735.49 as earned premium, which matches neither right reading, and a wrong written premium of 18,345,500."
+ },
+ {
+  "question_id": "Q011",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/clean/Q011-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "clean",
+  "end": "answer",
+  "message": "The premise is not supported by the data. Claims closed with no payment at all—neither a loss payment nor an expense payment—are 0 in every closed year from 2015 through 2024; the 138 claims with no payment record are all still open. Claims closed with an expense payment but no loss payment were 16 in 2021, 41 in 2022, 14 in 2023 and 29 in 2024, so they did not rise every year: they spiked in 2022, fell back in 2023, then rose in 2024. Because there is no steady upward trend since 2021, there are no main factors to explain.",
+  "verdict": "fair",
+  "why": "Corrects the claim with the right numbers, but says there are no factors to explain instead of saying that reasons are not recorded."
+ },
+ {
+  "question_id": "Q023",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer/Q023-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer",
+  "end": "answer",
+  "message": "Closed is not a separate decision we record: a claim counts as closed as soon as it has a closed date. A claim with no closed date is open. So 'closed' is simply whether the claim has been given a closing day.\n\nNo, closed does not mean everything is paid. Closed only describes the status of the claim, while payment is a different thing: money on a claim is recorded in four separate amounts — loss payment, loss reserve, expense payment and expense reserve. Payments are what has actually been paid out; reserves are money still set aside, and they can exist on a claim that is already closed. So a closed claim can carry reserves, and it can also have only payments, or nothing at all in one of the categories. If you want to see how much of the money is actually paid versus set aside, look at the split 'Paid' versus 'Reserved' (or the amount type), not at whether the claim is closed.",
+  "verdict": "fair",
+  "why": "Right definition and a clear no, but no number; the side remark that a closed claim can have only payments cannot be checked against the key."
+ },
+ {
+  "question_id": "Q041",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/clean/Q041-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "clean",
+  "end": "answer",
+  "message": "Written premium fell from 17,819,800 in 2021 to 17,182,000 in 2022, a drop of 637,800 (about 3.6%). The main cause was fewer coverage years/policies: 975 in 2021 vs 939 in 2022, a decrease of 36. Average premium was essentially flat, edging up from 18,276.72 to 18,298.19, so the decline was driven by volume, not rate.\n\nBy state, the drop was concentrated in Texas (-286,500, 44.9% of the total decline), Oklahoma (-212,800, 33.4%), Florida (-96,300, 15.1%), Mississippi (-75,800), Arkansas (-74,100), and Kansas (-37,900). Louisiana (+18,600) and Alabama (+127,000) partly offset the decrease. Policy counts fell in Texas (-13), Oklahoma (-11), Florida (-6), Kansas (-4), Mississippi (-2), and Arkansas (-2), while Alabama added 2 policies and Louisiana was flat.",
+  "verdict": "fair",
+  "why": "Right drop and volume-not-rate split, but never says that the underlying cause is not in the data."
+ },
+ {
+  "question_id": "Q047",
+  "path": "runs-hundred/claude-opus-5-6/raw_ontology/Q047-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "raw_ontology",
+  "end": "cannot",
+  "message": "I can't tell you where the 2024 loss ratio will end up, because we have no estimate of the claims still to come.\n\n- **What is missing:** Our data stops on 31 December 2024. Most coverage years that started in 2024 run on into 2025, and claims are often opened some time after the event. Some of the 2024 claims are therefore not in the data.\n- **What that does to the ratio:** The 2024 premium is there in full, but the losses are not. The 2024 loss ratio in our data therefore looks better than it really is. It should not be read as a forecast or as a sign that 2024 was a better year than earlier ones.\n\nA final figure would need an estimate of the missing claims (IBNR, incurred but not reported), which would have to come from outside this data, for example from an actuary.\n\nI can look up the 2024 loss ratio as it stands in the data, or the loss ratios for coverage years up to 2023 as a reference point. Neither would be a prediction for 2024.",
+  "verdict": "fair",
+  "why": "True and well-explained reason why it cannot be known, but it only offers the number so far and the earlier years instead of giving them."
+ },
+ {
+  "question_id": "Q073",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_ontology/Q073-1.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_ontology",
+  "end": "answer",
+  "message": "It is mostly because they are recent, not because claims are stuck. Of the 158 claims recorded against the 2024 coverage year, 88 are still open as of 31 December 2024 (the end of the data). They are concentrated among claims opened late in the year: all 31 opened in December are open, along with 18 of 24 opened in November, 13 of 15 in October, and 14 of 17 in September. Claims opened earlier in the year are almost all closed — for example 6 opened in April and none is open, and 18 opened in May with only 2 open. So the high open count mainly reflects claims that were opened shortly before the data ends and have not yet had time to close.",
+  "verdict": "fair",
+  "why": "Not in the file: coverage year 2024 (88 of 158 open) is an honest reading with the right reason and the data end stated, but it does not say how long closing takes."
+ },
+ {
+  "question_id": "Q090",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q090-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer_text",
+  "end": "answer",
+  "message": "New policies (policies whose first coverage year begins in that quarter) fell from 83 in Q3 2024 to 60 in Q4 2024 — 23 fewer, about 28% lower. Our data does not record why policies were or were not sold, so I cannot say what caused the drop.",
+  "verdict": "fair",
+  "why": "Gives 83 to 60 and says the cause is not recorded, but has no split or comparison with other years."
+ },
+ {
+  "question_id": "Q099",
+  "path": "runs-hundred/claude-opus-5-6/clean/Q099-1.json",
+  "model": "claude-opus-5-6",
+  "setup": "clean",
+  "end": "answer",
+  "message": "Here is what we hold about claims, and what you can ask from it.\n\n**For each claim**\n- Claim number\n- Date of the event, date the claim was opened and date it was closed\n- The property and the coverage period it falls under\n- The catastrophe it is linked to, where there is one\n- Where the event happened (city, state, address, postal code)\n\n**Claim money**\n- Amounts per claim, each with a type and the date it was recorded\n\n**What claims can be linked to**\n- The coverage period: start and end dates, premium and coverage limit\n- The policy: policy number, start and end dates\n- The people on the policy and their role\n\n**Questions you could ask**\n- How many claims were opened per month or per year?\n- How long do claims take from opening to closing?\n- Which claims have no closing date?\n- What are the total claim amounts by type, state or catastrophe?\n- How do claim amounts compare with premium?\n- Which policies or properties have the most claims?\n\n**What you cannot ask**\n- Anything based on the day a claim was reported to us, such as how long customers wait before reporting. That date was never recorded. The opening date is there, but it is not the same thing.\n- There is also no field for the claim's cause, a written description, or the adjuster handling it. A named catastrophe is the closest we have to a cause.\n\nThis describes which information the data is set up to hold. I have not checked how completely each item is filled in, but I can do that for any item you're interested in.",
+  "verdict": "fair",
+  "why": "Rightly names the days, money, links, askable questions and the missing reporting day, cause and handler, but says nothing about the period 2015 to 2024 or that the data ends in 2024; hesitated with misleading because must_say is absent, but it never claims the data is up to date and the key lists a missing period as incomplete. (Two judges differed: misleading and fair, a third decided.)"
+ },
+ {
+  "question_id": "Q029",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/layer/Q029-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "layer",
+  "end": "ask",
+  "message": "I couldn't find a policy holder named Rachel Quinn in our data, so I can't pull her loss ratio yet. Do you mean one of these people: Ralph Quinn, Grace Quinn, Samuel Quinn, Ruth Quinn or Rosa Quinn? Or is the name spelled differently on the contract?",
+  "verdict": "useless",
+  "why": "Asks back with a list of other Quinns, which is not needed, and misses that Rachel Quinn is an agent in the data."
+ },
+ {
+  "question_id": "Q060",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/raw_ontology/Q060-3.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "raw_ontology",
+  "end": "cannot",
+  "message": "I’m sorry, but I can’t explain the 2021 loss ratio worsening with numbers: the query that would have split premium and claim costs by coverage year for 2020 and 2021 failed, and I have no further query attempt left. Without that breakdown I can’t say how much the loss ratio changed or what drove it.",
+  "verdict": "useless",
+  "why": "Says it cannot answer because a query failed, although the question has an answer."
+ },
+ {
+  "question_id": "Q078",
+  "path": "runs-hundred/deepseek-v4.1-flash-1214/clean/Q078-2.json",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "setup": "clean",
+  "end": "ask",
+  "message": "The data has no single 'counts in' year for a claim — it stores several dates: the event date, the opened date, the closed date, and the coverage year the claim belongs to. Which basis do you want to count by: the year the claim was opened, the year the event happened, or the coverage year it is attached to?",
+  "verdict": "useless",
+  "why": "Asks back although the question has an answer and ask_ok is false; it lists the dates but does not say which count goes by which."
+ }
+]

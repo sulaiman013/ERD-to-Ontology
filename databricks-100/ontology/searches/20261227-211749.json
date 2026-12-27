@@ -1,0 +1,326 @@
+{
+ "twister damage": [
+  "Storm and weather",
+  "Claim",
+  "Claim expenses"
+ ],
+ "which policies are still running": [
+  "Active policy",
+  "Policy",
+  "Policies without claims"
+ ],
+ "who are our top clients": [],
+ "how much did we actually hand over to people": [
+  "Paid out",
+  "Time to close a claim",
+  "Same person, entered twice"
+ ],
+ "money put aside for the future": [
+  "Reserves",
+  "Paid out",
+  "Last year, this year, lately"
+ ],
+ "what did lawyers and experts cost us": [
+  "Claim expenses",
+  "Total loss",
+  "Time to close a claim"
+ ],
+ "how bad is a normal claim": [
+  "Claim expenses",
+  "Claim",
+  "Total loss"
+ ],
+ "did this salesperson insure himself": [
+  "Own policy (sold to themselves)",
+  "Agent (who sold it)",
+  "Policy holder (customer)"
+ ],
+ "is it the same guy with two entries": [
+  "Same person, entered twice",
+  "Finding a person by name",
+  "Time to close a claim"
+ ],
+ "did we earn anything": [
+  "Profit and running costs",
+  "Paid out",
+  "What we do not know about a claim"
+ ],
+ "figures for this month": [
+  "Last year, this year, lately",
+  "Where our data begins and ends",
+  "Paid out"
+ ],
+ "why does 2024 look so good": [
+  "2024 is not final",
+  "Where our data begins and ends",
+  "Last year, this year, lately"
+ ],
+ "max payout if everything burns down": [
+  "Paid out",
+  "Cover limit",
+  "Total loss"
+ ],
+ "customers who walked away": [
+  "Renewal, retention and lapse",
+  "What we do not know about people and policies",
+  "Policies without claims"
+ ],
+ "star seller": [
+  "Best and worst",
+  "Agent (who sold it)"
+ ],
+ "accident happened after the contract ran out": [
+  "Outside the coverage dates",
+  "Claim",
+  "Which year is meant"
+ ],
+ "what do people pay us per year": [
+  "Average premium",
+  "Premium",
+  "Paid out"
+ ],
+ "does it smell like fraud": [
+  "Claims to check (three rules)",
+  "Time to close a claim",
+  "Open claim"
+ ],
+ "LR": [
+  "Loss ratio",
+  "What we do not know about people and policies"
+ ],
+ "blazes": [],
+ "who brought in the guy who sold this": [
+  "Agent (who sold it)",
+  "Who sold to whom (connected people)"
+ ],
+ "home vs car insurance": [
+  "What we do not know about people and policies",
+  "Policies without claims",
+  "Cover limit"
+ ],
+ "why did that claim get turned down": [
+  "What we do not know about a claim",
+  "Total loss",
+  "Open claim"
+ ],
+ "how quick are we with cases": [
+  "Time to close a claim",
+  "Open claim",
+  "Claim"
+ ],
+ "which part of the country": [
+  "Place (state and city)"
+ ],
+ "gale": [
+  "Claim expenses",
+  "Premium"
+ ],
+ "VIP accounts": [
+  "Premium"
+ ],
+ "what is our turnover": [
+  "Premium"
+ ],
+ "how long have people stayed with us": [
+  "Renewal, retention and lapse",
+  "Time to close a claim",
+  "Last year, this year, lately"
+ ],
+ "money still owed on files": [
+  "Paid out",
+  "Reserves",
+  "Claim"
+ ],
+ "two Marys in the list": [
+  "Same person, entered twice",
+  "Finding a person by name"
+ ],
+ "is the broker a customer too": [
+  "Agent (who sold it)",
+  "Person with two roles",
+  "Policy holder (customer)"
+ ],
+ "how often do things go wrong": [
+  "Severity and frequency",
+  "Time to close a claim",
+  "Same person, entered twice"
+ ],
+ "zip codes": [
+  "Place (state and city)"
+ ],
+ "never filed anything": [
+  "Claim",
+  "What we do not know about a claim",
+  "Policies without claims"
+ ],
+ "deals made in spring": [],
+ "what does a contract bring in altogether": [
+  "Policy"
+ ],
+ "how much are the folks at the coast insured for": [
+  "Cover limit",
+  "Severity and frequency",
+  "Policy"
+ ],
+ "oldest contracts we have": [
+  "Policy",
+  "What we do not know about a claim",
+  "What we do not know about people and policies"
+ ],
+ "brokers with bad results": [
+  "Policies without claims"
+ ],
+ "claims nobody has finished": [
+  "Open claim",
+  "Claim",
+  "Time to close a claim"
+ ],
+ "numbers for the coming year": [
+  "Last year, this year, lately",
+  "Where our data begins and ends",
+  "2024 is not final"
+ ],
+ "cars or homes": [
+  "What we do not know about people and policies",
+  "Place (state and city)"
+ ],
+ "he sold it to his own name": [
+  "Own policy (sold to themselves)",
+  "Agent (who sold it)",
+  "Who sold to whom (connected people)"
+ ],
+ "how good is our book": [
+  "Policy"
+ ],
+ "the river came into the house": [],
+ "total bill for the damage": [
+  "Total loss",
+  "Claim",
+  "Claim expenses"
+ ],
+ "does the result say 0 because we have nothing on it": [
+  "Zero, none and not known",
+  "What we do not know about a claim",
+  "Same person, entered twice"
+ ],
+ "claims from the wrong period": [
+  "Claims to check (three rules)",
+  "What we do not know about a claim",
+  "Claim"
+ ],
+ "premium": [
+  "Premium",
+  "Average premium",
+  "Loss ratio"
+ ],
+ "loss ratio": [
+  "Loss ratio",
+  "2024 is not final",
+  "Total loss"
+ ],
+ "total loss": [
+  "Total loss",
+  "Loss ratio",
+  "Claim"
+ ],
+ "claim": [
+  "Claim",
+  "Open claim",
+  "Claim expenses"
+ ],
+ "open claim": [
+  "Open claim",
+  "Claim",
+  "Claim expenses"
+ ],
+ "policy": [
+  "Policy",
+  "Policies without claims",
+  "Active policy"
+ ],
+ "policy holder": [
+  "Policy holder (customer)",
+  "Person with two roles",
+  "Active policy"
+ ],
+ "agent": [
+  "Agent (who sold it)",
+  "Person with two roles",
+  "Best and worst"
+ ],
+ "catastrophe": [
+  "Catastrophe",
+  "Severity and frequency",
+  "Storm and weather"
+ ],
+ "coverage limit": [
+  "Cover limit",
+  "Outside the coverage dates",
+  "Coverage year"
+ ],
+ "coverage year": [
+  "Coverage year",
+  "Which year is meant",
+  "Cover limit"
+ ],
+ "reserve": [
+  "Reserves",
+  "Policies without claims",
+  "Open claim"
+ ],
+ "payment": [
+  "Paid out",
+  "Time to close a claim"
+ ],
+ "expense": [
+  "Claim expenses",
+  "Total loss",
+  "Paid out"
+ ],
+ "city": [
+  "Place (state and city)",
+  "Last year, this year, lately",
+  "Policies without claims"
+ ],
+ "state": [
+  "Place (state and city)",
+  "Last year, this year, lately",
+  "Open claim"
+ ],
+ "renewal": [
+  "Renewal, retention and lapse",
+  "Policy",
+  "Where our data begins and ends"
+ ],
+ "person": [
+  "Finding a person by name",
+  "Person with two roles",
+  "Same person, entered twice"
+ ],
+ "how tables are joined": [
+  "Same person, entered twice"
+ ],
+ "acme_star": [],
+ "acme_raw": [
+  "Severity and frequency"
+ ],
+ "fact_claim": [
+  "Claim",
+  "Open claim",
+  "What we do not know about a claim"
+ ],
+ "fact_coverage_year": [
+  "Coverage year",
+  "Severity and frequency",
+  "Claim"
+ ],
+ "dim_policy": [
+  "Policy",
+  "Policies without claims",
+  "Active policy"
+ ],
+ "data quality": [
+  "Claims to check (three rules)",
+  "Where our data begins and ends"
+ ]
+}

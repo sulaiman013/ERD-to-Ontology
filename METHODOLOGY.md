@@ -4,7 +4,7 @@
 
 For readers of the blog who were not there. An AI wrote this page for me, the author of the blog, so "I" is me. Section 6 says who did what.
 
-The blog series tests one chatbot step by step. **Part 6** did it on Databricks, **Part 7** does it on Snowflake. Databricks gets the same 100 questions next, then a local computer and Microsoft Fabric.
+The blog series tests one chatbot step by step. **Part 6** does it on Databricks, **Part 7** on Snowflake, both with the same 100 questions. Part 6 had 36 other questions at first (folder `part-6`), and was asked again with these (folder `databricks-100`). A local computer and Microsoft Fabric come next.
 
 **Where it stands:** Snowflake is done, two rounds with 36 questions and the large one with 100 questions and twelve setups. The other platforms are still to come. The results are in `part-7/RESULTS.md`, this page explains how they came about.
 
@@ -241,14 +241,16 @@ Then a fresh AI sent 35 remarks: 5 questions were replaced, 10 got a more natura
 
 ## 9. Comparing platforms
 
-The plan is to ask the same 100 questions on Databricks, on a local computer and on Microsoft Fabric too. Snowflake comes first and is not finished yet.
+The same 100 questions were asked on Snowflake first and then on Databricks. A local computer and Microsoft Fabric come next.
 
 - **The same everywhere:** questions, data, my layer, the 40 pages, the texts for the chatbot, the models, the judging. The list with fingerprints is `four-platforms-version.json`.
 - **Cannot be the same:** each platform's own semantic model, its SQL, and the ontology. On Databricks it is their product. **On Snowflake it is my own, in ordinary tables,** because Snowflake's Business Ontology is a preview and not switched on in my account.
 - **You may compare:** what a piece adds, on one platform or on two. For example, how much the ontology adds.
 - **You may not conclude:** "Snowflake is better than Databricks", or the other way round. The chatbot is mine on both. No vendor's own AI was tested.
 - **How we notice chance:** `layer` and `layer_text` are the same on every platform. If they differ between two platforms, that is chance, and it gives an idea of how large chance can be. A difference in another setup has to be clearly larger.
-- **How we notice other judges:** 92 answers on which two judges here agreed are mixed in for the judges of the other platforms, who are not told. If they judge fewer than 90 percent of them the same way, we do not put the percentages of the two platforms side by side.
+- **How we notice other judges:** 92 answers on which two judges here agreed are mixed in for the judges of the other platforms, who are not told. If they judge fewer than 90 percent of them the same way, we do not put the percentages of the two platforms side by side. **On Databricks it was 94.6 percent,** so the good answers may stand side by side. The misleading ones may not: judge A found 5.8 points more of them there, judge B only 0.9.
+
+**What was different on Databricks.** Judge A was isolated from the start: it got nothing but the rules, the key and the answers. Judge B judged all 4,800 answers. The round with the one sentence about the end of the data was asked of Opus only, because the money for DeepSeek was short. By chance alone `layer` and `layer_text` came out up to five points apart on the two platforms, so up to five points mean nothing. The result: `databricks-100/RESULTS.md`.
 
 ## 10. How much is luck
 

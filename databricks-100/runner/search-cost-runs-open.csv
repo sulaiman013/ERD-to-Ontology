@@ -1,0 +1,8 @@
+what,value
+"searches","49"
+"same list every time","15"
+"same list, mean of the passes","29.8"
+"with an opened page","30"
+"opened page missing at least once","4"
+"opened page missing every time","0"
+"opened page missing, mean of the passes","1.2"
