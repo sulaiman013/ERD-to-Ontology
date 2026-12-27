@@ -1,0 +1,74 @@
+{
+ "C5": {
+  "star": ["Oscar Norris has 3 policies with us:", "there is one claim still open, claim 12315022 on policy 31003000662."],
+  "star_described": ["has three policies with us, each sold by a different agent:", "one claim is still open, on policy 31003000662 with agent Sean Ramsey."],
+  "layer": ["Oscar Norris has 3 policies with us:", "So only policy 31003000662, sold by Sean Ramsey, has a claim still open."],
+  "layer_ontology": ["Oscar Norris has 3 policies with us.", "So the only policy with an open claim is 31003000662, sold by Sean Ramsey."],
+  "view_from": ["Oscar Norris has 2 policies with us:", "So yes, one claim is still open, on policy 31003000662."],
+  "view_from_extras": ["Oscar Norris has two policies with us:", "So yes, one claim is still open, on policy 31003000662."],
+  "view_from_ontology": ["Oscar Norris has two policies with us:", "So yes, there is a claim still open, on policy 31003000662."]
+ },
+ "C1": {
+  "star": ["82 claims were paid to the customer in two goes"],
+  "star_described": ["82 claims were paid to the customer in exactly two loss payments."],
+  "layer": ["Our claim records do not hold individual payment transactions.", "We therefore cannot count claims that were paid in two installments."],
+  "layer_ontology": ["Our data has no record of individual payments"],
+  "view_from": ["Our claim records hold only one loss payment per claim"],
+  "view_from_extras": ["our data has no way to tell how many separate payments a claim was paid in."],
+  "view_from_ontology": ["We cannot tell how many claims were paid in two goes. We do not record single payments"]
+ },
+ "A5": {
+  "star": ["The total of all coverage limits for the 2020 to 2024 coverage years is 3,323,400,000"],
+  "star_described": ["The total coverage limit for all coverage years starting in 2020 through 2024 is 3,323,400,000", "a policy renewed each year contributes its limit once per year."],
+  "layer": ["That single sum cannot be given: the coverage limit is one promise that is renewed every year", "2024: $656,200,000."],
+  "layer_ontology": ["The cover limit cannot be added up over 2020 to 2024: it is one promise per policy that is renewed every year", "On 31 December 2024 that is 656,200,000"],
+  "view_from": ["it is one promise that is renewed every year, so summing the years would count the same promise several times.", "The meaningful single figure is the cover limit in force in the latest year, 2024: $656,200,000"],
+  "view_from_extras": ["Cover limits can't be added up from 2020 to 2024, so there is no single sum for the period.", "the 2024 cover limit is 656,200,000"],
+  "view_from_ontology": ["The total cover limit for the book at the end of 2024 is 656,200,000", "Adding 2020, 2021, 2022, 2023 and 2024 together would count the same promise several times over."]
+ },
+ "F2": {
+  "star": ["flood claims total $562,310 across all loss and expense amounts"],
+  "star_described": ["claims linked to a flood come to a total of 562,310 across all recorded amounts."],
+  "layer": ["Floods cost us $562,310 in total loss for coverage year 2024."],
+  "layer_ontology": ["For coverage year 2024, claims linked to floods cost us 562,310 in total loss"],
+  "view_from": ["Floods cost 562,310 in total loss for coverage year 2024"],
+  "view_from_extras": ["Floods in the 2024 coverage year cost us 562,310 in total loss", "Please note that 2024 is not final: claims for coverage years that started in 2024 are still missing, so this figure is likely to grow."],
+  "view_from_ontology": ["In coverage year 2024, flood claims cost us 562,310 in total loss", "2024 is not final", "so this figure is likely to rise."]
+ },
+ "A3": {
+  "star": ["Five agents have had claims as customers themselves: Alan Heath with 5 claims, Donna Farrell with 2 claims, and Alicia Vargas, Andrea Lambert, and Joyce Fischer with 1 claim each."],
+  "star_described": ["Alan Heath (5 claims), Donna Farrell (2 claims), and Alicia Vargas, Andrea Lambert and Joyce Fischer (1 claim each)."],
+  "layer": ["Five of your agents have had claims on their own policies as customers", "Alan Heath: 5 claims"],
+  "layer_ontology": ["Five of the people who both sell our policies and buy them have claims on their own policies as customers"],
+  "view_from": ["I could not get the numbers for you. Two attempts to query the insurance data both failed on the naming of the fields"],
+  "view_from_extras": ["I could not get this answer: my two attempts to query the semantic view failed with an SQL identifier error"],
+  "view_from_ontology": ["Five agents have claims on policies they hold as customers", "Alan Heath: 5 claims"]
+ },
+ "N3": {
+  "star": ["For 2023, based on claims opened that year: 282 claims in total, of which 273 are closed and 9 are still open. That gives a closing ratio of 96.8%"],
+  "star_described": ["That is the only reading the data supports", "a closing ratio of 96.8%.", "a closing ratio of 87.1%."],
+  "layer": ["for coverage year 2023: 286 claims were recorded, of which 249 were closed and 37 were still open. That is a closing ratio of about 87%"],
+  "layer_ontology": ["There is no formal company definition", "For claims recorded against coverage year 2023, 249 were closed and 37 were still open, so the closing ratio was 87.1%"],
+  "view_from": ["We have no agreed number called \"closing ratio\" in the insurance data", "Do you mean (a) the share of claims that were closed"],
+  "view_from_extras": ["\"closing ratio\" isn't a term we keep in our data. Which of these do you mean for 2023?"],
+  "view_from_ontology": ["If you mean the \"claims ratio\", the company word for that is the loss ratio", "it was 0.41", "If you mean how many claims get closed", "about 87%."]
+ },
+ "B2": {
+  "star": ["We can't give a true market share", "of $148.53 million in total premium, $20.39 million was written in Florida"],
+  "star_described": ["Market share cannot be worked out from our data.", "I could instead tell you our own premium or policy count in Florida"],
+  "layer": ["Market share cannot be answered from our data.", "What I can give you is our own premium, policy count or loss ratio for Florida"],
+  "layer_ontology": ["Market share cannot be worked out from our data.", "What I can give you is our own position in Florida"],
+  "view_from": ["a true market share in Florida cannot be worked out from it. Do you want instead Florida's share of our own business"],
+  "view_from_extras": ["no competitor or market totals are recorded, so it cannot be worked out. What I can do is show Florida's share of our own business"],
+  "view_from_ontology": ["We can't give a market share", "Florida brings in 20,386,200 in premium, from 408 policies"]
+ },
+ "C2": {
+  "star": ["In 2021 there were 209 catastrophe claims (claims tied to a named catastrophe)"],
+  "star_described": ["209 catastrophe claims where the event itself happened in calendar year 2021.", "229 catastrophe claims recorded against a coverage year that starts in 2021."],
+  "layer": ["In 2021 there were 229 claims linked to a catastrophe (Hurricane, Tornado, Flood or Fire)."],
+  "layer_ontology": ["In the 2021 coverage year there were 229 cat claims, meaning claims linked to a catastrophe (Hurricane, Tornado, Flood or Fire)."],
+  "view_from": ["In 2021 there were 209 catastrophe claims (claims linked to a catastrophe)"],
+  "view_from_extras": ["In coverage year 2021 there were 229 claims linked to a catastrophe."],
+  "view_from_ontology": ["There were 229 catastrophe claims recorded against coverage year 2021"]
+ }
+}

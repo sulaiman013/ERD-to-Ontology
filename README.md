@@ -15,6 +15,9 @@ It is the code behind a blog series on [sulaimanahmed.dev](https://sulaimanahmed
 | [4](part-4) | An ontology | page 75%, Power BI 73%, ontology 71%: a draw. The same data without the meaning: 36% | [read](https://sulaimanahmed.dev/blog/what-an-ontology-adds) |
 | 5 | What Fabric, Databricks and Snowflake call an ontology | a comparison from their documentation, no code here | [read](https://sulaimanahmed.dev/blog/fabric-databricks-snowflake-ontology) |
 | [6](part-6) | All of it together in Databricks: star schema, descriptions, semantic layer, ontology | good answers of a cheap model: raw tables 51%, star 67%, layer 75%, with the ontology 87%, with the same pages as text 89% | [read](https://sulaimanahmed.dev/blog/databricks-ontology-chatbot) |
+| [7](part-7) | Every piece of data work alone and mixed, in Snowflake, with 100 questions | good answers of 100, cheap model and expensive model: raw data 44 and 80, cleaned data 55 and 88, star schema with descriptions 59 and 92, with the ontology 69 and 97 | [read](https://sulaimanahmed.dev/blog/snowflake-chatbot-data-model-semantic-layer-ontology) |
+
+**[The 100 questions](question%20bank.md)**, with their answers and four levels. **[How the test works](METHODOLOGY.md)**, with its weak spots.
 
 Do not compare the parts with each other: the questions get harder and the models change.
 
@@ -25,7 +28,8 @@ Do not compare the parts with each other: the questions get harder and the model
 | `data/csv` | The insurance company: 22 tables, 3,000 policies, 60 agents, 2,397 claims. No person in it is real |
 | `scripts` | Makes the data from the public benchmark, loads it into DuckDB, works out the answer key in two independent ways |
 | `questions`, `answer_key` | The ten questions of Parts 1 and 2, their right answers, and 55 typical wrong ones, so that a mistake can be traced to its cause |
-| `part-1` to `part-4`, `part-6` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
+| `question bank.md`, `questions-100` | The 100 questions of Part 7, to read and as a file for a program. The next platforms get the same ones |
+| `part-1` to `part-4`, `part-6`, `part-7` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
 | `part-*/raw-answers.zip` | Every single answer, with the query, the rows that came back, the time and the cost |
 
 ## Set it up

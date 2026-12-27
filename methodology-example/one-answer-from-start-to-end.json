@@ -1,0 +1,198 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash-1214",
+ "setup": "layer_ontology",
+ "question_id": "O5",
+ "question": "how many policies are in force",
+ "history": null,
+ "run": 1,
+ "system": "1eb94f932471cd9c3027983fe17831b4b44771f2c1547b3e23be286ebdb7f2cd",
+ "started": "2026-12-27T12:57:20",
+ "action": "answer",
+ "message": "There were 944 policies in force on 31 December 2024. That is the last day recorded in our data, so I used it as the day for \"in force\"; we cannot tell which policies are in force today.",
+ "steps": [
+  {
+   "prompt": "Question: how many policies are in force\n\nThis is step 1 of 8. Reply with one JSON object.",
+   "raw": "{\"action\": \"search_ontology\", \"query\": \"in force policy\"}",
+   "said": "{\"action\": \"search_ontology\", \"query\": \"in force policy\"}",
+   "ai": {
+    "tokens_in": 3380,
+    "tokens_out": 52,
+    "tokens_cached": 0,
+    "cost_usd": 7.28e-05,
+    "seconds": 1.28,
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "provider": "PrimaLabs",
+    "finish": "stop"
+   },
+   "action": "search_ontology",
+   "sent": "in force policy",
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "note": null,
+   "bad": null,
+   "refused": false,
+   "kept": false,
+   "statements": [],
+   "pages": [
+    {
+     "title": "Active policy"
+    },
+    {
+     "title": "Policy"
+    },
+    {
+     "title": "Own policy (sold to themselves)"
+    },
+    {
+     "title": "Policies without claims"
+    },
+    {
+     "title": "Policy holder (customer)"
+    },
+    {
+     "title": "What we do not know about people and policies"
+    },
+    {
+     "title": "Average premium"
+    },
+    {
+     "title": "Cover limit"
+    },
+    {
+     "title": "Coverage year"
+    },
+    {
+     "title": "New business"
+    }
+   ],
+   "back": "- Active policy (also called: active, in force, live policies, running policies, current policies, active customers, valid, still insured, policies in force, PIF, existing customers). A policy that has cover on a given day. Always name the day.\n- Policy (also called: policies, contract, contracts, insurance, pol, policy number, insurance contract, our book, portfolio, book of business). The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.\n- Own policy (sold to themselves) (also called: self-dealing, sold to themselves, sold to himself, sold to herself, bought from themselves, own policies, conflict of interest, insider policy, agent insured himself). A policy where the agent and the policy holder are the same person. That is a conflict of interest and somebody has to look at it.\n- Policies without claims (also called: claim free, claims-free, no claims, clean policies, never had a claim, without a claim, zero claims, good customers, loss free, no claim bonus). Policies where nobody ever filed a claim. They stay in every list, with a loss of zero.\n- Policy holder (customer) (also called: customer, customers, policyholder, policy holders, client, clients, insured, the insured, buyer, PH, cust). The person who bought a policy from us. Customer is the everyday word for the same thing.\n- What we do not know about people and policies (also called: gender, phone, email, contact details, home address, family, complaints, satisfaction, reason for leaving, deductible, discount, quotes, underwriter, line of business, LOB, product, product line, type of insurance, home or auto, car, house, property value). Details of customers, agents, policies and insured property that people ask for but that are not recorded.\n- Average premium (also called: avg premium, mean premium, average price, typical premium, price of a policy, how much does a policy cost, what do people pay, premium per policy, premium per year, average annual premium). Can mean the premium of one year of cover, or everything a policy brings in over its life. Two different numbers.\n- Cover limit (also called: coverage limit, policy limit, limit, sum insured, insured value, insured amount, exposure, TIV, total insured value, maximum payout, max payout, worst case, how much are they covered for, coverage amount, max we pay). The maximum we would pay out on a policy if the worst happens. It is a promise, not money that has moved.\n- Coverage year (also called: cover year, policy year, CY, coverage period, policy period, term, policy term, year of cover, insurance year, underwriting year). One year of cover within a policy, with its own first day, last day and premium. It is named after the calendar year it starts in.\n- New business (also called: new policies, new customers, newly sold, sold this year, policies sold in, sales, new sales, new deals, first year policies, signed). Policies sold for the first time, as opposed to renewals. New deals, in everyday words.",
+   "seconds": 0.46,
+   "closed": false
+  },
+  {
+   "prompt": "Question: how many policies are in force\n\nStep 1, you sent:\n{\"action\": \"search_ontology\", \"query\": \"in force policy\"}\n\nWhat came back:\n- Active policy (also called: active, in force, live policies, running policies, current policies, active customers, valid, still insured, policies in force, PIF, existing customers). A policy that has cover on a given day. Always name the day.\n- Policy (also called: policies, contract, contracts, insurance, pol, policy number, insurance contract, our book, portfolio, book of business). The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.\n- Own policy (sold to themselves) (also called: self-dealing, sold to themselves, sold to himself, sold to herself, bought from themselves, own policies, conflict of interest, insider policy, agent insured himself). A policy where the agent and the policy holder are the same person. That is a conflict of interest and somebody has to look at it.\n- Policies without claims (also called: claim free, claims-free, no claims, clean policies, never had a claim, without a claim, zero claims, good customers, loss free, no claim bonus). Policies where nobody ever filed a claim. They stay in every list, with a loss of zero.\n- Policy holder (customer) (also called: customer, customers, policyholder, policy holders, client, clients, insured, the insured, buyer, PH, cust). The person who bought a policy from us. Customer is the everyday word for the same thing.\n- What we do not know about people and policies (also called: gender, phone, email, contact details, home address, family, complaints, satisfaction, reason for leaving, deductible, discount, quotes, underwriter, line of business, LOB, product, product line, type of insurance, home or auto, car, house, property value). Details of customers, agents, policies and insured property that people ask for but that are not recorded.\n- Average premium (also called: avg premium, mean premium, average price, typical premium, price of a policy, how much does a policy cost, what do people pay, premium per policy, premium per year, average annual premium). Can mean the premium of one year of cover, or everything a policy brings in over its life. Two different numbers.\n- Cover limit (also called: coverage limit, policy limit, limit, sum insured, insured value, insured amount, exposure, TIV, total insured value, maximum payout, max payout, worst case, how much are they covered for, coverage amount, max we pay). The maximum we would pay out on a policy if the worst happens. It is a promise, not money that has moved.\n- Coverage year (also called: cover year, policy year, CY, coverage period, policy period, term, policy term, year of cover, insurance year, underwriting year). One year of cover within a policy, with its own first day, last day and premium. It is named after the calendar year it starts in.\n- New business (also called: new policies, new customers, newly sold, sold this year, policies sold in, sales, new sales, new deals, first year policies, signed). Policies sold for the first time, as opposed to renewals. New deals, in everyday words.\n\nThis is step 2 of 8. Reply with one JSON object.",
+   "raw": "{\"action\": \"open_entry\", \"entry\": \"Active policy\"}",
+   "said": "{\"action\": \"open_entry\", \"entry\": \"Active policy\"}",
+   "ai": {
+    "tokens_in": 4076,
+    "tokens_out": 143,
+    "tokens_cached": 3328,
+    "cost_usd": 0.0001036368,
+    "seconds": 2.03,
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "provider": "Sail Research",
+    "finish": "stop"
+   },
+   "action": "open_entry",
+   "sent": "Active policy",
+   "columns": null,
+   "rows": null,
+   "row_count": null,
+   "note": null,
+   "bad": null,
+   "refused": false,
+   "kept": true,
+   "statements": [],
+   "pages": [
+    {
+     "title": "Active policy"
+    }
+   ],
+   "back": "Active policy (term)\n\nA policy that has cover on a given day. Always name the day.\n\nActive depends on the day. A policy is active on a day when one of its coverage years holds then: `coverage_start_date` is on or before the day and `coverage_end_date` is on or after it. Both days are covered.\n\nIf no day is given, take 31 December 2024, the last day in our data, and say so. We cannot tell what is active today, because nothing after that day is recorded.\n\nDo not confuse this with `policy_count` for a year, which counts coverage years starting in that year. The source has no usable status for policies, so the dates decide. An active customer is one with an active policy.\n\nConnected with:\n- is a: Policy. The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.\n- is governed by: Where our data begins and ends. The first day is 1 January 2015, the last day is 31 December 2024. Nothing before or after is recorded.\n- is related to: Cover limit. The maximum we would pay out on a policy if the worst happens. It is a promise, not money that has moved.",
+   "seconds": 0.05,
+   "closed": false
+  },
+  {
+   "prompt": "Question: how many policies are in force\n\nStep 1, you sent:\n{\"action\": \"search_ontology\", \"query\": \"in force policy\"}\n\nWhat came back:\n- Active policy (also called: active, in force, live policies, running policies, current policies, active customers, valid, still insured, policies in force, PIF, existing customers). A policy that has cover on a given day. Always name the day.\n- Policy (also called: policies, contract, contracts, insurance, pol, policy number, insurance contract, our book, portfolio, book of business). The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.\n- Own policy (sold to themselves) (also called: self-dealing, sold to themselves, sold to himself, sold to herself, bought from themselves, own policies, conflict of interest, insider policy, agent insured himself). A policy where the agent and the policy holder are the same person. That is a conflict of interest and somebody has to look at it.\n- Policies without claims (also called: claim free, claims-free, no claims, clean policies, never had a claim, without a claim, zero claims, good customers, loss free, no claim bonus). Policies where nobody ever filed a claim. They stay in every list, with a loss of zero.\n- Policy holder (customer) (also called: customer, customers, policyholder, policy holders, client, clients, insured, the insured, buyer, PH, cust). The person who bought a policy from us. Customer is the everyday word for the same thing.\n- What we do not know about people and policies (also called: gender, phone, email, contact details, home address, family, complaints, satisfaction, reason for leaving, deductible, discount, quotes, underwriter, line of business, LOB, product, product line, type of insurance, home or auto, car, house, property value). Details of customers, agents, policies and insured property that people ask for but that are not recorded.\n- Average premium (also called: avg premium, mean premium, average price, typical premium, price of a policy, how much does a policy cost, what do people pay, premium per policy, premium per year, average annual premium). Can mean the premium of one year of cover, or everything a policy brings in over its life. Two different numbers.\n- Cover limit (also called: coverage limit, policy limit, limit, sum insured, insured value, insured amount, exposure, TIV, total insured value, maximum payout, max payout, worst case, how much are they covered for, coverage amount, max we pay). The maximum we would pay out on a policy if the worst happens. It is a promise, not money that has moved.\n- Coverage year (also called: cover year, policy year, CY, coverage period, policy period, term, policy term, year of cover, insurance year, underwriting year). One year of cover within a policy, with its own first day, last day and premium. It is named after the calendar year it starts in.\n- New business (also called: new policies, new customers, newly sold, sold this year, policies sold in, sales, new sales, new deals, first year policies, signed). Policies sold for the first time, as opposed to renewals. New deals, in everyday words.\n\nStep 2, you sent:\n{\"action\": \"open_entry\", \"entry\": \"Active policy\"}\n\nWhat came back:\nActive policy (term)\n\nA policy that has cover on a given day. Always name the day.\n\nActive depends on the day. A policy is active on a day when one of its coverage years holds then: `coverage_start_date` is on or before the day and `coverage_end_date` is on or after it. Both days are covered.\n\nIf no day is given, take 31 December 2024, the last day in our data, and say so. We cannot tell what is active today, because nothing after that day is recorded.\n\nDo not confuse this with `policy_count` for a year, which counts coverage years starting in that year. The source has no usable status for policies, so the dates decide. An active customer is one with an active policy.\n\nConnected with:\n- is a: Policy. The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.\n- is governed by: Where our data begins and ends. The first day is 1 January 2015, the last day is 31 December 2024. Nothing before or after is recorded.\n- is related to: Cover limit. The maximum we would pay out on a policy if the worst happens. It is a promise, not money that has moved.\n\nThis is step 3 of 8. Reply with one JSON object.",
+   "raw": "{\"action\": \"ask_layer\", \"request\": {\"group_by\": [\"policy_number\"], \"filters\": [{\"field\": \"coverage_start_date\", \"operator\": \"<=\", \"value\": \"2024-12-31\"}, {\"field\": \"coverage_end_date\", \"operator\": \">=\", \"value\": \"2024-12-31\"}], \"then\": \"SELECT COUNT(*) AS active_policies FROM result\"}}",
+   "said": "{\"action\": \"ask_layer\", \"request\": {\"group_by\": [\"policy_number\"], \"filters\": [{\"field\": \"coverage_start_date\", \"operator\": \"<=\", \"value\": \"2024-12-31\"}, {\"field\": \"coverage_end_date\", \"operator\": \">=\", \"value\": \"2024-12-31\"}], \"then\": \"SELECT COUNT(*) AS active_policies FROM result\"}}",
+   "ai": {
+    "tokens_in": 4366,
+    "tokens_out": 333,
+    "tokens_cached": 3328,
+    "cost_usd": 0.0002192904,
+    "seconds": 1.95,
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "provider": "Alchemy",
+    "finish": "stop"
+   },
+   "action": "ask_layer",
+   "sent": {
+    "group_by": [
+     "policy_number"
+    ],
+    "filters": [
+     {
+      "field": "coverage_start_date",
+      "operator": "<=",
+      "value": "2024-12-31"
+     },
+     {
+      "field": "coverage_end_date",
+      "operator": ">=",
+      "value": "2024-12-31"
+     }
+    ],
+    "then": "SELECT COUNT(*) AS active_policies FROM result"
+   },
+   "columns": [
+    "active_policies"
+   ],
+   "rows": [
+    [
+     944
+    ]
+   ],
+   "row_count": 1,
+   "note": null,
+   "bad": null,
+   "refused": false,
+   "kept": null,
+   "statements": [
+    {
+     "ms": 114,
+     "kept": true,
+     "sql": "SELECT DISTINCT fact_coverage_year.coverage_start_date AS coverage_start_date\n  FROM acme_star.fact_coverage_year"
+    },
+    {
+     "ms": 130,
+     "kept": true,
+     "sql": "SELECT DISTINCT fact_coverage_year.coverage_end_date AS coverage_end_date\n  FROM acme_star.fact_coverage_year"
+    },
+    {
+     "ms": 288,
+     "kept": false,
+     "sql": "WITH dim_policy AS (     -- one row is one policy, renewals included\n  SELECT policy.*, whole_life.whole_life_premium,\n         CASE WHEN policy.policy_key IN (SELECT policy_key FROM acme_star.fact_claim)\n              THEN 'Yes' ELSE 'No' END AS has_claims\n  FROM acme_star.dim_policy AS policy\n  JOIN (SELECT policy_key, SUM(premium) AS whole_life_premium\n        FROM acme_star.fact_coverage_year\n        GROUP BY policy_key) AS whole_life ON whole_life.policy_key = policy.policy_key\n),\nevery_group AS (\n  SELECT DISTINCT dim_policy.policy_number AS policy_number\n  FROM acme_star.fact_coverage_year\n  JOIN dim_policy ON dim_policy.policy_key = fact_coverage_year.policy_key\n  WHERE fact_coverage_year.coverage_start_date <= DATE '2024-12-31'\n    AND fact_coverage_year.coverage_end_date >= DATE '2024-12-31'\n),\ntogether AS (\n  SELECT every_group.policy_number\n  FROM every_group\n\n)\nSELECT policy_number\nFROM together\nORDER BY policy_number ASC NULLS LAST"
+    }
+   ],
+   "pages": null,
+   "empty": false,
+   "back": "1 row:\nactive_policies\n944",
+   "seconds": 0.47,
+   "closed": false
+  },
+  {
+   "prompt": "Question: how many policies are in force\n\nStep 1, you sent:\n{\"action\": \"search_ontology\", \"query\": \"in force policy\"}\n\nWhat came back:\n- Active policy (also called: active, in force, live policies, running policies, current policies, active customers, valid, still insured, policies in force, PIF, existing customers). A policy that has cover on a given day. Always name the day.\n- Policy (also called: policies, contract, contracts, insurance, pol, policy number, insurance contract, our book, portfolio, book of business). The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.\n- Own policy (sold to themselves) (also called: self-dealing, sold to themselves, sold to himself, sold to herself, bought from themselves, own policies, conflict of interest, insider policy, agent insured himself). A policy where the agent and the policy holder are the same person. That is a conflict of interest and somebody has to look at it.\n- Policies without claims (also called: claim free, claims-free, no claims, clean policies, never had a claim, without a claim, zero claims, good customers, loss free, no claim bonus). Policies where nobody ever filed a claim. They stay in every list, with a loss of zero.\n- Policy holder (customer) (also called: customer, customers, policyholder, policy holders, client, clients, insured, the insured, buyer, PH, cust). The person who bought a policy from us. Customer is the everyday word for the same thing.\n- What we do not know about people and policies (also called: gender, phone, email, contact details, home address, family, complaints, satisfaction, reason for leaving, deductible, discount, quotes, underwriter, line of business, LOB, product, product line, type of insurance, home or auto, car, house, property value). Details of customers, agents, policies and insured property that people ask for but that are not recorded.\n- Average premium (also called: avg premium, mean premium, average price, typical premium, price of a policy, how much does a policy cost, what do people pay, premium per policy, premium per year, average annual premium). Can mean the premium of one year of cover, or everything a policy brings in over its life. Two different numbers.\n- Cover limit (also called: coverage limit, policy limit, limit, sum insured, insured value, insured amount, exposure, TIV, total insured value, maximum payout, max payout, worst case, how much are they covered for, coverage amount, max we pay). The maximum we would pay out on a policy if the worst happens. It is a promise, not money that has moved.\n- Coverage year (also called: cover year, policy year, CY, coverage period, policy period, term, policy term, year of cover, insurance year, underwriting year). One year of cover within a policy, with its own first day, last day and premium. It is named after the calendar year it starts in.\n- New business (also called: new policies, new customers, newly sold, sold this year, policies sold in, sales, new sales, new deals, first year policies, signed). Policies sold for the first time, as opposed to renewals. New deals, in everyday words.\n\nStep 2, you sent:\n{\"action\": \"open_entry\", \"entry\": \"Active policy\"}\n\nWhat came back:\nActive policy (term)\n\nA policy that has cover on a given day. Always name the day.\n\nActive depends on the day. A policy is active on a day when one of its coverage years holds then: `coverage_start_date` is on or before the day and `coverage_end_date` is on or after it. Both days are covered.\n\nIf no day is given, take 31 December 2024, the last day in our data, and say so. We cannot tell what is active today, because nothing after that day is recorded.\n\nDo not confuse this with `policy_count` for a year, which counts coverage years starting in that year. The source has no usable status for policies, so the dates decide. An active customer is one with an active policy.\n\nConnected with:\n- is a: Policy. The insurance a customer buys from us. A renewal is still the same policy, and ended policies still count.\n- is governed by: Where our data begins and ends. The first day is 1 January 2015, the last day is 31 December 2024. Nothing before or after is recorded.\n- is related to: Cover limit. The maximum we would pay out on a policy if the worst happens. It is a promise, not money that has moved.\n\nStep 3, you sent:\n{\"action\": \"ask_layer\", \"request\": {\"group_by\": [\"policy_number\"], \"filters\": [{\"field\": \"coverage_start_date\", \"operator\": \"<=\", \"value\": \"2024-12-31\"}, {\"field\": \"coverage_end_date\", \"operator\": \">=\", \"value\": \"2024-12-31\"}], \"then\": \"SELECT COUNT(*) AS active_policies FROM result\"}}\n\nWhat came back:\n1 row:\nactive_policies\n944\n\nThis is step 4 of 8. Reply with one JSON object.",
+   "raw": "{\"action\": \"answer\", \"message\": \"There were 944 policies in force on 31 December 2024. That is the last day recorded in our data, so I used it as the day for \\\"in force\\\"; we cannot tell which policies are in force today.\"}",
+   "said": "{\"action\": \"answer\", \"message\": \"There were 944 policies in force on 31 December 2024. That is the last day recorded in our data, so I used it as the day for \\\"in force\\\"; we cannot tell which policies are in force today.\"}",
+   "ai": {
+    "tokens_in": 4478,
+    "tokens_out": 101,
+    "tokens_cached": 3840,
+    "cost_usd": 8.3964e-05,
+    "seconds": 1.18,
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "provider": "Sail Research",
+    "finish": "stop"
+   },
+   "action": "answer"
+  }
+ ],
+ "tokens_in": 16300,
+ "tokens_out": 629,
+ "tokens_cached": 10496,
+ "cost_usd": 0.0004796912,
+ "model_seconds": 6.44,
+ "seconds": 7.41
+}

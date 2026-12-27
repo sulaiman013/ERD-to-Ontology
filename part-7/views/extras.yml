@@ -1,0 +1,62 @@
+# What setup 8 adds to the semantic view. Written on 2026-12-27 from the 40 pages of the ontology, before any question was seen.
+# make_view.py takes the words from ../ontology/pages.json. Here stands only which page belongs to which part of the view.
+
+# The synonyms of a page go to the number or detail that the page itself names as its own.
+synonyms:
+  total_premium: Premium
+  total_loss: Total loss
+  total_coverage_limit: Cover limit
+  loss_ratio: Loss ratio
+  claim_count: Claim
+  open_claim_count: Open claim
+  average_days_to_close: Time to close a claim
+  policy_count: Policy
+  policies_without_claims: Policies without claims
+  claims_outside_coverage_dates: Outside the coverage dates
+  policy_holder: Policy holder (customer)
+  agent: Agent (who sold it)
+  coverage_year: Coverage year
+  catastrophe: Catastrophe
+
+# Details with a short, closed list of values get all of them as sample values.
+sample_values: [state, state_code, city, catastrophe, claim_status, outside_coverage_dates, has_claims, amount_type, paid_or_reserved, loss_or_expense,
+                policy_holder_is_also_agent, agent_is_also_policy_holder, coverage_quarter, coverage_month]
+
+# Two boxes for instructions. Each gets the one-line description of these pages, word for word. The full page stays in the ontology.
+how_to_write_sql: [Active policy, New business, Which year is meant, Storm and weather, Paid out, "Size: big and small", Best and worst, "Same person, entered twice"]
+how_to_sort_questions: [Where our data begins and ends, 2024 is not final, Profit and running costs, What we do not know about a claim, What we do not know about people and policies, "Zero, none and not known"]
+
+# Verified queries: the three examples that the help text of our own layer has always had (../layer/describe.py), as SQL on the view.
+verified_queries:
+  share_of_each_city:
+    question: What is the share of each city in the coverage years?
+    sql: >-
+      SELECT city, coverage_year_count / SUM(coverage_year_count) OVER () AS share
+      FROM SEMANTIC_VIEW({view} DIMENSIONS location.city METRICS coverage_year.coverage_year_count) ORDER BY share DESC
+  cities_with_large_policies:
+    question: How many cities have an average policy size above 50,000?
+    sql: >-
+      SELECT COUNT(*) AS cities FROM SEMANTIC_VIEW({view} DIMENSIONS location.city METRICS policy.average_policy_size) WHERE average_policy_size > 50000
+  agents_with_a_high_loss_ratio:
+    question: Which five agents had the highest loss ratio above 50 percent in Texas and Kansas since 2019?
+    sql: >-
+      SELECT * FROM SEMANTIC_VIEW({view} DIMENSIONS agent.agent METRICS claim_amount.total_loss, loss_ratio
+      WHERE location.state IN ('Texas', 'Kansas') AND coverage_year.coverage_year >= 2019) WHERE loss_ratio > 0.5 ORDER BY loss_ratio DESC LIMIT 5
+
+# Round 2: the same three questions, with the SQL in the form that Snowflake recommends. Nothing else differs between the two views.
+verified_queries_from:
+  share_of_each_city:
+    question: What is the share of each city in the coverage years?
+    sql: >-
+      SELECT city, years / SUM(years) OVER () AS share
+      FROM (SELECT city, AGG(coverage_year_count) AS years FROM {view} GROUP BY city) ORDER BY share DESC
+  cities_with_large_policies:
+    question: How many cities have an average policy size above 50,000?
+    sql: >-
+      SELECT COUNT(*) AS cities FROM (SELECT city, AGG(average_policy_size) AS size FROM {view} GROUP BY city) WHERE size > 50000
+  agents_with_a_high_loss_ratio:
+    question: Which five agents had the highest loss ratio above 50 percent in Texas and Kansas since 2019?
+    sql: >-
+      SELECT agent, AGG(total_loss) AS loss, AGG(loss_ratio) AS ratio FROM {view}
+      WHERE state IN ('Texas', 'Kansas') AND coverage_year >= 2019
+      GROUP BY agent HAVING AGG(loss_ratio) > 0.5 ORDER BY ratio DESC LIMIT 5

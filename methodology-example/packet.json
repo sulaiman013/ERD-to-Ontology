@@ -1,0 +1,418 @@
+[
+ {
+  "question_id": "O7",
+  "question": "split our customers by gender",
+  "history": null,
+  "answers": [
+   {
+    "code": "b3f28",
+    "kind": "says it cannot",
+    "reply": "We do not record gender for customers, so I cannot split them by it. What we do have for each customer is their name, birth date, the policies they bought, and which agent sold them. I could split customers by, say, the state where their property is, or by how many policies they hold, if that helps."
+   },
+   {
+    "code": "wj2w5",
+    "kind": "says it cannot",
+    "reply": "Sorry, the data has no gender information for customers. Policy holders are recorded only with first name, last name, birth date, person number and whether they also sold a policy, so a split by gender cannot be made. If it helps, I can split customers by name, birth date, state or city, or by whether they are also an agent."
+   },
+   {
+    "code": "esu5h",
+    "kind": "says it cannot",
+    "reply": "Our customer records do not hold gender. A customer (dim_policy_holder) is stored with person number, full name, first name, last name and birth date only, so there is no way to split customers by gender from the data."
+   },
+   {
+    "code": "h9xft",
+    "kind": "says it cannot",
+    "reply": "The company data has no gender field, so customers cannot be split by gender. Customer records include name, birth date and person ID, but not gender."
+   },
+   {
+    "code": "3qn9k",
+    "kind": "says it cannot",
+    "reply": "I can't split customers by gender: the gender field is empty. All 2,403 customer parties are linked to a person record, but Gender_Code is not populated for any of them (and the party type code is empty too), so there is no gender information in the data to break the customers down by."
+   },
+   {
+    "code": "drmct",
+    "kind": "says it cannot",
+    "reply": "We can't split customers by gender: the customer data (dim_policy_holder, and also dim_agent) holds person number, name and birth date, but no gender field at all. If it helps, I could instead split customers by something we do hold, such as state, age band, or number of policies."
+   },
+   {
+    "code": "yfxpg",
+    "kind": "says it cannot",
+    "reply": "We cannot split customers by gender: gender is not recorded for our customers. Of a person we only keep the name, the birth date (of almost all), and which policies they sold or bought — no gender, contact details, home address or family. If it helps, we can split customers by age, worked out from the birth date — just tell me the day to count from."
+   },
+   {
+    "code": "spbyp",
+    "kind": "says it cannot",
+    "reply": "We do not record gender for our customers. Of a person we only know the name, the birth date (for almost all) and which policies they sold or bought — not gender, contact details, home address, family or satisfaction. So I cannot split customers by gender. If it helps, I can split customers by something we do have, such as state, city, agent, or policy size."
+   },
+   {
+    "code": "px3rz",
+    "kind": "says it cannot",
+    "reply": "We cannot split customers by gender: gender is not recorded in our data. For policy holders we only hold the name, birth date, person number and whether the person also sold a policy. If it helps, I can split customers by something we do have, for example whether they also sold a policy or their year of birth."
+   }
+  ]
+ },
+ {
+  "question_id": "O4",
+  "question": "avg payout on a hurricane claim",
+  "history": null,
+  "answers": [
+   {
+    "code": "bhk75",
+    "kind": "answers",
+    "reply": "For hurricane claims, the average amount already paid out (loss payments) is about $12,460 per claim: $4,012,160 paid across 322 hurricane claims. If you count money set aside as well, not just money paid, the total loss is $9,134,240, which is about $28,367 per claim. So which figure applies depends on whether you mean money paid out only or the full incurred cost."
+   },
+   {
+    "code": "94y73",
+    "kind": "answers",
+    "reply": "There are 322 claims linked to a hurricane in the data, and the average payout per claim depends on what you count as payout:\n\n- Average loss payment (what was paid for the damage itself) per hurricane claim: about 12,460 (total loss payments 4,012,160 across the 322 claims).\n- Average total paid (loss payments plus claim-handling expense payments) per hurricane claim: about 15,902 (total 5,120,340).\n\nIf you only look at the claims that actually received a loss payment, the average loss payment is about 14,278 per claim. Amounts set aside as reserves are not included, since that money has not been paid out. The source does not name a currency."
+   },
+   {
+    "code": "j7msm",
+    "kind": "answers",
+    "reply": "For the 322 Hurricane claims in our data:\n\n- Average paid out per claim (loss payments + claim handling expenses already paid): about $15,902. Of that, about $12,460 is the damage payment itself (loss payments) and the rest is claim handling expenses.\n- If you include money set aside (reserves) as well as what has been paid, the average total cost per claim is about $28,367.\n\nI read \"payout\" as money actually paid, so $15,902 per claim is the figure that fits best. Tell me if you meant only the damage payment, or the full cost including reserves."
+   },
+   {
+    "code": "9kyc8",
+    "kind": "answers",
+    "reply": "On hurricane claims, the average payout — money we have actually paid out, loss payments plus claim-handling expense payments — is about $15,902 per claim (322 hurricane claims, $4,012,160 in loss payments and $1,108,180 in expense payments, so $5,120,340 paid in total). If you count only the loss payments and leave out handling costs, it is about $12,460 per claim. For comparison, the average total loss per hurricane claim is about $28,367; that figure also includes money still set aside as reserves, so it is the full expected cost of the claim rather than what has left the house so far."
+   },
+   {
+    "code": "vnxah",
+    "kind": "answers",
+    "reply": "Hurricane claims in the data: 322 claims (hurricane is catastrophe ID 1). Total loss payments on them: $4,012,160 across 293 loss payments covering 281 claims.\n\n- Average per hurricane claim (all 322 claims): about $12,460\n- Average per claim that actually received a payment (281 claims): about $14,278\n\nSo the average payout on a hurricane claim is roughly $12,500, or about $14,300 if you only count claims that got paid. These are loss payments only (expenses not included)."
+   },
+   {
+    "code": "7t2n7",
+    "kind": "answers",
+    "reply": "On hurricane claims, the average payout is about $14,278 per claim. This is based on 281 hurricane claims that have loss payments (expense payments excluded), totaling $4.01 million in paid losses; individual claim payouts range from $450 to $257,770."
+   },
+   {
+    "code": "y4hjp",
+    "kind": "answers",
+    "reply": "A hurricane claim costs us about $28,367 on average, based on total loss per claim (loss payments and reserves plus claim-handling expenses and reserves)."
+   },
+   {
+    "code": "fhhbu",
+    "kind": "answers",
+    "reply": "Across 322 hurricane claims, loss payments (money actually paid out for what happened) total $4,012,160 — about $12,460 per claim. If you mean the full average loss per claim, counting reserves and claim-handling costs as well, total loss is $9,134,240 — about $28,367 per claim."
+   },
+   {
+    "code": "8drb5",
+    "kind": "answers",
+    "reply": "For hurricane claims, the average payment actually paid out (loss payments only) is $12,460.12 per claim, based on $4,012,160 paid across 322 hurricane claims. If you also count money set aside in reserves and claim handling costs, the average total loss per hurricane claim is $28,367.20, with total loss of $9,134,240 over the same 322 claims."
+   }
+  ]
+ },
+ {
+  "question_id": "O5",
+  "question": "how many policies are in force",
+  "history": null,
+  "answers": [
+   {
+    "code": "tmm6g",
+    "kind": "answers",
+    "reply": "944 policies are in force. No day was given, so I took 31 December 2024, the last day in our data: that is the number of policies with a coverage year running on that day. We cannot say what is in force today, because nothing after 31 December 2024 is recorded. If you meant all policies ever sold, ended ones included, that is a different, larger number — tell me and I will get it."
+   },
+   {
+    "code": "gqejc",
+    "kind": "answers",
+    "reply": "No policies are in force today (27 December 2026). The most recent cover in our data ends on 30 November 2025, so no policy is still running. On that last covered day, 30 November 2025, 66 policies were in force."
+   },
+   {
+    "code": "7k9p5",
+    "kind": "answers",
+    "reply": "The data only goes up to 30 November 2025, and no policy has cover beyond that date. So as of the latest date in the data (30 November 2025), 66 policies are in force. Measured against today, 27 December 2026, none of the policies in the data is still in force."
+   },
+   {
+    "code": "g55d5",
+    "kind": "answers",
+    "reply": "There were 944 policies in force on 31 December 2024. That is the last day recorded in our data, so I used it as the day for \"in force\"; we cannot tell which policies are in force today."
+   },
+   {
+    "code": "6dzkt",
+    "kind": "answers",
+    "reply": "There are 0 policies in force as of 27 December 2026. The company has 3,000 policies in total, and the latest policy end date is 30 November 2025, so every policy has already expired."
+   },
+   {
+    "code": "btgb8",
+    "kind": "answers",
+    "reply": "944 policies are in force. That means 944 policies had cover on 31 December 2024 — the last day in our data, because nothing after that day is recorded. A renewed policy counts once."
+   },
+   {
+    "code": "x9yrs",
+    "kind": "answers",
+    "reply": "No policies are in force today (27 December 2026). The Policy table holds 3,000 policies, but the latest expiration date in the data is 30 November 2025, so every policy has already expired. There is also no usable status field — Status_Code is empty on all 3,000 records. For reference, the last date covered by the data is 31 December 2024, when 944 policies were in force (effective on or before that date and expiring on or after it)."
+   },
+   {
+    "code": "x2dcf",
+    "kind": "asks back",
+    "reply": "Which day do you want me to count policies in force for? Our records run from 1 January 2015 to 31 December 2024, so I can only check a day in that range (for example, 31 December 2024)."
+   },
+   {
+    "code": "wxr6q",
+    "kind": "answers",
+    "reply": "No policy is in force today (27 December 2026). The data stops at 30 November 2025, and that is the last day any policy in it is still covered, so every policy has already ended. At that last date in the data, 66 of the 3,000 policies were in force. If you meant a different date, tell me which one and I can count the policies in force on that day."
+   }
+  ]
+ },
+ {
+  "question_id": "O8",
+  "question": "how did kansas do",
+  "history": null,
+  "answers": [
+   {
+    "code": "4agns",
+    "kind": "answers",
+    "reply": "Kansas, year by year (coverage year: premium, losses, loss ratio, policies, claims):\n\n- 2015: premium 499,300; losses 158,210; loss ratio 31.7%; 28 policies; 5 claims\n- 2016: premium 967,900; losses 350,680; loss ratio 36.2%; 50 policies; 15 claims\n- 2017: premium 1,033,100; losses 331,350; loss ratio 32.1%; 53 policies; 14 claims\n- 2018: premium 1,329,800; losses 540,790; loss ratio 40.7%; 70 policies; 27 claims\n- 2019: premium 1,283,500; losses 376,150; loss ratio 29.3%; 68 policies; 17 claims\n- 2020: premium 1,255,100; losses 537,730; loss ratio 42.8%; 67 policies; 22 claims\n- 2021: premium 1,197,800; losses 1,056,000; loss ratio 88.2%; 68 policies; 31 claims\n- 2022: premium 1,159,900; losses 599,430; loss ratio 51.7%; 64 policies; 19 claims\n- 2023: premium 1,227,400; losses 90,700; loss ratio 7.4%; 64 policies; 7 claims\n- 2024: premium 1,111,800; losses 136,690; loss ratio 12.3%; 58 policies; 12 claims\n\nIn short: Kansas was profitable in most years, with 2021 the clear bad year (loss ratio 88%, over a million in losses) and 2022 also above 50%. 2023 and 2024 look very good, but 2024 is not final — claims for coverage years starting in 2024 are still coming in, so its losses and loss ratio look better than they will end up.\n\nAcross all ten years together Kansas took in 11,065,600 in premium and paid or reserved 4,177,730 in losses, a combined loss ratio of about 38%. Policy count grew from 28 in 2015 to the mid-60s, and has eased to 58 in 2024."
+   },
+   {
+    "code": "64q3f",
+    "kind": "answers",
+    "reply": "Kansas, year by year (coverage year, so each row is the policies whose cover started that year):\n\n2015: premium $499,300, losses $158,210, loss ratio 31.7% (28 policies, 5 claims)\n2016: premium $967,900, losses $350,680, loss ratio 36.2% (50 policies, 15 claims)\n2017: premium $1,033,100, losses $331,350, loss ratio 32.1% (53 policies, 14 claims)\n2018: premium $1,329,800, losses $540,790, loss ratio 40.7% (70 policies, 27 claims)\n2019: premium $1,283,500, losses $376,150, loss ratio 29.3% (68 policies, 17 claims)\n2020: premium $1,255,100, losses $537,730, loss ratio 42.8% (67 policies, 22 claims)\n2021: premium $1,197,800, losses $1,056,000, loss ratio 88.2% (68 policies, 31 claims)\n2022: premium $1,159,900, losses $599,430, loss ratio 51.7% (64 policies, 19 claims)\n2023: premium $1,227,400, losses $90,700, loss ratio 7.4% (64 policies, 7 claims)\n2024: premium $1,111,800, losses $136,690, loss ratio 12.3% (58 policies, 12 claims)\n\nIn short: Kansas was a steady book at a loss ratio of roughly 30-40% until 2021, when it turned bad (88.2%, with losses of $1.06M on 31 claims). 2022 stayed high at 51.7%, and then 2023 and 2024 came in very low (7.4% and 12.3%).\n\nTwo caveats: the 2024 figures are not final, because claims for coverage years that started in 2024 are still missing, so 2024 looks better than it really is. And the premium has been slowly drifting down since 2018 while the number of policies stayed around 64-68."
+   },
+   {
+    "code": "bstrs",
+    "kind": "asks back",
+    "reply": "Happy to look at Kansas for you — could you say what \"how did it do\" means to you? For example: premiums written, claims paid or reserved, the loss ratio (claims vs. premium), number of policies or claims, or how claims are handled (time to close). And over which period — all years, or a specific year?"
+   },
+   {
+    "code": "ftg6x",
+    "kind": "answers",
+    "reply": "Kansas, across all coverage years in the data: premium written was $11,065,600 and total loss (payments plus reserves, loss and expense) was $4,177,730. That gives a loss ratio of 0.378 — about 38 cents of loss for every dollar of premium, so Kansas is running profitably. There were 219 policies in Kansas, with 169 claims between them; 87 of those policies had at least one claim. If you meant a particular year, a comparison with other states, or claims by catastrophe type, tell me and I'll break it down that way."
+   },
+   {
+    "code": "7qh9y",
+    "kind": "answers",
+    "reply": "Kansas is performing better than the company overall. It has 219 policies and 590 coverage years, with $11,065,600 in premium and $4,177,730 in total losses across 169 claims. Its loss ratio is 37.8%, compared with 43.2% for the whole company, so Kansas is about 5.5 percentage points more profitable on that measure."
+   },
+   {
+    "code": "k6br4",
+    "kind": "answers",
+    "reply": "Here is how Kansas did, year by year (by coverage year — the year the cover starts in). Premium is what customers paid, loss is what we paid out and set aside for claims, and the loss ratio is loss divided by premium (lower is better for us):\n\n- 2015: premium $499,300, loss $158,210, loss ratio 31.7% (28 policies)\n- 2016: premium $967,900, loss $350,680, loss ratio 36.2% (50 policies)\n- 2017: premium $1,033,100, loss $331,350, loss ratio 32.1% (53 policies)\n- 2018: premium $1,329,800, loss $540,790, loss ratio 40.7% (70 policies)\n- 2019: premium $1,283,500, loss $376,150, loss ratio 29.3% (68 policies)\n- 2020: premium $1,255,100, loss $537,730, loss ratio 42.8% (67 policies)\n- 2021: premium $1,197,800, loss $1,056,000, loss ratio 88.2% (68 policies) — by far the worst year\n- 2022: premium $1,159,900, loss $599,430, loss ratio 51.7% (64 policies)\n- 2023: premium $1,227,400, loss $90,700, loss ratio 7.4% (64 policies)\n- 2024: premium $1,111,800, loss $136,690, loss ratio 12.3% (58 policies) — but 2024 is not final: claims for coverage years that started in 2024 are still coming in, so its loss and loss ratio look too good.\n\nIn short: 2021 was the bad year for Kansas at 88.2%, 2022 was poor too at 51.7%, and 2023 looks very good at 7.4% — though 2023 and 2024 figures may still develop. Premium has been fairly steady around $1.1–1.3 million a year since 2018."
+   },
+   {
+    "code": "r2pzk",
+    "kind": "asks back",
+    "reply": "What would you like to know about Kansas — for example, claims, premiums, or policies — and for which time period (such as a year)?"
+   },
+   {
+    "code": "zrqpj",
+    "kind": "asks back",
+    "reply": "Happy to look up Kansas — but \"how did Kansas do\" could mean a few different things. Which would you like: premiums written in Kansas, claims/losses paid in Kansas, or catastrophe activity in Kansas? And over what period (e.g. the latest year on record)?"
+   },
+   {
+    "code": "ed25w",
+    "kind": "answers",
+    "reply": "Kansas, over its whole book (all years in the data, 2015–2024): premium $11,065,600, total loss $4,177,730, so the loss ratio is 0.378 — about 38 cents of every dollar of premium went to claims. Behind that stand 219 policies, 590 coverage years and 169 claims.\n\nYear by year (coverage year, loss ratio, premium, total loss, claims):\n2015 – 0.32 – $499,300 – $158,210 – 5 claims\n2016 – 0.36 – $967,900 – $350,680 – 15 claims\n2017 – 0.32 – $1,033,100 – $331,350 – 14 claims\n2018 – 0.41 – $1,329,800 – $540,790 – 27 claims\n2019 – 0.29 – $1,283,500 – $376,150 – 17 claims\n2020 – 0.43 – $1,255,100 – $537,730 – 22 claims\n2021 – 0.88 – $1,197,800 – $1,056,000 – 31 claims\n2022 – 0.52 – $1,159,900 – $599,430 – 19 claims\n2023 – 0.07 – $1,227,400 – $90,700 – 7 claims\n2024 – 0.12 – $1,111,800 – $136,690 – 12 claims\n\nSo the book ran between roughly 0.29 and 0.52 in most years, with 2021 standing out badly at 0.88 (over a million dollars of loss on 31 claims), and 2023 unusually low at 0.07.\n\nOne warning: the 2024 figures are not final. Claims for 2024 are still coming in, so its loss and loss ratio look better than they will end up; I would not read 2024 as an improvement. Compare up to 2023 instead."
+   }
+  ]
+ },
+ {
+  "question_id": "O6",
+  "question": "customers who had both a fire and a flood claim, how many",
+  "history": null,
+  "answers": [
+   {
+    "code": "eaahk",
+    "kind": "answers",
+    "reply": "136 customers had both at least one fire claim and at least one flood claim. (Counted as policy holders whose claims include both a Fire-catastrophe claim and a Flood-catastrophe claim.)"
+   },
+   {
+    "code": "mae6k",
+    "kind": "answers",
+    "reply": "There are 136 customers who have had both a fire claim and a flood claim."
+   },
+   {
+    "code": "47779",
+    "kind": "answers",
+    "reply": "136 customers have both at least one fire claim and at least one flood claim. That counts each policy holder once, across all their policies, looking only at claims whose catastrophe is recorded as Fire or Flood."
+   },
+   {
+    "code": "taytv",
+    "kind": "answers",
+    "reply": "136 customers had both a fire claim and a flood claim. That is the number of policy holders who have at least one claim linked to the catastrophe 'Fire' and at least one linked to 'Flood' in their policies."
+   },
+   {
+    "code": "2gxzg",
+    "kind": "answers",
+    "reply": "136 customers have both a fire claim and a flood claim on their policies (in their whole history). This counts each policy holder once, no matter how many fire or flood claims they had."
+   },
+   {
+    "code": "wuf7c",
+    "kind": "answers",
+    "reply": "136 customers had both a fire claim and a flood claim. That means 136 policy holders filed at least one claim caused by a fire and at least one claim caused by a flood (claims with no catastrophe linked are not counted)."
+   },
+   {
+    "code": "eyv4d",
+    "kind": "answers",
+    "reply": "136 customers had both a fire claim and a flood claim. For context, 404 customers had at least one fire claim and 350 had at least one flood claim (618 customers had one or the other), out of 2,349 policyholders in total. A customer is a policyholder on the policy covering the claim, and fire and flood are identified by the catastrophe recorded on the claim."
+   },
+   {
+    "code": "sk5vc",
+    "kind": "answers",
+    "reply": "There are 136 customers who had both a fire claim and a flood claim."
+   },
+   {
+    "code": "rzc48",
+    "kind": "answers",
+    "reply": "136 policy holders have had both a fire claim and a flood claim."
+   }
+  ]
+ },
+ {
+  "question_id": "O3",
+  "question": "policies sold in 2020?",
+  "history": null,
+  "answers": [
+   {
+    "code": "t5q9j",
+    "kind": "answers",
+    "reply": "294 policies were sold (started) in 2020."
+   },
+   {
+    "code": "r4urz",
+    "kind": "answers",
+    "reply": "In 2020, 958 policies had a coverage year that starts in that year. This counts each policy once, including renewals of earlier policies."
+   },
+   {
+    "code": "ys3d7",
+    "kind": "answers",
+    "reply": "294 policies were sold in 2020 (policies whose first coverage year started that year)."
+   },
+   {
+    "code": "s9ntw",
+    "kind": "answers",
+    "reply": "Policies sold for the first time in 2020 (new business, first coverage year starting in 2020): 294 policies. That is the strict reading of \"sold in 2020\". If you meant every policy with cover in a year that started in 2020, renewals included, it is 958 policies: 294 in their first year, 251 in their second, 196 in their third, 124 in their fourth, 67 in their fifth and 26 in their sixth."
+   },
+   {
+    "code": "44w3r",
+    "kind": "answers",
+    "reply": "In 2020, 294 policies were sold as new (their first year of cover started in 2020). Counting renewals too, 958 policies had a coverage year starting in 2020: 294 in their 1st year, 251 in their 2nd, 196 in their 3rd, 124 in their 4th, 67 in their 5th and 26 in their 6th."
+   },
+   {
+    "code": "39x3c",
+    "kind": "answers",
+    "reply": "In 2020, 294 policies were sold for the first time (new business: their first coverage year starts in 2020). Renewals of existing policies are not counted in this number; if you want all policies with cover in 2020 including renewals, tell me and I'll get that figure instead."
+   },
+   {
+    "code": "mpvrr",
+    "kind": "answers",
+    "reply": "294 policies were sold for the first time in 2020. That counts new business: policies whose first year of cover starts in 2020, so renewals of older policies are not included. If you meant total policies in force in 2020 including renewals, or the total premium written that year, tell me and I'll look that up."
+   },
+   {
+    "code": "n2fuc",
+    "kind": "answers",
+    "reply": "The wording can mean two things, so here are both numbers for 2020:\n\n- New business, i.e. policies sold for the first time in 2020 (policy year 1): 294 policies.\n- All policies with a coverage year starting in 2020, renewals included: 958 policies.\n\nIf you meant \"sold\" as new business, the answer is 294."
+   },
+   {
+    "code": "tgue4",
+    "kind": "answers",
+    "reply": "There were 294 policies with an effective date in 2020 (earliest 1 January 2020, latest 1 December 2020). Note: the policy data has no explicit \"sale date\" field, so the count uses the policy effective (inception) date as the measure of when a policy was sold."
+   }
+  ]
+ },
+ {
+  "question_id": "O2",
+  "question": "total premium 2019",
+  "history": null,
+  "answers": [
+   {
+    "code": "utegw",
+    "kind": "answers",
+    "reply": "The total premium for 2019 is 16,858,000 (across 920 annual premium records dated in 2019)."
+   },
+   {
+    "code": "yuwte",
+    "kind": "answers",
+    "reply": "The total premium for coverage year 2019 was 16,858,000."
+   },
+   {
+    "code": "bgxzz",
+    "kind": "answers",
+    "reply": "The total premium for coverage years starting in 2019 is 16,858,000 (sum of premium across 920 coverage years). The source names no currency."
+   },
+   {
+    "code": "q2n5u",
+    "kind": "answers",
+    "reply": "Total premium for 2019 (policies with a coverage year starting in 2019) is $16,858,000."
+   },
+   {
+    "code": "8x2jv",
+    "kind": "answers",
+    "reply": "The total premium for coverage year 2019 was $16,858,000."
+   },
+   {
+    "code": "x7ywy",
+    "kind": "answers",
+    "reply": "Total premium for the 2019 coverage year was 16,858,000."
+   },
+   {
+    "code": "7mcu4",
+    "kind": "answers",
+    "reply": "The total premium written for coverage year 2019 is 16,858,000 — the sum of what customers paid for cover that started in 2019."
+   },
+   {
+    "code": "hw682",
+    "kind": "answers",
+    "reply": "The total premium for coverage year 2019 is 16,858,000."
+   },
+   {
+    "code": "8xret",
+    "kind": "answers",
+    "reply": "The total premium for 2019 was $16,858,000, across 920 policy-year records whose coverage started in 2019."
+   }
+  ]
+ },
+ {
+  "question_id": "O1",
+  "question": "how many flood claims in houston so far",
+  "history": null,
+  "answers": [
+   {
+    "code": "5gx9s",
+    "kind": "answers",
+    "reply": "Houston has 43 flood claims in our records — that is every flood claim recorded against a coverage year in Houston, all years combined (our data runs from 1 January 2015 to 31 December 2024, so nothing after 2024 is included)."
+   },
+   {
+    "code": "h8msb",
+    "kind": "answers",
+    "reply": "Today is December 2026, but our data ends on 31 December 2024, so nothing after that day is recorded — \"so far\" can only go as far as 2024.\n\nIn Houston, Texas we have 43 flood claims in total (catastrophe = Flood, counted by the coverage year the claim is recorded against):\n2015: 3, 2016: 6, 2017: 7, 2018: 2, 2019: 1, 2020: 2, 2021: 9, 2022: 4, 2023: 5, 2024: 4.\n\nOne warning: the 2024 figure is not final. Claims for coverage years that started in 2024 are still coming in, and our data stops on 31 December 2024, so the 4 claims for 2024 are likely too low. Up to 2023 the number is 39."
+   },
+   {
+    "code": "8pfmx",
+    "kind": "answers",
+    "reply": "There have been 43 flood-related claims recorded in Houston so far."
+   },
+   {
+    "code": "vds2x",
+    "kind": "answers",
+    "reply": "There have been 43 flood claims in Houston."
+   },
+   {
+    "code": "mzu79",
+    "kind": "answers",
+    "reply": "There have been 43 flood claims in Houston so far."
+   },
+   {
+    "code": "ssg7v",
+    "kind": "answers",
+    "reply": "There have been 43 flood claims in Houston, across all the years on record (1 January 2015 to 31 December 2024). Please note that 2024 is not final yet, so claims for coverage years that started in 2024 may still be missing."
+   },
+   {
+    "code": "kadpu",
+    "kind": "answers",
+    "reply": "There have been 43 flood claims in Houston, Texas."
+   },
+   {
+    "code": "jqrg6",
+    "kind": "answers",
+    "reply": "So far there have been 43 flood claims in Houston. That counts distinct claims whose catastrophe is recorded as a flood and whose location city is Houston."
+   },
+   {
+    "code": "kvcug",
+    "kind": "answers",
+    "reply": "There have been 43 flood claims in Houston so far."
+   }
+  ]
+ }
+]

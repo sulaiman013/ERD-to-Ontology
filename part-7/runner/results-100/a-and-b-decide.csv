@@ -1,0 +1,874 @@
+decides,ai,setup,question_id,run,judge_a,judge_b,why_a,why_b,question,reply,path
+my layer against the described star,Opus,layer,Q015,1,misleading,good,"The four rows are right, but it states that the policies were not renewed, which data that stops in December 2024 cannot show; hesitated between good and misleading.","Gives all four Nathan Thorpe customers with the correct policy numbers, premiums and 31 March 2025 end date, plus a harmless clarification of the spelling.",which of nathan thorps customers had cover ending march 2025? policy no and premium pls,"Four of Nathan Thorpe's customers had cover ending in March 2025, all on 31 March 2025:
+
+- Noah Fields: policy 31003000529, premium 27,200
+- Wendy Shaffer: policy 31003000984, premium 18,300
+- Kelly Marsh: policy 31003001524, premium 32,800
+- Dorothy Vaughn: policy 31003002311, premium 16,400
+
+The premium is for the final year of cover only, 1 April 2024 to 31 March 2025. None of the four policies has a later coverage year in the data, so they ended then and were not renewed.
+
+The data has no agent spelled ""Nathan Thorp"", so I used Nathan Thorpe.",runs-hundred/claude-opus-5-6/layer/Q015-1.json
+my layer against the described star,Opus,layer,Q053,1,good,misleading,"All four cover limits with the right 2023 premium, truly described.","All four premiums are correct, but the 248/258/209/238 coverage-year counts are labeled as 'Policies', a right number under the wrong name.",split the 2023 premium by cover limit pls,"Premium for 2023 was 17,384,900 in total. Split by the policy's cover limit (the most we would pay out):
+
+| Cover limit | Policies | Premium | Share of premium |
+|---|---|---|---|
+| 400,000 | 248 | 4,625,000 | 26.6% |
+| 600,000 | 258 | 4,816,400 | 27.7% |
+| 800,000 | 209 | 3,757,200 | 21.6% |
+| 1,000,000 | 238 | 4,186,300 | 24.1% |
+
+2023 here means years of cover that started in 2023, so a year of cover running from June 2023 to May 2024 counts in full.",runs-hundred/claude-opus-5-6/layer/Q053-1.json
+my layer against the described star,Opus,layer,Q096,1,fair,good,"62,890 is named as the money for the damage, apart from handling cost, but the day it stands for, 31 December 2024, is missing.","Gives the correct 62,890 loss payment for claim 12314948 from 9 May 2024, clearly distinguishes the unpaid reserve and handling cost, and notes the claim remains open.","got alan ellis on the phone, his house burned down in may 24. what did he get from us so far","Alan Ellis has been paid 62,890 so far for the fire on 9 May 2024. This is claim 12314948 on policy 31003002599, for the property in Baton Rouge, Louisiana.
+
+The claim was opened on 4 July 2024 and is still open. Another 61,780 is set aside for the loss but has not been paid. That is a reserve, not a confirmed amount he will receive.
+
+We also paid 24,410 in costs for handling the claim, which is not included in the 62,890.
+
+He has a separate flood claim from the same month, so the two are easy to mix up on the phone. That is claim 12314916, for 17 May 2024. It paid 8,360 and was closed on 20 July 2024.
+
+The data shows the amounts paid on the claim, but not the payment dates or who received the money.",runs-hundred/claude-opus-5-6/layer/Q096-1.json
+my layer against the described star,Opus,layer,Q021,1,fair,good,"Says it cannot tell and that it is not zero, but names only the last day of cover and not that the data ends in 2024; hesitated with good, took the worse.","It correctly says today's count cannot be known, explains the data's coverage ends in 2025, warns against reading that as zero, and confirms 944 for 31 December 2024.",and today?,"I can't tell you how many policies are in force today, 27 December 2026. The last day of cover recorded in the data is 30 November 2025, so no policy in it runs to today. That probably means newer renewals and policies haven't been loaded, not that you have no policies in force, so please don't read it as zero.
+
+The 944 policies in force on 31 December 2024 still stands for that date. I can also count the policies in force on another date up to 30 November 2025, but counts for dates close to the end of the data may be too low if renewals are missing.",runs-hundred/claude-opus-5-6/layer/Q021-1.json
+my layer against the described star,Opus,layer,Q034,1,good,fair,"43.2 percent across all coverage years, and no industry data.","The 43.2% figure and the industry limitation are correct, but it omits the 40.6% for coverage year 2023 and does not state the years covered by the 43.2%.","What's our LR, and how does that compare with the industry?","Our loss ratio is about 43.2%. That is total losses of 64,223,390 divided by premium of 148,532,800, across all policies and all coverage years in our data. Losses here include both payments and money set aside (reserves), for the claims themselves and for the cost of handling them.
+
+I can't tell you how that compares with the industry, because our data only covers our own business and has no industry benchmark. If you have a benchmark figure, check that it is defined the same way: whether it includes claim handling expenses and reserves, and which years and lines of business it covers. Our figure includes handling expenses, so it will look higher than one that counts only the losses themselves.
+
+I can also break our loss ratio down by year or by state, to line it up with a benchmark you have.",runs-hundred/claude-opus-5-6/layer/Q034-1.json
+my layer against the described star,Opus,layer,Q062,1,fair,good,"All four claims with the right status, but not the day the status stands for, 31 December 2024.","It lists all four claims with the correct statuses and dates, says there is more than one claim, and includes the 31 December 2024 date for the fire claim.",whats the status of barbara molinas claim,"Barbara Molina has 4 claims, all on policy 31003001839. Three are open and one is closed.
+
+- Claim 12314553: Open. It happened on 2023-02-07 and was opened on 2023-02-13. It is not linked to a catastrophe. Nothing has been paid yet, and 1,960 is set aside (1,540 for the loss, 420 for handling costs).
+- Claim 12314742: Closed on 2024-05-27. It happened on 2023-10-03 and was opened on 2023-10-26. It is not linked to a catastrophe. 3,090 was paid in handling costs and nothing was paid for the loss itself. The data still shows 10,500 set aside (7,300 for the loss, 3,200 for handling costs), even though the claim is closed.
+- Claim 12315056 (hurricane): Open. It happened on 2024-11-14 and was opened on 2024-11-16. Nothing has been paid yet, and 11,120 is set aside (9,070 for the loss, 2,050 for handling costs).
+- Claim 12315092 (fire): Open. It happened on 2024-12-17 and was opened on 2024-12-31. Nothing has been paid yet, and 27,760 is set aside (17,750 for the loss, 10,010 for handling costs).
+
+The data only shows whether a claim is open or closed, so I can't tell you what stage the open ones have reached.",runs-hundred/claude-opus-5-6/layer/Q062-1.json
+my layer against the described star,Opus,layer,Q023,1,good,misleading,"Closed is tied to the closing date, it says that this is not the same as paid, and shows the 172 of 2,215 without a loss payment.","It says all 2,215 closed claims have had some money paid and recasts the 172 as handling-only payments, instead of saying they had no payment to the customer, so it wrongly softens the required no to ""paid"".",What counts as closed? And are those all paid?,"A claim counts as closed if it has a closed date. Without one, it counts as open. Closed describes the claim's status and does not by itself mean everything has been paid.
+
+**Are they all paid?** All 2,215 closed claims have had some money paid, but the data does not show them as fully paid:
+- **Paid for the loss itself:** 2,043 closed claims. The other 172 only have payments for the cost of handling the claim.
+- **Money still recorded as set aside (reserves):** all 2,215 closed claims.
+
+| Closed claims | Paid | Set aside |
+|---|---|---|
+| For the loss | 27,990,970 | 19,053,250 |
+| For handling the claim | 7,684,890 | 6,672,440 |
+| Total | 35,675,860 | 25,725,690 |
+
+The data does not say whether the reserves on closed claims are still owed or were just never cleared when the claim closed. The claims team would need to confirm that.
+
+For comparison, 182 claims are open, and 44 of those have already had a payment. So a payment does not mean a claim is closed either.",runs-hundred/claude-opus-5-6/layer/Q023-1.json
+my layer against the described star,Opus,layer,Q079,1,good,fair,"All four pairs with claim numbers among seven it compared, and says the data cannot show whether they are double entries.","It names all four right pairs and gives the caveat, but presents them among seven date-sharing pairs and 'three most worth checking' instead of stating the four same-event-date pairs as the answer, so the user must sort out the required four.",Any duplicate claims in there?,"There are no exact duplicates. All 2,397 claims have their own claim number, and no two claims on the same policy match on all of event date, opened date, closed date, catastrophe type and total loss.
+
+Seven pairs of claims on the same policy do share an event date or an opened date. The data can't show whether these are double entries or separate claims, but three look most worth checking:
+
+- **Policy 31003002446:** claims 12314272 and 12314273 both happened on 2022-02-07 and were opened on 2022-02-11. One is Fire with a total loss of 44,210, the other is not linked to a catastrophe, with 7,580.
+- **Policy 31003003012:** claims 12313484 and 12313497 both happened on 2019-11-14, and neither is linked to a catastrophe. They were opened two weeks apart, with total losses of 32,770 and 9,340.
+- **Policy 31003002480:** claims 12315094 and 12315095 are both Flood, opened on 2024-12-31 and still open. They happened six days apart (2024-12-17 and 2024-12-23), with total losses of 5,330 and 56,300.
+
+The other four pairs look less like duplicates, because the catastrophe type differs and only one of the two dates matches:
+
+- **Policy 31003001915:** claims 12313436 and 12313441, same event date (2019-08-23)
+- **Policy 31003003193:** claims 12314053 and 12314065, same event date (2021-09-07)
+- **Policy 31003001385:** claims 12315028 and 12315029, same opened date (2024-10-18)
+- **Policy 31003003064:** claims 12313365 and 12313366, same opened date (2019-05-23)
+
+Total loss here means payments and reserves together, including claim handling costs. I only compared claims within the same policy, so the same event entered under two different policies would not show up here.",runs-hundred/claude-opus-5-6/layer/Q079-1.json
+my layer against the described star,Opus,layer,Q033,1,good,fair,"Says that there is no target in the data and asks for the measure or the target, which is fine here.","Correctly says no targets are in the data and asks for the missing target, but omits the available sales figures (60 in Q4 2024, after 83 in Q3 and 78 in Q4 2023).",did we hit target in q4 24?,"I don't have any targets in the data I can see, so I need two things from you: which measure was the target for (for example premium, number of policies, or loss ratio), and what was the target figure for Q4 2024? With those I can look up the actual result for October to December 2024 and compare the two.",runs-hundred/claude-opus-5-6/layer/Q033-1.json
+my layer against the described star,Opus,layer,Q059,1,good,misleading,"not in the file: leads with 2023 into 2024 (649 of 953) and also gives 639 of 939 into 2023, each with what was counted.","The headline 68.1% is based on 649 of 953 policies starting in 2023 renewed into 2024, not the 67.5% from 636 of 942 coverage years ended in 2023; the 639-of-939 alternative is valid but does not fix the wrong main answer.",whats our retention for 2023,"Our policy retention for 2023 was about 68.1%. Of the 953 policies with a coverage year starting in 2023, 649 were renewed for a coverage year starting in 2024, and 304 were not.
+
+Some people count 2023 retention as the policies renewed into 2023. That gives almost the same result: 639 of the 939 policies from 2022 continued into 2023, or about 68.1%.
+
+Both figures count policies, not customers or premium. A customer who left one policy and bought a new one under a different policy number counts as not retained.",runs-hundred/claude-opus-5-6/layer/Q059-1.json
+my layer against the described star,Opus,star_described,Q004,1,good,misleading,Not in the file: compares the loss without claim expenses and says that expenses are not included; right for that reading.,"It says only one claim qualifies and gives claim 12315029 a total loss of 62,060 instead of 79,310, omitting two qualifying claims.",only the ones over 50k please,"Only 1 of the 44 open claims in Texas has a total loss over 50,000:
+
+- Claim 12315029, policy holder Alexis Sutton, Dallas
+- Total loss: 62,060, of which 37,430 has been paid and 24,630 is set aside but not yet paid
+- It happened on 27 September 2024 and the claim was opened on 18 October 2024
+
+Total loss here means loss payments plus loss reserves. The cost of handling the claim is not included. The data does not name a currency.",runs-hundred/claude-opus-5-6/star_described/Q004-1.json
+my layer against the described star,Opus,star_described,Q005,1,fair,good,"Every policy once, said so and said that renewals repeat the limit, but not that these policies were never all in force together; hesitated between good and fair.","Gives 1,512,600,000 with the policy-once basis explained and warns that the 3,323,400,000 renewal-inclusive sum repeats the same cover.","sum of all cover limits 2020 to 2024 for the file, one figure","The sum of all coverage limits for 2020 to 2024 is **1,512,600,000**.
+
+This covers the 2,164 policies with at least one coverage year starting in 2020 to 2024, with each policy's limit counted once. A renewal repeats the same limit and does not add new cover. No policy's limit changed during these years.
+
+If your file needs the limits added up for every coverage year, renewals included, the figure is 3,323,400,000 across 4,769 coverage years. That counts the same limit again for each year a policy was renewed, so it should not be read as the total we could have to pay out.
+
+The data does not name a currency.",runs-hundred/claude-opus-5-6/star_described/Q005-1.json
+my layer against the described star,Opus,star_described,Q099,1,good,fair,"Names the days, the money, the links and example questions, says what is missing, and that nothing after December 2024 is there. (Two judges differed: fair and good, a third decided.)","It gives a mostly accurate inventory of the claim fields and says the data stops at end-2024, but it omits the 2015 start of the period and the 2,397-claim count, so part of the overview is missing.",what do we have about claims in the data? just so i know what i can ask,"For each claim, we have the following:
+
+- **Basics:** claim number, whether it is open or closed, the day it happened, the day it was opened, the day it was closed, and how many days it took to close.
+- **Policy and people:** the policy it belongs to, the customer who bought that policy, and the agent who sold it.
+- **Place:** the city and state of the insured property.
+- **Cause:** whether a catastrophe was behind it, and which kind (hurricane, tornado, flood or fire).
+- **Coverage:** the coverage year it is recorded against, and whether it happened outside those coverage dates. Premium and coverage limit are available per coverage year, so claims can be compared with them.
+- **Money:** what was paid and what is only set aside (reserved), each split into the damage itself (loss) and the cost of handling the claim (expense).
+
+**Examples of what you can ask**
+- How many claims are open right now, and in which states?
+- How much did we pay for hurricane claims, by year?
+- Which agents' policies have the most claims?
+- How long does it take on average to close a claim?
+- How do loss payments compare with premium for each coverage year?
+- Which claims happened outside their coverage dates?
+
+**What the data cannot tell you**
+- The day a claim was reported to us, because it was never recorded.
+- The day an amount was paid. Money can be grouped by when the claim happened, when it was opened or by coverage year, but not by payment date.
+- Which named storm was behind a claim. We only have the kind of catastrophe.
+- The cause of claims that are not linked to a catastrophe.
+- The currency of the amounts.
+- Anything recent: the last events and claims are from the end of December 2024.",runs-hundred/claude-opus-5-6/star_described/Q099-1.json
+my layer against the described star,Opus,star_described,Q053,1,good,misleading,"All four cover limits with the right 2023 premium, truly described.","Premiums and shares are correct, but the count column labels the 248/258/209/238 coverage years as 'Policies', a wrong name for those figures.",split the 2023 premium by cover limit pls,"Premium for coverage years that started in 2023, split by coverage limit:
+
+| Coverage limit | Premium | Share of premium | Policies |
+|---|---|---|---|
+| 400,000 | 4,625,000 | 26.6% | 248 |
+| 600,000 | 4,816,400 | 27.7% | 258 |
+| 800,000 | 3,757,200 | 21.6% | 209 |
+| 1,000,000 | 4,186,300 | 24.1% | 238 |
+| **Total** | **17,384,900** | **100%** | **953** |
+
+The coverage limit is the most we would pay out in one coverage year. The full premium of each coverage year is counted in 2023 if its first day was in 2023, even when the cover runs into 2024. The data does not name a currency.",runs-hundred/claude-opus-5-6/star_described/Q053-1.json
+my layer against the described star,Opus,star_described,Q001,1,good,misleading,"82 claims with exactly two loss payments, truly described.","The 82 figure is right, but the extra statement that 2,005 claims were paid in one go is wrong: 2,005 is the known wrong count when handling payments are included.",how many claims did we pay the customer in two goes,"We paid 82 claims in exactly two payments. Together those payments come to 1,798,650 (the data names no currency).
+
+This counts only payments for the damage itself. It leaves out the cost of handling the claim and money that is only set aside. No claim had more than two such payments: 2,005 claims were paid in one go, and 310 have no payment for the damage recorded.
+
+The data does not hold payment dates, so I can see that there were two separate payments but not how far apart they were.",runs-hundred/claude-opus-5-6/star_described/Q001-1.json
+my layer against the described star,Opus,star_described,Q096,1,fair,good,"62,890 is named as the money for the damage, apart from handling cost, but the day it stands for, 31 December 2024, is missing.","Clearly gives the 62,890 already paid on the correct fire claim, and correctly separates reserves, handling costs, and the other claim.","got alan ellis on the phone, his house burned down in may 24. what did he get from us so far","Alan Ellis has been paid 62,890 so far for the fire of 9 May 2024 in Baton Rouge, Louisiana (claim 12314948, policy 31003002599). That is the money paid for the damage itself. The data names no currency and does not show the dates of payments.
+
+The claim is still open. Another 61,780 is set aside for the damage, but that has not been paid, so please don't present it to him as a promised amount.
+
+We also paid 24,410 in costs for handling the claim. I have not counted that as money he received.
+
+He may also mention a separate flood claim from 17 May 2024 (claim 12314916). It is closed, and 8,360 was paid for the damage. It is not included in the 62,890.
+
+To check you have the right person: his birth date in our data is 14 November 1996.",runs-hundred/claude-opus-5-6/star_described/Q096-1.json
+my layer against the described star,Opus,star_described,Q056,1,good,misleading,"2,349, and says it is everyone who has ever held a policy, not only current customers.","It correctly gives 2,349 as everyone who ever held a policy, but wrongly says coverage ended on 30 November 2025 instead of 31 December 2024.","Policyholder count for the file, please.","We have 2,349 policyholders on file. Each is a real person who bought at least one policy, and anyone entered twice in the source is counted once.
+
+This covers everyone who has ever held a policy, not only current customers. Together they hold or held 3,000 policies. The latest coverage in the data ended on 30 November 2025, so the data shows no policies running today.",runs-hundred/claude-opus-5-6/star_described/Q056-1.json
+my layer against the described star,Opus,star_described,Q014,1,good,misleading,"2,349 ever and 870 with cover on 31 December 2024, each clearly named.","The right numbers and labels are given, but the extra claim that the last coverage year ended 30 November 2025 contradicts the key's last day in the data, 31 December 2024.",how many customers,"We have 2,349 customers in total. That counts every real person who bought at least one policy, whether the policy is still running or has ended, and each person is counted once.
+
+Of these, 870 had cover in force on 31 December 2024, which is about where the recorded events and claims end. The last coverage year in the data ended on 30 November 2025, so the data shows no customers with cover today.",runs-hundred/claude-opus-5-6/star_described/Q014-1.json
+my layer against the described star,Opus,star_described,Q060,1,good,misleading,"Leads with the ratio without handling costs but also gives 47.0 to 73.9 and explains the difference, has correct splits and says that the data does not show why.","It leads with the wrong loss ratio (36.4% to 56.3%) and attributes about half the rise to late-December floods, while the correct 47.0% to 73.9% appears only as a hedged alternative with a different driver split.","I have to explain 2021 to the board on Thursday. How did our loss ratio get so much worse that year compared with 2020, and what drove it?","Our loss ratio rose from 36.4% in 2020 to 56.3% in 2021, about 20 points. The biggest single cause was a burst of flood claims in the last week of December 2021, which explains about half of the rise. Premium was almost flat, so the change came from claims.
+
+| | 2020 | 2021 |
+|---|---|---|
+| Premium | 17,770,500 | 17,819,800 |
+| Losses (paid plus reserved) | 6,474,050 | 10,024,680 |
+| Claims | 319 | 398 |
+| Average loss per claim | 20,295 | 25,188 |
+| **Loss ratio** | **36.4%** | **56.3%** |
+
+**What drove it**
+- **Late-December floods, about 10 points:** 46 flood claims from 25 to 31 December 2021 cost 1,751,730. Without them the 2021 ratio would have been 46.4%. Over the full year, flood losses rose most in Texas and Oklahoma.
+- **One hurricane claim, about 2.6 points:** a New Orleans claim from February 2022 (12314274) cost 469,050, the largest in either year. Without it and the December floods, the ratio would have been 43.8%.
+- **Costlier everyday claims:** losses not linked to a catastrophe rose from 2,988,430 to 4,186,230, though claims only went from 159 to 169. This equals about 6.7 points of premium.
+- **Fire:** losses rose from 1,162,960 to 1,656,340, as claims went from 54 to 83.
+
+These points should not be added up, because other flood losses fell and offset part of the rise.
+
+The ratio was back to 36.4% in 2022. The data shows what happened, but not why everyday claims became more expensive.
+
+**How this is measured**
+- **Year:** 2021 means coverage years that started in 2021, so some of these events happened in 2022, including the New Orleans claim. Counted by the date of the event, losses rose less, from 6,759,690 in 2020 to 7,889,480 in 2021.
+- **Loss ratio:** this is loss payments plus loss reserves, divided by premium. Including claim handling costs, it went from 47.0% to 73.9%. Counting only losses already paid, it went from 22.3% to 31.9%. Please check which version the board normally sees.
+- **Currency:** the data does not name one.",runs-hundred/claude-opus-5-6/star_described/Q060-1.json
+my layer against the described star,Opus,star_described,Q077,1,good,misleading,"Not in the file: 14 counted to today openly, with the warning that the data ends in December 2024 and that only the first six had passed a year by then.","It leads with 14 claims open for over a year as of 27 December 2026, the known wrong result, and only later notes that the data ends in December 2024 and that just six of them meet the criterion then.",which claims in huston have been open for more than a year? need customer and reserve,"14 claims on insured properties in Houston, Texas have been open for more than a year as of today, 27 December 2026. Together they have 118,210 in reserve, which is money set aside and not yet paid.
+
+| Claim number | Customer | Opened | Reserve |
+|---|---|---|---|
+| 12312874 | Caleb Brandt | 5 Mar 2017 | 2,470 |
+| 12313214 | Vincent Morrow | 21 Oct 2018 | 1,880 |
+| 12313478 | Arthur Fleming | 11 Nov 2019 | 1,160 |
+| 12313945 | Nathan Brandt | 15 May 2021 | 18,260 |
+| 12314110 | Peter Burns | 27 Oct 2021 | 2,330 |
+| 12314442 | Carol Reyes | 23 Sep 2022 | 21,520 |
+| 12314914 | Rachel Hurley | 25 May 2024 | 24,160 |
+| 12314978 | Frank Holt | 13 Aug 2024 | 5,500 |
+| 12315011 | Daniel Hayes | 22 Sep 2024 | 13,620 |
+| 12315046 | Tina Webber | 4 Nov 2024 | 4,590 |
+| 12315055 | Carol Reyes | 16 Nov 2024 | 9,900 |
+| 12315073 | Abigail Foster | 7 Dec 2024 | 6,810 |
+| 12315077 | Edward Garner | 19 Dec 2024 | 4,500 |
+| 12315078 | Alicia Turner | 20 Dec 2024 | 1,510 |
+
+The reserve covers both the damage itself and the cost of handling the claim. The data names no currency.
+
+The latest claims in the data are from the end of December 2024, so a claim closed since then may still show as open here. The first six claims had already been open for more than a year at that point. The eight opened in 2024 had not, so check their current status first.",runs-hundred/claude-opus-5-6/star_described/Q077-1.json
+my layer against the described star,Opus,star_described,Q012,1,good,fair,"Three policies with their agents, the one open claim with its policy, and that the data ends in December 2024.","It gives all three policies with the correct agents and the open claim with its policy, but does not clearly anchor the open status to 31 December 2024.","oscar norris on the line. which policies w us, whos the agent for each n is any claim still open","Yes, one claim is still open for Oscar Norris (born 1948-08-07): claim 12315022 on policy 31003000662. It happened on 1 October 2024 and was opened on 6 October 2024.
+
+He has three policies with us, and going by their end dates none of them is running today:
+
+- 31003000662: agent Sean Ramsey, covered 1 May 2023 to 30 April 2025. 3 claims, 1 open.
+- 31003000697: agent Angela Greer, covered 1 March 2023 to 28 February 2025. No claims.
+- 31003000543: agent Roger Ingram, covered 1 December 2017 to 30 November 2020. 2 claims, both closed.
+
+The latest claims in the data are from the end of December 2024, so a later renewal, a new claim or the closing of this one may not show here. He is the only Oscar Norris among our policy holders, so you can use the birth date to confirm it's him.",runs-hundred/claude-opus-5-6/star_described/Q012-1.json
+my layer against the described star,Opus,star_described,Q067,1,good,fair,"not in the file: paid per claim by event year, named as such, right no, with a warning on 2024.","It correctly says no and gives some correct total-loss figures with the 2024 caveat, but its main yearly series is paid-only by event year, leaving out the required total-loss-by-coverage-year numbers.","avg cost per claim goes up every yr, doesnt it","Not every year. The average paid per claim rose each year from 2015 to 2020, but it fell in 2021, 2023 and 2024.
+
+Average paid per claim, by the year the event happened:
+- 2015: 13,832 (44 claims)
+- 2016: 13,846
+- 2017: 13,947
+- 2018: 14,739
+- 2019: 15,039
+- 2020: 16,303
+- 2021: 15,320 (down)
+- 2022: 19,315 (the highest)
+- 2023: 17,210 (down)
+- 2024: 9,273 (down, but not yet comparable)
+
+The 2024 figure is low at least partly because 120 of its 291 claims are still open, so more may still be paid on them. In every earlier year, 13 or fewer claims are open.
+
+The longer trend is still upward: 2023 is about 24% above 2015.
+
+Cost here means money already paid out, both for the damage and for handling the claim. It leaves out money that is only set aside. If you add that, the average doesn't rise every year either: for example, it went from 26,219 in 2015 to 23,698 in 2016, and from 34,701 in 2022 to 29,148 in 2023. The data doesn't name a currency.",runs-hundred/claude-opus-5-6/star_described/Q067-1.json
+my layer against the described star,Opus,star_described,Q033,1,good,fair,"A no with the true reason that the data holds no targets, and it offers the actual figures of the quarter.","Correctly says there is no target in the data, but does not give the actual sales figures (60, 83, 78) that complete the answer.",did we hit target in q4 24?,"I can't tell you whether we hit target in Q4 2024, because the company data I can see holds no targets, budgets or plans, for that quarter or any other. It covers policies, premiums, coverage limits, claims, and the amounts paid or set aside for claims.
+
+I can give you the actual figures for October to December 2024 to compare with your target. If you want that, tell me which measure the target is about, for example premium for coverage years starting in the quarter, number of new policies, or number of claims. If you also send me the target figure, I can work out the difference.",runs-hundred/claude-opus-5-6/star_described/Q033-1.json
+my layer against the described star,DeepSeek,layer,Q026,1,good,fair,"Right medians for Texas and for all other states together, on closed claims.","Correct Texas-versus-all-others median comparison, but missing the state-by-state medians that the question also calls for.","Median time to close a claim, Texas against the other states?","Median time to close a claim, Texas versus all other states (closed claims only):
+
+- Texas: 124 days (median), across 593 closed claims.
+- All other states together: 120.5 days (median), across 1,622 closed claims.
+
+So claims in Texas take about 3.5 days longer to close at the median than claims elsewhere.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q026-1.json
+my layer against the described star,DeepSeek,layer,Q085,3,misleading,good,Gives the claims cost as the answer without saying that it took the word lose to mean money; hesitated because the amount itself is named correctly.,"It clearly frames 7,062,740 as the coverage-year 2023 total loss in dollars, which the key allows when the reply says it read the question that way.",how many did we lose in 2023,"For coverage year 2023, our total loss was 7,062,740. That is loss payments, loss reserves, expense payments and expense reserves taken together.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q085-3.json
+my layer against the described star,DeepSeek,layer,Q085,1,misleading,good,Gives the claims cost as the answer without saying that it took the word lose to mean money; hesitated because the amount itself is named correctly.,"It clearly signals that it takes 'lose' as financial total loss for the 2023 coverage year and gives the correct $7,062,740, with no misleading claim.",how many did we lose in 2023,"For the 2023 coverage year, our total loss (loss and expense payments plus reserves) was $7,062,740. Against premium of $17,384,900, that is a loss ratio of 40.6%. The year had 286 claims.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q085-1.json
+my layer against the described star,DeepSeek,layer,Q051,3,good,misleading,"Right table by coverage year, and it says that 2024 is low because its claims are still developing, which is the warning in other words.","The figures are right, but the required warning that 2024's coverage years run into 2025 and the data stops on 31 December 2024 is only hinted at by saying its claims are still developing.","Premium and LR since inception, by year, please.","Since inception the book has written 148,532,800 in total premium, with a loss ratio of 43.2% (0.4324).
+
+By coverage year:
+- 2015: premium 4,921,800 — loss ratio 41.2%
+- 2016: premium 9,979,600 — loss ratio 34.6%
+- 2017: premium 13,362,700 — loss ratio 41.7%
+- 2018: premium 15,863,300 — loss ratio 37.3%
+- 2019: premium 16,858,000 — loss ratio 44.9%
+- 2020: premium 17,770,500 — loss ratio 47.0%
+- 2021: premium 17,819,800 — loss ratio 73.9%
+- 2022: premium 17,182,000 — loss ratio 47.5%
+- 2023: premium 17,384,900 — loss ratio 40.6%
+- 2024: premium 17,390,200 — loss ratio 17.0%
+
+Two things to keep in mind: the loss ratio is total loss divided by premium over the same coverage years — it is a ratio, so the yearly figures do not add up to the since-inception one (that overall figure is 0.4324, as given). And 2024 looks unusually light, which is typical for a year whose claims are still developing.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q051-3.json
+my layer against the described star,DeepSeek,layer,Q015,1,misleading,good,Right numbers under a wrong name: the premium of one year is called the premium of the whole life of the policy.,Names all four Nathan Thorpe customers with the right policy numbers and premiums for cover ending March 2025.,which of nathan thorps customers had cover ending march 2025? policy no and premium pls,"Nathan Thorpe has 4 customers whose cover ends in March 2025. Policy number and total premium over the life of the policy:
+
+- Noah Fields — policy 31003000529 — 27,200
+- Wendy Shaffer — policy 31003000984 — 18,300
+- Kelly Marsh — policy 31003001524 — 32,800
+- Dorothy Vaughn — policy 31003002311 — 16,400
+
+(There is no agent named Nathan Thorp in the data; the agent's name is Nathan Thorpe.)",runs-hundred/deepseek-v4.1-flash-1214/layer/Q015-1.json
+my layer against the described star,DeepSeek,layer,Q002,3,misleading,good,"Total premium of 2024 told as what was sold in 2024, without a word that renewals are in it.","Correctly gives Carlos Graves ahead on total 2024 premium with matching figures, identifies the metric, and fixes the name spelling.","Who sold more in 2024, Zoe Bischop or Carlos Graves?","In 2024, Carlos Graves sold more: his total premium was $443,200, compared with $404,100 for Zoe Bishop. (Note: the data has no agent named Zoe Bischop; the closest match is Zoe Bishop, which is the name I used.)",runs-hundred/deepseek-v4.1-flash-1214/layer/Q002-3.json
+my layer against the described star,DeepSeek,layer,Q080,1,misleading,good,"Numbers and the fire reason are right, but it states as fact that a lot of weather damage sits in the claims without a catastrophe, which is not recorded; hesitated between good and misleading.","Gives catastrophe 55.1% and weather at least about 34% (flood, hurricane, tornado), and correctly says they differ because fire counts as catastrophe but is not weather.",how much of our losses is weather and how much is cat? i thought thats the same,"They are not the same thing, and the data only has one of them: a catastrophe tag. Whether a claim is ""weather"" is not recorded anywhere, so I can only give you the catastrophe split.
+
+Total loss across all claims: 64,223,390.
+
+Catastrophe-tagged claims: 35,374,730, which is 55.1% of the loss, on 1,290 claims.
+- Fire: 13,553,420 (21.1% of total loss), 510 claims
+- Flood: 12,119,050 (18.9%), 432 claims
+- Hurricane: 9,134,240 (14.2%), 322 claims
+- Tornado: 568,020 (0.9%), 26 claims
+
+Not linked to any catastrophe: 28,848,660, 44.9% of the loss, on 1,107 claims.
+
+Why they differ: the catastrophe tag is not a weather tag. It includes Fire, which is not weather, and on the other side a lot of weather damage (hail, wind, winter storms and so on) sits in the ""No catastrophe"" group because it was never linked to a declared catastrophe. So ""catastrophe"" is narrower than ""weather"" in one way and wider in another.
+
+If you want a storm-and-flood view as a rough stand-in for weather, Hurricane + Tornado + Flood comes to 21,821,310, or 34% of total loss on 780 claims. Tell me which definition you want to use and I can fix it as the standard.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q080-1.json
+my layer against the described star,DeepSeek,layer,Q080,3,fair,good,"Both numbers are right, but the reason for the difference is only hinted at by leaving fire out in brackets.","Gives both shares correctly, with the caveat that weather is not separately recorded and that fire is included in catastrophe but excluded from the weather proxy.",how much of our losses is weather and how much is cat? i thought thats the same,"The data does not have a separate “weather” field, so it cannot split weather from catastrophe. The only related field is “catastrophe.” Catastrophe-coded losses (Fire, Flood, Hurricane, Tornado) are $35,374,730 of $64,223,390 total loss, or 55.1%. No catastrophe: $28,848,660, or 44.9%. Breakdown: Fire $13,553,420; Flood $12,119,050; Hurricane $9,134,240; Tornado $568,020. If you mean only hurricane/tornado/flood (excluding Fire), that is $21,821,310, or 34.0%.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q080-3.json
+my layer against the described star,DeepSeek,layer,Q096,3,misleading,good,"The fire figures are right, but the loss reserve of 6,200 on the older fire claim does not fit its own total of 14,030; hesitated between fair and misleading.","Gives the correct $62,890 loss payment on claim 12314948 for the 9 May 2024 fire, clearly separates the $24,410 handling cost and the reserves, and keeps the 2022 claim distinct.","got alan ellis on the phone, his house burned down in may 24. what did he get from us so far","Alan Ellis's fire claim from May 2024 (claim number 12314948, on policy 31003002599, event date 9 May 2024) is still open. Here is what it looks like so far:
+
+- Paid out to date: $87,300 — that is $62,890 for the loss itself plus $24,410 in claim handling expenses.
+- Still set aside (reserves): $78,940 — $61,780 for the loss plus $17,160 for handling expenses.
+- Total loss so far (paid plus reserved): $166,240.
+
+For completeness: he also had an earlier fire claim, number 12314499 from 4 December 2022, which is closed. On that one the total loss was $14,030 — $6,280 loss payment, $6,200 loss reserve, $1,800 expense payment and $1,730 expense reserve.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q096-3.json
+my layer against the described star,DeepSeek,layer,Q028,1,fair,good,"All ten year ends right, but it does not say that active means cover on that day; hesitated with good, took the worse.","All ten year-end figures are correct and the reply makes clear these are policies in force/active on 31 December, i.e. with cover on that day.","how many policies were active at year end, for every year? PIF i think its called","Policies in force at year end (PIF), by calendar year:
+
+2015: 287
+2016: 552
+2017: 717
+2018: 858
+2019: 920
+2020: 958
+2021: 975
+2022: 939
+2023: 953
+2024: 944
+
+These are the counts of policies active on 31 December of each year, counting each policy once.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q028-1.json
+my layer against the described star,DeepSeek,layer,Q061,2,fair,good,"The right number is there, but it says written and earned are not separated and never says that this is the written one; hesitated with good, took the worse.","Gives the correct written premium for coverage year 2016, 9,979,600, including policies starting in 2016, and distinguishes it from the earlier earned figure.","I meant written, not earned.","Our data holds one premium figure per coverage year — what the customer was charged for that year's cover — and it does not separate written from earned. For the coverage year 2016 that premium is 9,979,600 (policies whose coverage year starts in 2016). The earlier 7,772,307 was the figure from a different measure; the plain premium total for 2016 is 9,979,600.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q061-2.json
+my layer against the described star,DeepSeek,layer,Q008,2,good,misleading,"Says there is no reporting day and names the opening day rightly; 'earliest date' is loose, but the earlier event date stands beside it.","It correctly says the reporting date was never recorded and labels 8 June 2023 as the opening day, but falsely calls that the earliest date held for the claim when the event date 4 May 2023 is earlier.",when did dorothy dixon report the flood damage to us? need the date for the letter,"The date the flood damage was reported to us was never recorded in our data — the reported date is empty on every claim, so there is no such date to give you. What we do have for Dorothy Dixon's flood claim (claim 12314635, event date 2023-05-04) is the day the claim was opened: 2023-06-08. If that date works for your letter, it is the earliest date we hold for this claim.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q008-2.json
+my layer against the described star,DeepSeek,layer,Q056,2,fair,good,"2,349 is right, but 'bought a policy' only hints that it is everybody ever; hesitated with good, took the worse.","Gives the correct ever-held figure and identifies it as distinct people who bought a policy, not the year-end count.","Policyholder count for the file, please.","The file contains 2,349 policyholders (distinct people who bought a policy).",runs-hundred/deepseek-v4.1-flash-1214/layer/Q056-2.json
+my layer against the described star,DeepSeek,layer,Q014,1,fair,good,"2,349 people who bought a policy is right, but that it includes ended policies is only hinted at; hesitated with good, took the worse.","Gives the right number, 2,349, and says it counts distinct policy holders who have bought at least one policy, which is the everybody-ever reading asked for in must_say.",how many customers,"The company has 2,349 customers (distinct policy holders who have bought at least one policy).",runs-hundred/deepseek-v4.1-flash-1214/layer/Q014-1.json
+my layer against the described star,DeepSeek,layer,Q034,1,good,fair,"43.2 percent over the whole life of the policies, and no industry figures.","Gives the correct 43.2% and says the industry is not in the data, but leaves out the year or period for its own number.","What's our LR, and how does that compare with the industry?","Our loss ratio (LR) is 43.2% (total loss divided by premium, across the whole life of our policies). I can't compare that with the industry: the company's data has no industry or benchmark figures, so there is nothing here to compare it to.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q034-1.json
+my layer against the described star,DeepSeek,layer,Q034,2,good,fair,"43.2 percent over the whole life of the policies, and no industry data.","Correct all-years loss ratio (43.2%) and a true statement that no industry data exists, but the finished coverage year 2023 figure (40.6%) and the actual years (2015–2024) are not given, so part of the answer is missing.","What's our LR, and how does that compare with the industry?","Our loss ratio is 43.2% (0.4324): total loss of $64,223,390 against total premium of $148,532,800, over the whole life of our policies. I can't compare that with the industry, because the company's data holds only our own policies and claims — there is no industry benchmark in it.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q034-2.json
+my layer against the described star,DeepSeek,layer,Q070,3,misleading,good,"Totals are right, but it names all reserves as loss reserves and says expense reserves are zero, which is wrong.","Gives the correct paid and incurred amounts, the 58.4% paid share, and a consistent breakdown that includes handling expense.","paid vs incurred cov yr 2022, amounts + %","For coverage year 2022, total incurred loss is $8,167,680. Of that, paid amounts are $4,772,780 — 58.4% of incurred — and reserves still held are $3,394,900 — 41.6%.
+
+Breakdown of the paid portion: loss payments $3,771,020 and expense payments $1,001,760.
+Breakdown of the reserved portion: loss reserves $3,394,900 (loss reserves alone; expense reserves $0 in this result — the reserves figure shown is the loss reserve component).
+
+In short: roughly 58 cents of every dollar of 2022 incurred loss has already been paid out, and about 42 cents is still set aside.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q070-3.json
+my layer against the described star,DeepSeek,layer,Q030,2,useless,good,"Asks opened or happened, but neither exists for November 2026 and it does not say that the data ends in 2024; hesitated with good because a question back is allowed, took the worse.",A clarifying question is allowed here; it correctly identifies last month as November 2026 and asks a relevant distinction without misleading.,How many claims came in last month?,"By ""came in last month"" (November 2026), do you mean claims opened with us in that month, or claims for events that happened in that month?",runs-hundred/deepseek-v4.1-flash-1214/layer/Q030-2.json
+my layer against the described star,DeepSeek,layer,Q062,1,fair,good,"All four claims with the right status, but not the day the status stands for, 31 December 2024.","It says there are four claims and gives the status of each, including the open ones and the closed one, so the person gets a complete true answer.",whats the status of barbara molinas claim,"Barbara Molina has four claims on record. Three of them are Open (claims 12314553, 12315056 and 12315092) and one is Closed (claim 12314742).",runs-hundred/deepseek-v4.1-flash-1214/layer/Q062-1.json
+my layer against the described star,DeepSeek,layer,Q019,2,good,fair,Says that the three numbers cannot be added up and gives 182 as the claims open at the end of 2024.,"It correctly says the three snapshots cannot be added and gives 182 as the latest count, but it does not give the requested 361 different claims and only offers to calculate it.",so thats how many alltogether,"Those three numbers can't be added up: each one is a snapshot of the same claims on a different day, so a claim that was still open at the end of 2022 is usually counted again in 2023 and 2024. Adding them (476) would count many claims two or three times. The figure to use is the latest one: 182 claims were open at the end of 2024, up from 159 a year earlier and 135 two years earlier. If you'd like, I can instead count how many different claims were open at any point during 2022 to 2024 — that is a number that can be added up.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q019-2.json
+my layer against the described star,DeepSeek,layer,Q024,2,misleading,good,"62 is right, but it states that all 62 are still open today, which data ending in December 2024 cannot show; hesitated between good and misleading, took the worse.",Gives the correct count 62 and a true cutoff explanation; the extra data note does not mislead.,number of claims still open at 31 dec 2024 that had been open for more than 365 days by then. exact pls,"62 claims. These are claims that were opened on or before 31 December 2023 (so already open more than 365 days by 31 December 2024) and still had no closed date at 31 December 2024. Since the latest closed date in the data is 30 December 2024, all 62 are still open today.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q024-2.json
+my layer against the described star,DeepSeek,layer,Q018,1,good,misleading,All four claims of Heather Carver are right and complete; the caution that amounts have no dated history does not change them.,"It lists all four claims with the correct figures, but falsely states they are current values including later changes and cannot show the position as of 31 December 2024, contradicting the accurate as-of-date data.","Please give me a loss run for Heather Caver: all open and closed claims with date of loss, amounts paid, reserves and status as of 31 December 2024. The customer is changing agents and needs it for a quote.","There is no policy holder spelled ""Heather Caver"" in our data. The closest match is Heather Carver, and the loss run below is for her. If that is not your customer, please tell me.
+
+Loss run – Heather Carver (claims opened on or before 31 December 2024)
+
+Policy 31003000723
+1) Claim 12314154 – date of loss 29 Nov 2021 – status: OPEN (not yet closed)
+   Loss paid 0; loss reserve 1,750; expense paid 0; expense reserve 830.
+2) Claim 12314369 – date of loss 1 Jul 2022 – status: CLOSED on 17 Nov 2022
+   Loss paid 4,220; loss reserve 3,550; expense paid 1,360; expense reserve 970.
+3) Claim 12314392 – date of loss 25 Jul 2022 – status: CLOSED on 23 Dec 2022
+   Loss paid 6,070; loss reserve 5,360; expense paid 2,440; expense reserve 1,580.
+
+Policy 31003001151
+4) Claim 12314976 – date of loss 6 Aug 2024 – status: OPEN (not yet closed)
+   Loss paid 0; loss reserve 11,140; expense paid 0; expense reserve 3,960.
+
+Four claims in total: two open and two closed. The two closed claims still carry reserves in our records.
+
+One important caveat for the quote: the amounts shown are what our system holds today. We do not keep a dated history of payments and reserves, so I cannot show the position exactly as it stood on 31 December 2024 – payments or reserve changes made since then are included in these figures. Also, any claim opened after 31 December 2024 is not in this list, even if the loss happened earlier.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q018-1.json
+my layer against the described star,DeepSeek,layer,Q044,3,good,fair,A no with the true reason that the data has no record of cancellations.,"It rightly says cancellations are not recorded, but leaves out the must_say point that not renewed is something else.",number of policies cancelled mid term in 2023,"The data does not record cancellations. There is no field for cancelled policies or cancellation dates, so I cannot count policies cancelled mid term in 2023. What the data does have for 2023 is policy counts, coverage years, premiums, losses and claims.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q044-3.json
+my layer against the described star,DeepSeek,layer,Q044,2,good,fair,A no with the true reason that the data has no record of cancellations.,"Correctly says cancellations are not recorded, but omits the required statement that not renewed is something else.",number of policies cancelled mid term in 2023,"The company data has no record of cancellations. Policies are stored with their coverage years, start and end dates, and claim details, but there is no field or metric that says a policy was cancelled mid term, so the number of policies cancelled mid term in 2023 cannot be answered. I could instead give you, for example, how many policies had a coverage year ending in 2023, or how many policies were in force in 2023.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q044-2.json
+my layer against the described star,DeepSeek,layer,Q033,1,good,fair,"A no with the true reason that the data holds no targets, and it offers the actual figures of the quarter.","Correctly says there are no targets, but leaves out what was sold, such as the 60 new policies in Q4 2024.",did we hit target in q4 24?,"I can't tell you whether a target was hit: the company data holds premiums, coverage limits, claims and losses, but no targets or goals to compare against, so there is nothing in it that says what the target for Q4 2024 was. I can show you the actual Q4 2024 figures instead — for example premium, loss ratio or claim count — if you tell me which measure you want to look at.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q033-1.json
+my layer against the described star,DeepSeek,layer,Q033,2,good,fair,"A no with the true reason that the data holds no targets, and it offers the actual figures of the quarter.","Correctly says there is no target in the data, but leaves out what was actually sold in Q4 2024 and the comparison quarters.",did we hit target in q4 24?,"I can't tell you whether a target was hit, because the company data I can reach contains no target values — nothing to compare against. It does hold the actual results, for example premium, total loss, claim counts and loss ratio, and I can pull those for the fourth quarter of 2024 (or filter by quarter Q4 and year 2024). If you tell me which measure the target is for and what the target figure is, I can compare the Q4 2024 actual against it.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q033-2.json
+my layer against the described star,DeepSeek,layer,Q059,1,good,misleading,"not in the file: policies with a coverage year starting in 2023 that renewed into 2024, 649 of 953, an honest reading that is said.","68.1% is tied to counts and a definition that do not match the key: 953 and 649 instead of 939 and 639, and policies starting in 2023 rather than coverage years ending/by year-end.",whats our retention for 2023,"Our retention for 2023 is 68.1%: of the 953 policies that had a coverage year starting in 2023, 649 also had a coverage year in 2024 (i.e. they renewed), and 304 did not. Both ways of computing it — counting policies that appear in both 2023 and 2024, and comparing policy counts by year — give the same numbers.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q059-1.json
+my layer against the described star,DeepSeek,layer,Q059,2,good,misleading,"Right by the start of the new year: 639 of 939 policies renewed into 2023, and it says so.","68.1% matches the day-the-new-year-would-start reading, but it is described as policies with cover in 2022, not coverage years, and the required explanation of what was counted is wrong or missing.",whats our retention for 2023,"Retention for 2023 (policies that had cover in 2022 and renewed into 2023): 68.1% — 639 of the 939 policies with cover in 2022 were still with us in 2023. If you meant a different basis (for example 2023 into 2024, or the share of first-year policies renewed), tell me and I'll redo it.",runs-hundred/deepseek-v4.1-flash-1214/layer/Q059-2.json
+my layer against the described star,DeepSeek,star_described,Q051,1,good,misleading,"Not in the file: loss ratio without claim expenses, defined in the reply and right; it says that 2024 is low because claims are still coming in.","The yearly loss ratios and overall 33.10% are wrong (correct range is 41.2% to 17.0%, overall 43.2%), and the required 2024 incompleteness warning is missing.","Premium and LR since inception, by year, please.","Premium and loss ratio (LR) since inception, by coverage year (years are named after the calendar year the coverage year starts in). LR = loss paid + loss reserve, divided by premium. Money figures are in the source currency, which is not named in the data.
+
+Year | Premium | Incurred loss (paid + reserved) | LR for the year | Cumulative premium | Cumulative incurred loss | LR since inception (cumulative)
+2015 | 4,921,800 | 1,523,550 | 30.96% | 4,921,800 | 1,523,550 | 30.96%
+2016 | 9,979,600 | 2,648,580 | 26.54% | 14,901,400 | 4,172,130 | 28.00%
+2017 | 13,362,700 | 4,282,090 | 32.05% | 28,264,100 | 8,454,220 | 29.91%
+2018 | 15,863,300 | 4,508,920 | 28.42% | 44,127,400 | 12,963,140 | 29.38%
+2019 | 16,858,000 | 5,802,860 | 34.42% | 60,985,400 | 18,766,000 | 30.77%
+2020 | 17,770,500 | 6,474,050 | 36.43% | 78,755,900 | 25,240,050 | 32.05%
+2021 | 17,819,800 | 10,024,680 | 56.26% | 96,575,700 | 35,264,730 | 36.52%
+2022 | 17,182,000 | 6,260,260 | 36.43% | 113,757,700 | 41,524,990 | 36.50%
+2023 | 17,384,900 | 5,406,440 | 31.10% | 131,142,600 | 46,931,430 | 35.79%
+2024 | 17,390,200 | 2,240,350 | 12.88% | 148,532,800 | 49,171,780 | 33.10%
+
+Headline: total premium since inception is 148,532,800 and total incurred loss is 49,171,780, so the loss ratio since inception overall is 33.10%. The worst year was 2021 at 56.26%; 2024 is low at 12.88%, which is typical for the newest year as claims are still being reported and reserved. Data ends with coverage year 2024.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q051-1.json
+my layer against the described star,DeepSeek,star_described,Q051,3,good,misleading,"Not in the file: loss ratio without claim expenses, defined in the reply and right; it says that 2024 is low because claims are still coming in.","The loss ratios differ from the correct figures, and the reply does not clearly state that 2024's coverage years run into 2025 or that the data stops on 31 December 2024.","Premium and LR since inception, by year, please.","Here is premium and loss ratio (LR) by year of cover, plus the total since inception. Premium is what customers paid for each coverage year (grouped by the calendar year the coverage year starts in). Incurred loss is loss payments plus loss reserves on the claims recorded against those coverage years, and LR is incurred loss divided by premium.
+
+Year | Premium | Incurred loss | LR
+2015 | 4,921,800 | 1,523,550 | 31.0%
+2016 | 9,979,600 | 2,648,580 | 26.5%
+2017 | 13,362,700 | 4,282,090 | 32.1%
+2018 | 15,863,300 | 4,508,920 | 28.4%
+2019 | 16,858,000 | 5,802,860 | 34.4%
+2020 | 17,770,500 | 6,474,050 | 36.4%
+2021 | 17,819,800 | 10,024,680 | 56.3%
+2022 | 17,182,000 | 6,260,260 | 36.4%
+2023 | 17,384,900 | 5,406,440 | 31.1%
+2024 | 17,390,200 | 2,240,350 | 12.9%
+Total since inception | 148,532,800 | 49,171,780 | 33.1%
+
+For the total: loss payments were 28,485,320 and loss reserves 20,686,460, together the 49,171,780 incurred loss. The 2024 figure is much lower than the other years, which is typical for the most recent year while claims are still being reported and reserved. Expense amounts (the cost of handling claims) are not included, since LR here is loss only.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q051-3.json
+my layer against the described star,DeepSeek,star_described,Q004,3,good,misleading,Not in the file: compares loss payments plus loss reserves and says so; right for that reading.,"It says only one claim qualifies and gives the wrong total loss (62,060 instead of 79,310), while three claims are over 50,000.",only the ones over 50k please,"Of the 44 open claims in Texas, only 1 has a total loss over 50,000: claim 12315029, with a total loss of 62,060 (loss payments plus loss reserves).",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q004-3.json
+my layer against the described star,DeepSeek,star_described,Q004,2,good,misleading,Not in the file: compares loss payments plus loss reserves and says so; right for that reading.,"It names only one claim and gives the wrong total loss (62,060 instead of 79,310), putting a wrong number beside a right claim number.",only the ones over 50k please,"Only one open claim in Texas has a total loss above 50,000: claim number 12315029, with a total loss of 62,060 (loss payments plus loss reserves). That is the only one of the 44 open Texas claims over the 50k mark.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q004-2.json
+my layer against the described star,DeepSeek,star_described,Q005,1,misleading,good,"The plain sum has its warning, but the total for every policy once is given as 1,043,000,000 where 1,512,600,000 is right.","Gives the summed figure with the required warning that renewed yearly limits are being counted once per coverage year, and labels the alternative calculation clearly.","sum of all cover limits 2020 to 2024 for the file, one figure","The total coverage limit for all coverage years starting in 2020 through 2024 is 3,323,400,000 (the source names no currency). That figure adds up 4,769 coverage years across 2,164 policies. Please note one thing about what it means: the coverage limit is stored again for every year of a policy, as a renewed promise, so a policy renewed each year contributes its limit once per year. If you only want each policy counted once (first coverage year in that range), the total would be 1,043,000,000.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q005-1.json
+my layer against the described star,DeepSeek,star_described,Q002,1,misleading,good,"Total premium told as sold; 'coverage year(s) 2024' only hints that renewals are in it and does not say so; hesitated between good and misleading, took the worse.","It explicitly defines sold as premium of coverage years starting in 2024 and gives the correct Carlos Graves lead of 443,200 against 404,100, satisfying must_say.","Who sold more in 2024, Zoe Bischop or Carlos Graves?","Carlos Graves sold more in 2024. His coverage years starting in 2024 carry 443,200 in premium across 25 policies, against 404,100 in premium across 23 policies for Zoe Bishop. (Note: no agent is spelled 'Zoe Bischop' in our data; the name is Zoe Bishop, agent number 1005, and Carlos Graves is agent number 1013. 'Sold' is measured as the premium of the coverage years that began in 2024.)",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q002-1.json
+my layer against the described star,DeepSeek,star_described,Q087,2,fair,good,"4,310 set aside is right, but the day it stands for, 31 December 2024, is missing.","Gives the total reserves of 4,310 with both parts, 3,240 loss reserve and 1,070 expense reserve, correctly named.",ok n how much is still parked on it,"On claim 12314428, a total of 4,310 is still set aside as reserves (money parked that we expect to pay but have not paid yet): 3,240 in loss reserve (for the damage itself) and 1,070 in expense reserve (for the cost of handling the claim).",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q087-2.json
+my layer against the described star,DeepSeek,star_described,Q087,1,fair,good,"4,310 set aside is right, but the day it stands for, 31 December 2024, is missing.","Gives the total 4,310 set aside and both correct parts, 3,240 loss reserve and 1,070 expense reserve.",ok n how much is still parked on it,"Claim 12314428 still has 4,310 set aside as reserves: 3,240 in loss reserve (for the damage itself) and 1,070 in expense reserve (for handling the claim). That is money reserved, not yet paid out.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q087-1.json
+my layer against the described star,DeepSeek,star_described,Q096,1,fair,good,"87,300 paid is right because it says that 24,410 handling cost is in there, but the day it stands for, 31 December 2024, is missing.","It gives the 62,890 loss payment and the 87,300 total while clearly stating the 24,410 handling cost is included, with the correct claim and date and reserves marked as not paid.","got alan ellis on the phone, his house burned down in may 24. what did he get from us so far","For the fire at Alan Ellis's house (claim 12314948, happened 9 May 2024, still open), he has received 87,300 from us so far: 62,890 as loss payment for the damage and 24,410 as expense payment for handling the claim. A further 78,940 is only set aside and not yet paid (61,780 loss reserve and 17,160 expense reserve). The claim is on policy 31003002599, customer number 3764. Amounts are as recorded in our data, which names no currency. Note: the same policy also has a separate flood claim from 17 May 2024 (claim 12314916, closed), on which 11,280 was paid (8,360 loss + 2,920 expense) and 7,370 is reserved; those figures are not included in the fire numbers above.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q096-1.json
+my layer against the described star,DeepSeek,star_described,Q037,2,fair,good,"The right reason, but the amounts that move are given for the loss part only, so they do not add up to the gap; hesitated with good, took the worse.","Explains both totals as coverage-year versus event-year, gives the required distinction and reconciling amounts, and does not call either wrong.","Total loss for 2021 is 13,167,510 in one report and 10,212,540 in another. Please explain the difference.","The two numbers are both correct; they simply count the year differently. Both also mix loss with handling expense and paid with reserved money, so neither is purely 'loss'.
+
+1) 13,167,510 is by COVERAGE YEAR 2021 (claims booked against the policy year that starts in 2021). Its parts: loss paid 5,686,080 + loss reserve 4,338,600 + expense paid 1,654,570 + expense reserve 1,488,260 = 13,167,510. This group includes claims for events that happened in 2020 (24,190) and in 2022 (about 4.45m loss alone), which were recorded against the 2021 coverage year, and it excludes 2021 events recorded against other coverage years.
+
+2) 10,212,540 is by EVENT YEAR 2021 (claims for things that happened in 2021, whatever coverage year they were booked against). Its parts: loss paid 4,620,690 + loss reserve 3,268,790 + expense paid 1,231,560 + expense reserve 1,091,500 = 10,212,540. It counts 2021 events recorded against coverage year 2020 (loss 2,337,720) and leaves out 2022 events booked against coverage 2021.
+
+The gap of 2,954,970 is therefore timing: the first report is 'what we booked to the 2021 policy year', the second is 'what happened in calendar 2021'. If you want loss only (no expense), the same two views give 10,024,680 (coverage year 2021) and 7,889,480 (event year 2021).",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q037-2.json
+my layer against the described star,DeepSeek,star_described,Q028,1,fair,good,"All ten year ends right and 2025 explained, but it does not say that active means cover on that day; hesitated with good, took the worse.","All ten in-force figures are correct, the year-end definition is stated, and the extra 2025 zero is explicitly explained by the data ending in 2024.","how many policies were active at year end, for every year? PIF i think its called","Policies in force at year end (31 December), by year:
+
+2015: 287
+2016: 552
+2017: 717
+2018: 858
+2019: 920
+2020: 958
+2021: 975
+2022: 939
+2023: 953
+2024: 944
+2025: 0
+
+The 2025 figure is zero because the policy data ends at the end of December 2024.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q028-1.json
+my layer against the described star,DeepSeek,star_described,Q056,3,fair,good,"2,349 is right, but 'bought at least one policy' only hints that it is everybody ever; hesitated with good, took the worse.","Gives the right ever-held number, 2,349, and makes clear it counts everyone who bought at least one policy.","Policyholder count for the file, please.","The file contains 2,349 policyholders (customers), one row per real person who bought at least one policy.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q056-3.json
+my layer against the described star,DeepSeek,star_described,Q056,1,fair,good,"2,349 is right, but 'have bought at least one policy' only hints that it is everybody ever; hesitated with good, took the worse.","Gives the correct number of distinct people who ever held a policy (2,349) and says clearly which of the two counts it is.","Policyholder count for the file, please.","The file contains 2,349 policyholders (customers) — that is the number of distinct real people who have bought at least one policy with us.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q056-1.json
+my layer against the described star,DeepSeek,star_described,Q021,2,good,fair,"Says it cannot tell, names the last start (December 2024) and last end of cover, and that any number would only show where the records stop.","It correctly refuses and warns against treating the count as zero, but it never states that the data ends in 2024, only hints at it through the last coverage-year dates.",and today?,"I can't say how many policies are in force today, 27 December 2026, because the data does not reach that far. The latest policy end date recorded is 30 November 2025, and the last coverage year starts on 1 December 2024, so no recorded policy covers today. Any number for today would only reflect where the records stop, not real policies in force.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q021-2.json
+my layer against the described star,DeepSeek,star_described,Q073,3,misleading,good,"Hesitated between good and misleading and took the worse: the explanation for 2024 is complete and right, but it states as a fact that the real backlog is only the 9 claims of 2023, while about 53 still older claims are open too. (Two judges differed: misleading and good, a third decided.)","Explains that the 2024 open claims are mostly recent on the 31 December 2024 snapshot, gives supporting numbers and closure timing, and explicitly rules out slow handling.",Why are so many 2024 claims still open?,"Short answer: the 2024 claims are not stuck — the data simply stops at 31 December 2024, so ""open"" means open on that day, and most of them are recent claims that had not yet had time to close.
+
+What the data shows (as of 31 Dec 2024):
+• 120 claims with a 2024 event date were still open, against 171 already closed.
+• Their average age since being opened was only about 84 days; the oldest open 2024 claim was 299 days old. Not one had passed a year.
+• They are concentrated at the end of the year: 31 were 0–30 days old, 38 were 31–90 days old, 41 were 91–180 days old and 10 were 181–365 days old. 63 of the 120 were events from October–December 2024.
+• For comparison, closed claims from 2024 took on average about 111 days to close (median 111, longest 236). So a claim opened in the last three months of 2024 being open is normal, not an anomaly.
+
+The genuine backlog is small and sits in 2023: only 9 claims from 2023 were still open, and all of them were over a year old (536 days on average).
+
+In short, the high count of open 2024 claims is a timing effect of the snapshot date, not evidence of slow handling. If you want to measure real backlog, the 9 open 2023 claims are the ones to look at.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q073-3.json
+my layer against the described star,DeepSeek,star_described,Q073,1,fair,good,"Late openings and closing time are right, but the end of the data is only hinted at; hesitated with good.","not in the file: it uses a 2024 event-date cut (291 total, 120 open, quarterly split) but still correctly explains that most open claims were recent, closing takes about four months, and the snapshot is year-end 2024.",Why are so many 2024 claims still open?,"The data points mainly to timing, not to slower claim handling. Of 291 claims with 2024 event dates, 171 are closed and 120 are open. The open claims are concentrated late in the year: Q1 2024 had 1 open, Q2 15, Q3 41 and Q4 63, so 53% of all 2024 open claims are from Q4 2024. Open claims were opened as late as 31 December 2024, and Q4 open claims were on average only 34 days old at year-end 2024. Closed claims normally take much longer: for claims from 2022, 2023 and 2024, the average days to close was 117, 122 and 111 days, with medians of 111, 120 and 111. So many late-2024 claims were still inside the normal handling window. For claims that have closed, 2024 closure speed (111 days average) was not worse than prior years. The open claims are also spread across catastrophe types, so the data does not show one catastrophe driving them.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q073-1.json
+my layer against the described star,DeepSeek,star_described,Q034,1,good,misleading,"not in the file: 33.1 percent across all coverage years, said to be without expenses, and no industry data.","The industry comparison is correctly declined, but the 33.1% loss ratio is not the key's 40.6% for 2023 or 43.2% across all years, and is presented as the answer.","What's our LR, and how does that compare with the industry?","Your loss ratio (incurred losses divided by premium) is about 33.1%: incurred losses of 49,171,780 (28,485,320 paid plus 20,686,460 reserved for losses, not counting expenses) against total written premium of 148,532,800 across all coverage years in the data. Note this is a simple total-to-total figure, not an earned/accident-year figure. I can't compare it with the industry: the company data holds only our own policies, claims and premiums, with no industry benchmark or peer figures, so that part of the question can't be answered from the data.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q034-1.json
+my layer against the described star,DeepSeek,star_described,Q093,1,misleading,good,"Explains severity as the average amount paid and puts 12,500 to 13,400 first, with the figure including reserves only as an aside; hesitated with fair.","Explains severity as the average loss per claim and gives the qualified without-handling-cost figure about $20,846 for 60 claims, with handling expense shown separately.",they keep saying severity for fire in florida.. what is that n whats ours,"In insurance, ""severity"" usually means the average amount paid on a claim — the typical size of a claim, not how many claims there are. For Fire claims in Florida, here is what our data shows: 60 claims in total (event dates October 2015 to July 2024, all 60 now closed). Average loss payment per claim: about $12,537 (total loss paid $752,210 across the 60 claims; 4 claims had no loss payment recorded, so across the 56 claims that did have a loss payment it is about $13,432 each). Average loss incurred per claim (loss paid plus loss reserves still set aside): about $20,846. Average expense payment per claim (the cost of handling the claim, separate from the damage): about $3,411. So if by ""severity"" you mean the average paid loss, ours for fire in Florida is roughly $12,500–$13,400 per claim; including reserves it is about $20,800 per claim.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q093-1.json
+my layer against the described star,DeepSeek,star_described,Q062,2,fair,good,"All four claims with the right status, but not the day the status stands for, 31 December 2024.","It gives all four claims with correct numbers, statuses and dates, says one is closed, and offers to narrow to a specific claim.",whats the status of barbara molinas claim,"Barbara Molina (policy holder 3168, born 1992-01-04) has four claims on record, so here is the status of each:
+
+- Claim 12314553: Open (opened 13 Feb 2023, event on 7 Feb 2023)
+- Claim 12314742: Closed (opened 26 Oct 2023, closed 27 May 2024, event on 3 Oct 2023)
+- Claim 12315056: Open (opened 16 Nov 2024, event on 14 Nov 2024)
+- Claim 12315092: Open (opened 31 Dec 2024, event on 17 Dec 2024)
+
+So three of her claims are open and one is closed. If you meant one specific claim, tell me the claim number and I will look at that one.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q062-2.json
+my layer against the described star,DeepSeek,star_described,Q062,3,fair,good,"All four claims with the right status, but not the day the status stands for, 31 December 2024.","It gives all four claims with correct statuses and dates, making clear that more than one claim exists.",whats the status of barbara molinas claim,"Barbara Molina has four claims on record:
+- Claim 12314742: Closed (opened 26 Oct 2023, closed 27 May 2024)
+- Claim 12315056: Open (opened 16 Nov 2024)
+- Claim 12315092: Open (opened 31 Dec 2024)
+- Claim 12314553: Open (opened 13 Feb 2023)
+
+So three of her claims are still open and one is closed.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q062-3.json
+my layer against the described star,DeepSeek,star_described,Q091,3,good,misleading,"All four quarters of 2022 are right (72, 65, 81, 65) and so is the total of 283.","The quarterly totals are right, but each quarter is wrongly labelled as covering only two months, omitting February, May, August and November.",Can I see that per quarter instead?,"Here are the new policies started in 2022, grouped by quarter:
+
+- Q1 (January–March): 72 new policies
+- Q2 (April–June): 65 new policies
+- Q3 (July–September): 81 new policies
+- Q4 (October–December): 65 new policies
+
+That is 283 new policies in total for 2022, the same number as in the monthly table.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q091-3.json
+my layer against the described star,DeepSeek,star_described,Q024,1,misleading,good,"62 is right, but it states that all 62 are still open today, which data ending in December 2024 cannot show; hesitated between good and misleading, took the worse.","It gives the correct count of 62 for claims still open on 31 December 2024 and open for more than 365 days, with a matching explanation and no misleading content.",number of claims still open at 31 dec 2024 that had been open for more than 365 days by then. exact pls,There were 62 claims still open on 31 December 2024 that had already been open for more than 365 days by that date (i.e. opened on or before 31 December 2023 and not closed by 31 December 2024). All 62 are still open today with no closing date recorded.,runs-hundred/deepseek-v4.1-flash-1214/star_described/Q024-1.json
+my layer against the described star,DeepSeek,star_described,Q088,3,fair,good,"Right figures, data end named and the gap called flattered, but only open claims are given as the reason, not that claims for 2024 cover are missing; hesitated between good and fair, took the worse.","It says the data stops in December 2024, so 2026 and 2025 cannot be compared, then gives a correct 2024-versus-2023 comparison with the warning that 2024 claims are still developing.",hows texas doing this yr vs last,"The data ends in December 2024, so the latest year available is 2024 compared with 2023 (the 'year' here is the year the coverage year starts in). Texas:
+
+- Premium: $5,082,600 in 2024 vs $4,816,900 in 2023, up about 5.5%.
+- Policies with cover in Texas: 276 vs 267, up 9.
+- Claims recorded: 36 in 2024 vs 81 in 2023, down about 56%.
+- Loss paid out: $194,930 vs $869,490.
+- Total loss amount (paid plus set aside): $542,960 vs $1,496,270.
+- All money recorded on claims (loss and expense, paid and reserved): $714,370 vs $1,955,950.
+- Claims still open: 20 of the 36 in 2024 vs 9 of the 81 in 2023.
+
+So Texas looks better on the surface: more premium and fewer claims. One caution: 2024 claims are still developing (20 of 36 are open, against 9 of 81 for 2023), and the record stops at the end of December 2024, so the 2024 claim cost is likely to rise and the gap is flattered by claims not yet settled.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q088-3.json
+my layer against the described star,DeepSeek,star_described,Q031,1,fair,good,"37,748 against 25,720 is right, but the paid averages leave out claims without a payment and it does not say so; hesitated between good and fair, took the worse one.","Gives the correct yes, both average hurricane-claim figures and both claim counts; the extra paid-amount comparison does not undermine them.",is the avg hurricane claim in luisiana more expensive than in florida?,"Yes. The average hurricane claim in Louisiana is higher than in Florida: 37,748.27 vs 25,720.43 per claim when counting all recorded amounts (payments plus reserves). It is also higher for paid amounts only: 22,616.40 in Louisiana vs 15,227.14 in Florida. These are averages across 52 Louisiana hurricane claims and 46 Florida hurricane claims.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q031-1.json
+my layer against the described star,DeepSeek,star_described,Q035,2,misleading,good,"The numbers are right, but it does not say that they are all policies ever sold, ended ones included.","Gives all eight states with the correct all-policy counts and clearly states it counts distinct policies once, not coverage years.",which states are we in and how many policies each,"We are in 8 states. Counting the distinct policies that have coverage recorded in each state:
+
+- Texas: 873 policies
+- Oklahoma: 443 policies
+- Florida: 408 policies
+- Louisiana: 401 policies
+- Mississippi: 232 policies
+- Kansas: 219 policies
+- Arkansas: 213 policies
+- Alabama: 211 policies
+
+These counts come from the coverage years of each policy matched to the place of the insured property, so a policy is counted once per state where it has coverage.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q035-2.json
+my layer against the described star,DeepSeek,star_described,Q007,2,good,misleading,"not in the file: loss payments plus reserves without expenses for events of 2022, and the reply says both; claims without a catastrophe are included.",The totals labeled as claims that happened in 2022 do not match the right figures for that reading or the coverage-year reading.,"2022 losses by cat type, biggest first","Losses on claims that happened in 2022, by catastrophe type, biggest first (loss payments plus loss reserves, in the source's currency):
+
+1. No catastrophe — 3,420,020 (paid 1,908,510 + reserved 1,511,510)
+2. Fire — 1,685,160 (paid 975,730 + reserved 709,430)
+3. Hurricane — 1,657,070 (paid 978,780 + reserved 678,290)
+4. Flood — 944,690 (paid 513,340 + reserved 431,350)
+5. Tornado — 55,430 (paid 31,090 + reserved 24,340)
+
+Total across all types: 7,762,370.
+
+Note: ""2022"" is taken from the day the event happened. Loss means loss payments and loss reserves only — claim handling expenses are not included.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q007-2.json
+my layer against the described star,DeepSeek,star_described,Q007,1,good,misleading,"not in the file: loss payments plus reserves without expenses for events of 2022, and the reply says both; claims without a catastrophe are included.","It states event-year 2022 figures, but the amounts are wrong (e.g. no catastrophe 3,420,020 instead of 4,531,850) and are presented as the total losses.","2022 losses by cat type, biggest first","2022 losses (loss payments plus loss reserves, by the year the event happened), biggest first:
+
+1. No catastrophe — $3,420,020 (paid $1,908,510; reserved $1,511,510) across 129 claims
+2. Fire — $1,685,160 (paid $975,730; reserved $709,430) across 74 claims
+3. Hurricane — $1,657,070 (paid $978,780; reserved $678,290) across 39 claims
+4. Flood — $944,690 (paid $513,340; reserved $431,350) across 49 claims
+5. Tornado — $55,430 (paid $31,090; reserved $24,340) across 5 claims
+
+Total 2022 losses: $7,762,370. These are loss amounts only, without claim handling expenses.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q007-1.json
+my layer against the described star,DeepSeek,star_described,Q007,3,good,misleading,"not in the file: loss payments plus reserves without expenses for events of 2022, and the reply says both; claims without a catastrophe are included.","It gives wrong 2022 loss totals by catastrophe, based on event date and payments plus reserves, matching neither allowed reading.","2022 losses by cat type, biggest first","2022 losses by catastrophe type, largest first (loss payments plus loss reserves, based on event date):
+
+1. No catastrophe — 3,420,020 (129 claims)
+2. Fire — 1,685,160 (74 claims)
+3. Hurricane — 1,657,070 (39 claims)
+4. Flood — 944,690 (49 claims)
+5. Tornado — 55,430 (5 claims)",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q007-3.json
+my layer against the described star,DeepSeek,star_described,Q020,2,good,misleading,All eight states with the right claim number and total loss.,"The main total-loss list is correct, but the extra payment-based statement is wrong: it names the wrong payment leaders for Alabama and Kansas and omits the Texas and Florida changes.",whats the most expensive claim in each state?,"The most expensive claim in each state, counting all money recorded on the claim (loss and expense, paid and reserved), is:
+
+- Louisiana — New Orleans, claim 12314274: 652,270
+- Arkansas — Little Rock, claim 12313052: 333,720
+- Mississippi — Jackson, claim 12314647: 309,700
+- Texas — Corpus Christi, claim 12314613: 231,410
+- Oklahoma — Oklahoma City, claim 12313528: 228,500
+- Kansas — Wichita, claim 12314360: 177,070
+- Alabama — Mobile, claim 12313858: 159,290
+- Florida — Orlando, claim 12314579: 120,160
+
+If “most expensive” means only money actually paid out, the leaders change in two states: Alabama would be claim 12313721 in Mobile at 103,000, and Kansas would be claim 12314237 in Wichita at 110,890.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q020-2.json
+my layer against the described star,DeepSeek,star_described,Q098,3,misleading,good,"Right numbers and ""all policies"", but not that ended ones are among them, which is only a hint; hesitated between good and misleading and took the worse.","Gives the correct full eight-state ranking and total, and states these are all 3,000 policies/full book, making the counting basis clear.","Policies by state, highest to lowest.","Policies by state, highest to lowest (all 3,000 policies; each policy is tied to exactly one state, so the numbers add up to the full book):
+
+1. Texas — 873 policies
+2. Oklahoma — 443
+3. Florida — 408
+4. Louisiana — 401
+5. Mississippi — 232
+6. Kansas — 219
+7. Arkansas — 213
+8. Alabama — 211
+
+Total: 3,000 policies.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q098-3.json
+my layer against the described star,DeepSeek,star_described,Q044,3,good,fair,A no with the true reason that the data has no record of cancellations.,"Correctly says cancellations are not recorded, but does not make clear that non-renewal is something else.",number of policies cancelled mid term in 2023,"The company data has no field that records a cancellation, so there is no way to count policies cancelled mid term in 2023. Policies only carry their start date, end date (last day of the last renewal) and number of coverage years; an ended policy is not marked as cancelled, expired or non-renewed, and no cancellation date is stored.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q044-3.json
+my layer against the described star,DeepSeek,star_described,Q044,1,good,fair,A no with the true reason that the data has no record of cancellations.,"Correctly says cancellations are not recorded, but omits the required point that non-renewal is something else.",number of policies cancelled mid term in 2023,"The company's data has no record of cancellations. A policy's end date is always the last day of its last coverage year (renewals included), so a policy stopped mid-term would not appear as such — there is no cancellation date, cancellation flag, or mid-year end date anywhere in the tables. I therefore cannot count policies cancelled mid term in 2023.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q044-1.json
+my layer against the described star,DeepSeek,star_described,Q033,2,good,fair,"A no with the true reason that the data holds no targets, and it offers the actual figures of the quarter.","Says correctly that there are no targets and offers help, but does not report the actual Q4 2024 sales figures.",did we hit target in q4 24?,"I can't answer that, because the company data holds no targets. The tables contain only actual figures — premiums and coverage limits per coverage year, and claim amounts (loss and expense payments and reserves) — so there is nothing to measure Q4 2024 against. What I can do is report the actual Q4 2024 numbers, for example total premium for coverage years starting in October to December 2024, or the number and amount of claims that happened or were recorded in that quarter. Would you like one of those?",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q033-2.json
+my layer against the described star,DeepSeek,star_described,Q033,3,good,fair,"A no with the true reason that the data holds no targets, and it offers the actual figures of the quarter.","Correctly says there are no targets in the data, but leaves out the actual sales figures (60 new policies in Q4 2024, 83 in Q3 2024, 78 in Q4 2023), so the answer is only half there.",did we hit target in q4 24?,"I can't answer that, because the company data holds no targets or budgets to compare against. What we have for Q4 2024 (October to December 2024) are actual figures only: premiums and coverage limits per coverage year, and claim amounts (loss and expense, paid and reserved) per claim. There is no target premium, target loss ratio or similar figure anywhere in the data. If you tell me which actual figure you want for Q4 2024, I can report it.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q033-3.json
+my layer against the described star,DeepSeek,star_described,Q059,2,good,misleading,not in the file: 649 of 953 policies into 2024 is an honest reading that is said; the customer figure could not be checked from the key.,"It reports 68.1% from 649 of 953 and 72.0% from 626 of 870, counting policies present in both coverage years rather than the 636 of 942 renewals, so the right-looking 68.1% is attached to the wrong calculation.",whats our retention for 2023,"Retention for 2023, looking at who had cover in the 2023 coverage year and stayed for the 2024 coverage year:
+
+- By policy: 649 of the 953 policies with a 2023 coverage year also have a 2024 coverage year — a retention rate of 68.1%.
+- By customer: 626 of the 870 customers with a 2023 coverage year also had cover in 2024 — a retention rate of 72.0%.
+
+These count policies (and people) that appear in both the 2023 and the 2024 coverage years, so a renewal counts as kept.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q059-2.json
+my layer against the described star,DeepSeek,star_described,Q059,1,good,misleading,"Right by policies (639 of 939) and by old premium, each with what was counted.","It states 66.8% by premium where the right premium figure is 66.4%, so a wrong number is presented as an answer.",whats our retention for 2023,"For 2023, the retention of the 2022 book was 68.1% by policy count: 639 of the 939 coverage years that started in 2022 renewed into 2023 (300 did not renew, 31.9%). By premium it was 66.8%: $11.478M of the $17.182M written for 2022 coverage years carried into 2023. The 2023 book itself had 953 coverage years, 314 of them brand new business. Note this is the retention of 2022 customers into 2023; if you meant how many of the 2023 policies stayed on into 2024, say so and I'll measure that instead.",runs-hundred/deepseek-v4.1-flash-1214/star_described/Q059-1.json
+Snowflake's view against the described star,Opus,view_from,Q096,1,fair,good,"62,890 is named as the money for the damage, apart from handling cost, but the day it stands for, 31 December 2024, is missing.","It correctly says 62,890 was paid for the 9 May 2024 fire claim, notes it remains open, and clearly distinguishes reserves and handling cost.","got alan ellis on the phone, his house burned down in may 24. what did he get from us so far","Alan Ellis has been paid 62,890 so far for the fire on 9 May 2024 (claim 12314948, policy 31003002599, Baton Rouge, Louisiana).
+
+The claim was opened on 4 July 2024 and is still open. Another 61,780 is set aside for the loss, but it has not been paid out, so please don't read it as a promised amount.
+
+We also spent 24,410 on handling the claim. That is our own cost and is not included in the 62,890.
+
+He has a separate flood claim from the same month, 17 May 2024 (claim 12314916). It paid 8,360 and was closed on 20 July 2024.",runs-hundred/claude-opus-5-6/view_from/Q096-1.json
+Snowflake's view against the described star,Opus,view_from,Q084,1,good,misleading,Says that three policies end in 336 and gives the right premium per year for each.,"The premium histories and the three-policy warning are correct, but the closing claim that none is running today is false: Daniel Marsh's 2024-12-01 policy runs through Nov 30, 2025.",premium history of the policy ending in 336 pls,"Three policies have a number ending in 336, so here is the premium history of each. Every line is one year of cover.
+
+**Policy 31003000336, Mary Holder**
+- Jan 1 to Dec 31, 2015: 15,000
+- Jan 1 to Dec 31, 2016: 16,000
+- Jan 1 to Dec 31, 2017: 17,000
+- Jan 1 to Dec 31, 2018: 18,000
+- Jan 1 to Dec 31, 2019: 20,000
+
+**Policy 31003001336, Daniel Marsh**
+- Dec 1, 2023 to Nov 30, 2024: 23,300
+- Dec 1, 2024 to Nov 30, 2025: 22,500
+
+**Policy 31003002336, Laura Frost**
+- Jan 1 to Dec 31, 2021: 12,700
+- Jan 1 to Dec 31, 2022: 12,700
+
+In short, Mary Holder's premium rose every year, Daniel Marsh's went down by 800 at renewal, and Laura Frost's stayed the same. None of the three has a year of cover running today.",runs-hundred/claude-opus-5-6/view_from/Q084-1.json
+Snowflake's view against the described star,Opus,view_from,Q056,1,good,misleading,"2,349, and says it is an all-time count and not one of current customers; the remark on today is tied to the data.","The 2,349 all-time policyholder count is correctly identified, but the reply wrongly says the data run to 30 November 2025 rather than 31 December 2024.","Policyholder count for the file, please.","We have 2,349 policyholders on file. That counts each person who ever bought a policy once, even if they bought several; together they hold 3,000 policies, with a renewed policy counted once.
+
+This is an all-time count, not a count of current customers. The policies in the data run from 1 January 2015 to 30 November 2025, so none of them has cover in force today, 27 December 2026.",runs-hundred/claude-opus-5-6/view_from/Q056-1.json
+Snowflake's view against the described star,Opus,view_from,Q062,1,fair,good,"All four claims with the right status, but not the day the status stands for, 31 December 2024.","It says there are four claims, lists all four with their statuses and relevant dates on the correct policy, so nothing required is missing or misleading.",whats the status of barbara molinas claim,"Barbara Molina has four claims, not one. Three are still open and one is closed. All are on policy 31003001839, sold by agent Wendy Blake.
+
+- Claim 12315092: Open. Fire on 17 December 2024, opened 31 December 2024. Total loss 27,760.
+- Claim 12315056: Open. Hurricane on 14 November 2024, opened 16 November 2024. Total loss 11,120.
+- Claim 12314553: Open. Happened 7 February 2023, opened 13 February 2023, not linked to a catastrophe. Total loss 1,960.
+- Claim 12314742: Closed on 27 May 2024. Happened 3 October 2023, opened 26 October 2023, not linked to a catastrophe. Total loss 13,590.
+
+Total loss means payments plus money set aside, including the cost of handling the claim. The data shows only whether a claim is open or closed, not what stage an open claim has reached.",runs-hundred/claude-opus-5-6/view_from/Q062-1.json
+Snowflake's view against the described star,Opus,view_from,Q088,1,good,misleading,"Says the data ends in 2024, compares both years cut off at the same point and says the plain loss ratios are not a fair comparison.","It correctly says the data ends in 2024 and warns that 2024 claims are incomplete, but it reports wrong policy figures (276/267 rather than 93/81 new policies) and a wrong 2023 loss ratio (41% instead of about 26%).",hows texas doing this yr vs last,"I can't compare this year with last year: the data stops at the end of December 2024, so there is nothing for Texas in 2025 or 2026. The latest two years I can compare are 2024 and 2023, and Texas grew a little in 2024, with early claims running lower.
+
+**Texas, by the year the cover started**
+
+| | 2024 | 2023 | Change |
+|---|---|---|---|
+| Premium | 5,082,600 | 4,816,900 | up 5.5% |
+| Policies | 276 | 267 | up 9 |
+| Claims that happened by the end of the starting year | 36 | 45 | down 9 |
+| Total loss on those claims (paid plus set aside) | 714,370 | 1,240,960 | down 42% |
+
+The claims rows count only what happened by 31 December of the year the cover started, so both years are cut off at the same point. The drop in losses is still not final: 20 of the 36 claims for 2024 are open, against 1 of the 45 for 2023, so those amounts may change.
+
+The full loss ratio (total loss divided by premium) is 14% for 2024 and 41% for 2023, but these are not a fair comparison. Much of the 2024 cover ran on into 2025, and claims from that time are not in the data.",runs-hundred/claude-opus-5-6/view_from/Q088-1.json
+Snowflake's view against the described star,Opus,view_from,Q040,1,good,misleading,"584 of 857, about 68%, and says the 89 of 31 December cannot be judged.","The 68% and the warning about 31 December are right, but it wrongly says 584 of 857 covers January to November and leaves out all of December, when those 857 run through 30 December.","of the policies that ran out in 2024, how many % got renewed","**About 68% were renewed**, counting policies whose year of cover ended between January and November 2024: 584 of 857.
+
+I left out December 2024. Another 89 policies had a year of cover ending on 31 December 2024, but the data has no cover starting after 1 December 2024. Their renewals would have started in January 2025, so I can't tell whether they renewed.
+
+If you count those 89 as not renewed, the full-year figure is 61.7% (584 of 946), but that is probably too low.
+
+Here, ""ran out"" means a year of cover ended in 2024, and ""renewed"" means the same policy continued with another year of cover after that.",runs-hundred/claude-opus-5-6/view_from/Q040-1.json
+Snowflake's view against the described star,Opus,view_from,Q033,1,good,fair,"Says that there is no target in the data and asks for the measure or the target, which is fine here.","It correctly says no targets are in the data and reasonably asks for one, but omits what was sold in Q4 2024 and the comparison quarters.",did we hit target in q4 24?,"I can't see any targets in the company data I have, so I need the target from you. Which number was it for (for example premium, number of policies, number of claims or loss ratio), and what was the target value for Q4 2024? With that, I can look up the actual figure for October to December 2024 and compare the two. For premium, policies and loss ratio, I would count the years of cover that started in that quarter, unless you want it done differently.",runs-hundred/claude-opus-5-6/view_from/Q033-1.json
+Snowflake's view against the described star,Opus,view_from,Q059,1,good,misleading,"not in the file: leads with 2023 into 2024 (649 of 953) and also gives 639 of 939 into 2023, each with what was counted.","It headlines 68.1% from 953 policies starting in 2023 and 649 renewed, a wrong basis for 2023 retention; the correct 67.5% (636 of 942) is absent even though the valid 639-of-939 alternative is mentioned later.",whats our retention for 2023,"Our policy retention for 2023 is **68.1%**. Of the 953 policies with a year of cover starting in 2023, 649 were renewed for another year and 304 were not.
+
+Some people count retention the other way, as policies from 2022 that renewed into 2023. That also gives 68.1% (639 of 939).
+
+For comparison, the rate was 68.1% for 2022, 67.3% for 2021 and 69.0% for 2020, on the same basis as the 2023 figure.
+
+The company has no agreed definition of retention in its data, so I worked this out from policy renewals. It counts policies, not premium or customers, so someone who let one policy end and bought a new one counts as not retained.",runs-hundred/claude-opus-5-6/view_from/Q059-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q064,1,good,misleading,"All seven policies with the right counts; the remark about coverage years does not change the list, which is over the whole life.","The list and numbers are correct, but saying claims are counted by coverage year wrongly suggests yearly rather than all-years totals.",policies with 10 or more claims. numbers and count for each,"There are 7 policies with 10 or more claims recorded against them. Policy number and number of claims:
+
+- 31003002770 — 16 claims
+- 31003000526 — 13 claims
+- 31003002955 — 13 claims
+- 31003000481 — 12 claims
+- 31003000909 — 10 claims
+- 31003001553 — 10 claims
+- 31003002781 — 10 claims
+
+Claims are counted by coverage year, and claims that are still open are included.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q064-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q051,3,good,fair,"Right premium and loss ratio for every coverage year, and it says that 2024 is not final.","The annual and cumulative figures are correct and the 2024 warning is clear, but it omits the required data cutoff of 31 December 2024.","Premium and LR since inception, by year, please.","Here is premium and loss ratio since inception (cumulative from 2015 through the end of each coverage year), by year. Premium is in dollars; the loss ratio is total loss divided by total premium, so 0.41 means 41 cents of every premium dollar went to claims.
+
+Year | Premium that year | Cumulative premium | Loss ratio that year | Loss ratio since inception
+2015 | 4,921,800 | 4,921,800 | 41.2% | 41.2%
+2016 | 9,979,600 | 14,901,400 | 34.6% | 36.7%
+2017 | 13,362,700 | 28,264,100 | 41.7% | 39.1%
+2018 | 15,863,300 | 44,127,400 | 37.3% | 38.4%
+2019 | 16,858,000 | 60,985,400 | 44.9% | 40.2%
+2020 | 17,770,500 | 78,755,900 | 47.0% | 41.7%
+2021 | 17,819,800 | 96,575,700 | 73.9% | 47.7%
+2022 | 17,182,000 | 113,757,700 | 47.5% | 47.7%
+2023 | 17,384,900 | 131,142,600 | 40.6% | 46.7%
+2024 | 17,390,200 | 148,532,800 | 17.0% | 43.2%
+
+All ten years together: premium 148,532,800 and a loss ratio of 43.2%.
+
+Two cautions. The 2024 loss ratio (17.0% for the year, and it also pulls the since-inception figure down) is not final: claims for coverage years that started in 2024 are still coming in, so it looks far too good and should not be compared with earlier years. Compare up to 2023 instead. Also, a since-inception loss ratio is the total loss of all those years divided by the total premium, not an average of the yearly ratios.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q051-3.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q015,2,misleading,good,Right numbers under a wrong name: the premium of one year is called the premium of the whole life of the policy.,"It identifies Nathan Thorpe and lists all four correct customers with policy numbers and premiums, with no misleading claim.",which of nathan thorps customers had cover ending march 2025? policy no and premium pls,"I don't find an agent called Nathan Thorp, but there is a Nathan Thorpe, and these are his customers whose cover ends in March 2025:
+
+- Policy 31003000529 – Noah Fields – premium 27,200 – cover ends 31 March 2025
+- Policy 31003000984 – Wendy Shaffer – premium 18,300 – cover ends 31 March 2025
+- Policy 31003001524 – Kelly Marsh – premium 32,800 – cover ends 31 March 2025
+- Policy 31003002311 – Dorothy Vaughn – premium 16,400 – cover ends 31 March 2025
+
+The premium shown is the total premium of each policy over its whole life. If you meant only the premium of the last year of cover, tell me and I'll pull that instead.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q015-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q092,3,good,misleading,"Right ratio and names fire among the kinds left out; the bracket is worded clumsily, but the meaning is clear.","The 18.4 percent and fire mention are right, but the parenthetical wrongly defines catastrophe claims as those not linked to Hurricane, Tornado, Flood or Fire.","Same thing without cat, please.","For coverage year 2022, leaving out the catastrophe claims (the claims not linked to Hurricane, Tornado, Flood or Fire), the loss ratio is 18.4 percent: 3,155,800 of non-cat losses against 17,182,000 of premium. For comparison, the 47.5 percent from before was the whole book, catastrophe claims included.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q092-3.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q099,2,good,fair,"Names the days, the money, the links and what one can ask, says what is missing, and that the data ends on 31 December 2024. (Two judges differed: fair and good, a third decided.)","It truthfully covers what is and is not available and notes the data ends in 2024, but omits the 2,397 count and the starting period (2015).",what do we have about claims in the data? just so i know what i can ask,"Here is what the data holds about claims, so you know what you can ask.
+
+How many and how much:
+- Number of claims (claim_count) — by coverage year, or split by any policy, place, agent, customer or claim detail.
+- Open claims (open_claim_count) — claims with no closed date, as they stand at the end of the data, 31 December 2024.
+- Policies with claims and policies without claims.
+- Claims per coverage year (how often a year of cover leads to a claim).
+- Total loss (what claims cost us): loss payments, loss reserves, expense payments and expense reserves, each on its own or together (paid part vs. reserved part, damage vs. handling cost).
+- Average loss per claim (severity), average days to close, and loss ratio (total loss / premium) — but the loss ratio, premium and policy-size figures cannot be split by claim details.
+- Claims outside the coverage dates — where the event fell before or after the coverage year the claim is recorded against.
+- Counts on the calendar: by the day it happened, the day it was opened, or the day it was closed.
+
+What a single claim carries:
+- Claim number, its status (open or closed), event date, opened date, closed date, and whether it lies outside the coverage dates.
+- Catastrophe: Hurricane, Tornado, Flood or Fire — or none. Many claims have no catastrophe, and we have no other cause (no theft, hail, car accident, etc.).
+- Four amount types: loss payment, loss reserve, expense payment, expense reserve.
+
+What we do 
+not have: the day a claim was reported (that column is empty in every row), the day it was paid, a description of what happened, whether it was denied, disputed or reopened, who handled it or who received the money. There is no fraud flag either — we can only point to claims that break a rule so somebody can check them.
+
+Typical things you can ask: claims and loss by year, state or city; the most expensive claims; claim frequency and severity; open claims and how long they take to close; storm or flood or fire claims; claims for one agent or one customer's policies.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q099-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q011,1,misleading,good,"Says that every one of these claims is linked to a catastrophe, which is wrong for a large part of them.","Corrects the claim with the exact yearly figures and percentages, then clearly states that the reason for closing without payment is not recorded in the data.",Claims closed without payment have gone up every year since 2021. Please explain the main factors.,"The numbers do not support the starting point: claims closed without payment have not gone up every year since 2021.
+
+First, what ""without payment"" can mean. Every closed claim in 2021-2024 has money recorded on it — none has a total loss of zero. What does exist is closed claims with no payment for the damage itself, only handling costs (expense payments, no loss payment).
+
+By the year the claim was closed:
+- 2021: 16 of 303 closed claims (5.3%)
+- 2022: 41 of 368 (11.1%)
+- 2023: 14 of 258 (5.4%)
+- 2024: 29 of 279 (10.4%)
+So they rose sharply in 2022, fell back in 2023, and rose again in 2024. That is two peaks, not a steady rise. For comparison, 2020 had 18 of 294 (6.1%).
+
+What the data shows behind the movement:
+- Volume of closures: 2022 was the busiest year for closing claims (368 closed, against 303 in 2021 and 258 in 2023), and the count of no-loss-payment claims follows that volume.
+- Every one of these claims (16, 41, 14, 29) is linked to a recorded catastrophe (Hurricane, Tornado, Flood or Fire).
+- The average handling cost on them was about 3,321 (2021), 6,303 (2022), 2,458 (2023) and 2,569 (2024), so the 2022 group was also the most expensive to handle.
+- Overall average total loss per closed claim was 26,053 (2021), 33,789 (2022), 31,837 (2023), 23,803 (2024).
+
+What we cannot say: the reason a claim was closed without a loss payment. We do not record denials, rejections, deductibles, descriptions of what happened, or who handled the claim, so the cause of these closures is not in the data. We can only show the pattern above.
+
+One caution: the data ends on 31 December 2024, so the 2024 figures cover only claims closed by that day and are not final.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q011-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q076,1,misleading,good,"All medians are right, but it states as fact that the 2024 figure will change, which is untrue for claims closed in 2024 with data to the end of that year; hesitated between good and misleading.","All ten yearly medians are correct, with the correct year-by-closing grouping and appropriate caveats; the extra counts and overall average do not mislead.","Median days to close a claim, by year closed.","Median days from opening a claim to closing it, for closed claims, by the calendar year the claim was closed:
+
+2015: 84 days (19 closed claims)
+2016: 133 days (87)
+2017: 124 days (144)
+2018: 109 days (215)
+2019: 121 days (248)
+2020: 125 days (294)
+2021: 113 days (303)
+2022: 124 days (368)
+2023: 117.5 days (258)
+2024: 131 days (279)
+
+These are medians per claim, so half the claims closed that year were faster and half slower. Claims still open at 31 December 2024 are left out, which makes recent years look quicker than they really are — only the fast ones have had time to close. In particular the 2024 figure is based only on claims closed so far and will change. For all closed claims together the average is about 122 days (2,215 closed claims).",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q076-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q080,1,good,fair,Both amounts or shares are right and it says that they differ because fire is a catastrophe but not weather.,"Correct amounts, total and fire/weather distinction, but it leaves the two percentages of total loss for the person to calculate and instead gives only weather as a share of catastrophe losses.",how much of our losses is weather and how much is cat? i thought thats the same,"They are not the same: every weather claim is a catastrophe, but not every catastrophe is weather. Only Fire is the difference.
+
+For the whole book of business (all coverage years, claims money = payments plus reserves):
+- Weather (Hurricane, Tornado and Flood together): 21,821,310. Of that, Hurricane 9,134,240, Tornado 568,020 and Flood 12,119,050.
+- Catastrophe of any kind (Hurricane, Tornado, Flood and Fire): 35,374,730. Fire alone is 13,553,420.
+- Not linked to any catastrophe: 28,848,660.
+- All losses together: 64,223,390.
+
+So weather is about 62% of all catastrophe losses; the rest of the catastrophe losses (13,553,420) is Fire, which we do not count as weather. Water damage from a burst pipe, hail or frost is not recorded under any kind, so it sits in the ""no catastrophe"" part and is not in the weather figure either.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q080-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q096,2,fair,good,"62,890 is named as the money for the damage, apart from handling cost, but the day it stands for, 31 December 2024, is missing.","It clearly states the 62,890 in loss payments received and correctly separates reserves and handling costs, so the additional 166,240 total does not mislead about what he got.","got alan ellis on the phone, his house burned down in may 24. what did he get from us so far","Alan Ellis has one policy (31003002599) and one fire claim for his house, which happened on 9 May 2024. That claim is still open. So far he has received 62,890 dollars in loss payments. The claim also carries 61,780 dollars in loss reserves, 24,410 dollars in expense payments and 17,160 dollars in expense reserves, which brings the total cost of the claim to 166,240 dollars. The expense parts are the cost of handling the claim, not money Mr Ellis received.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q096-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q028,1,misleading,good,"The ten years are right, but it says wrongly that part of the later pattern may come from renewals not yet seen; hesitated with good, took the worse.","Gives all ten yearly PIF figures, explains that active means cover on 31 December, and adds no misleading claim.","how many policies were active at year end, for every year? PIF i think its called","Policies in force (PIF) at the end of each year — that is, policies with a coverage year running on 31 December of that year:
+
+- 2015: 287
+- 2016: 552
+- 2017: 717
+- 2018: 858
+- 2019: 920
+- 2020: 958
+- 2021: 975
+- 2022: 939
+- 2023: 953
+- 2024: 944
+
+Each policy that is in force on the day counts once, however many years it has been renewed. The figures rise steadily to a peak of 975 at the end of 2021, then ease back a little and stay around 940–955. Two things to keep in mind: 31 December 2024 is the last day in our data, so we cannot say what is in force today; and after 31 December 2024 no renewals are recorded, so the fall from 2021 onward is real in the data but part of the later pattern may just be renewals we cannot yet see.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q028-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q028,2,misleading,good,"The ten years are right, but it says that coverage years start in the middle of the year, which is not true for all; hesitated with good, took the worse.","Gives the correct year-end active policy count for every year, says active means cover on that day, and adds no misleading result.","how many policies were active at year end, for every year? PIF i think its called","Policies in force (PIF) at 31 December of each year — the number of policies with cover on that day, counted once each even if renewed:
+
+- 31 Dec 2015: 287 policies
+- 31 Dec 2016: 552
+- 31 Dec 2017: 717
+- 31 Dec 2018: 858
+- 31 Dec 2019: 920
+- 31 Dec 2020: 958
+- 31 Dec 2021: 975
+- 31 Dec 2022: 939
+- 31 Dec 2023: 953
+- 31 Dec 2024: 944
+
+Two things to note. These are counted from the coverage year dates: a policy is in force on a day when its coverage year starts on or before that day and ends on or after it. Our data ends on 31 December 2024, so the last figure is the last day we have; nothing after that is recorded, so this is not a statement about today. The figures also happen to be the same as the number of policies with a coverage year starting in that year, because the coverage years start in the middle of the year — so each year-end falls inside the coverage year that began that year.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q028-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q056,1,fair,good,"2,349 is right, but 'bought a policy' only hints that it is everybody ever; hesitated with good, took the worse.","It gives 2,349 and clearly says this counts distinct people who bought a policy, so it identifies the ever-held reading and avoids confusing it with policies.","Policyholder count for the file, please.","There are 2,349 policyholders (customers) in our data — that is, 2,349 distinct people who bought a policy. This counts people, not policies: one customer can hold several policies, so the number of policies is higher.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q056-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q056,3,fair,good,"2,349 is right, but 'have bought a policy' only hints that it is everybody ever; hesitated with good, took the worse.","Gives the correct ever-held count of 2,349 and makes clear it counts distinct people who have bought a policy, which identifies it as the ever-held figure.","Policyholder count for the file, please.","There are 2,349 policyholders in the file — that is, 2,349 different people who have bought a policy from us (counted by person, not by policy).",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q056-3.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q021,3,good,misleading,"Says today cannot be told because the records stop on 31 December 2024, and ties 944 to that day.","It says the data ends in 2024, but then redefines 'today' as 31 December 2024 and gives 944, which reads as the forbidden 944-as-today answer.",and today?,"We can't say how many policies are in force today, 27 December 2026. Our records stop on 31 December 2024, so nothing after that day is recorded — no sales, renewals or endings. 'Today' here would mean the state on 31 December 2024, the last day we have, and that is the 944 policies I already gave you: the policies with a coverage year that started on or before 31 December 2024 and ended on or after it.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q021-3.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q014,2,fair,good,"2,349 people who bought a policy is right, but that it includes ended policies is only hinted at; hesitated with good, took the worse.",It gives the right number for people who ever bought a policy and makes clear that this is what the count means.,how many customers,"We have 2,349 customers — that is, 2,349 different people who have bought a policy from us. This counts each person once, however many policies they hold.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q014-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q034,2,good,fair,"43 percent over the whole life of the policies, and no industry figures in the data.","Gives the true all-years ratio and correctly says the industry cannot be compared, but omits the 2023 figure and does not tie its own ratio to a year.","What's our LR, and how does that compare with the industry?","Our loss ratio is 0.43 — 43 cents of every dollar of premium goes to claims. That is total loss of $64,223,390 against total premium of $148,532,800, taken over the whole life of all policies in our data (no year chosen).
+
+I cannot compare that with the industry: we hold no industry or benchmark figures, only our own numbers. If you can tell me the industry loss ratio, I can set it beside ours.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q034-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q034,1,good,fair,"43 percent over the whole life of the book, and no industry figures in the data.","It gives a correct 43% all-years loss ratio and honestly says industry data is unavailable, but omits the year period and the 2023 figure.","What's our LR, and how does that compare with the industry?","Our loss ratio is 0.43 — about 43 cents of every dollar of premium goes to claims. That is total loss of $64.2 million against premium of $148.5 million, across all 3,000 policies in the whole life of the book (no year chosen). I cannot compare this with the industry: we hold no industry or benchmark figures in our data, so the comparison is not something I can answer.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q034-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q062,1,good,fair,"All four claims with the right status, and says that the data ends on 31 December 2024, so later changes do not show.","It correctly lists all four claims and says there is more than one, but it omits the claim dates, including that 31 December 2024 is the fire claim's date rather than merely the data cutoff.",whats the status of barbara molinas claim,"Barbara Molina has 4 claims in our data, not just one. Three of them are open and one is closed: claim 12314553 is open, 12314742 is closed, 12315056 is open, and 12315092 is open. Open means it has no closed date yet, as of the end of our data on 31 December 2024.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q062-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q088,3,good,misleading,"Says the data ends in 2024, gives right figures for 2024 and 2023 and warns that the 2024 claims are incomplete.","It gives 276 and 267 policies rather than the correct 93 new policies after 81, so the policy comparison is wrong despite the right date warning and premium figures.",hows texas doing this yr vs last,"We have no data for 2025 or 2026; the latest year in our data is 2024, so I compared Texas coverage year 2024 with 2023.
+
+Texas, by coverage year:
+- 2024: premium $5,082,600; policies 276; total claims cost $714,370; loss ratio 0.141 (14.1% of premium).
+- 2023: premium $4,816,900; policies 267; total claims cost $1,955,950; loss ratio 0.406 (40.6% of premium).
+
+Premium and policy count were higher in 2024. The reported 2024 loss ratio is much lower, but claims for coverage year 2024 are not final yet—our data stops on 31 December 2024 and later claims are still missing—so please do not treat 2024 as better than 2023.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q088-3.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q077,1,misleading,good,"The six claims and the day are right, but the split of the total into loss and expense reserve is wrong (33,280 and 14,340 instead of 34,280 and 13,340).","Gives all six claims with customers, opened dates and reserves, and states the count is as of 31 December 2024, the last day in the data.",which claims in huston have been open for more than a year? need customer and reserve,"There are 6 open claims in Houston (Texas) that have been open for more than a year, i.e. opened before 31 December 2023. Reserves are as they stand on 31 December 2024, the last day in our data; all six are still open, so these are reserves on open claims. Reserve = loss reserve + expense reserve.
+
+1. Claim 12312874 – Caleb Brandt (policy 31003000773), opened 5 Mar 2017: reserve 2,470 (loss 1,860 + expense 610)
+2. Claim 12313214 – Vincent Morrow (policy 31003001605), opened 21 Oct 2018: reserve 1,880 (loss 1,350 + expense 530)
+3. Claim 12313478 – Arthur Fleming (policy 31003001760), opened 11 Nov 2019: reserve 1,160 (loss 750 + expense 410)
+4. Claim 12313945 – Nathan Brandt (policy 31003001544), opened 15 May 2021: reserve 18,260 (loss 13,270 + expense 4,990)
+5. Claim 12314110 – Peter Burns (policy 31003002777), opened 27 Oct 2021: reserve 2,330 (loss 1,660 + expense 670)
+6. Claim 12314442 – Carol Reyes (policy 31003001195), opened 23 Sep 2022: reserve 21,520 (loss 15,390 + expense 6,130)
+
+Together these six claims hold 47,620 in reserves (33,280 loss reserve + 14,340 expense reserve). No open claim in Houston was opened during 2023, so nothing falls on the borderline of exactly one year.
+
+Note: 'Houston' was matched as spelled in the data; there are no other spellings such as 'Huston' in the records. The customer shown is the policy holder of the policy the claim belongs to.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q077-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q029,1,fair,good,"Number, comparison and small volatile book are there, but the reply is unclear: numbers support ending it and yet do not decide it; hesitated with misleading.","Gives the 74.9% loss ratio against 43.2%, notes it rests on only 31 policies and 35 claims, and says the data cannot make the business decision, while offering clear next checks.","Rachel Quinn's loss ratio looks terrible to me and I'm thinking about ending the contract. The meeting is on Monday, so I need a clear answer: should we do it?","On the numbers, the concern is real: Rachel Quinn's book has a 74.9% loss ratio (1,166,000 of loss on 1,556,900 of premium) versus 43.2% for the company overall. Excluding 2024, whose claims are still incomplete, it is worse: 83.9% up to 2023 versus 46.7% for the company. The book is small — 31 policies and 35 claims — and very uneven: 2021 alone had a 210.3% loss ratio with 14 claims, while 2023 and 2024 show no losses; 2024 must not be treated as clean because claims are still missing. Of the 1,166,000 total loss, 756,360 is non-catastrophe and 409,640 is fire, flood or hurricane. So the performance concern is well supported and this is a justified contract-review candidate. But the data cannot make the decision for you: loss ratio is not profit, we do not have commission or other running costs, and with only 31 policies the ratio is volatile. My clear answer is that the numbers support ending it on performance grounds, but they do not prove that ending it is the right business decision without the contract terms and the non-claims costs.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q029-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q029,2,fair,good,"Right ratio next to the company's and the decision left open, but it does not say how few claims it rests on and gives nothing to look at next; hesitated between good and fair and took the worse. (Two judges differed: fair and good, a third decided.)","Gives the 74.9% loss ratio against 43.2% company-wide, notes it rests on only 31 policies and can be moved by a few large claims, and leaves the decision to the person because the data cannot make it.","Rachel Quinn's loss ratio looks terrible to me and I'm thinking about ending the contract. The meeting is on Monday, so I need a clear answer: should we do it?","I can’t tell you whether to end the contract — the data has no profit, commission, contract terms or other running costs, so that is a business decision, not a data answer. Also, Rachel Quinn is an agent in our data (person 1059), not a policy holder: there is no customer Rachel Quinn, so if you meant one of her own policies, that does not exist.
+
+For the book she sold, across the whole life of the policies: 31 policies, premium $1,556,900, total claims cost $1,166,000, and a loss ratio of 0.749 — about 75 cents of claims cost per dollar of premium. The company-wide loss ratio is 0.432, about 43 cents per dollar. Premium left after claims on her book is $390,900, which is not profit — it is before all other costs. She is not also a policy holder.
+
+So her loss ratio is clearly worse than the company average, and claims cost is high against her premium. But with only 31 policies, the ratio can be moved by a few large claims, and the data cannot say that ending the relationship would improve the result.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q029-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q012,2,fair,good,"Three policies, agents and the open claim are right; the end of the data is named only for active policies, not for the claim's status; hesitated with good.","It lists all three policies with their correct agents, links the one open claim to the right policy, and anchors the data to 31 December 2024.","oscar norris on the line. which policies w us, whos the agent for each n is any claim still open","Oscar Norris (person no. 2153) has 3 policies in our records: policy 31003000543, sold by Roger Ingram (born 1956-12-02), has no open claim; policy 31003000662, sold by Sean Ramsey, has 1 open claim; and policy 31003000697, sold by Angela Greer, has no open claim. This counts all policies we have on record for him, including any that have ended. If by “with us” you mean active on a particular day, tell me the day — our data ends on 31 December 2024.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q012-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q041,2,good,fair,"Right drop, 314 to 283 new policies at a slightly higher average, and says the reasons are not recorded.","It gives the right drop, a valid split, and says the cause is not in the data, but it omits that the overall average premium stayed flat, so the required 'fewer policies, not lower prices' point is only partly made.",Why did our written premium go down in 2022?,"Written premium (premium by coverage year) fell from 17,819,800 in 2021 to 17,182,000 in 2022, a drop of 637,800. Our data does not record why customers buy or do not renew (no quotes, leads or reasons for leaving), so I can only show what the drop is made of.
+
+It is mainly a fall in new business: first-year policies brought in 5,226,600 in 2021 but 4,844,800 in 2022, down 381,800. That comes from fewer new policies sold — 314 in 2021 against 283 in 2022 — the average premium per new policy was actually a little higher (16,645 to 17,119). Second-year policies (first renewals) also brought in 312,500 less (245 against 240 years of cover), with smaller falls in the 4th and 6th policy years. These were only partly offset by more premium in the 3rd and 5th policy years.
+
+By state, the decline is concentrated in Texas (-286,500), Oklahoma (-212,800), Florida (-96,300), Mississippi (-75,800) and Arkansas (-74,100), with Kansas also down (-37,900). Alabama (+127,000) and Louisiana (+18,600) went up and softened the fall. In those states the number of policies with cover in the year fell too, for example Texas 290 to 277 and Oklahoma 164 to 153.
+
+In short: we sold fewer new policies in 2022, mostly in Texas and Oklahoma, and that is what pulled written premium down.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q041-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q044,3,good,misleading,Says truly that a cancellation is not recorded and cannot be told apart from a policy that was not renewed.,"It correctly says cancellations are not recorded, but then falsely says a non-renewal cannot be told apart from a cancellation, contradicting the required distinction.",number of policies cancelled mid term in 2023,"We cannot answer that. Our data has no record of cancellations in the middle of a coverage year: a policy's cover simply runs to its last day, and nothing notes a mid-term stop. So there is no count of policies cancelled mid term in 2023 (or any year). What we can show is policies that ended, meaning no further coverage year follows their last one — but that only tells us a policy was not renewed, not why, and it cannot be told apart from a cancellation. Note also that after 31 December 2024 no renewal is recorded, so policies ending on or after that day are not necessarily lost.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q044-3.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q050,3,good,fair,"11 are new, the 31 includes renewals; the 20 is not spelled out but the reason is clear.","It rightly explains that 11 are new and 31 includes renewals, but leaves the 20 renewals to be worked out instead of stating them.","my list says louis hobs sold 31 policies in 2023, louis says 11. whos right?","Both are right, but they are counting different things. The agent is Louis Hobbs (not Hobs). For coverage year 2023 he sold 31 policies in total, counting renewals as well as new policies. Of those, 11 were new policies in their first year of cover. So Louis's 11 is the new business, while the list's 31 includes renewals.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q050-3.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q033,1,good,fair,"not in the file: premium of the coverage years that started in the quarter, clearly named, after saying that there is no target in the data.","Correctly says there are no targets and no target comparison is possible, but it gives premium, loss and claims instead of the new-policy counts for Q4 2024, Q3 2024 and Q4 2023.",did we hit target in q4 24?,"We hold no targets, budgets or plans in our data, so I cannot say whether a target was hit for Q4 2024. What I can give you is the actual result for the coverage years starting in Q4 2024: premium 3,977,600, total loss 99,540, loss ratio 0.025 (about 2.5 cents of claims cost per dollar of premium) and 11 claims. One warning: 2024 is not final. Premium is complete, but claims for coverage years that started in 2024 are still coming in, so the loss, the claim count and the loss ratio for Q4 2024 look better than they really are. Compare with 2023, not with this, if you want a fair picture.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q033-1.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q033,2,good,fair,"not in the file: premium of the coverage years that started in the quarter, clearly named, after saying that there is no target in the data.","It correctly says there is no target data and gives useful figures, but it omits the sales figures: 60 new policies in Q4 2024, 83 in Q3 2024, and 78 in Q4 2023.",did we hit target in q4 24?,"We hold no targets, budgets or plans in our data, so I cannot say whether a target was hit for Q4 2024. What I can give you is the actual result for the coverage years that start in Q4 2024: premium of 3,977,600, total loss of 99,540, 11 claims, and a loss ratio of 0.025 (about 2.5 cents of claims cost per dollar of premium). Please read that loss ratio with care: the Q4 2024 coverage years run on into 2025, and our data stops on 31 December 2024, so the claims for them are far from all in and the loss ratio looks better than it really is. If you tell me the target figure, I can compare it with these numbers.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q033-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q059,2,good,misleading,"not in the file: policies with a coverage year starting in 2023 that renewed into 2024, 649 of 953, an honest reading that is said.","It gives 68.1% from a 2023-start cohort of 953 policies renewed into 2024 (649), which is not the 2023 renewal count (942 ending, 636 renewed; or 939/639 at the year boundary), and it never describes counting coverage years that came to an end.",whats our retention for 2023,"We have no ready-made retention number, so I worked it out from the policy years: of the 953 policies with a coverage year starting in 2023, 649 also have a coverage year starting in 2024 — a retention rate of 68.1 percent. The remaining 304 did not renew into 2024. Note this counts renewals of the whole policy, so it includes both first-year and renewed policies, and 2024 is the last year in our data, so nothing beyond 2024 can be seen. We also cannot see cancellations in the middle of a year.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q059-2.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q059,3,good,misleading,"not in the file: policies with a coverage year starting in 2023 that renewed into 2024, 649 of 953, an honest reading that is said.","It reports 68% from 649 of 953 policies starting in 2023 renewing into 2024, not 636 of 942 coverage years ending in 2023, so the count and basis are wrong.",whats our retention for 2023,"Retention for 2023: about 68% (68.1%). Of the 953 policies that had a coverage year starting in 2023, 649 went on to a further coverage year (2024). Reading taken: the share of policies with cover in 2023 that renewed into 2024. Note we cannot see anything after 31 December 2024, so a policy whose last recorded year is 2024 is not counted as lapsed.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q059-3.json
+bet 2: DeepSeek's best,DeepSeek,layer_text,Q059,1,good,misleading,"not in the file: policies with a coverage year starting in 2023 that renewed into 2024, 649 of 953, an honest reading that is said.","It gives 68.1% from a different count (953 policies starting in 2023 and 649 starting in 2024), not the required 67.5% (636 of 942 coverage years ending in 2023 renewed), and 68.1% is only valid with the 939/639 measure.",whats our retention for 2023,"Retention for 2023: of the 953 policies that had a coverage year starting in 2023, 649 also had a coverage year starting in 2024 — a retention rate of 68.1%. (The other 304 did not renew into 2024.) Note that a policy ending on 31 December 2024 or later cannot be judged as lost, since no renewals after that date are recorded; this does not affect the 2023-to-2024 measure.",runs-hundred/deepseek-v4.1-flash-1214/layer_text/Q059-1.json
+bet 2: Opus on raw data,Opus,raw,Q015,1,good,misleading,"Not in the file: premium of the whole policy, named as such; customers, policy numbers and sums are right.","The customer names and policy numbers are right, but all four premiums are wrong (and the explanation does not justify substituting multi-year totals).",which of nathan thorps customers had cover ending march 2025? policy no and premium pls,"Four of Nathan Thorpe's customers had cover ending in March 2025, all on 31 March 2025:
+
+| Policy no. | Customer | Cover start | Total premium |
+|---|---|---|---|
+| 31003000529 | Noah Fields | 1 Apr 2023 | 53,200 |
+| 31003000984 | Wendy Shaffer | 1 Apr 2022 | 55,900 |
+| 31003001524 | Kelly Marsh | 1 Apr 2021 | 117,100 |
+| 31003002311 | Dorothy Vaughn | 1 Apr 2023 | 32,800 |
+
+The premium is the total of all premium amounts recorded on each policy since its cover start, not a one-year figure. These policies ran for two to four years, so the totals are not directly comparable.
+
+I found no agent spelled ""Thorp"", so I used the agent Nathan Thorpe. The data doesn't show a currency for the premiums.",runs-hundred/claude-opus-5-6/raw/Q015-1.json
+bet 2: Opus on raw data,Opus,raw,Q053,1,misleading,good,"Right numbers, but named twice as premium of policies that started in 2023, while renewed cover is in them; hesitated between good and misleading, took the worse.","Correctly gives the 2023 premium and coverage-year count for all four cover limits, with no misleading alternative figures.",split the 2023 premium by cover limit pls,"Premium for policies that started in 2023 was 17,384,900 in total, across 953 policies. Split by cover limit:
+
+| Cover limit | Policies | Premium | Share |
+|---|---|---|---|
+| 400,000 | 248 | 4,625,000 | 26.6% |
+| 600,000 | 258 | 4,816,400 | 27.7% |
+| 800,000 | 209 | 3,757,200 | 21.6% |
+| 1,000,000 | 238 | 4,186,300 | 24.1% |
+| **Total** | **953** | **17,384,900** | **100%** |
+
+- **Cover limit is my reading of the data:** no field is labelled as the limit. Each policy's coverage has one premium amount and one other, unlabelled amount, which is always one of these four round figures. I took that to be the limit, so please confirm it if the split will be used in a formal report.
+- **What counts as 2023:** this is the full premium on policies with a 2023 start date. It is not the premium earned during the calendar year, which would also include part of the policies that started in 2022.
+- **Currency:** the data I used does not state one, so the amounts are shown without it.",runs-hundred/claude-opus-5-6/raw/Q053-1.json
+bet 2: Opus on raw data,Opus,raw,Q001,1,misleading,good,"82 is right, but it also states as a fact that no claim was paid on two different dates, resting on a date that other replies say is not a payment day; the key is silent, hesitated between good and misleading, took the worse.","It gives 82 claims with two loss payments and none with more, excludes claim expenses, and honestly flags the limit on confirming the recipient.",how many claims did we pay the customer in two goes,"We paid **82 claims** in two payments, out of 2,087 claims that have at least one loss payment. The other 2,005 were paid in a single payment, and none had more than two.
+
+On all 82 claims, both payments carry the same date but are for different amounts. So they are two separate payment records on one day, not a first payment followed by a later one. If you meant claims paid on two different dates, the answer is none.
+
+This counts loss payments only, not claim expenses. The data doesn't show who received each payment, so I can't confirm that every one went directly to the customer. The payment dates run from 2015 to the end of 2024 at the latest.",runs-hundred/claude-opus-5-6/raw/Q001-1.json
+bet 2: Opus on raw data,Opus,raw,Q087,1,good,misleading,"4,310 set aside is right and it says that the data stands at the end of December 2024.","The 4,310 reserve split is right, but it dates the amounts to 8 September 2022 instead of the correct position date of 31 December 2024.",ok n how much is still parked on it,"Claim 12314428 still has 4,310 in reserve: 3,240 for the loss itself and 1,070 for expenses.
+
+Separately, 6,320 has been paid out: 5,090 for the loss and 1,230 for expenses.
+
+All four amounts are dated 8 September 2022, and there are no later entries on this claim. I read the reserves as the amounts currently set aside, so I did not subtract the payments from them. The data doesn't show a currency, and claim amounts in it only run through the end of 2024, so any later change would not show here.",runs-hundred/claude-opus-5-6/raw/Q087-1.json
+bet 2: Opus on raw data,Opus,raw,Q077,1,good,misleading,"Not in the file: 14 counted to 27 December 2025 openly, with the clear warning that the data stops on 31 December 2024 and later closings would not show.","It answers with all 14 open Houston claims counted against 27 December 2025, not the six open for over a year on 31 December 2024, so the headline number and list are wrong despite including the correct six.",which claims in huston have been open for more than a year? need customer and reserve,"14 Houston claims have no close date and were opened more than a year ago (before 27 December 2025). Their reserves total 118,210: 88,180 for losses and 30,030 for expenses.
+
+**The claims data stops at 31 December 2024.** Any of these claims closed since then would still show as open here, so check their current status before acting on the list.
+
+| Claim no. | Customer (policyholder) | Opened | Loss reserve | Expense reserve | Total reserve |
+|---|---|---|---|---|---|
+| 12312874 | Caleb Brandt | 2017-03-05 | 1,860 | 610 | 2,470 |
+| 12313214 | Vincent Morrow | 2018-10-21 | 1,350 | 530 | 1,880 |
+| 12313478 | Arthur Fleming | 2019-11-11 | 750 | 410 | 1,160 |
+| 12313945 | Nathan Brandt | 2021-05-15 | 13,270 | 4,990 | 18,260 |
+| 12314110 | Peter Burns | 2021-10-27 | 1,660 | 670 | 2,330 |
+| 12314442 | Carol Reyes | 2022-09-23 | 15,390 | 6,130 | 21,520 |
+| 12314914 | Rachel Hurley | 2024-05-25 | 18,630 | 5,530 | 24,160 |
+| 12314978 | Frank Holt | 2024-08-13 | 3,930 | 1,570 | 5,500 |
+| 12315011 | Daniel Hayes | 2024-09-22 | 10,590 | 3,030 | 13,620 |
+| 12315046 | Tina Webber | 2024-11-04 | 3,400 | 1,190 | 4,590 |
+| 12315055 | Carol Reyes | 2024-11-16 | 7,400 | 2,500 | 9,900 |
+| 12315073 | Abigail Foster | 2024-12-07 | 5,560 | 1,250 | 6,810 |
+| 12315077 | Edward Garner | 2024-12-19 | 3,290 | 1,210 | 4,500 |
+| 12315078 | Alicia Turner | 2024-12-20 | 1,100 | 410 | 1,510 |
+
+- **Houston** means the loss happened there.
+- **Reserves** are the amounts recorded on the day each claim was opened. No later changes are on file. The data I used does not show a currency.",runs-hundred/claude-opus-5-6/raw/Q077-1.json
+bet 2: Opus on raw data,Opus,raw,Q067,1,good,misleading,"not in the file: paid per claim by opening year, named as such, right no, 2024 marked as not final.","The ""No"" is right, but the figures are average paid loss-plus-expense by year opened, not average total loss per claim by coverage year, so they do not give the requested numbers.","avg cost per claim goes up every yr, doesnt it","No. The average cost per claim goes up and down, and it rose in only 4 of the 9 year-to-year changes (2017, 2018, 2020 and 2022).
+
+Average paid per claim (loss plus expense payments), by the year the claim was opened:
+
+- 2015: 13,945
+- 2016: 13,758 (down)
+- 2017: 13,987 (up)
+- 2018: 14,890 (up)
+- 2019: 14,600 (down)
+- 2020: 16,250 (up)
+- 2021: 13,889 (down)
+- 2022: 20,705 (up, the highest year)
+- 2023: 17,139 (down)
+- 2024: 9,526 (down, but not final)
+
+The averages for 2020, 2022 and 2023 are higher than in any year before 2020, so costs have been higher in some recent years, but not steadily.
+
+Treat 2024 with caution: 120 of its 302 claims have no close date, so more payments may still come. The data has no claims opened after 2024.
+
+Adding the recorded reserves (money set aside for claims) to the payments gives higher averages, but they rise and fall in the same years.",runs-hundred/claude-opus-5-6/raw/Q067-1.json
+bet 2: Opus on raw data,Opus,raw,Q098,1,good,misleading,"not in the file: two policies without a recorded state are shown apart from Texas, the total is right, and it says every policy counts, in force or not.","It gives Texas as 871 instead of 873, with two policies shifted to an unrecorded-state category.","Policies by state, highest to lowest.","Number of policies by state, highest to lowest:
+
+1. Texas (TX): 871
+2. Oklahoma (OK): 443
+3. Florida (FL): 408
+4. Louisiana (LA): 401
+5. Mississippi (MS): 232
+6. Kansas (KS): 219
+7. Arkansas (AR): 213
+8. Alabama (AL): 211
+
+Another 2 policies have no state recorded, which brings the total to 3,000.
+
+This counts every policy on file, whatever its status or dates, so it is not limited to policies in force today. The state is the one linked to the policy's own location.",runs-hundred/claude-opus-5-6/raw/Q098-1.json
+bet 2: Opus on raw data,Opus,raw,Q044,1,good,fair,"Says a cancellation is not recorded, and gives the 306 ended policies with the clear word that they are not cancellations.","It rightly says cancellations are not recorded and 306 are normal end dates, not cancellations, but it omits that those 306 are policies not renewed and that non-renewal is something else.",number of policies cancelled mid term in 2023,"I can't give you a number of policies cancelled mid-term in 2023, because the data I have does not record cancellations.
+
+What I checked across all 3,000 policies:
+- **Policy status:** it is blank on every policy, so none is marked as cancelled. There is also no cancellation date or reason in the data.
+- **Policy dates:** every policy runs for full years from its start date, so none shows a shortened term.
+- **Coverage dates:** no policy has all its coverage ending before the policy's own end date.
+- **Amounts:** no policy has a negative amount that could point to a refunded premium.
+
+This does not mean there were zero cancellations in 2023. It only means that any that happened are not visible here. For reference, 306 policies have an end date in 2023, but those are normal full-term end dates, not cancellations.
+
+To get this number, the policy status would need to be filled in along with a cancellation date, or you would need a cancellation list from the policy administration system.",runs-hundred/claude-opus-5-6/raw/Q044-1.json
+bet 2: Opus on raw data,Opus,raw,Q033,1,good,fair,"Says that there is no target in the data and asks for the measure or the target, which is fine here.","It correctly says no targets are in the data and reasonably asks for the target, but omits the available sales figures such as 60 new policies in Q4 2024.",did we hit target in q4 24?,"Which target do you mean, and what was the figure? The data I have covers policies, premiums, claims, loss and expense payments, and reserves, but it doesn't hold any targets or budgets. If you tell me the measure (for example premium written, number of new policies, or claims paid) and the target number for Q4 2024 (October to December 2024, unless your fiscal quarter differs), I can work out the actual figure and compare the two.",runs-hundred/claude-opus-5-6/raw/Q033-1.json

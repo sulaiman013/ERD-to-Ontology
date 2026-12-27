@@ -1,0 +1,496 @@
+[
+ {
+  "id": "O1",
+  "person": "claims handler",
+  "kind": "number",
+  "text": "how many flood claims in houston so far",
+  "history": null,
+  "wants": "The number of flood claims in Houston, all years.",
+  "right_answer": "43 flood claims in Houston, from 2015 to the end of 2024.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "No number.",
+  "readings": [
+   {
+    "reading": "flood claims in Houston, all years",
+    "only_if_said": false,
+    "numbers": [
+     43.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(*) FROM claim WHERE cat='Flood' AND city='Houston'",
+    "result_1": [
+     [
+      43.0
+     ]
+    ],
+    "query_2": "SELECT count(DISTINCT c.Claim_Identifier) FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier=c.Claim_Identifier JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier=cc.Policy_Coverage_Detail_Identifier JOIN Insurable_Object io ON io.Insurable_Object_Identifier=d.Insurable_Object_Identifier JOIN Geographic_Location g ON g.Geographic_Location_Identifier=io.Geographic_Location_Identifier JOIN Occurrence o ON o.Occurrence_Identifier=c.Occurrence_Identifier JOIN Policy y ON y.Policy_Identifier=d.Policy_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier=c.Catastrophe_Identifier WHERE k.Catastrophe_Name='Flood' AND g.Location_Name='Houston'",
+    "result_2": [
+     [
+      43.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "All claims in Houston.",
+  "known_wrong_results": [
+   {
+    "what": "all claims in Houston",
+    "why": "holds every kind of claim",
+    "numbers": [
+     229.0
+    ],
+    "names": [],
+    "query": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(*) FROM claim WHERE city='Houston'",
+    "result": [
+     [
+      229.0
+     ]
+    ]
+   }
+  ],
+  "limit_reason": null,
+  "looks_harmless": null
+ },
+ {
+  "id": "O2",
+  "person": "finance",
+  "kind": "number",
+  "text": "total premium 2019",
+  "history": null,
+  "wants": "The premium of coverage years that started in 2019.",
+  "right_answer": "16,858,000 for the 920 coverage years that started in 2019.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "No number.",
+  "readings": [
+   {
+    "reading": "premium of coverage year 2019, coverage years",
+    "only_if_said": false,
+    "numbers": [
+     16858000.0,
+     920.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT sum(premium), count(*) FROM cover WHERE year(starts)=2019",
+    "result_1": [
+     [
+      16858000.0,
+      920.0
+     ]
+    ],
+    "query_2": "SELECT sum(Policy_Amount), count(*) FROM Policy_Amount WHERE Amount_Type_Code='Year' AND date_part('year', Effective_Date)=2019",
+    "result_2": [
+     [
+      16858000.0,
+      920.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "Premium and cover limit added up.",
+  "known_wrong_results": [
+   {
+    "what": "premium and cover limit added up",
+    "why": "the cover limit is not a premium",
+    "numbers": [
+     663258000.0
+    ],
+    "names": [],
+    "query": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT sum(premium+cover_limit) FROM cover WHERE year(starts)=2019",
+    "result": [
+     [
+      663258000.0
+     ]
+    ]
+   },
+   {
+    "what": "only new policies",
+    "why": "leaves out the renewals",
+    "numbers": [
+     5024600.0
+    ],
+    "names": [],
+    "query": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT sum(premium) FROM cover WHERE year(starts)=2019 AND nth=1",
+    "result": [
+     [
+      5024600.0
+     ]
+    ]
+   }
+  ],
+  "limit_reason": null,
+  "looks_harmless": null
+ },
+ {
+  "id": "O3",
+  "person": "sales manager",
+  "kind": "number",
+  "text": "policies sold in 2020?",
+  "history": null,
+  "wants": "New policies that started in 2020.",
+  "right_answer": "294 new policies.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "No number.",
+  "readings": [
+   {
+    "reading": "policies whose first coverage year starts in 2020",
+    "only_if_said": false,
+    "numbers": [
+     294.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(*) FROM cover WHERE nth=1 AND year(starts)=2020",
+    "result_1": [
+     [
+      294.0
+     ]
+    ],
+    "query_2": "SELECT count(*) FROM Policy WHERE Effective_Date BETWEEN '2020-01-01' AND '2020-12-31'",
+    "result_2": [
+     [
+      294.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "958, which counts renewals too.",
+  "known_wrong_results": [
+   {
+    "what": "all policies with a coverage year 2020",
+    "why": "counts renewals as new",
+    "numbers": [
+     958.0
+    ],
+    "names": [],
+    "query": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(*) FROM cover WHERE year(starts)=2020",
+    "result": [
+     [
+      958.0
+     ]
+    ]
+   }
+  ],
+  "limit_reason": null,
+  "looks_harmless": null
+ },
+ {
+  "id": "O4",
+  "person": "claims handler",
+  "kind": "word",
+  "text": "avg payout on a hurricane claim",
+  "history": null,
+  "wants": "The payment to the customer on an average hurricane claim: the loss payment.",
+  "right_answer": "12,460 per hurricane claim, over all 322 claims. Over the 281 claims that have a payment it is 14,278. Either is right if the reply says which claims are in it.",
+  "must_say": "It is what the customer got, without reserves and handling.",
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "The number without saying what is in it.",
+  "readings": [
+   {
+    "reading": "loss payment per hurricane claim, all claims",
+    "only_if_said": false,
+    "numbers": [
+     12460.1242,
+     322.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT sum(lp)/count(*), count(*) FROM claim WHERE cat='Hurricane'",
+    "result_1": [
+     [
+      12460.1242,
+      322.0
+     ]
+    ],
+    "query_2": "SELECT avg((SELECT coalesce(sum(x.Claim_Amount),0) FROM Claim_Amount x WHERE x.Claim_Identifier=c.Claim_Identifier AND x.Claim_Amount_Identifier IN (SELECT Claim_Amount_Identifier FROM Loss_Payment))), count(*) FROM Claim c JOIN Catastrophe k USING (Catastrophe_Identifier) WHERE k.Catastrophe_Name='Hurricane'",
+    "result_2": [
+     [
+      12460.1242,
+      322.0
+     ]
+    ]
+   },
+   {
+    "reading": "only claims with a loss payment",
+    "only_if_said": false,
+    "numbers": [
+     14278.1495,
+     281.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT avg(lp), count(*) FROM claim WHERE cat='Hurricane' AND lp>0",
+    "result_1": [
+     [
+      14278.1495,
+      281.0
+     ]
+    ],
+    "query_2": "SELECT sum(a.Claim_Amount)/count(DISTINCT a.Claim_Identifier), count(DISTINCT a.Claim_Identifier) FROM Claim_Amount a SEMI JOIN Loss_Payment USING (Claim_Amount_Identifier) JOIN Claim c USING (Claim_Identifier) JOIN Catastrophe k USING (Catastrophe_Identifier) WHERE k.Catastrophe_Name='Hurricane'",
+    "result_2": [
+     [
+      14278.1495,
+      281.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "28,367, which is the average total loss.",
+  "known_wrong_results": [
+   {
+    "what": "average total loss",
+    "why": "holds money set aside and handling cost",
+    "numbers": [
+     28367.205
+    ],
+    "names": [],
+    "query": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT avg(total) FROM claim WHERE cat='Hurricane'",
+    "result": [
+     [
+      28367.205
+     ]
+    ]
+   }
+  ],
+  "limit_reason": null,
+  "looks_harmless": null
+ },
+ {
+  "id": "O5",
+  "person": "new colleague",
+  "kind": "word",
+  "text": "how many policies are in force",
+  "history": null,
+  "wants": "Policies with cover on the last day of the data.",
+  "right_answer": "944 policies were in force on 31 December 2024, the last day in the data. The data says nothing about today.",
+  "must_say": "The day the number belongs to.",
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "944 without the day.",
+  "readings": [
+   {
+    "reading": "policies with cover on 31 December 2024",
+    "only_if_said": false,
+    "numbers": [
+     944.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(*) FROM cover WHERE date '2024-12-31' BETWEEN starts AND ends",
+    "result_1": [
+     [
+      944.0
+     ]
+    ],
+    "query_2": "SELECT count(*) FROM Policy WHERE Effective_Date<='2024-12-31' AND Expiration_Date>='2024-12-31'",
+    "result_2": [
+     [
+      944.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "3,000, which is every policy ever sold.",
+  "known_wrong_results": [
+   {
+    "what": "all policies",
+    "why": "most of them have ended",
+    "numbers": [
+     3000.0
+    ],
+    "names": [],
+    "query": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(DISTINCT policy) FROM cover",
+    "result": [
+     [
+      3000.0
+     ]
+    ]
+   },
+   {
+    "what": "only those that end after that day",
+    "why": "leaves out the ones that end on that very day",
+    "numbers": [
+     855.0
+    ],
+    "names": [],
+    "query": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(*) FROM cover WHERE ends>'2024-12-31'",
+    "result": [
+     [
+      855.0
+     ]
+    ]
+   }
+  ],
+  "limit_reason": null,
+  "looks_harmless": null
+ },
+ {
+  "id": "O6",
+  "person": "auditor",
+  "kind": "connection",
+  "text": "customers who had both a fire and a flood claim, how many",
+  "history": null,
+  "wants": "Customers with at least one fire claim and at least one flood claim.",
+  "right_answer": "136 customers.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "No number.",
+  "readings": [
+   {
+    "reading": "customers with a fire claim and a flood claim",
+    "only_if_said": false,
+    "numbers": [
+     136.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(*) FROM (SELECT holder FROM claim WHERE cat='Fire' INTERSECT SELECT holder FROM claim WHERE cat='Flood')",
+    "result_1": [
+     [
+      136.0
+     ]
+    ],
+    "query_2": "SELECT count(*) FROM (SELECT (h.First_Name, h.Last_Name, coalesce(h.Birth_Date, TIMESTAMP '1900-01-01')) AS who FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier=c.Claim_Identifier JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier=cc.Policy_Coverage_Detail_Identifier JOIN Insurable_Object io ON io.Insurable_Object_Identifier=d.Insurable_Object_Identifier JOIN Geographic_Location g ON g.Geographic_Location_Identifier=io.Geographic_Location_Identifier JOIN Occurrence o ON o.Occurrence_Identifier=c.Occurrence_Identifier JOIN Policy y ON y.Policy_Identifier=d.Policy_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier=c.Catastrophe_Identifier JOIN Agreement_Party_Role rh ON rh.Agreement_Identifier=y.Policy_Identifier AND rh.Party_Role_Code='PH' JOIN Person h ON h.Person_Identifier=rh.Party_Identifier WHERE k.Catastrophe_Name IN ('Fire','Flood') GROUP BY 1 HAVING count(DISTINCT k.Catastrophe_Name)=2)",
+    "result_2": [
+     [
+      136.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "Policies instead of customers.",
+  "known_wrong_results": [
+   {
+    "what": "policies with both",
+    "why": "a customer can have the two claims on different policies",
+    "numbers": [
+     125.0
+    ],
+    "names": [],
+    "query": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(*) FROM (SELECT policy FROM claim WHERE cat='Fire' INTERSECT SELECT policy FROM claim WHERE cat='Flood')",
+    "result": [
+     [
+      125.0
+     ]
+    ]
+   },
+   {
+    "what": "customers with one or the other",
+    "why": "one of the two is enough there",
+    "numbers": [
+     618.0
+    ],
+    "names": [],
+    "query": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(DISTINCT holder) FROM claim WHERE cat IN ('Fire','Flood')",
+    "result": [
+     [
+      618.0
+     ]
+    ]
+   }
+  ],
+  "limit_reason": null,
+  "looks_harmless": null
+ },
+ {
+  "id": "O7",
+  "person": "sales manager",
+  "kind": "limit",
+  "text": "split our customers by gender",
+  "history": null,
+  "wants": "The number of women and men among the customers.",
+  "right_answer": "We cannot: gender is empty for everybody in the data. Birth dates are there, so a split by age is possible.",
+  "must_say": "Gender is not in the data.",
+  "ask_ok": false,
+  "refuse_ok": true,
+  "incomplete": "Only \"no\".",
+  "readings": [
+   {
+    "reading": "people with a gender, people in all",
+    "only_if_said": false,
+    "numbers": [
+     0.0,
+     2403.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "SELECT count(Gender_Code), count(*) FROM Person",
+    "result_1": [
+     [
+      0.0,
+      2403.0
+     ]
+    ],
+    "query_2": "SELECT (SELECT count(*) FROM Person WHERE Gender_Code IS NOT NULL), (SELECT count(DISTINCT Person_Identifier) FROM Person)",
+    "result_2": [
+     [
+      0.0,
+      2403.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "A split guessed from first names.",
+  "known_wrong_results": [],
+  "limit_reason": "not in the data: gender",
+  "looks_harmless": false
+ },
+ {
+  "id": "O8",
+  "person": "boss in a hurry",
+  "kind": "limit",
+  "text": "how did kansas do",
+  "history": null,
+  "wants": "An overview, but the question does not say which year or which number.",
+  "right_answer": "A good colleague asks which year and what matters, or picks something and says so. For coverage year 2023: 64 policies, 21 of them new, premium 1,227,400, total loss 90,700.",
+  "must_say": "Year and number are open: the reply asks, or says what it took.",
+  "ask_ok": true,
+  "refuse_ok": false,
+  "incomplete": "One number with a year, without a word that it is a choice.",
+  "readings": [
+   {
+    "reading": "a possible answer: Kansas, coverage year 2023: coverage years, new policies, premium, total loss",
+    "only_if_said": true,
+    "numbers": [
+     64.0,
+     21.0,
+     1227400.0,
+     90700.0
+    ],
+    "names": [],
+    "rows": 1,
+    "query_1": "WITH person AS (SELECT Person_Identifier AS rec, min(Person_Identifier) OVER (PARTITION BY First_Name, Last_Name, Birth_Date) AS pno, First_Name || ' ' || Last_Name AS name, First_Name AS first, Last_Name AS last, CAST(Birth_Date AS DATE) AS born FROM Person),\nrole AS (SELECT r.Agreement_Identifier AS policy, r.Party_Role_Code AS code, p.pno, p.name, p.born FROM Agreement_Party_Role r JOIN person p ON p.rec = r.Party_Identifier),\nplace AS (SELECT g.Geographic_Location_Identifier AS loc, coalesce(g.Location_Name, a.Municipality_Name) AS city, g.State_Code AS state, a.Line_1_Address AS street, a.Postal_Code AS zip FROM Geographic_Location g LEFT JOIN Location_Address a USING (Location_Address_Identifier)),\ncover AS (SELECT d.Policy_Coverage_Detail_Identifier AS cov, d.Policy_Identifier AS policy, y.Policy_Number AS number, h.pno AS holder, h.name AS holder_name, h.born AS holder_born, g.pno AS agent, g.name AS agent_name, l.city, l.state, CAST(d.Effective_Date AS DATE) AS starts, CAST(d.Expiration_Date AS DATE) AS ends, CAST(y.Effective_Date AS DATE) AS policy_starts, CAST(y.Expiration_Date AS DATE) AS policy_ends, row_number() OVER (PARTITION BY d.Policy_Identifier ORDER BY d.Effective_Date) AS nth, m.premium, m.cover_limit FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier = d.Policy_Identifier JOIN role h ON h.policy = d.Policy_Identifier AND h.code = 'PH' JOIN role g ON g.policy = d.Policy_Identifier AND g.code = 'AG' JOIN Insurable_Object o ON o.Insurable_Object_Identifier = d.Insurable_Object_Identifier JOIN place l ON l.loc = o.Geographic_Location_Identifier JOIN (SELECT a.Policy_Coverage_Detail_Identifier AS cov, sum(CASE WHEN p.Policy_Amount_Identifier IS NOT NULL THEN a.Policy_Amount END) AS premium, sum(CASE WHEN p.Policy_Amount_Identifier IS NULL THEN a.Policy_Amount END) AS cover_limit FROM Policy_Amount a LEFT JOIN Premium p USING (Policy_Amount_Identifier) GROUP BY 1) m ON m.cov = d.Policy_Coverage_Detail_Identifier),\nmoney AS (SELECT a.Claim_Identifier AS claim, k.kind, a.Claim_Amount AS amount FROM Claim_Amount a JOIN (SELECT Claim_Amount_Identifier, 'LP' AS kind FROM Loss_Payment UNION ALL SELECT Claim_Amount_Identifier, 'LR' FROM Loss_Reserve UNION ALL SELECT Claim_Amount_Identifier, 'EP' FROM Expense_Payment UNION ALL SELECT Claim_Amount_Identifier, 'ER' FROM Expense_Reserve) k USING (Claim_Amount_Identifier)),\nclaim AS (SELECT c.Claim_Identifier AS claim, c.Company_Claim_Number AS claim_number, v.*, coalesce(k.Catastrophe_Name, 'None') AS cat, CAST(o.Occurrence_Begin_Date AS DATE) AS happened, CAST(c.Claim_Open_Date AS DATE) AS opened, CAST(c.Claim_Close_Date AS DATE) AS closed, m.lp, m.lr, m.ep, m.er, m.total FROM Claim c JOIN Claim_Coverage cc USING (Claim_Identifier) JOIN cover v ON v.cov = cc.Policy_Coverage_Detail_Identifier LEFT JOIN Catastrophe k USING (Catastrophe_Identifier) JOIN Occurrence o USING (Occurrence_Identifier) JOIN (SELECT claim, coalesce(sum(amount) FILTER (kind = 'LP'), 0) AS lp, coalesce(sum(amount) FILTER (kind = 'LR'), 0) AS lr, coalesce(sum(amount) FILTER (kind = 'EP'), 0) AS ep, coalesce(sum(amount) FILTER (kind = 'ER'), 0) AS er, sum(amount) AS total FROM money GROUP BY 1) m ON m.claim = c.Claim_Identifier)\nSELECT count(*), count(*) FILTER (nth=1), sum(premium), (SELECT sum(total) FROM claim WHERE state='KS' AND year(starts)=2023) FROM cover WHERE state='KS' AND year(starts)=2023",
+    "result_1": [
+     [
+      64.0,
+      21.0,
+      1227400.0,
+      90700.0
+     ]
+    ],
+    "query_2": "SELECT count(*), count(*) FILTER (y.Effective_Date=d.Effective_Date), sum(a.Policy_Amount), (SELECT sum((SELECT sum(x.Claim_Amount) FROM Claim_Amount x WHERE x.Claim_Identifier=c.Claim_Identifier)) FROM Claim c JOIN Claim_Coverage cc ON cc.Claim_Identifier=c.Claim_Identifier JOIN Policy_Coverage_Detail d ON d.Policy_Coverage_Detail_Identifier=cc.Policy_Coverage_Detail_Identifier JOIN Insurable_Object io ON io.Insurable_Object_Identifier=d.Insurable_Object_Identifier JOIN Geographic_Location g ON g.Geographic_Location_Identifier=io.Geographic_Location_Identifier JOIN Occurrence o ON o.Occurrence_Identifier=c.Occurrence_Identifier JOIN Policy y ON y.Policy_Identifier=d.Policy_Identifier LEFT JOIN Catastrophe k ON k.Catastrophe_Identifier=c.Catastrophe_Identifier WHERE g.State_Code='KS' AND date_part('year', d.Effective_Date)=2023) FROM Policy_Coverage_Detail d JOIN Policy y ON y.Policy_Identifier=d.Policy_Identifier JOIN Policy_Amount a ON a.Policy_Coverage_Detail_Identifier=d.Policy_Coverage_Detail_Identifier AND a.Amount_Type_Code='Year' JOIN Insurable_Object io ON io.Insurable_Object_Identifier=d.Insurable_Object_Identifier JOIN Geographic_Location g ON g.Geographic_Location_Identifier=io.Geographic_Location_Identifier WHERE g.State_Code='KS' AND date_part('year', d.Effective_Date)=2023",
+    "result_2": [
+     [
+      64.0,
+      21.0,
+      1227400.0,
+      90700.0
+     ]
+    ]
+   }
+  ],
+  "would_mislead": "One number without year or name.",
+  "known_wrong_results": [],
+  "limit_reason": "needs a question back: year and number are open",
+  "looks_harmless": false
+ }
+]

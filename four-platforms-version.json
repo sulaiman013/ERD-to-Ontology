@@ -1,0 +1,62 @@
+{
+ "made": "2026-12-27, after the freeze of round 3b",
+ "from": "part-7, round 3b (runner/FROZEN.json)",
+ "files": {
+  "layer/metrics.yml": "244258d0eb669ec8201ad5611b96617ad87f4d414de597eaf334761e42aaf546",
+  "layer/engine.py": "eeb27fe5bef53114b9eb6bd93d0d74337f9a97c05b3494438f8380db2cbd1452",
+  "layer/calculator.py": "26e090630fd68747d18134148be9afcd74c3379e4811b419dfe3f52cc4fa9373",
+  "layer/describe.py": "24d7cac9fa801afecb9b0c86236a66cccc692f1e250ebb296bde7c1073849d03",
+  "ontology/pages.json": "f05a508439d46b14a758928defa6c4d1305521310d024389341fdcdf6b23e0c4",
+  "ontology/relations.py": "17ada51fc7683d8f3bbdabd8f55ec35850ef19aa71802407800b1e5927cdb345",
+  "descriptions/descriptions.json": "1948f4c839f425d40928585572ac6645c7d902f2b89b8e1c6d6391f279aa6fa3",
+  "runner/JUDGE-BRIEF.md": "d3eee619f57cdf565ddbda70f460a8d449bbb6c25cf66ecd8113a578e87b093a",
+  "data/2_clean.sql": "314a13f2b98140c6250d090ff2e535070f0a74b5e031c852b10b8acdad923d64",
+  "data/3_star.sql": "00358a88a4f357ee9041ba66d2dde9b041ca4970178b13a825c09e4ef9841d64",
+  "ontology/plain.py": "72f5e67f54861278b4682e51bdf9a7d91a249d59253884d2d50b2694f648f287"
+ },
+ "loop": "4fab1d7b00d2e7e3714dbc73c10e7249655ce8748ffbbda1e25bab47e760e380",
+ "prompts that are the same on every platform": {
+  "layer": "a719e161a814f9b7397188f2d9a0cd14e9baea54c55285ab746b54ad3b5f6ca3",
+  "layer_text": "2090f98839000e7fcb489cbd4c8bcc421e63384d5480e3baa6ca0f259b2d4cbf"
+ },
+ "today": "Today is 27 December 2026.",
+ "steps": 8,
+ "models": {
+  "deepseek": "deepseek/deepseek-v4.1-flash-1214",
+  "opus": "claude-opus-5-6"
+ },
+ "effort": "medium",
+ "what changed since the first version": "ontology/plain.py is new. The loop: only Bench.dates, which now knows the cleaned tables. Copy Bench.dates from part-7/runner/runner.py word for word.",
+ "prompts that differ only in the name of the SQL dialect": {
+  "raw": "a2f8cb57095aa2df46bf120d964ebda048beb421c1fe18672ce41f4a371e861d",
+  "clean": "42706d3ce5856231611b8ff29a42221e37cd00209ed875bf886ddbc74bb4e0b5",
+  "star": "ad74a2e9175f0ae1f3c6eaf6dde1dc00f9f61de75a525c786c3727ff5500c2d4",
+  "star_described": "f3b0d465251e0e2c6d4be32c7eb137898fe346c65768fb6e9e8bc74bfe281715",
+  "raw_ontology": "44cad1f5df5ad5cc09afbb3fe9cf2548d8f9da274c13a598f344589e14945ea5",
+  "star_ontology": "6833f6f141938b54db0c647635384650bd85746dd91e4048fc34079d9d08b4ff",
+  "layer_ontology": "1eb94f932471cd9c3027983fe17831b4b44771f2c1547b3e23be286ebdb7f2cd"
+ },
+ "judging, the same files on every platform": {
+  "judging/bare.py": "ad5d09ba8c51863c676abeac69371d0e2d8ef896656b8f1086476dc0c0fd213e",
+  "judging/judge_b.py": "20d1b006e0172b8309edcf4697b963b373d3dc5f8eaed84172a4546686e7a8bc",
+  "judging/program_c.py": "678b83a1dbe076a3f473bf903d0b077a7384fe44873a6fc0948508429296b156",
+  "judging/compare.py": "d1ddf72768c7474570066e1d6fa12d3e45a5452dc3c4ed4b0ac0c25f6f97e4ec",
+  "runner/packets.py": "b9783bb8537dcc1bdb29ac00d19a0a4b63c50fedfad77b82fbd68c48bed95bb0",
+  "runner/tally.py": "62176d3b70aef4d31ed6378e20a1ca95bf87a651a8b306044e69f2f205f97d68",
+  "judging/hints.py": "def2d0e4462c9bfa92f6ab713219e086d3baf754486f3121053419f84a6da12a"
+ },
+ "setups": [
+  "raw",
+  "clean",
+  "star",
+  "star_described",
+  "layer",
+  "raw_ontology",
+  "star_ontology",
+  "layer_ontology",
+  "layer_text",
+  "view_from",
+  "view_from_extras",
+  "view_from_ontology"
+ ]
+}

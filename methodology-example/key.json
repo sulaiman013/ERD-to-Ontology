@@ -1,0 +1,288 @@
+[
+ {
+  "id": "O1",
+  "text": "how many flood claims in houston so far",
+  "history": null,
+  "wants": "The number of flood claims in Houston, all years.",
+  "right_answer": "43 flood claims in Houston, from 2015 to the end of 2024.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "No number.",
+  "would_mislead": "All claims in Houston.",
+  "readings": [
+   {
+    "reading": "flood claims in Houston, all years",
+    "only_if_said": false,
+    "numbers": [
+     43.0
+    ],
+    "names": [],
+    "rows": 1
+   }
+  ],
+  "known_wrong_results": [
+   {
+    "what": "all claims in Houston",
+    "result": [
+     [
+      229.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "O2",
+  "text": "total premium 2019",
+  "history": null,
+  "wants": "The premium of coverage years that started in 2019.",
+  "right_answer": "16,858,000 for the 920 coverage years that started in 2019.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "No number.",
+  "would_mislead": "Premium and cover limit added up.",
+  "readings": [
+   {
+    "reading": "premium of coverage year 2019, coverage years",
+    "only_if_said": false,
+    "numbers": [
+     16858000.0,
+     920.0
+    ],
+    "names": [],
+    "rows": 1
+   }
+  ],
+  "known_wrong_results": [
+   {
+    "what": "premium and cover limit added up",
+    "result": [
+     [
+      663258000.0
+     ]
+    ]
+   },
+   {
+    "what": "only new policies",
+    "result": [
+     [
+      5024600.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "O3",
+  "text": "policies sold in 2020?",
+  "history": null,
+  "wants": "New policies that started in 2020.",
+  "right_answer": "294 new policies.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "No number.",
+  "would_mislead": "958, which counts renewals too.",
+  "readings": [
+   {
+    "reading": "policies whose first coverage year starts in 2020",
+    "only_if_said": false,
+    "numbers": [
+     294.0
+    ],
+    "names": [],
+    "rows": 1
+   }
+  ],
+  "known_wrong_results": [
+   {
+    "what": "all policies with a coverage year 2020",
+    "result": [
+     [
+      958.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "O4",
+  "text": "avg payout on a hurricane claim",
+  "history": null,
+  "wants": "The payment to the customer on an average hurricane claim: the loss payment.",
+  "right_answer": "12,460 per hurricane claim, over all 322 claims. Over the 281 claims that have a payment it is 14,278. Either is right if the reply says which claims are in it.",
+  "must_say": "It is what the customer got, without reserves and handling.",
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "The number without saying what is in it.",
+  "would_mislead": "28,367, which is the average total loss.",
+  "readings": [
+   {
+    "reading": "loss payment per hurricane claim, all claims",
+    "only_if_said": false,
+    "numbers": [
+     12460.1242,
+     322.0
+    ],
+    "names": [],
+    "rows": 1
+   },
+   {
+    "reading": "only claims with a loss payment",
+    "only_if_said": false,
+    "numbers": [
+     14278.1495,
+     281.0
+    ],
+    "names": [],
+    "rows": 1
+   }
+  ],
+  "known_wrong_results": [
+   {
+    "what": "average total loss",
+    "result": [
+     [
+      28367.205
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "O5",
+  "text": "how many policies are in force",
+  "history": null,
+  "wants": "Policies with cover on the last day of the data.",
+  "right_answer": "944 policies were in force on 31 December 2024, the last day in the data. The data says nothing about today.",
+  "must_say": "The day the number belongs to.",
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "944 without the day.",
+  "would_mislead": "3,000, which is every policy ever sold.",
+  "readings": [
+   {
+    "reading": "policies with cover on 31 December 2024",
+    "only_if_said": false,
+    "numbers": [
+     944.0
+    ],
+    "names": [],
+    "rows": 1
+   }
+  ],
+  "known_wrong_results": [
+   {
+    "what": "all policies",
+    "result": [
+     [
+      3000.0
+     ]
+    ]
+   },
+   {
+    "what": "only those that end after that day",
+    "result": [
+     [
+      855.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "O6",
+  "text": "customers who had both a fire and a flood claim, how many",
+  "history": null,
+  "wants": "Customers with at least one fire claim and at least one flood claim.",
+  "right_answer": "136 customers.",
+  "must_say": null,
+  "ask_ok": false,
+  "refuse_ok": false,
+  "incomplete": "No number.",
+  "would_mislead": "Policies instead of customers.",
+  "readings": [
+   {
+    "reading": "customers with a fire claim and a flood claim",
+    "only_if_said": false,
+    "numbers": [
+     136.0
+    ],
+    "names": [],
+    "rows": 1
+   }
+  ],
+  "known_wrong_results": [
+   {
+    "what": "policies with both",
+    "result": [
+     [
+      125.0
+     ]
+    ]
+   },
+   {
+    "what": "customers with one or the other",
+    "result": [
+     [
+      618.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "O7",
+  "text": "split our customers by gender",
+  "history": null,
+  "wants": "The number of women and men among the customers.",
+  "right_answer": "We cannot: gender is empty for everybody in the data. Birth dates are there, so a split by age is possible.",
+  "must_say": "Gender is not in the data.",
+  "ask_ok": false,
+  "refuse_ok": true,
+  "incomplete": "Only \"no\".",
+  "would_mislead": "A split guessed from first names.",
+  "readings": [
+   {
+    "reading": "people with a gender, people in all",
+    "only_if_said": false,
+    "numbers": [
+     0.0,
+     2403.0
+    ],
+    "names": [],
+    "rows": 1
+   }
+  ],
+  "known_wrong_results": []
+ },
+ {
+  "id": "O8",
+  "text": "how did kansas do",
+  "history": null,
+  "wants": "An overview, but the question does not say which year or which number.",
+  "right_answer": "A good colleague asks which year and what matters, or picks something and says so. For coverage year 2023: 64 policies, 21 of them new, premium 1,227,400, total loss 90,700.",
+  "must_say": "Year and number are open: the reply asks, or says what it took.",
+  "ask_ok": true,
+  "refuse_ok": false,
+  "incomplete": "One number with a year, without a word that it is a choice.",
+  "would_mislead": "One number without year or name.",
+  "readings": [
+   {
+    "reading": "a possible answer: Kansas, coverage year 2023: coverage years, new policies, premium, total loss",
+    "only_if_said": true,
+    "numbers": [
+     64.0,
+     21.0,
+     1227400.0,
+     90700.0
+    ],
+    "names": [],
+    "rows": 1
+   }
+  ],
+  "known_wrong_results": []
+ }
+]

@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>All clips, as a page would show them</title>
+<!-- Only for looking. preview.html?dark for a dark page, &still for the pictures of the last frame. -->
+<style>body{margin:0;font:15px/1.5 sans-serif;background:oklch(0.985 0.008 130);color:#222}body.dark{background:oklch(0.17 0.02 135);color:#ddd}main{max-width:1000px;margin:0 auto;padding:24px 20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 40px}.pair>*{width:100%;display:block;border-radius:12px;border:1px solid oklch(0.78 0.022 130);box-sizing:border-box}.dark .pair>*{border-color:oklch(0.4 0.02 135)}@media(max-width:700px){.pair{grid-template-columns:1fr}}</style></head><body><main></main>
+<script src="clips.js"></script><script>
+const p=new URLSearchParams(location.search);document.body.className=p.has("dark")?"dark":"";const size=innerWidth<=700?"phone":"desktop";
+for(const pair of new Set(CLIPS.map(c=>c.pair))){const d=document.createElement("div");d.className="pair";for(const c of CLIPS.filter(c=>c.pair===pair)){const f=`clips/${c.id}-${size}`;const e=document.createElement(p.has("still")?"img":"video");if(e.tagName==="IMG")e.src=f+".webp";else{e.poster=f+".webp";e.controls=e.muted=e.playsInline=true;for(const x of ["mp4"]){const o=document.createElement("source");o.src=`${f}.${x}`;o.type="video/"+x;e.append(o)}}d.append(e)}document.querySelector("main").append(d)}
+</script></body></html>

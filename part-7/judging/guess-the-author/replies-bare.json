@@ -1,0 +1,302 @@
+[
+ {
+  "n": 1,
+  "question": "roughly how many claims come in per month, say 2023",
+  "reply": "In 2023, claims opened came to 282 for the whole year, which is about 23 to 24 claims a month on average (282 ÷ 12 = 23.5). The months ranged from 17 claims (May and July) to 31 claims (January)."
+ },
+ {
+  "n": 2,
+  "question": "what did tornados cost us in alabama",
+  "reply": "Nothing: no tornado claim is recorded for Alabama. All 26 tornado claims in the data are in other states, Arkansas (3 claims, 53,440), Florida (6, 78,800), Kansas (2, 101,320), Louisiana (5, 120,730), Mississippi (2, 35,750), Oklahoma (4, 50,680) and Texas (4, 127,300). Together that is 568,020 in recorded amounts across all four money kinds (loss and expense, paid and reserved) in the currency the source uses. Alabama itself does have claims (751 amount rows), just none linked to a tornado; note that the data only covers 8 states in total."
+ },
+ {
+  "n": 3,
+  "question": "how much of the 2023 premium is still unpaid by customers",
+  "reply": "I can't tell you how much of the 2023 premium is still unpaid, because our data does not record whether or when customers actually paid. It only holds the premium charged for each year of cover. What I can give you is the total: the premium for coverage years that started in 2023 is 17,384,900. That is the full amount customers are due to pay for that cover, not the amount received or still owed. For the unpaid part you would need payment records from outside this data, for example from whoever handles billing or accounts receivable."
+ },
+ {
+  "n": 4,
+  "question": "ok and for the 3 yrs together?",
+  "reply": "Across the three years 2021, 2022 and 2023 together, 1,364 different customers had a policy in at least one of those years (each customer counted once, however many of the three years they were with us)."
+ },
+ {
+  "n": 5,
+  "question": "whats the lowest n highest premium anyone pays for a year",
+  "reply": "For one year of cover on one policy, the lowest premium is 6,800 and the highest is 40,900. Lowest, 6,800: three customers paid this: Sean Boone, policy 31003003152, April 2019 to March 2020; Heather Maddox, policy 31003001612, June 2020 to May 2021; Laura Wade, policy 31003002228, January to December 2024. Highest, 40,900: only Leo Sheldon paid this, on policy 31003003036, June 2022 to May 2023. This looks at all 8,103 single years of cover in our data, which runs from 2015 to 2024. Each policy is counted separately, so a customer with several policies may pay more than 40,900 in total for a year."
+ },
+ {
+  "n": 6,
+  "question": "are we closing claims faster in 2024 than in 2022?",
+  "reply": "No, claims closed in 2024 took slightly longer to close than those closed in 2022. Claims closed in 2024 took an average of 126.3 days from opening to closing, compared with 122.8 days for claims closed in 2022. So the average time to close went up by about 3.5 days, not down. (This looks at claims by the year they were closed.)"
+ },
+ {
+  "n": 7,
+  "question": "what did floods cost us for cov yr 2024",
+  "reply": "Floods cost us 562,310 US dollars for coverage year 2024. That is the total loss of the flood claims recorded against that coverage year, meaning loss payments, loss reserves, expense payments and expense reserves all together. Please keep in mind that 2024 is not final: claims for coverage years that started in 2024 are still missing, so this figure is likely to grow."
+ },
+ {
+  "n": 8,
+  "question": "hurricane losses 2021 net of reinsurance",
+  "reply": "We cannot show losses net of reinsurance: the company records no reinsurance at all (no reinsurance cost, recoveries or ceded amounts), so every loss figure we have is gross of reinsurance. What we can give you is the gross figure for hurricanes in 2021 (claims that happened in calendar year 2021): total loss of 976,750 dollars across 43 claims. That is loss payments, loss reserves, expense payments and expense reserves together. If you want a different year basis (for example the coverage year) or only paid amounts, say so."
+ },
+ {
+  "n": 9,
+  "question": "how much of the 2023 premium is still unpaid by customers",
+  "reply": "The data has the premium charged for each coverage year, but it does not record customer payments or any outstanding premium balance. So the amount of 2023 premium still unpaid cannot be answered from the company's data."
+ },
+ {
+  "n": 10,
+  "question": "how many quotes did we send out in 2023? want our hit rate",
+  "reply": "We have no data on quotes or on how many of them turned into policies, so neither the number of quotes sent out in 2023 nor a hit rate can be answered. The records cover policies sold, their coverage years, premiums, claims and claim amounts, nothing about quotes or applications. If you meant policies sold in 2023, I can give you that number instead."
+ },
+ {
+  "n": 11,
+  "question": "new policies per quarter 2024 pls",
+  "reply": "New policies in 2024, by the quarter in which their first year of cover starts: Q1: 71 new policies (first-year premium 1,195,600); Q2: 81 new policies (first-year premium 1,513,600); Q3: 83 new policies (first-year premium 1,443,900); Q4: 60 new policies (first-year premium 1,052,100). These are policies sold for the first time; renewals are not included. A new policy is not always a new customer, because the person may already have had another policy with us."
+ },
+ {
+  "n": 12,
+  "question": "whats up for renewal in the first half of 2025? count and premium",
+  "reply": "In the first half of 2025 (1 January to 30 June 2025) the cover runs out on 472 policies, and the premium on those coverage years is 8,654,600. All of them are coverage years that started in 2024 and end in the first half of 2025, those are the ones coming up for renewal. One thing to keep in mind: our records stop on 31 December 2024, so the renewals themselves are not recorded yet; this is the book that was due to renew, not what actually renewed."
+ },
+ {
+  "n": 13,
+  "question": "how much premium did quinn bring in in 2023",
+  "reply": "There are two agents with the surname Quinn: Rachel Quinn and Rebecca Quinn. Which one do you mean? For 2023, Rachel Quinn's premium was 163,000 and Rebecca Quinn's was 287,200 (premium of coverage years starting in 2023)."
+ },
+ {
+  "n": 14,
+  "question": "top 3 states by premium, 2022 to 24 together",
+  "reply": "The top 3 states by premium for 2022 to 2024 together are: Texas: 14,788,100; Oklahoma: 8,072,400; Florida: 7,118,200. This is the total premium for all coverage years that started in 2022, 2023 or 2024, by the state of the insured property. A coverage year that started in 2024 counts in full, even if it runs into 2025. The data does not name a currency."
+ },
+ {
+  "n": 15,
+  "question": "why do some reports say 3000 policies n others 8103? which one is right",
+  "reply": "Both numbers are right, but they count different things. The company has 3,000 policies. Those same policies add up to 8,103 coverage years, the single years of cover inside them, because many policies are renewed year after year. So a report saying 3,000 is counting policies, where a renewed policy still counts once, and a report saying 8,103 is counting coverage years, where every renewal year counts again. If the report is meant to say how many policies there are, 3,000 is the right figure; 8,103 is the number of years of cover, not the number of policies."
+ },
+ {
+  "n": 16,
+  "question": "number of policies cancelled mid term in 2023",
+  "reply": "I can't give you the number of policies cancelled mid-term in 2023, because we do not record cancellations. That means the number is not known, not that it is zero. Our data also can't tell a cancelled policy from one that simply lapsed or was not renewed, and it holds no reason for a policy ending. The closest figure I have is that 306 policies ended in 2023, meaning the last day of their last coverage year fell between 1 January and 31 December 2023 and no further year followed. Please don't read that as mid-term cancellations: it counts all policies that ended in that year, for whatever reason."
+ },
+ {
+  "n": 17,
+  "question": "ok and for the 3 yrs together?",
+  "reply": "Over the three years 2021 to 2023 together, 1,364 different customers had a policy. Each customer is counted once, even if they had cover in more than one of those years or held several policies. That is why the number is lower than the three yearly numbers added up (884 + 870 + 870). A year here means the calendar year in which a year of cover starts, so new and renewed policies both count."
+ },
+ {
+  "n": 18,
+  "question": "same for 2024 pls, high to low",
+  "reply": "Premium per state for 2024 (what customers pay for their cover, for coverage years starting in 2024), high to low: State, Premium 2024; Texas, 5,082,600; Louisiana, 2,446,800; Florida, 2,426,200; Oklahoma, 2,402,000; Mississippi, 1,478,400; Arkansas, 1,351,200; Kansas, 1,111,800; Alabama, 1,091,200"
+ },
+ {
+  "n": 19,
+  "question": "which of our agents have had claims themselves, as customers? how many each",
+  "reply": "Five agents have also bought policies with us and had claims on them: Alan Heath (5 claims), Donna Farrell (2 claims), and Alicia Vargas, Andrea Lambert and Joyce Fischer (1 claim each)."
+ },
+ {
+  "n": 20,
+  "question": "which of our agents have had claims themselves, as customers? how many each",
+  "reply": "Five of our agents have had claims on policies they bought themselves, 10 claims in total: Alan Heath: 5 claims; Donna Farrell: 2 claims; Alicia Vargas: 1 claim; Andrea Lambert: 1 claim; Joyce Fischer: 1 claim (still open). The other 9 claims are closed. Each agent's claims are all on a single policy. An agent here means anyone who has sold at least one policy. The claims are those on policies where that person is the policy holder, over all years."
+ },
+ {
+  "n": 21,
+  "question": "top 3 states by premium, 2022 to 24 together",
+  "reply": "The top 3 states by premium for the coverage years 2022, 2023 and 2024 taken together are: Texas, $14,788,100; Oklahoma, $8,072,400; Florida, $7,118,200. These are the total premiums customers pay for their cover, added up over the three coverage years that start in 2022, 2023 and 2024."
+ },
+ {
+  "n": 22,
+  "question": "number of policies cancelled mid term in 2023",
+  "reply": "The data has no information about cancellations. For each policy we only hold the start date, the end date, the number of coverage years and whether it ever had a claim, nothing says whether a policy was cancelled, or cancelled in the middle of a term rather than simply running out. So the number of policies cancelled mid term in 2023 cannot be worked out from what we have."
+ },
+ {
+  "n": 23,
+  "question": "any customers w policies in more than one state? how many n who has the most states",
+  "reply": "Yes. 452 of our 2,349 customers have had policies in more than one state. The most is 4 states, and five customers tie for it: Charles Flores: Florida, Kansas, Mississippi, Oklahoma (5 policies); Gabriel Fields: Kansas, Mississippi, Oklahoma, Texas (5 policies); Greg Vance: Alabama, Florida, Mississippi, Texas (5 policies); Hannah Farrell: Kansas, Louisiana, Mississippi, Oklahoma (4 policies); Teresa Wilder: Florida, Kansas, Louisiana, Texas (4 policies). Another 46 customers have had policies in 3 states, and the other 401 in 2. The state is where the insured property is. This counts every policy in our data (2015 to 2024), including ones that have ended, so these customers did not necessarily have cover in all those states at the same time."
+ },
+ {
+  "n": 24,
+  "question": "how many quotes did we send out in 2023? want our hit rate",
+  "reply": "I can't give you the number of quotes sent in 2023 or a hit rate, because our data holds no quotes. It only covers policies that were actually sold, along with their coverage years, premiums, agents and claims. Quotes that didn't turn into a policy leave no trace here, so there is nothing to divide the sold policies by. The quote count would have to come from wherever your quotes are recorded, such as a quoting or sales system. What I can give you is the sold side: the number of policies that started for the first time in 2023, leaving out renewals. With the 2023 quote count from that other system, you could then work out the hit rate as new policies divided by quotes sent. If you'd like that number, just ask for the new policies in 2023, and I can also split it by agent or state."
+ },
+ {
+  "n": 25,
+  "question": "how many claims did we pay the customer in two goes",
+  "reply": "I can't tell you how many claims were paid in two goes. The data I can query gives the total amount paid on each claim, but not how many separate payments made up that total. The dates of payments and who received the money are not recorded either. The closest I can give you is that 2,087 of our 2,397 claims have had money paid out for the damage itself, 28,485,320 in total. This leaves out the cost of handling the claims. Any of those 2,087 could have been paid in one go or in several. To get the number paid in two goes, you would need the individual payment records, if your claims or finance team keeps them."
+ },
+ {
+  "n": 26,
+  "question": "what claims has fiona meyers had w us so far",
+  "reply": "Fiona Meyers has had no claims with us so far. She is in our data as a policy holder with 4 policies, and none of them has a claim recorded against it, open or closed. The most recent claim in the data was opened on 31 December 2024, so anything opened after that would not show up here."
+ },
+ {
+  "n": 27,
+  "question": "policies with 10 or more claims. numbers and count for each",
+  "reply": "Seven policies have 10 or more claims, counted over the whole life of each policy, renewals included: Policy number, Claims; 31003002770, 16; 31003000526, 13; 31003002955, 13; 31003000481, 12; 31003000909, 10; 31003001553, 10; 31003002781, 10. Both open and closed claims are counted. Our data runs from 1 January 2015 to 31 December 2024, and claims for coverage years that started in 2024 are still missing, so some counts could turn out higher."
+ },
+ {
+  "n": 28,
+  "question": "new policies per quarter 2024 pls",
+  "reply": "New policies (policies in their first year of cover, so not renewals) whose coverage year started in 2024, by the quarter the coverage year began: Q1 2024: 71 new policies; Q2 2024: 81 new policies; Q3 2024: 83 new policies; Q4 2024: 60 new policies. Total for 2024: 295 new policies."
+ },
+ {
+  "n": 29,
+  "question": "are we closing claims faster in 2024 than in 2022?",
+  "reply": "No. Claims closed in 2024 took slightly longer than those closed in 2022, counted from the day a claim was opened to the day it was closed: 2022: 122.8 days on average (368 claims closed); 2024: 126.3 days on average (279 claims closed). That is about 3.4 days, or roughly 3 percent, slower. The difference is small: since 2016 the yearly average has moved between about 116 and 129 days, so I would call the speed broadly unchanged rather than clearly worse. The years here are the years in which the claims were closed. Claims that are still open are not included."
+ },
+ {
+  "n": 30,
+  "question": "flood claims still open, how many n whats the oldest one",
+  "reply": "There are 35 flood claims still open. The oldest is claim 12312874, opened on 5 March 2017 for a flood on 31 December 2016. It is also the oldest by flood date among the five longest-open claims I looked at. Policy holder: Caleb Brandt; Policy number: 31003000773; Location: Houston, Texas; Agent: Holly Webber. \"Oldest\" here means the earliest date the claim was opened, because the date a claim was reported to us was never recorded. The most recent open flood claim in the data was opened on 31 December 2024, so anything newer than that is not in these numbers."
+ },
+ {
+  "n": 31,
+  "question": "whats our retention for 2023",
+  "reply": "By \"retention for 2023\" do you mean (a) how much premium we kept versus ceded to reinsurers, (b) the share of policies or customers that renewed in 2023, or (c) something else such as the retention of losses within a deductible? Please tell me which one you mean, and whether you want it for a specific product, insurance type or the whole book, so I can pull the right figures."
+ },
+ {
+  "n": 32,
+  "question": "policies with 10 or more claims. numbers and count for each",
+  "reply": "There are 7 policies that have 10 or more claims in total. Here they are, with the number of claims on each: 31003002770 to 16 claims; 31003000526 to 13 claims; 31003002955 to 13 claims; 31003000481 to 12 claims; 31003000909 to 10 claims; 31003001553 to 10 claims; 31003002781 to 10 claims. Claims are counted over the whole life of each policy, all claim types together."
+ },
+ {
+  "n": 33,
+  "question": "early claims, so within 30 days of inception. how many",
+  "reply": "62 claims are early claims, meaning the loss happened within 30 days of the policy's start date (day 0 to day 30). That is about 2.6% of all 2,397 claims. Inception date: I get 62 whether I count from the policy's effective date or from the original inception date of the agreement. Two claims have no original inception date, so they are left out of that second count. If you count by when the claim was opened: 37 claims were opened within 30 days of the policy's effective date. Reported date: no claims show a reported date within 30 days of inception. That looks odd next to the 37 opened in that window, so I would not rely on the reported date here without checking it. Possible data issue: 2 claims have a loss date before the policy's effective date. They are not in the 62, but may be worth a look."
+ },
+ {
+  "n": 34,
+  "question": "practising with policy 31003001407. who bought it, who sold it, where is it n did anything happen on it",
+  "reply": "Policy 31003001407: Bought by: Hannah Drake; Sold by: Jenna Delgado; Where: Baton Rouge, Louisiana. No street address is recorded for it. Cover: 1 August 2022 to 31 July 2025, which is 3 coverage years, with 22,500 in premium over that whole time. Did anything happen? Yes, 3 claims, all closed, with a total loss of 76,090: Claim 12314529: happened 13 December 2022, not linked to a catastrophe, total loss 6,290. Closed 6 July 2023. Claim 12314768: happened 3 November 2023, not linked to a catastrophe, total loss 31,940. Closed 17 January 2024. Claim 12314847: happened 16 February 2024, a flood, total loss 37,860. Closed 15 May 2024. All three happened within the cover dates. Total loss means the money paid out plus the money set aside, for both the damage and the cost of handling the claim. Our data ends on 31 December 2024, and claims for the coverage year that started in August 2024 are still missing. So anything that happened in that last year would not show here."
+ },
+ {
+  "n": 35,
+  "question": "paid vs incurred cov yr 2022, amounts + %",
+  "reply": "For coverage year 2022 (policies whose year of cover starts in 2022), total incurred claims cost, what we call total loss, is 8,167,680. Split into paid and set aside: Paid out: 4,772,780, which is 58.4% of incurred. This is loss payments of 3,771,020 for the damage plus expense payments of 1,001,760 for handling the claims. Reserves (set aside, not yet paid): 3,394,900, which is 41.6% of incurred. This is loss reserves of 2,489,240 plus expense reserves of 905,660. If you look only at the money for the damage itself (loss payments and loss reserves, leaving out handling costs): 3,771,020 paid (60.2%) against 2,489,240 reserved (39.8%). One caveat: we do not record the day a payment was made, so \"paid\" here means paid on claims belonging to coverage year 2022, not payments made during the calendar year 2022."
+ },
+ {
+  "n": 36,
+  "question": "how much premium did quinn bring in in 2023",
+  "reply": "There are two agents named Quinn, so here are both for 2023: Rebecca Quinn: 287,200 in premium, from 15 policies; Rachel Quinn: 163,000 in premium, from 8 policies. This is the premium for the years of cover that started in 2023 on policies they sold, including renewals of policies sold earlier."
+ },
+ {
+  "n": 37,
+  "question": "what do the claims ppl mean w closing ratio, n what was it in 2023",
+  "reply": "Closing ratio usually means the number of claims closed in a period divided by the number of claims opened in that same period. It shows whether the claims team is keeping up: above 100% the pile of open claims shrinks, below 100% it grows. For 2023 it was about 91.5%: 258 claims closed against 282 opened, so 24 more came in than were closed. The 258 can include claims that were opened in earlier years. Our agreed company numbers have no official definition of closing ratio, so this is the common industry meaning. Please check with the claims team that they use it the same way. Some people instead mean the share of the claims opened in a year that have been closed since. For 2023 that is about 96.8%: of the 282 claims opened that year, 9 are still open today."
+ },
+ {
+  "n": 38,
+  "question": "whats gloria rowes email, need to send them the form",
+  "reply": "We do not hold email addresses (or any other contact details) for customers or agents, so I can't give you Gloria Rowe's email. She is in our records as a policy holder, but no contact information is stored. You would need to get her email from another source to send the form."
+ },
+ {
+  "n": 39,
+  "question": "whats our retention for 2023",
+  "reply": "Our policy retention for 2023 is 68.1%. Of the 953 policies with a year of cover starting in 2023, 649 were renewed for another year and 304 were not. Some people count retention the other way, as policies from 2022 that renewed into 2023. That also gives 68.1% (639 of 939). For comparison, the rate was 68.1% for 2022, 67.3% for 2021 and 69.0% for 2020, on the same basis as the 2023 figure. The company has no agreed definition of retention in its data, so I worked this out from policy renewals. It counts policies, not premium or customers, so someone who let one policy end and bought a new one counts as not retained."
+ },
+ {
+  "n": 40,
+  "question": "our market share in florida?",
+  "reply": "I can't work out our market share in Florida. Market share compares our premium with the premium of all insurers in the state, and our data only covers our own policies, premium and claims. It has nothing on competitors or the size of the Florida market. If you have a figure for the total Florida market from an outside source, such as a regulator or industry report, you could divide our Florida premium by it for the same year. I can give you our side of that: our premium and number of policies in Florida by year, or Florida's share of our own total business."
+ },
+ {
+  "n": 41,
+  "question": "what claims has fiona meyers had w us so far",
+  "reply": "I searched our data for a policy holder named exactly 'Fiona Meyers' and found nothing at all: no policies, no claims, and no loss under that name. So under that exact spelling, there are no claims with us. One thing I could not check: the same person can be recorded with a slightly different spelling, and where two people share both names the birth date is added to the name (as in 'Ann Lee (born 1970-01-31)'), which would also hide them from an exact-name search. My attempts to search by part of the name failed, so I cannot confirm whether she is in the data under another spelling. If you can tell me her birth date, or a policy number or claim number, I can try again."
+ },
+ {
+  "n": 42,
+  "question": "roughly how many claims come in per month, say 2023",
+  "reply": "Roughly 23 to 24 claims came in per month in 2023: 282 claims over the year, an average of 23.5. This counts claims by the date they were opened. The date a claim was reported is not filled in for any claim in the data, so if there was a delay between reporting and opening, the monthly figures could shift a little. By month in 2023: January: 31; February: 20; March: 23; April: 20; May: 17; June: 21; July: 17; August: 28; September: 27; October: 29; November: 27; December: 22. The quietest months were May and July (17 each), and the busiest was January (31)."
+ },
+ {
+  "n": 43,
+  "question": "sum of all cover limits 2020 to 2024 for the file, one figure",
+  "reply": "The cover limits cannot be added up from 2020 to 2024: a policy's cover limit is one promise that is renewed every year, so adding the years together would count the same promise several times. The one figure we can give is the total cover limit in force at the end of our data, 31 December 2024: 656,200,000 (about $656.2 million) across 3,000 policies. That is the latest state of the book, not a sum of the five years."
+ },
+ {
+  "n": 44,
+  "question": "how many claims did we pay the customer in two goes",
+  "reply": "I can't answer that one. Our data records claim money only as totals for each claim by kind (loss payment, loss reserve, expense payment, expense reserve), it does not keep a list of individual payments, so I cannot count how many claims were paid in two separate goes. What I can tell you is how many claims had a loss payment at all, or how much was paid out in total for loss payments, if either of those helps."
+ },
+ {
+  "n": 45,
+  "question": "early claims, so within 30 days of inception. how many",
+  "reply": "There are 197 claims where the event happened within the first 30 days of the coverage year (from the inception date up to and including day 30). That is out of 2,397 claims in total. One further claim happened shortly before the coverage started (within 30 days before inception), so 198 claims fall within 30 days either side of inception. If you mean claims opened within 30 days of inception rather than the day the event happened, that number is 129."
+ },
+ {
+  "n": 46,
+  "question": "which 3 cities got us the most new policies in 2024? w numbers",
+  "reply": "The 3 cities with the most new policies in 2024 (policies in their first year of cover, by the city of the insured property) were: Baton Rouge with 30 new policies, New Orleans with 28, and Houston with 27."
+ },
+ {
+  "n": 47,
+  "question": "how many cat claims for 2021",
+  "reply": "There were 209 catastrophe claims with an event date in 2021 (claims linked to a hurricane, tornado, flood, or fire)."
+ },
+ {
+  "n": 48,
+  "question": "how many cat claims for 2021",
+  "reply": "There were 209 catastrophe claims for events that happened in 2021: Flood: 92; Fire: 70; Hurricane: 43; Tornado: 4. This counts claims by the date of the event and leaves out the 173 claims from 2021 events that are marked \"No catastrophe\". If you count by the date the claim was opened instead, the total is 170: Fire 72, Flood 50, Hurricane 44 and Tornado 4. Most of the gap is in flood claims."
+ },
+ {
+  "n": 49,
+  "question": "why do some reports say 3000 policies n others 8103? which one is right",
+  "reply": "Both numbers are correct, but they count different things. If the question is \"how many policies do we have?\", the right answer is 3,000. 3,000 is the number of policies. A policy that has been renewed counts once, and policies that have already ended are included. 8,103 is the number of coverage years, meaning the single years of cover within those policies. A policy that ran for three years counts three times here. So a report that shows 8,103 as \"policies\" has the wrong label: it should say \"coverage years\". On average, that is about 2.7 years of cover per policy. Because ended policies are included, 3,000 is not the number of policies active today."
+ },
+ {
+  "n": 50,
+  "question": "hurricane losses 2021 net of reinsurance",
+  "reply": "I can't give hurricane losses net of reinsurance, because our data has nothing on reinsurance: no recoveries, treaties or ceded shares. I can only give the figures before reinsurance. For hurricanes that happened in 2021, gross losses were 765,460: Paid out: 460,720; Set aside but not yet paid: 304,740. These figures leave out the cost of handling the claims, which was another 112,380 paid and 98,910 set aside. If you count by coverage years that started in 2021 instead, gross losses were 1,456,210: 836,020 paid and 620,190 set aside. Some of those hurricanes happened outside calendar year 2021. To get the net figure, subtract the reinsurance recoveries for the same claims, counted on the same basis (paid only, or paid plus set aside). The data does not name a currency."
+ },
+ {
+  "n": 51,
+  "question": "sum of all cover limits 2020 to 2024 for the file, one figure",
+  "reply": "The cover limits for 2020 to 2024 add up to 3,323,400,000. This covers 4,769 policies with a start date from 2020 through 2024, with one amount per policy. Policies that started before 2020 are not included, even if they were still running in 2020. The data does not label these amounts as cover limits. I took them to be the limits because they are the policy amounts that are not marked as premium. The data also gives no currency, so please add that before it goes in the file."
+ },
+ {
+  "n": 52,
+  "question": "practising with policy 31003001407. who bought it, who sold it, where is it n did anything happen on it",
+  "reply": "Policy 31003001407 was bought by Hannah Drake and sold by agent Jenna Delgado. The insured property is in Baton Rouge, Louisiana. Yes, something happened on it: the policy has 3 claims, with a total loss of 76,090 (loss payments, reserves and claim handling costs together)."
+ },
+ {
+  "n": 53,
+  "question": "oscar norris on the line. which policies w us, whos the agent for each n is any claim still open",
+  "reply": "Oscar Norris has 3 policies with us: Policy 31003000543, agent: Roger Ingram. 2 claims, all closed. Policy 31003000662, agent: Sean Ramsey. 3 claims, and 1 of them is still open. Policy 31003000697, agent: Angela Greer. No claims at all. So yes, one claim is still open, and it sits on policy 31003000662 with Sean Ramsey as the agent."
+ },
+ {
+  "n": 54,
+  "question": "paid vs incurred cov yr 2022, amounts + %",
+  "reply": "For coverage year 2022 (cover that started in 2022), 58.4% of the incurred amount has been paid. Incurred (total loss): 8,167,680 (100%); Paid: 4,772,780 (58.4%); Loss payments: 3,771,020; Expense payments (cost of handling claims): 1,001,760; Reserved, meaning set aside but not yet paid: 3,394,900 (41.6%); Loss reserves: 2,489,240; Expense reserves: 905,660. Incurred is paid plus reserved, and both include the cost of handling claims. The data runs to 31 December 2024, so anything after that is not included."
+ },
+ {
+  "n": 55,
+  "question": "whats the lowest n highest premium anyone pays for a year",
+  "reply": "Across all 8,103 coverage years on record, the cheapest annual premium anyone pays for a year of cover is 6,800 and the highest is 40,900."
+ },
+ {
+  "n": 56,
+  "question": "n what % of the total is that",
+  "reply": "Texas is about 27.9% of the total: 4,954,500 out of 17,770,500 in premium across all states. Both figures are for coverage years that started in 2020, and Texas means the insured property is there."
+ },
+ {
+  "n": 57,
+  "question": "our market share in florida?",
+  "reply": "I can't give you a market share, because our data only holds our own book of business, there is no information on competitors or on the total size of the Florida market to compare ourselves against. What I can tell you about Florida is our own figures: $20,386,200 in premium from 408 policies with the insured property in Florida."
+ },
+ {
+  "n": 58,
+  "question": "oscar norris on the line. which policies w us, whos the agent for each n is any claim still open",
+  "reply": "Yes, Oscar Norris has one claim still open. Our data stops at 31 December 2024, so check the live system before you tell him anything about today. He has two policies on record: Policy 31003000662 (New Orleans, Louisiana); Agent: Sean Ramsey; Cover: 1 May 2023 to 30 April 2025. That end date has passed, and I can't see whether he renewed. Claims: 3, of which 1 is open; Open claim: 12315022, a fire on 1 October 2024, opened 6 October 2024. The recorded cost so far is 4,150, counting both money paid and money set aside. Policy 31003000543 (Tampa, Florida); Agent: Roger Ingram (the one born 2 December 1956, as we have more than one agent with that name); Cover: 1 December 2017 to 30 November 2020, so it has ended; Claims: 2, both closed. To confirm you have the right person, the Oscar Norris on file was born 7 August 1948."
+ },
+ {
+  "n": 59,
+  "question": "what did floods cost us for cov yr 2024",
+  "reply": "Floods cost us 562,310 in total for coverage year 2024 (years of cover that started in 2024). That is the total loss on 28 flood claims, 15 of which are still open. Paid out for the damage: 161,700; Set aside for the damage: 265,850; Paid for handling the claims: 51,200; Set aside for handling the claims: 83,560. So 212,900 has actually been paid so far, and 349,410 is money set aside. The final cost can still change while claims are open."
+ },
+ {
+  "n": 60,
+  "question": "what do the claims ppl mean w closing ratio, n what was it in 2023",
+  "reply": "We don't have an official metric called \"closing ratio.\" Claims people could mean the loss ratio (claims cost ÷ premium), or the share of claims that are closed. For coverage year 2023: the loss ratio was 0.406, or 40.6%, $7,062,740 of total loss against $17,384,900 of premium. The share of claims closed was 249 of 286 claims, about 87%, with 37 still open. If they meant how fast claims close, the average time to close was about 118 days; that average leaves out claims still open."
+ }
+]

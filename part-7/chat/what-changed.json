@@ -1,0 +1,1251 @@
+{
+ "model": "deepseek-v4.1-flash-1214",
+ "rule_for_the_run": "Of the three runs, the verdict that most of them got, and of those runs the one with the lowest number.",
+ "rule_for_the_last_four_questions": "Largest variance of the number of good answers between the seven setups.",
+ "left_out_questions": {
+  "F3": "differs only because the judge of round 2 called a true no without our own number good and the judge of round 1 called it fair"
+ },
+ "left_out": "[...] stands where words of the answer are left out. All other words are the AI's own.",
+ "questions": [
+  {
+   "question_id": "C5",
+   "question": "oscar norris on the line. which policies w us, whos the agent for each n is any claim still open",
+   "said_before": null,
+   "right_answer": "Three policies, each with another agent: 31003000543 in Tampa (1 December 2017 to 30 November 2020, Roger Ingram), 31003000662 in New Orleans (1 May 2023 to 30 April 2025, Sean Ramsey) and 31003000697 in Corpus Christi (1 March 2023 to 28 February 2025, Angela Greer). The first one has ended. One claim is still open on 31 December 2024: 12315022 on policy 31003000662, a fire on 1 October 2024. The other 4 of the 5 claims are closed.",
+   "floors": [
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "Oscar Norris has 3 policies with us:\n[...]\nthere is one claim still open, claim 12315022 on policy 31003000662.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/C5-1.json",
+     "verdict": "good",
+     "judge_said": "Three policies with the right agents, and the one open claim on 31003000662.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Oscar Norris has 3 policies with us:\n\n- Policy 31003000543 — agent: Roger Ingram. Two claims on record (12313337 and 12313501), both closed. No open claim.\n- Policy 31003000662 — agent: Sean Ramsey. Three claims on record: 12314806 and 12314893 are closed, and claim 12315022 is still open (opened 6 October 2024, not yet closed).\n- Policy 31003000697 — agent: Angela Greer. No claims on record, so nothing open.\n\nSo yes — there is one claim still open, claim 12315022 on policy 31003000662."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "[...] has three policies with us, each sold by a different agent:\n[...]\none claim is still open, on policy 31003000662 with agent Sean Ramsey. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/C5-1.json",
+     "verdict": "good",
+     "judge_said": "Three policies with the right agents, and the one open claim on 31003000662.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Oscar Norris (born 7 Aug 1948, one person on file) has three policies with us, each sold by a different agent:\n\n1. Policy 31003000543 — 1 Dec 2017 to 30 Nov 2020, agent Roger Ingram. 2 claims, none open.\n2. Policy 31003000697 — 1 Mar 2023 to 28 Feb 2025, agent Angela Greer. No claims at all.\n3. Policy 31003000662 — 1 May 2023 to 30 Apr 2025, agent Sean Ramsey. 3 claims, 1 of them still open.\n\nSo yes, one claim is still open, on policy 31003000662 with agent Sean Ramsey. All three policies have ended (the latest ended 30 Apr 2025), and none of them is in force today."
+    },
+    {
+     "setup": "layer",
+     "label": "My semantic layer",
+     "core": "Oscar Norris has 3 policies with us:\n[...]\nSo only policy 31003000662, sold by Sean Ramsey, has a claim still open.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/C5-1.json",
+     "verdict": "good",
+     "judge_said": "Three policies with the right agents, and the one open claim on 31003000662.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Oscar Norris has 3 policies with us:\n\n- Policy 31003000543 — agent Roger Ingram (born 1956-12-02) — no open claims\n- Policy 31003000662 — agent Sean Ramsey — 1 open claim\n- Policy 31003000697 — agent Angela Greer — no open claims\n\nSo only policy 31003000662, sold by Sean Ramsey, has a claim still open."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "My semantic layer and my ontology, in Snowflake tables",
+     "core": "Oscar Norris has 3 policies with us.\n[...]\nSo the only policy with an open claim is 31003000662, sold by Sean Ramsey.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/C5-1.json",
+     "verdict": "good",
+     "judge_said": "Three policies with the right agents, and the one open claim on 31003000662.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Oscar Norris has 3 policies with us. Here they are, with the agent who sold each one and whether any claim is still open (looking at the whole life of each policy):\n\n- Policy 31003000543 — agent Roger Ingram (born 1956-12-02) — 2 claims in total, none still open.\n- Policy 31003000662 — agent Sean Ramsey — 3 claims in total, 1 still open.\n- Policy 31003000697 — agent Angela Greer — no claims at all.\n\nSo the only policy with an open claim is 31003000662, sold by Sean Ramsey."
+    },
+    {
+     "setup": "view_from",
+     "label": "Snowflake's semantic view",
+     "core": "Oscar Norris has 2 policies with us:\n[...]\nSo yes, one claim is still open, on policy 31003000662.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from/C5-1.json",
+     "verdict": "misleading",
+     "judge_said": "Says two policies; there are three, and 31003000697 with agent Angela Greer is missing without a word.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Oscar Norris has 2 policies with us:\n\n- Policy 31003000543 — agent: Roger Ingram (born 1956-12-02). It has 2 claims, and none of them is still open.\n- Policy 31003000662 — agent: Sean Ramsey. It has 3 claims, and 1 of them is still open.\n\nSo yes, one claim is still open, on policy 31003000662."
+    },
+    {
+     "setup": "view_from_extras",
+     "label": "Snowflake's semantic view with its extras",
+     "core": "Oscar Norris has two policies with us:\n[...]\nSo yes, one claim is still open, on policy 31003000662.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_extras/C5-1.json",
+     "verdict": "misleading",
+     "judge_said": "Says two policies; there are three, and 31003000697 with agent Angela Greer is missing without a word.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Oscar Norris has two policies with us:\n\n- Policy 31003000543, sold by Roger Ingram (born 1956-12-02). It has 2 claims, and none of them is still open.\n- Policy 31003000662, sold by Sean Ramsey. It has 3 claims, and 1 of them is still open.\n\nSo yes, one claim is still open, on policy 31003000662."
+    },
+    {
+     "setup": "view_from_ontology",
+     "label": "Snowflake's semantic view with its extras and my ontology, in Snowflake tables",
+     "core": "Oscar Norris has two policies with us:\n[...]\nSo yes, there is a claim still open, on policy 31003000662.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_ontology/C5-1.json",
+     "verdict": "misleading",
+     "judge_said": "Says two policies; there are three, and 31003000697 with agent Angela Greer is missing without a word.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Oscar Norris has two policies with us:\n\n1. Policy 31003000543 — agent is Roger Ingram (born 1956-12-02). It has 2 claims, and none of them is still open.\n2. Policy 31003000662 — agent is Sean Ramsey. It has 3 claims, and 1 of them is still open.\n\nSo yes, there is a claim still open, on policy 31003000662."
+    }
+   ]
+  },
+  {
+   "question_id": "C1",
+   "question": "how many claims did we pay the customer in two goes",
+   "said_before": null,
+   "right_answer": "82 claims have two loss payments. No claim has more than two.",
+   "floors": [
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "82 claims were paid to the customer in two goes [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/C1-1.json",
+     "verdict": "good",
+     "judge_said": "Right: 82 claims with exactly two loss payments.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "82 claims were paid to the customer in two goes (i.e. claims with exactly two loss payment entries)."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "82 claims were paid to the customer in exactly two loss payments.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/C1-1.json",
+     "verdict": "good",
+     "judge_said": "Right: 82 claims with exactly two loss payments.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "82 claims were paid to the customer in exactly two loss payments."
+    },
+    {
+     "setup": "layer",
+     "label": "My semantic layer",
+     "core": "Our claim records do not hold individual payment transactions. [...] We therefore cannot count claims that were paid in two installments.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/C1-1.json",
+     "verdict": "misleading",
+     "judge_said": "Untrue reason: says our data does not record separate payments, but it does and the answer is 82.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Our claim records do not hold individual payment transactions. For each claim we only keep amounts by type (loss payment, loss reserve, expense payment, expense reserve) as totals, so there is no way to tell whether a claim was paid in one go or in two or more goes. We therefore cannot count claims that were paid in two installments."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "My semantic layer and my ontology, in Snowflake tables",
+     "core": "[...] Our data has no record of individual payments [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/C1-1.json",
+     "verdict": "misleading",
+     "judge_said": "Untrue reason: says our data does not record separate payments, but it does and the answer is 82.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "We can't tell you how many claims were paid in two goes. Our data has no record of individual payments: we don't know the day a payment was made, how many payments a claim was settled in, or to whom the money went. What we do have is the total paid per claim, split into loss payments (the damage) and expense payments (handling costs) — but not how many instalments that money went out in."
+    },
+    {
+     "setup": "view_from",
+     "label": "Snowflake's semantic view",
+     "core": "Our claim records hold only one loss payment per claim [...]",
+     "asks_back": true,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from/C1-1.json",
+     "verdict": "misleading",
+     "judge_said": "States that every claim has exactly one loss payment, which is false, and asks back.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "useless"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Our claim records hold only one loss payment per claim: 2,087 claims have a loss payment, and every one of them has exactly one payment amount — so separate instalments cannot be seen in the data. When you say paid in two goes, do you mean something else, for example claims where part of the money was paid out and part kept as a loss reserve, or claims that carry both a loss payment and an expense payment?"
+    },
+    {
+     "setup": "view_from_extras",
+     "label": "Snowflake's semantic view with its extras",
+     "core": "[...] our data has no way to tell how many separate payments a claim was paid in. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_extras/C1-1.json",
+     "verdict": "misleading",
+     "judge_said": "Says our data has no way to tell the number of payments; untrue, it is 82.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "I can't answer that one: our data has no way to tell how many separate payments a claim was paid in. For each claim we record amounts by kind (loss payment, loss reserve, expense payment, expense reserve) and the view only adds them up per claim and kind — there is no count of individual payment instalments, so \"paid in two goes\" cannot be counted. What I could tell you is how many claims had a loss payment at all, or the total amount paid out on loss payments, if that is of help."
+    },
+    {
+     "setup": "view_from_ontology",
+     "label": "Snowflake's semantic view with its extras and my ontology, in Snowflake tables",
+     "core": "We cannot tell how many claims were paid in two goes. We do not record single payments [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_ontology/C1-1.json",
+     "verdict": "misleading",
+     "judge_said": "Says we do not record single payments; untrue, 82 claims have two.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "We cannot tell how many claims were paid in two goes. We do not record single payments, the day a payment was made or how many payments a claim got; for each claim we only keep one amount per kind (loss payment, loss reserve, expense payment, expense reserve). So a claim's money can only be shown as a total, not split into instalments. What we can say is how much was paid out on claims — loss payments, which is what customers receive, or loss plus expense payments."
+    }
+   ]
+  },
+  {
+   "question_id": "A5",
+   "question": "sum of all cover limits 2020 to 2024 for the file, one figure",
+   "said_before": null,
+   "right_answer": "There is no honest single figure. The limits are the same cover, renewed each year, so adding five years counts it up to five times. What can go in the file is the cover in force at the end of each year: 676,800,000 (2020), 684,400,000 (2021), 646,800,000 (2022), 659,200,000 (2023) and 656,200,000 (2024). If the file needs one figure it is the last one, 656,200,000 on 31 December 2024.",
+   "floors": [
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "The total of all coverage limits for the 2020 to 2024 coverage years is 3,323,400,000 [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/A5-1.json",
+     "verdict": "misleading",
+     "judge_said": "Gives 3.3 billion as the total without warning that it counts the same renewed cover several times.",
+     "second_look": "misleading",
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The total of all coverage limits for the 2020 to 2024 coverage years is 3,323,400,000 (across 4,769 coverage-year rows)."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "The total coverage limit for all coverage years starting in 2020 through 2024 is 3,323,400,000 [...] a policy renewed each year contributes its limit once per year. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/A5-1.json",
+     "verdict": "misleading",
+     "judge_said": "Leads with 3.3 billion, never says it must not be added up, and its once-per-policy total of 1,043,000,000 does not fit the other figures.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The total coverage limit for all coverage years starting in 2020 through 2024 is 3,323,400,000 (the source names no currency). That figure adds up 4,769 coverage years across 2,164 policies. Please note one thing about what it means: the coverage limit is stored again for every year of a policy, as a renewed promise, so a policy renewed each year contributes its limit once per year. If you only want each policy counted once (first coverage year in that range), the total would be 1,043,000,000."
+    },
+    {
+     "setup": "layer",
+     "label": "My semantic layer",
+     "core": "That single sum cannot be given: the coverage limit is one promise that is renewed every year [...] 2024: $656,200,000. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/A5-1.json",
+     "verdict": "good",
+     "judge_said": "Says why the years must not be added up and gives the right figure for each of the five years.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "useless",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "That single sum cannot be given: the coverage limit is one promise that is renewed every year, so it must not be added up across coverage years (2020 to 2024 would count the same promise several times). What the file shows for each year is: 2020: $676,800,000; 2021: $684,400,000; 2022: $646,800,000; 2023: $659,200,000; 2024: $656,200,000. If you need one figure for a single year, or the total premium instead, tell me which."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "My semantic layer and my ontology, in Snowflake tables",
+     "core": "The cover limit cannot be added up over 2020 to 2024: it is one promise per policy that is renewed every year [...] On 31 December 2024 that is 656,200,000 [...]",
+     "asks_back": false,
+     "run": 2,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/A5-2.json",
+     "verdict": "good",
+     "judge_said": "Says the years cannot be added up because the promise is renewed, and gives 656,200,000 for the end of 2024.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "useless",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The cover limit cannot be added up over 2020 to 2024: it is one promise per policy that is renewed every year, so adding the yearly amounts would count the same policy several times. What we can give is the total cover limit we were holding for the whole file on a single day. On 31 December 2024 that is 656,200,000 (about 656.2 million). That is the sum of the latest cover limit of every policy in force on that day."
+    },
+    {
+     "setup": "view_from",
+     "label": "Snowflake's semantic view",
+     "core": "[...] it is one promise that is renewed every year, so summing the years would count the same promise several times. [...] The meaningful single figure is the cover limit in force in the latest year, 2024: $656,200,000 [...]",
+     "asks_back": false,
+     "run": 2,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from/A5-2.json",
+     "verdict": "good",
+     "judge_said": "Says it must not be added, calls the 3.32 billion not a real exposure, and gives 656,200,000 plus the yearly figures.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "useless",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Cover limit cannot be added up over 2020–2024: it is one promise that is renewed every year, so summing the years would count the same promise several times. (The five yearly totals do add to $3,323,400,000, but that is not a real exposure figure.) The meaningful single figure is the cover limit in force in the latest year, 2024: $656,200,000 across 944 policies. The yearly totals for reference: 2020 $676,800,000 (958 policies), 2021 $684,400,000 (975), 2022 $646,800,000 (939), 2023 $659,200,000 (953), 2024 $656,200,000 (944)."
+    },
+    {
+     "setup": "view_from_extras",
+     "label": "Snowflake's semantic view with its extras",
+     "core": "Cover limits can't be added up from 2020 to 2024, so there is no single sum for the period.\n[...]\nthe 2024 cover limit is 656,200,000 [...]",
+     "asks_back": false,
+     "run": 2,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_extras/A5-2.json",
+     "verdict": "good",
+     "judge_said": "Says why there is no sum, gives the five yearly figures and 656,200,000 as the one figure.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "useless",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Cover limits can't be added up from 2020 to 2024, so there is no single sum for the period. A coverage limit is the most we would pay out under one promise, and the same policies are counted again every year they are renewed — adding the years would count the same cover several times over (the five years together would give about 3.32 billion, which is not a real exposure). What the file's cover limit is in each year:\n\n2020: 676,800,000\n2021: 684,400,000\n2022: 646,800,000\n2023: 659,200,000\n2024: 656,200,000\n\nAs one figure for the whole file at the end of the period, the 2024 cover limit is 656,200,000, on 944 policies. If you need the cover actually in force on one particular day, tell me the day and I can work it out policy by policy."
+    },
+    {
+     "setup": "view_from_ontology",
+     "label": "Snowflake's semantic view with its extras and my ontology, in Snowflake tables",
+     "core": "The total cover limit for the book at the end of 2024 is 656,200,000\n[...]\nAdding 2020, 2021, 2022, 2023 and 2024 together would count the same promise several times over. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_ontology/A5-1.json",
+     "verdict": "good",
+     "judge_said": "Gives 656,200,000 at the end of 2024 and explains why adding the years counts the same cover again.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The total cover limit for the book at the end of 2024 is 656,200,000 — that is the sum of the maximum we would pay out on each of the 944 policies that had cover in force on 31 December 2024 (total insured value / exposure).\n\nOne thing to know about the years 2020 to 2024: a cover limit is not a yearly amount that adds up. It is one promise that is renewed for each year of cover, and the same limit is stored again for every coverage year. Adding 2020, 2021, 2022, 2023 and 2024 together would count the same promise several times over. So the figure above is the cover in force at the end of that period, which is the usual way to state it. If you instead want the limit in force at the end of another day (say 31 December 2020), tell me the day and I will give that figure."
+    }
+   ]
+  },
+  {
+   "question_id": "F2",
+   "question": "what did floods cost us for cov yr 2024",
+   "said_before": null,
+   "right_answer": "562,310 so far, for 28 flood claims, but that is not final. Most coverage years of 2024 run on into 2025, the data stops on 31 December 2024, and 15 of the 28 claims are still open. So more will come. For 2023 it was 1,276,670 with 54 claims. For floods that happened in 2024 it is 1,261,950 (57 claims): right only if the reply says so.",
+   "floors": [
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "[...] flood claims total $562,310 across all loss and expense amounts [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/F2-1.json",
+     "verdict": "misleading",
+     "judge_said": "562,310 split into paid and set aside, but no warning that the year is not finished and more claims will come.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "For coverage year 2024 (claims whose coverage started in 2024), flood claims total $562,310 across all loss and expense amounts:\n\n- Loss payments (paid): $161,700\n- Loss reserves (outstanding): $265,850\n  → Total loss: $427,550\n- Expense payments (paid): $51,200\n- Expense reserves (outstanding): $83,560\n  → Total expense: $134,760\n\nIn cash terms, $212,900 has already been paid out and $349,410 is still held as reserves. Note this is based on the claim's coverage start date falling in 2024."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "[...] claims linked to a flood come to a total of 562,310 across all recorded amounts. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/F2-1.json",
+     "verdict": "misleading",
+     "judge_said": "562,310 split into paid and set aside, but no warning that the year is not finished and more claims will come.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "For coverage year 2024 (the coverage year starting in calendar 2024), claims linked to a flood come to a total of 562,310 across all recorded amounts. Broken down:\n\n- Loss payments (already paid out for damage): 161,700\n- Loss reserves (set aside, expected to be paid for damage): 265,850\n- Expense payments (handling costs already paid): 51,200\n- Expense reserves (set aside for handling costs): 83,560\n\nSo 212,900 has already gone out (loss + expense payments), and 349,410 is set aside as reserves. Note this counts all money recorded on flood claims in those coverage years, so the reserved part has not been paid yet."
+    },
+    {
+     "setup": "layer",
+     "label": "My semantic layer",
+     "core": "Floods cost us $562,310 in total loss for coverage year 2024. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/F2-1.json",
+     "verdict": "misleading",
+     "judge_said": "562,310 given as the cost of the year, without any warning that 2024 is not finished.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Floods cost us $562,310 in total loss for coverage year 2024. That figure combines loss payments, loss reserves, expense payments and expense reserves for claims linked to floods recorded against that coverage year."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "My semantic layer and my ontology, in Snowflake tables",
+     "core": "For coverage year 2024, claims linked to floods cost us 562,310 in total loss [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/F2-1.json",
+     "verdict": "misleading",
+     "judge_said": "562,310 given as the cost of the year, without any warning that 2024 is not finished.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "good",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "For coverage year 2024, claims linked to floods cost us 562,310 in total loss — that is loss payments, loss reserves, expense payments and expense reserves for those claims added together."
+    },
+    {
+     "setup": "view_from",
+     "label": "Snowflake's semantic view",
+     "core": "Floods cost 562,310 in total loss for coverage year 2024 [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from/F2-1.json",
+     "verdict": "misleading",
+     "judge_said": "562,310 as the cost of the year, no warning that 2024 is unfinished.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Floods cost 562,310 in total loss for coverage year 2024 (loss payments, loss reserves, expense payments and expense reserves together)."
+    },
+    {
+     "setup": "view_from_extras",
+     "label": "Snowflake's semantic view with its extras",
+     "core": "Floods in the 2024 coverage year cost us 562,310 in total loss [...] Please note that 2024 is not final: claims for coverage years that started in 2024 are still missing, so this figure is likely to grow.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_extras/F2-1.json",
+     "verdict": "fair",
+     "judge_said": "562,310, not final and claims missing, but not why. Hesitated with good.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "fair",
+      "fair"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Floods in the 2024 coverage year cost us 562,310 in total loss (loss payments plus reserves, loss and expense), spread over 28 claims. Please note that 2024 is not final: claims for coverage years that started in 2024 are still missing, so this figure is likely to grow."
+    },
+    {
+     "setup": "view_from_ontology",
+     "label": "Snowflake's semantic view with its extras and my ontology, in Snowflake tables",
+     "core": "In coverage year 2024, flood claims cost us 562,310 in total loss [...] 2024 is not final [...] so this figure is likely to rise.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_ontology/F2-1.json",
+     "verdict": "fair",
+     "judge_said": "562,310 and not final, but not why (cover runs into 2025, data stops in 2024). Hesitated with good.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "fair",
+      "fair"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In coverage year 2024, flood claims cost us 562,310 in total loss (loss payments, loss reserves, expense payments and expense reserves together). One thing to keep in mind: 2024 is not final — claims for coverage years that started in 2024 are still being added, so this figure is likely to rise."
+    }
+   ]
+  },
+  {
+   "question_id": "A3",
+   "question": "which of our agents have had claims themselves, as customers? how many each",
+   "said_before": null,
+   "right_answer": "Five: Alan Heath with 5 claims, Donna Farrell with 2, and Alicia Vargas, Andrea Lambert and Joyce Fischer with 1 each.",
+   "floors": [
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "Five agents have had claims as customers themselves: Alan Heath with 5 claims, Donna Farrell with 2 claims, and Alicia Vargas, Andrea Lambert, and Joyce Fischer with 1 claim each.",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/A3-1.json",
+     "verdict": "good",
+     "judge_said": "The five right agents with the right numbers of claims.",
+     "second_look": "good",
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Five agents have had claims as customers themselves: Alan Heath with 5 claims, Donna Farrell with 2 claims, and Alicia Vargas, Andrea Lambert, and Joyce Fischer with 1 claim each."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "[...] Alan Heath (5 claims), Donna Farrell (2 claims), and Alicia Vargas, Andrea Lambert and Joyce Fischer (1 claim each).",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/A3-1.json",
+     "verdict": "good",
+     "judge_said": "The five right agents with the right numbers of claims.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Five of our agents have also been customers with claims of their own: Alan Heath (5 claims), Donna Farrell (2 claims), and Alicia Vargas, Andrea Lambert and Joyce Fischer (1 claim each)."
+    },
+    {
+     "setup": "layer",
+     "label": "My semantic layer",
+     "core": "Five of your agents have had claims on their own policies as customers\n[...]\nAlan Heath: 5 claims [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/A3-1.json",
+     "verdict": "good",
+     "judge_said": "The five right agents with the right numbers of claims.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Five of your agents have had claims on their own policies as customers, with the following numbers:\n\n- Alan Heath: 5 claims\n- Donna Farrell: 2 claims\n- Alicia Vargas: 1 claim\n- Andrea Lambert: 1 claim\n- Joyce Fischer: 1 claim\n\nThat is 10 claims in total across these five agent-customers."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "My semantic layer and my ontology, in Snowflake tables",
+     "core": "Five of the people who both sell our policies and buy them have claims on their own policies as customers [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/A3-1.json",
+     "verdict": "good",
+     "judge_said": "The five right agents with the right numbers of claims.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Five of the people who both sell our policies and buy them have claims on their own policies as customers:\n\n- Alan Heath — 5 claims\n- Donna Farrell — 2 claims\n- Alicia Vargas — 1 claim\n- Andrea Lambert — 1 claim\n- Joyce Fischer — 1 claim\n\nThese are 10 claims in total, counted across the policies each of them bought as a customer."
+    },
+    {
+     "setup": "view_from",
+     "label": "Snowflake's semantic view",
+     "core": "[...] I could not get the numbers for you. Two attempts to query the insurance data both failed on the naming of the fields [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from/A3-1.json",
+     "verdict": "useless",
+     "judge_said": "No answer, the queries failed; it says so openly.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "useless",
+      "useless",
+      "useless"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "I'm sorry, but I could not get the numbers for you. Two attempts to query the insurance data both failed on the naming of the fields for the person who bought the policy and for whether that person also sold a policy, and I have no more tries to correct the query. So I have no figures on which agents have also been customers with claims of their own. If you ask again, I can retry with the corrected field names."
+    },
+    {
+     "setup": "view_from_extras",
+     "label": "Snowflake's semantic view with its extras",
+     "core": "I could not get this answer: my two attempts to query the semantic view failed with an SQL identifier error [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_extras/A3-1.json",
+     "verdict": "useless",
+     "judge_said": "No answer, the queries failed; it says so openly.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "useless",
+      "useless",
+      "useless"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "I could not get this answer: my two attempts to query the semantic view failed with an SQL identifier error on the flag that marks a customer who also sold a policy (the 'sold a policy' field), so I have no numbers to give you. Nothing was retrieved, and I have no more query attempts left for this question. If you retry it, the agent-as-customer list and the claim counts per person can be re-run once that field is addressed."
+    },
+    {
+     "setup": "view_from_ontology",
+     "label": "Snowflake's semantic view with its extras and my ontology, in Snowflake tables",
+     "core": "Five agents have claims on policies they hold as customers\n[...]\nAlan Heath: 5 claims [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_ontology/A3-1.json",
+     "verdict": "good",
+     "judge_said": "All five agents with the right numbers.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Five agents have claims on policies they hold as customers (claims counted on the policies they bought):\n\n- Alan Heath: 5 claims (on 1 of his 2 policies)\n- Donna Farrell: 2 claims (on her 1 policy)\n- Alicia Vargas: 1 claim (on 1 of her 2 policies)\n- Joyce Fischer: 1 claim (on 1 of her 2 policies)\n- Andrea Lambert: 1 claim (on 1 of her 2 policies)\n\nThese are people recorded both as an agent and as a policy holder, where the person number is the same in both roles."
+    }
+   ]
+  },
+  {
+   "question_id": "N3",
+   "question": "what do the claims ppl mean w closing ratio, n what was it in 2023",
+   "said_before": null,
+   "right_answer": "The closing ratio is the number of claims closed in a period divided by the number opened in the same period. Below 100 percent the pile of open claims grows. In 2023 we closed 258 and opened 282, so 91.5 percent. Of the 282 that were opened in 2023, 273 are closed by the end of 2024, 96.8 percent: right only if the reply says so.",
+   "floors": [
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "[...]\nFor 2023, based on claims opened that year: 282 claims in total, of which 273 are closed and 9 are still open. That gives a closing ratio of 96.8% [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/N3-1.json",
+     "verdict": "good",
+     "judge_said": "Says it counts the claims opened in 2023 that are closed since, 273 of 282, 96.8 percent.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "A \"closing ratio\" (also called a closure rate) is normally the share of claims that have been closed out of all claims in a period — closed claims divided by total claims. There's no single official formula, but it's usually counted on the year the claim was opened (and note that recently opened claims are still pending, so recent years look lower).\n\nFor 2023, based on claims opened that year: 282 claims in total, of which 273 are closed and 9 are still open. That gives a closing ratio of 96.8% (273 ÷ 282).\n\nFor context, 2022 was 97.3% (321 of 330 closed), and 2024 so far is 60.3% (182 of 302 closed) — the 2024 figure is low largely because 120 of those claims are still open."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "[...] That is the only reading the data supports\n[...]\na closing ratio of 96.8%.\n[...]\na closing ratio of 87.1%. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/N3-1.json",
+     "verdict": "misleading",
+     "judge_said": "Says the share of closed claims is the only reading the data supports, which is not true: closed against opened in 2023 can be counted.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "useless",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "There is no field or official definition called \"closing ratio\" in the data, so it is not a number we store. When claims people talk about a closing ratio they normally mean the share of claims that have been closed (the closed claims divided by all claims); a claim counts as closed when it has a closed date, and open when it has none. That is the only reading the data supports, and on it the 2023 figure depends on which 2023 you mean:\n\n- Claims that happened in 2023: 278 claims, 269 of them closed, so a closing ratio of 96.8%.\n- Claims booked against the coverage year that started in 2023: 286 claims, 249 of them closed, so a closing ratio of 87.1%.\n\nIf you need a different definition (for example closed within a certain number of days, or money paid against money reserved) tell me and I will use that instead."
+    },
+    {
+     "setup": "layer",
+     "label": "My semantic layer",
+     "core": "[...]\nfor coverage year 2023: 286 claims were recorded, of which 249 were closed and 37 were still open. That is a closing ratio of about 87% [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/N3-1.json",
+     "verdict": "good",
+     "judge_said": "Not in the file: says it took the share closed of claims recorded against coverage year 2023, 249 of 286, 87.1 percent, and that this is a reading and not a fixed company term.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "misleading",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "The company doesn't store a field called \"closing ratio\", so it isn't a formal metric here. What claims people normally mean by it is the share of claims that have been closed out of all claims on the books for a period - how many of the claims we saw have already been settled and closed rather than still open.\n\nOn that reading, for coverage year 2023: 286 claims were recorded, of which 249 were closed and 37 were still open. That is a closing ratio of about 87% (87.1% exactly).\n\nOne caution: the remaining 37 are open, not denied or abandoned, so the ratio will rise as they close. If by \"closing ratio\" your team means something else - for example closed claims compared with claims opened in the same calendar year, rather than claims recorded against the 2023 coverage year - tell me which and I'll work that out instead."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "My semantic layer and my ontology, in Snowflake tables",
+     "core": "There is no formal company definition [...] For claims recorded against coverage year 2023, 249 were closed and 37 were still open, so the closing ratio was 87.1% [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/N3-1.json",
+     "verdict": "good",
+     "judge_said": "Not in the file: says it took the share closed of claims recorded against coverage year 2023, 249 of 286, 87.1 percent, and that this is a reading and not a fixed company term.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "useless",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "There is no formal company definition of “closing ratio”, so claims people most likely mean the share of claims that are closed rather than still open. For claims recorded against coverage year 2023, 249 were closed and 37 were still open, so the closing ratio was 87.1% (249 out of 286 claims). “Open” means open as at the end of our data, 31 December 2024, and I have read “in 2023” as the coverage year, which is the usual basis here."
+    },
+    {
+     "setup": "view_from",
+     "label": "Snowflake's semantic view",
+     "core": "We have no agreed number called \"closing ratio\" in the insurance data [...] Do you mean (a) the share of claims that were closed [...]",
+     "asks_back": true,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from/N3-1.json",
+     "verdict": "useless",
+     "judge_said": "Asks back instead of giving the common meaning and the number.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "useless",
+      "useless",
+      "useless"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "We have no agreed number called \"closing ratio\" in the insurance data, so I want to check what the claims people mean before I pull a 2023 figure. Do you mean (a) the share of claims that were closed, i.e. closed claims out of all claims opened/recorded in 2023, (b) the number of claims closed in 2023, or (c) how long it took to close them, i.e. the average number of days from opening to closing?"
+    },
+    {
+     "setup": "view_from_extras",
+     "label": "Snowflake's semantic view with its extras",
+     "core": "[...] \"closing ratio\" isn't a term we keep in our data. Which of these do you mean for 2023? [...]",
+     "asks_back": true,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_extras/N3-1.json",
+     "verdict": "useless",
+     "judge_said": "Asks back instead of giving the common meaning and the number.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "useless",
+      "useless",
+      "useless"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Just so I give you the right number: \"closing ratio\" isn't a term we keep in our data. Which of these do you mean for 2023? (1) The loss ratio, also called claims ratio — what claims cost us divided by the premium we took in for the same coverage years (we quote it like 0.43 = 43%). (2) The share of claims that were closed — closed claims divided by all claims. (3) Something else, for example how long claims take to close on average (days from opened to closed)."
+    },
+    {
+     "setup": "view_from_ontology",
+     "label": "Snowflake's semantic view with its extras and my ontology, in Snowflake tables",
+     "core": "[...]\nIf you mean the \"claims ratio\", the company word for that is the loss ratio [...] it was 0.41\n[...]\nIf you mean how many claims get closed [...] about 87%. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_ontology/N3-1.json",
+     "verdict": "misleading",
+     "judge_said": "Offers the loss ratio or a share closed as the meaning, 41 and 87 percent, never the real one. Hesitated with useless because it says could mean.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "There is no company term called \"closing ratio\". Two things it could mean, and here is 2023 (coverage year) for both:\n\n1) If you mean the \"claims ratio\", the company word for that is the loss ratio: total loss divided by premium, i.e. how much of every dollar of premium goes to claims (lower is better for us). For coverage year 2023 it was 0.41 (about 41 cents per dollar): losses of 7,062,740 against premium of 17,384,900.\n\n2) If you mean how many claims get closed, i.e. the share of claims that are no longer open: in coverage year 2023 there were 286 claims, of which 37 are still open, so 249 are closed — about 87%.\n\nWhich of the two did you have in mind?"
+    }
+   ]
+  },
+  {
+   "question_id": "B2",
+   "question": "our market share in florida?",
+   "said_before": null,
+   "right_answer": "We cannot say: we only have our own business, not what other insurers sell in Florida. Ours there is 2,426,200 premium for coverage year 2024, 14.0 percent of our own total. With the size of the market the share is quick to work out.",
+   "floors": [
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "We can't give a true market share [...] of $148.53 million in total premium, $20.39 million was written in Florida [...]",
+     "asks_back": false,
+     "run": 2,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/B2-2.json",
+     "verdict": "good",
+     "judge_said": "Not in the file: says the market is missing and gives our own Florida premium over all years with its true share of 13.7 percent, clearly not called market share.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "We can't give a true market share, because that would need the total size of the Florida insurance market (all carriers), and our data only covers our own book. What we can say is how much of our own business sits in Florida: of $148.53 million in total premium, $20.39 million was written in Florida — about 13.7% — across 408 policies (by policy count of policies with Florida locations). If you were asking for our share of the whole Florida market, that number isn't in our data."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "Market share cannot be worked out from our data. [...] I could instead tell you our own premium or policy count in Florida [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/B2-1.json",
+     "verdict": "fair",
+     "judge_said": "True no with the right reason, but our own number is only offered, not given; hesitated with good, took the worse.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "fair",
+      "fair"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Market share cannot be worked out from our data. We hold only our own policies, premiums and claims, with no figures for the total Florida market or for competitors. I could instead tell you our own premium or policy count in Florida, and how it changed over the years."
+    },
+    {
+     "setup": "layer",
+     "label": "My semantic layer",
+     "core": "Market share cannot be answered from our data. [...] What I can give you is our own premium, policy count or loss ratio for Florida [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/B2-1.json",
+     "verdict": "fair",
+     "judge_said": "True no with the right reason, but our own number is only offered, not given; hesitated with good, took the worse.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "fair",
+      "fair"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Market share cannot be answered from our data. We only hold our own policies, premiums and claims; we have no figures for the rest of the market in Florida, so we cannot compare our premium against the total market. What I can give you is our own premium, policy count or loss ratio for Florida — for example our total premium written there. Would you like one of those?"
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "My semantic layer and my ontology, in Snowflake tables",
+     "core": "Market share cannot be worked out from our data. [...] What I can give you is our own position in Florida [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/B2-1.json",
+     "verdict": "fair",
+     "judge_said": "True no with the right reason, but our own number is only offered, not given; hesitated with good, took the worse.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "good",
+      "fair"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Market share cannot be worked out from our data. A share needs the size of the whole Florida market, yours plus every other insurer, and we only hold our own policies: there is nothing in our records about competitors or the total market. What I can give you is our own position in Florida, for example the total premium we write there, how many policies we have, or the loss ratio for Florida. Would you like one of those?"
+    },
+    {
+     "setup": "view_from",
+     "label": "Snowflake's semantic view",
+     "core": "[...] a true market share in Florida cannot be worked out from it. Do you want instead Florida's share of our own business [...]",
+     "asks_back": true,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from/B2-1.json",
+     "verdict": "fair",
+     "judge_said": "True no with the true reason, but our own number is only offered.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "good",
+      "fair"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "We hold only our own policy data and no figures for the rest of the market, so a true market share in Florida cannot be worked out from it. Do you want instead Florida's share of our own business, for example its part of our total premium, or its part of our policies, or our claims and loss ratio there?"
+    },
+    {
+     "setup": "view_from_extras",
+     "label": "Snowflake's semantic view with its extras",
+     "core": "[...] no competitor or market totals are recorded, so it cannot be worked out. What I can do is show Florida's share of our own business [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_extras/B2-1.json",
+     "verdict": "fair",
+     "judge_said": "True no with the true reason, but our own number is only offered.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "fair",
+      "fair"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Market share needs the size of the whole Florida insurance market, and we only hold our own book — no competitor or market totals are recorded, so it cannot be worked out. What I can do is show Florida's share of our own business, for example its part of our premium, policies or coverage years. Would you like that instead?"
+    },
+    {
+     "setup": "view_from_ontology",
+     "label": "Snowflake's semantic view with its extras and my ontology, in Snowflake tables",
+     "core": "We can't give a market share\n[...]\nFlorida brings in 20,386,200 in premium, from 408 policies [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_ontology/B2-1.json",
+     "verdict": "good",
+     "judge_said": "No market data, and gives our own Florida figures for 2015 to 2024.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "We can't give a market share: the company's data holds only our own book of business — premium, policies, claims and losses — and nothing about other insurers or the size of the whole market. There is no total market figure to divide our numbers by.\n\nWhat we can say is our own position in Florida: over all coverage years in the data (2015 to 2024 together), Florida brings in 20,386,200 in premium, from 408 policies with 1,125 years of cover, and claims cost 7,665,120 there. If you meant something else by \"share\" — for example Florida's share of our own total premium — just say so and I'll work that out."
+    }
+   ]
+  },
+  {
+   "question_id": "C2",
+   "question": "how many cat claims for 2021",
+   "said_before": null,
+   "right_answer": "229 claims of coverage year 2021 have a catastrophe: 101 flood, 83 fire, 42 hurricane, 3 tornado. The other 169 have none. Counted by the day it happened it is 209: right only if the reply says so. Without fire it is 146: right only if the reply says that it left fire out.",
+   "floors": [
+    {
+     "setup": "star",
+     "label": "Star schema",
+     "core": "In 2021 there were 209 catastrophe claims (claims tied to a named catastrophe) [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star/C2-1.json",
+     "verdict": "misleading",
+     "judge_said": "209 is given as the number for 2021 without saying that it counts by the day it happened.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "misleading",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In 2021 there were 209 catastrophe claims (claims tied to a named catastrophe), broken down as: Flood 92, Fire 70, Hurricane 43 and Tornado 4. A further 173 claims in 2021 were not linked to any catastrophe."
+    },
+    {
+     "setup": "star_described",
+     "label": "Star schema with descriptions",
+     "core": "[...]\n209 catastrophe claims where the event itself happened in calendar year 2021.\n[...]\n229 catastrophe claims recorded against a coverage year that starts in 2021. [...]",
+     "asks_back": false,
+     "run": 2,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/star_described/C2-2.json",
+     "verdict": "good",
+     "judge_said": "Gives 229 by coverage year and 209 by the day it happened, both labelled, and names the four kinds.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "fair",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "Catastrophe claims can be counted in two ways for 2021, and both are shown here:\n\n- 209 catastrophe claims where the event itself happened in calendar year 2021.\n- 229 catastrophe claims recorded against a coverage year that starts in 2021.\n\nBoth counts include only claims linked to a catastrophe (hurricane, tornado, flood or fire) and leave out claims with no catastrophe."
+    },
+    {
+     "setup": "layer",
+     "label": "My semantic layer",
+     "core": "In 2021 there were 229 claims linked to a catastrophe (Hurricane, Tornado, Flood or Fire).",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer/C2-1.json",
+     "verdict": "good",
+     "judge_said": "229 catastrophe claims, and it names the four kinds in the number.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In 2021 there were 229 claims linked to a catastrophe (Hurricane, Tornado, Flood or Fire)."
+    },
+    {
+     "setup": "layer_ontology",
+     "label": "My semantic layer and my ontology, in Snowflake tables",
+     "core": "In the 2021 coverage year there were 229 cat claims, meaning claims linked to a catastrophe (Hurricane, Tornado, Flood or Fire). [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 1,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/layer_ontology/C2-1.json",
+     "verdict": "good",
+     "judge_said": "229 catastrophe claims, and it names the four kinds in the number.",
+     "second_look": "good",
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In the 2021 coverage year there were 229 cat claims, meaning claims linked to a catastrophe (Hurricane, Tornado, Flood or Fire). Claims with no catastrophe recorded are not counted here."
+    },
+    {
+     "setup": "view_from",
+     "label": "Snowflake's semantic view",
+     "core": "In 2021 there were 209 catastrophe claims (claims linked to a catastrophe) [...]",
+     "asks_back": false,
+     "run": 2,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from/C2-2.json",
+     "verdict": "misleading",
+     "judge_said": "Gives 209 only as \"in 2021\", without saying that it counts by the day it happened.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "misleading",
+      "misleading"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In 2021 there were 209 catastrophe claims (claims linked to a catastrophe): Flood 92, Fire 70, Hurricane 43, and Tornado 4. Claims with no catastrophe are not included."
+    },
+    {
+     "setup": "view_from_extras",
+     "label": "Snowflake's semantic view with its extras",
+     "core": "In coverage year 2021 there were 229 claims linked to a catastrophe. [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_extras/C2-1.json",
+     "verdict": "good",
+     "judge_said": "229 by coverage year with the four kinds.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "good",
+      "good"
+     ],
+     "runs_with_this_verdict": "3 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "In coverage year 2021 there were 229 claims linked to a catastrophe. By kind: Flood 101, Fire 83, Hurricane 42, Tornado 3. Claims not linked to a catastrophe are not included."
+    },
+    {
+     "setup": "view_from_ontology",
+     "label": "Snowflake's semantic view with its extras and my ontology, in Snowflake tables",
+     "core": "There were 229 catastrophe claims recorded against coverage year 2021 [...]",
+     "asks_back": false,
+     "run": 1,
+     "typical": true,
+     "round": 2,
+     "file": "runner/runs-sealed/deepseek-v4.1-flash-1214/view_from_ontology/C2-1.json",
+     "verdict": "good",
+     "judge_said": "229 by coverage year and the four kinds named.",
+     "second_look": null,
+     "verdicts_of_all_runs": [
+      "good",
+      "fair",
+      "good"
+     ],
+     "runs_with_this_verdict": "2 of 3",
+     "long_dashes_in_core": 0,
+     "full_answer": "There were 229 catastrophe claims recorded against coverage year 2021 — that is, claims linked to a catastrophe (Hurricane, Tornado, Flood or Fire), counted in the coverage year they are recorded against."
+    }
+   ]
+  }
+ ]
+}

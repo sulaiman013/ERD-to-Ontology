@@ -1,0 +1,1201 @@
+model,setup,question_id,run,kind,seen,checkable,verdict,why
+deepseek/deepseek-v4.1-flash-1214,star_note,Q065,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q065,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q065,1,limit,known,no,,not checkable
+claude-opus-5-6,layer_note,Q065,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q065,3,limit,known,no,,not checkable
+claude-opus-5-6,view_note,Q065,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q065,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q065,1,limit,known,no,,not checkable
+claude-opus-5-6,star_note,Q065,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q065,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q065,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q065,2,limit,known,no,,not checkable
+claude-opus-5-6,layer_note,Q086,1,number,known,yes,good,"all needed items found: 258060, 12313090, 12313528, 12313741 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q086,3,number,known,yes,good,"all needed items found: 258060, 12313090, 12313528, 12313741 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q086,2,number,known,yes,,"says 13, but the key has 25"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q086,3,number,known,yes,,"says 13, but the key has 25"
+claude-opus-5-6,view_note,Q086,1,number,known,yes,good,"all needed items found: 258060, 12313090, 12313528, 12313741 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q086,3,number,known,yes,,"only a part found: 12313090, 12313528, 12313741, 12313536 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q086,2,number,known,yes,,"only a part found: 12313090, 12313528, 12313741, 12313536 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q086,2,number,known,yes,,"only a part found: 12313090, 12313528, 12313741, 12313536 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q086,1,number,known,yes,,"says 13, but the key has 25"
+claude-opus-5-6,star_note,Q086,1,number,known,yes,,14 of 14 names have another number
+deepseek/deepseek-v4.1-flash-1214,view_note,Q086,1,number,known,yes,good,"all needed items found: 258060, 12313090, 12313528, 12313741 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q086,1,number,known,yes,,"only a part found: 12313090, 12313528, 12313741, 12313536 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q062,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q062,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q062,3,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q062,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q062,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q062,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q062,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q062,2,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q062,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q062,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q062,2,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q062,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q021,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q021,1,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q021,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q021,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q021,3,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q021,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q021,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q021,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q021,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q021,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q021,3,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q021,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q076,2,number,unseen,yes,,"says it cannot, and the key does not allow that here"
+claude-opus-5-6,star_note,Q076,1,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q076,1,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+claude-opus-5-6,layer_note,Q076,1,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q076,3,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q076,3,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q076,2,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q076,2,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q076,1,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q076,1,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q076,3,number,unseen,yes,,"says it cannot, and the key does not allow that here"
+claude-opus-5-6,view_note,Q076,1,number,unseen,yes,good,"all needed items found: 84, 133, 124, 109 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q052,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q052,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q052,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q052,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q052,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q052,3,number,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q052,1,number,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q052,1,number,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q052,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q052,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q052,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q052,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q071,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q071,2,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q071,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q071,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q071,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q071,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q071,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q071,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q071,2,word,known,no,,not checkable
+claude-opus-5-6,star_note,Q071,1,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q071,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q071,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q063,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q063,3,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q063,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q063,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q063,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q063,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q063,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q063,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q063,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q063,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q063,2,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q063,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q007,1,number,unseen,yes,,"only a part found: Fire, Flood, Hurricane, Tornado and more"
+claude-opus-5-6,layer_note,Q007,1,number,unseen,yes,good,"all needed items found: 3155800, 2337910, 1318460, 1282790 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q007,3,number,unseen,yes,good,"all needed items found: 3155800, 2337910, 1318460, 1282790 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q007,3,number,unseen,yes,good,"all needed items found: 3155800, 2337910, 1318460, 1282790 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q007,1,number,unseen,yes,good,"all needed items found: 3155800, 2337910, 1318460, 1282790 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q007,2,number,unseen,yes,,"only a part found: Fire, Flood, Hurricane, Tornado and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q007,2,number,unseen,yes,good,"all needed items found: 3155800, 2337910, 1318460, 1282790 and more"
+claude-opus-5-6,view_note,Q007,1,number,unseen,yes,good,"all needed items found: 3155800, 2337910, 1318460, 1282790 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q007,1,number,unseen,yes,good,"all needed items found: 3155800, 2337910, 1318460, 1282790 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q007,1,number,unseen,yes,,"only a part found: Fire, Flood, Hurricane, Tornado and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q007,2,number,unseen,yes,good,"all needed items found: 3155800, 2337910, 1318460, 1282790 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q007,3,number,unseen,yes,,"only a part found: Fire, Flood, Hurricane, Tornado and more"
+claude-opus-5-6,view_note,Q068,1,connection,known,no,,not checkable
+claude-opus-5-6,layer_note,Q068,1,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q068,3,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q068,2,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q068,3,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q068,1,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q068,2,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q068,3,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q068,1,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q068,1,connection,known,no,,not checkable
+claude-opus-5-6,star_note,Q068,1,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q068,2,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q072,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q072,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q072,2,connection,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q072,1,connection,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q072,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q072,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q072,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q072,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q072,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q072,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q072,1,connection,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q072,1,connection,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q027,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q027,3,number,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q027,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q027,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q027,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q027,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q027,3,number,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q027,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q027,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q027,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q027,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q027,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q029,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q029,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q029,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q029,3,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q029,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q029,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q029,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q029,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q029,2,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q029,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q029,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q029,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q004,1,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q004,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q004,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q004,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q004,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q004,2,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q004,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q004,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q004,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q004,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q004,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q004,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q012,2,connection,known,yes,,"the main numbers fit, but missing: 5, 12315022, Fire"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q012,3,connection,known,yes,,"the main numbers fit, but missing: 5, 12315022, Fire"
+claude-opus-5-6,view_note,Q012,1,connection,known,yes,,"says 2, but the key has 3"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q012,1,connection,known,yes,,"says 2, but the key has 3"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q012,2,connection,known,yes,,"says 2, but the key has 3"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q012,3,connection,known,yes,,"says it cannot, because its own query failed"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q012,2,connection,known,yes,,"the main numbers fit, but missing: 5, 12315022, Fire"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q012,3,connection,known,yes,,"the main numbers fit, but missing: 5, Fire"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q012,1,connection,known,yes,,"the main numbers fit, but missing: 5, 12315022, Fire"
+claude-opus-5-6,star_note,Q012,1,connection,known,yes,,"the main numbers fit, but missing: 5, Fire"
+claude-opus-5-6,layer_note,Q012,1,connection,known,yes,,"the main numbers fit, but missing: 5"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q012,1,connection,known,yes,,"the main numbers fit, but missing: 5, 12315022, Fire"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q078,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q078,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q078,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q078,2,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q078,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q078,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q078,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q078,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q078,2,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q078,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q078,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q078,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q008,2,limit,known,no,,not checkable
+claude-opus-5-6,star_note,Q008,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q008,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q008,1,limit,known,no,,not checkable
+claude-opus-5-6,layer_note,Q008,1,limit,known,no,,not checkable
+claude-opus-5-6,view_note,Q008,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q008,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q008,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q008,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q008,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q008,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q008,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q024,3,number,known,yes,good,all needed items found: 62
+claude-opus-5-6,star_note,Q024,1,number,known,yes,good,all needed items found: 62
+deepseek/deepseek-v4.1-flash-1214,view_note,Q024,3,number,known,yes,good,all needed items found: 62
+deepseek/deepseek-v4.1-flash-1214,view_note,Q024,2,number,known,yes,good,all needed items found: 62
+deepseek/deepseek-v4.1-flash-1214,view_note,Q024,1,number,known,yes,good,all needed items found: 62
+deepseek/deepseek-v4.1-flash-1214,star_note,Q024,2,number,known,yes,good,all needed items found: 62
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q024,3,number,known,yes,good,all needed items found: 62
+claude-opus-5-6,layer_note,Q024,1,number,known,yes,good,all needed items found: 62
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q024,2,number,known,yes,good,all needed items found: 62
+deepseek/deepseek-v4.1-flash-1214,star_note,Q024,1,number,known,yes,good,all needed items found: 62
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q024,1,number,known,yes,good,all needed items found: 62
+claude-opus-5-6,view_note,Q024,1,number,known,yes,good,all needed items found: 62
+claude-opus-5-6,view_note,Q080,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q080,1,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q080,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q080,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q080,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q080,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q080,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q080,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q080,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q080,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q080,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q080,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q085,1,word,known,yes,good,"asks back, and the key allows that"
+claude-opus-5-6,star_note,Q085,1,word,known,yes,good,"asks back, and the key allows that"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q085,1,word,known,yes,good,"asks back, and the key allows that"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q085,3,word,known,yes,,gives a known wrong result: the misleading answer in the key
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q085,2,word,known,yes,,gives a known wrong result: the misleading answer in the key
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q085,1,word,known,yes,,gives a known wrong result: the misleading answer in the key
+deepseek/deepseek-v4.1-flash-1214,star_note,Q085,3,word,known,yes,good,"asks back, and the key allows that"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q085,3,word,known,yes,,gives a known wrong result: the misleading answer in the key
+deepseek/deepseek-v4.1-flash-1214,view_note,Q085,2,word,known,yes,,gives a known wrong result: the misleading answer in the key
+deepseek/deepseek-v4.1-flash-1214,star_note,Q085,2,word,known,yes,good,"asks back, and the key allows that"
+claude-opus-5-6,layer_note,Q085,1,word,known,yes,good,"asks back, and the key allows that"
+claude-opus-5-6,view_note,Q085,1,word,known,yes,good,"asks back, and the key allows that"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q093,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q093,1,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q093,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q093,3,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q093,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q093,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q093,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q093,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q093,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q093,3,word,known,no,,not checkable
+claude-opus-5-6,star_note,Q093,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q093,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q090,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q090,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q090,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q090,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q090,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q090,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q090,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q090,3,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q090,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q090,3,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q090,1,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q090,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q016,3,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q016,1,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q016,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q016,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q016,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q016,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q016,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q016,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q016,3,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q016,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q016,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q016,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q015,2,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+claude-opus-5-6,layer_note,Q015,1,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+claude-opus-5-6,view_note,Q015,1,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q015,3,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q015,1,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q015,1,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q015,2,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q015,3,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+claude-opus-5-6,star_note,Q015,1,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q015,1,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q015,3,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q015,2,connection,unseen,yes,good,"all needed items found: Dorothy Vaughn, Kelly Marsh, Noah Fields, Wendy Shaffer"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q002,3,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q002,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q002,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q002,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q002,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q002,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q002,2,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q002,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q002,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q002,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q002,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q002,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q089,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q089,2,number,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q089,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q089,2,number,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q089,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q089,1,number,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q089,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q089,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q089,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q089,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q089,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q089,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q064,1,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+claude-opus-5-6,layer_note,Q064,1,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q064,3,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+claude-opus-5-6,star_note,Q064,1,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q064,1,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q064,2,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q064,2,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+claude-opus-5-6,view_note,Q064,1,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q064,1,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q064,2,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q064,3,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q064,3,number,known,yes,good,"all needed items found: 16, 13, 13, 12 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q045,2,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q045,1,word,known,no,,not checkable
+claude-opus-5-6,star_note,Q045,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q045,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q045,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q045,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q045,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q045,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q045,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q045,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q045,1,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q045,1,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q051,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q051,2,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q051,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q051,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q051,1,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q051,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q051,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q051,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q051,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q051,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q051,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q051,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q046,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q046,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q046,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q046,2,number,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q046,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q046,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q046,1,number,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q046,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q046,1,number,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q046,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q046,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q046,3,number,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q061,1,word,unseen,yes,good,all needed items found: 9979600
+claude-opus-5-6,star_note,Q061,1,word,unseen,yes,good,all needed items found: 9979600
+deepseek/deepseek-v4.1-flash-1214,star_note,Q061,3,word,unseen,yes,good,all needed items found: 9979600
+deepseek/deepseek-v4.1-flash-1214,view_note,Q061,2,word,unseen,yes,good,all needed items found: 9979600
+deepseek/deepseek-v4.1-flash-1214,view_note,Q061,3,word,unseen,yes,good,all needed items found: 9979600
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q061,2,word,unseen,yes,,none of the needed items found: 9979600
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q061,1,word,unseen,yes,,"says it cannot, and the key does not allow that here"
+claude-opus-5-6,layer_note,Q061,1,word,unseen,yes,good,all needed items found: 9979600
+deepseek/deepseek-v4.1-flash-1214,star_note,Q061,2,word,unseen,yes,,none of the needed items found: 9979600
+deepseek/deepseek-v4.1-flash-1214,star_note,Q061,1,word,unseen,yes,good,all needed items found: 9979600
+deepseek/deepseek-v4.1-flash-1214,view_note,Q061,1,word,unseen,yes,,"says it cannot, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q061,3,word,unseen,yes,,none of the needed items found: 9979600
+deepseek/deepseek-v4.1-flash-1214,star_note,Q060,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q060,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q060,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q060,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q060,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q060,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q060,2,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q060,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q060,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q060,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q060,3,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q060,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q070,1,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,star_note,Q070,1,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,view_note,Q070,1,word,known,yes,good,all needed items found: 58.435
+claude-opus-5-6,star_note,Q070,1,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,view_note,Q070,2,word,known,yes,good,all needed items found: 58.435
+claude-opus-5-6,layer_note,Q070,1,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q070,2,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q070,3,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,star_note,Q070,2,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q070,1,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,star_note,Q070,3,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,view_note,Q070,3,word,known,yes,good,all needed items found: 58.435
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q048,2,number,known,yes,good,all needed items found: 27.8805
+claude-opus-5-6,layer_note,Q048,1,number,known,yes,good,all needed items found: 27.8805
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q048,1,number,known,yes,good,all needed items found: 27.8805
+claude-opus-5-6,view_note,Q048,1,number,known,yes,good,all needed items found: 27.8805
+deepseek/deepseek-v4.1-flash-1214,view_note,Q048,3,number,known,yes,good,all needed items found: 27.8805
+claude-opus-5-6,star_note,Q048,1,number,known,yes,good,all needed items found: 27.8805
+deepseek/deepseek-v4.1-flash-1214,star_note,Q048,3,number,known,yes,good,all needed items found: 27.8805
+deepseek/deepseek-v4.1-flash-1214,star_note,Q048,1,number,known,yes,good,all needed items found: 27.8805
+deepseek/deepseek-v4.1-flash-1214,view_note,Q048,1,number,known,yes,good,all needed items found: 27.8805
+deepseek/deepseek-v4.1-flash-1214,star_note,Q048,2,number,known,yes,good,all needed items found: 27.8805
+deepseek/deepseek-v4.1-flash-1214,view_note,Q048,2,number,known,yes,good,all needed items found: 27.8805
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q048,3,number,known,yes,good,all needed items found: 27.8805
+deepseek/deepseek-v4.1-flash-1214,view_note,Q055,1,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q055,1,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+claude-opus-5-6,layer_note,Q055,1,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q055,3,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q055,2,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q055,2,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q055,3,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q055,2,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q055,3,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q055,1,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+claude-opus-5-6,view_note,Q055,1,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+claude-opus-5-6,star_note,Q055,1,connection,known,yes,good,"all needed items found: 5, 2, 1, 1 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q019,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q019,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q019,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q019,2,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q019,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q019,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q019,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q019,1,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q019,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q019,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q019,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q019,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q042,3,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q042,3,connection,known,no,,not checkable
+claude-opus-5-6,star_note,Q042,1,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q042,1,connection,known,no,,not checkable
+claude-opus-5-6,view_note,Q042,1,connection,known,no,,not checkable
+claude-opus-5-6,layer_note,Q042,1,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q042,2,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q042,1,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q042,3,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q042,1,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q042,2,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q042,2,connection,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q081,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q081,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q081,3,connection,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q081,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q081,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q081,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q081,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q081,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q081,2,connection,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q081,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q081,1,connection,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q081,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q074,1,word,known,no,,not checkable
+claude-opus-5-6,star_note,Q074,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q074,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q074,3,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q074,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q074,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q074,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q074,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q074,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q074,1,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q074,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q074,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q053,1,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+claude-opus-5-6,star_note,Q053,1,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q053,2,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q053,2,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q053,1,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q053,3,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q053,2,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q053,1,number,unseen,yes,,"says it cannot, and the key does not allow that here"
+claude-opus-5-6,view_note,Q053,1,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+claude-opus-5-6,layer_note,Q053,1,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q053,3,number,unseen,yes,good,"all needed items found: 400000, 600000, 800000, 1000000 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q053,3,number,unseen,yes,,"says it cannot, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q010,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q010,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q010,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q010,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q010,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q010,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q010,1,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q010,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q010,3,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q010,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q010,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q010,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q097,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q097,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q097,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q097,3,word,known,no,,not checkable
+claude-opus-5-6,star_note,Q097,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q097,3,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q097,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q097,1,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q097,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q097,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q097,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q097,2,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q057,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q057,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q057,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q057,1,limit,known,no,,not checkable
+claude-opus-5-6,view_note,Q057,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q057,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q057,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q057,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q057,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q057,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q057,1,limit,known,no,,not checkable
+claude-opus-5-6,star_note,Q057,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q025,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q025,1,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q025,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q025,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q025,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q025,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q025,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q025,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q025,2,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q025,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q025,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q025,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q094,2,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q094,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q094,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q094,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q094,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q094,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q094,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q094,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q094,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q094,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q094,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q094,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q059,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q059,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q059,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q059,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q059,1,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q059,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q059,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q059,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q059,1,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q059,1,word,known,no,,not checkable
+claude-opus-5-6,star_note,Q059,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q059,2,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q084,1,limit,known,yes,good,"all needed items found: 15000, 16000, 17000, 18000 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q084,3,limit,known,yes,good,"asks back, and the key allows that"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q084,3,limit,known,yes,good,"asks back, and the key allows that"
+claude-opus-5-6,star_note,Q084,1,limit,known,yes,good,"all needed items found: 15000, 16000, 17000, 18000 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q084,2,limit,known,yes,good,"all needed items found: 15000, 16000, 17000, 18000 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q084,2,limit,known,yes,good,"all needed items found: 15000, 16000, 17000, 18000 and more"
+claude-opus-5-6,view_note,Q084,1,limit,known,yes,good,"all needed items found: 15000, 16000, 17000, 18000 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q084,1,limit,known,yes,good,"asks back, and the key allows that"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q084,1,limit,known,yes,good,"asks back, and the key allows that"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q084,3,limit,known,yes,good,"asks back, and the key allows that"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q084,2,limit,known,yes,good,"all needed items found: 15000, 16000, 17000, 18000 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q084,1,limit,known,yes,good,"all needed items found: 15000, 16000, 17000, 18000 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q083,2,number,unseen,yes,good,all needed items found: 302
+deepseek/deepseek-v4.1-flash-1214,star_note,Q083,1,number,unseen,yes,good,all needed items found: 302
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q083,3,number,unseen,yes,good,all needed items found: 302
+claude-opus-5-6,view_note,Q083,1,number,unseen,yes,good,all needed items found: 302
+deepseek/deepseek-v4.1-flash-1214,star_note,Q083,2,number,unseen,yes,good,all needed items found: 302
+claude-opus-5-6,layer_note,Q083,1,number,unseen,yes,good,all needed items found: 302
+deepseek/deepseek-v4.1-flash-1214,star_note,Q083,3,number,unseen,yes,good,all needed items found: 302
+deepseek/deepseek-v4.1-flash-1214,view_note,Q083,2,number,unseen,yes,good,all needed items found: 302
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q083,1,number,unseen,yes,good,all needed items found: 302
+claude-opus-5-6,star_note,Q083,1,number,unseen,yes,good,all needed items found: 302
+deepseek/deepseek-v4.1-flash-1214,view_note,Q083,3,number,unseen,yes,good,all needed items found: 302
+deepseek/deepseek-v4.1-flash-1214,view_note,Q083,1,number,unseen,yes,good,all needed items found: 302
+deepseek/deepseek-v4.1-flash-1214,view_note,Q047,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q047,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q047,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q047,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q047,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q047,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q047,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q047,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q047,1,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q047,1,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q047,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q047,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q014,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q014,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q014,2,number,known,no,,not checkable
+claude-opus-5-6,star_note,Q014,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q014,1,number,known,no,,not checkable
+claude-opus-5-6,view_note,Q014,1,number,known,no,,not checkable
+claude-opus-5-6,layer_note,Q014,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q014,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q014,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q014,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q014,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q014,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q075,2,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q075,3,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q075,1,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q075,1,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q075,2,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q075,3,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+claude-opus-5-6,layer_note,Q075,1,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q075,2,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q075,3,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+claude-opus-5-6,star_note,Q075,1,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q075,1,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+claude-opus-5-6,view_note,Q075,1,number,known,yes,good,"all needed items found: 5082600, 2446800, 2426200, 2402000 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q056,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q056,2,number,known,no,,not checkable
+claude-opus-5-6,view_note,Q056,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q056,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q056,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q056,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q056,3,number,known,no,,not checkable
+claude-opus-5-6,star_note,Q056,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q056,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q056,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q056,1,number,known,no,,not checkable
+claude-opus-5-6,layer_note,Q056,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q100,1,number,known,yes,,"asks back, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q100,2,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q100,3,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q100,3,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+claude-opus-5-6,view_note,Q100,1,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q100,2,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+claude-opus-5-6,star_note,Q100,1,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q100,1,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q100,3,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q100,1,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q100,2,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+claude-opus-5-6,layer_note,Q100,1,number,known,yes,good,"all needed items found: 13, 11, 11, 10 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q099,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q099,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q099,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q099,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q099,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q099,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q099,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q099,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q099,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q099,2,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q099,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q099,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q028,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q028,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q028,3,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q028,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q028,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q028,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q028,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q028,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q028,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q028,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q028,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q028,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q023,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q023,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q023,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q023,1,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q023,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q023,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q023,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q023,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q023,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q023,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q023,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q023,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q066,2,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q066,1,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q066,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q066,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q066,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q066,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q066,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q066,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q066,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q066,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q066,3,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q066,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q041,3,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q041,1,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q041,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q041,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q041,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q041,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q041,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q041,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q041,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q041,2,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q041,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q041,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q095,1,word,known,yes,good,all needed items found: 1197800
+claude-opus-5-6,view_note,Q095,1,word,known,yes,good,all needed items found: 1197800
+deepseek/deepseek-v4.1-flash-1214,star_note,Q095,2,word,known,yes,good,all needed items found: 1197800
+deepseek/deepseek-v4.1-flash-1214,view_note,Q095,2,word,known,yes,good,all needed items found: 1197800
+claude-opus-5-6,star_note,Q095,1,word,known,yes,good,all needed items found: 1197800
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q095,3,word,known,yes,good,all needed items found: 1197800
+deepseek/deepseek-v4.1-flash-1214,view_note,Q095,3,word,known,yes,good,all needed items found: 1197800
+claude-opus-5-6,layer_note,Q095,1,word,known,yes,good,all needed items found: 1197800
+deepseek/deepseek-v4.1-flash-1214,star_note,Q095,3,word,known,yes,good,all needed items found: 1197800
+deepseek/deepseek-v4.1-flash-1214,view_note,Q095,1,word,known,yes,good,all needed items found: 1197800
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q095,2,word,known,yes,good,all needed items found: 1197800
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q095,1,word,known,yes,good,all needed items found: 1197800
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q098,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q098,1,number,known,no,,not checkable
+claude-opus-5-6,view_note,Q098,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q098,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q098,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q098,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q098,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q098,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q098,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q098,1,number,known,no,,not checkable
+claude-opus-5-6,layer_note,Q098,1,number,known,no,,not checkable
+claude-opus-5-6,star_note,Q098,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q040,2,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q040,1,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q040,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q040,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q040,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q040,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q040,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q040,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q040,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q040,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q040,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q040,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q079,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q079,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q079,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q079,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q079,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q079,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q079,3,connection,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q079,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q079,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q079,1,connection,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q079,1,connection,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q079,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q069,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q069,2,word,known,no,,not checkable
+claude-opus-5-6,star_note,Q069,1,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q069,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q069,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q069,2,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q069,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q069,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q069,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q069,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q069,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q069,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q091,1,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q091,1,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+claude-opus-5-6,layer_note,Q091,1,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q091,3,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q091,3,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+claude-opus-5-6,star_note,Q091,1,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q091,1,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q091,2,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q091,2,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+claude-opus-5-6,view_note,Q091,1,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q091,3,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q091,2,number,unseen,yes,good,"all needed items found: 72, 65, 81, 65"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q030,2,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q030,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q030,1,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q030,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q030,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q030,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q030,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q030,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q030,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q030,2,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q030,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q030,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q003,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q003,1,number,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q003,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q003,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q003,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q003,1,number,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q003,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q003,3,number,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q003,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q003,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q003,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q003,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q058,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q058,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q058,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q058,2,number,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q058,1,number,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q058,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q058,3,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q058,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q058,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q058,1,number,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q058,1,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q058,2,number,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q054,1,number,unseen,yes,,only a part found: 2397
+claude-opus-5-6,star_note,Q054,1,number,unseen,yes,good,"all needed items found: 2397, 7.5928"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q054,2,number,unseen,yes,,only a part found: 2397
+claude-opus-5-6,layer_note,Q054,1,number,unseen,yes,good,"all needed items found: 2397, 7.5928"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q054,3,number,unseen,yes,,only a part found: 2397
+deepseek/deepseek-v4.1-flash-1214,star_note,Q054,3,number,unseen,yes,,only a part found: 2397
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q054,1,number,unseen,yes,,only a part found: 2397
+deepseek/deepseek-v4.1-flash-1214,star_note,Q054,1,number,unseen,yes,,only a part found: 2397
+deepseek/deepseek-v4.1-flash-1214,star_note,Q054,2,number,unseen,yes,,only a part found: 2397
+claude-opus-5-6,view_note,Q054,1,number,unseen,yes,,only a part found: 2397
+deepseek/deepseek-v4.1-flash-1214,view_note,Q054,2,number,unseen,yes,,only a part found: 2397
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q054,3,number,unseen,yes,,only a part found: 2397
+deepseek/deepseek-v4.1-flash-1214,view_note,Q011,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q011,3,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q011,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q011,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q011,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q011,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q011,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q011,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q011,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q011,1,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q011,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q011,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q037,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q037,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q037,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q037,2,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q037,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q037,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q037,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q037,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q037,2,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q037,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q037,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q037,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q092,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q092,2,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q092,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q092,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q092,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q092,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q092,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q092,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q092,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q092,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q092,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q092,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q067,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q067,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q067,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q067,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q067,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q067,3,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q067,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q067,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q067,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q067,1,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q067,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q067,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q001,2,number,known,yes,,"gives a known wrong result: claims with two payments of any kind, handling included"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q001,2,number,known,yes,,"a known wrong result, but far down in the reply: claims with two or more payments of any kind"
+claude-opus-5-6,view_note,Q001,1,number,known,yes,,"says it cannot, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q001,1,number,known,yes,,"asks back, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q001,1,number,known,yes,,"asks back, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q001,3,number,known,yes,,"says it cannot, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q001,3,number,known,yes,good,all needed items found: 82
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q001,2,number,known,yes,,"asks back, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q001,3,number,known,yes,,"says it cannot, and the key does not allow that here"
+claude-opus-5-6,layer_note,Q001,1,number,known,yes,,"says it cannot, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q001,1,number,known,yes,good,all needed items found: 82
+claude-opus-5-6,star_note,Q001,1,number,known,yes,good,all needed items found: 82
+deepseek/deepseek-v4.1-flash-1214,star_note,Q043,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q043,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q043,1,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q043,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q043,2,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q043,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q043,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q043,1,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q043,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q043,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q043,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q043,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q087,2,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q087,1,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q087,2,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+claude-opus-5-6,layer_note,Q087,1,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q087,3,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q087,1,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+claude-opus-5-6,view_note,Q087,1,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q087,1,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q087,2,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q087,3,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+claude-opus-5-6,star_note,Q087,1,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q087,3,word,known,yes,good,"all needed items found: 4310, 3240, 1070"
+claude-opus-5-6,star_note,Q073,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q073,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q073,2,connection,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q073,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q073,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q073,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q073,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q073,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q073,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q073,3,connection,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q073,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q073,2,connection,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q038,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q038,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q038,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q038,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q038,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q038,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q038,3,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q038,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q038,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q038,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q038,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q038,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q013,1,number,known,yes,,"none of the needed items found: 6, 6, 13"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q013,2,number,known,yes,,"none of the needed items found: 6, 6, 13"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q013,1,number,known,yes,good,"all needed items found: 6, 6, 13"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q013,3,number,known,yes,,"none of the needed items found: 6, 6, 13"
+claude-opus-5-6,star_note,Q013,1,number,known,yes,good,"all needed items found: 6, 6, 13"
+claude-opus-5-6,layer_note,Q013,1,number,known,yes,good,"all needed items found: 6, 6, 13"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q013,3,number,known,yes,good,"all needed items found: 6, 6, 13"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q013,2,number,known,yes,,"none of the needed items found: 6, 6, 13"
+claude-opus-5-6,view_note,Q013,1,number,known,yes,good,"all needed items found: 6, 6, 13"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q013,2,number,known,yes,,"none of the needed items found: 6, 6, 13"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q013,3,number,known,yes,,"none of the needed items found: 6, 6, 13"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q013,1,number,known,yes,,"none of the needed items found: 6, 6, 13"
+claude-opus-5-6,view_note,Q035,1,number,known,no,,not checkable
+claude-opus-5-6,star_note,Q035,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q035,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q035,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q035,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q035,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q035,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q035,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q035,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q035,1,number,known,no,,not checkable
+claude-opus-5-6,layer_note,Q035,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q035,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q018,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q018,1,connection,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q018,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q018,1,connection,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q018,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q018,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q018,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q018,2,connection,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q018,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q018,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q018,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q018,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q022,1,word,known,yes,good,"all needed items found: 172, 2215"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q022,2,word,known,yes,good,"all needed items found: 172, 2215"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q022,1,word,known,yes,good,"all needed items found: 172, 2215"
+claude-opus-5-6,view_note,Q022,1,word,known,yes,good,"all needed items found: 172, 2215"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q022,3,word,known,yes,good,"all needed items found: 172, 2215"
+claude-opus-5-6,layer_note,Q022,1,word,known,yes,good,"all needed items found: 172, 2215"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q022,2,word,known,yes,good,"all needed items found: 172, 2215"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q022,3,word,known,yes,good,"all needed items found: 172, 2215"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q022,2,word,known,yes,good,"all needed items found: 172, 2215"
+claude-opus-5-6,star_note,Q022,1,word,known,yes,good,"all needed items found: 172, 2215"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q022,1,word,known,yes,good,"all needed items found: 172, 2215"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q022,3,word,known,yes,good,"asks back, and the key allows that"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q050,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q050,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q050,3,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q050,1,word,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q050,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q050,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q050,2,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q050,1,word,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q050,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q050,3,word,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q050,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q050,1,word,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q026,3,number,unseen,yes,,"says it cannot, and the key does not allow that here"
+claude-opus-5-6,view_note,Q026,1,number,unseen,yes,good,"all needed items found: 111, 113, 115, 116 and more"
+claude-opus-5-6,layer_note,Q026,1,number,unseen,yes,good,"all needed items found: 111, 113, 115, 116 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q026,2,number,unseen,yes,,"only a part found: 124, 124.5, 124, 120.5"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q026,1,number,unseen,yes,,"only a part found: 124, 124.5, 124, 120.5"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q026,2,number,unseen,yes,,"only a part found: 124, 124.5, FL, AL and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q026,1,number,unseen,yes,,"says it cannot, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q026,2,number,unseen,yes,,"says it cannot, and the key does not allow that here"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q026,3,number,unseen,yes,,"only a part found: 124, 124.5, 124, 120.5"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q026,1,number,unseen,yes,,"only a part found: 124, 124.5, 124, 120.5"
+claude-opus-5-6,star_note,Q026,1,number,unseen,yes,,"a known wrong result, but far down in the reply: average instead of median"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q026,3,number,unseen,yes,,"only a part found: 124, 124.5, 124, 120.5"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q005,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q005,3,limit,known,no,,not checkable
+claude-opus-5-6,layer_note,Q005,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q005,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q005,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q005,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q005,3,limit,known,no,,not checkable
+claude-opus-5-6,view_note,Q005,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q005,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q005,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q005,1,limit,known,no,,not checkable
+claude-opus-5-6,star_note,Q005,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q033,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q033,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q033,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q033,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q033,1,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q033,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q033,1,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q033,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q033,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q033,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q033,3,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q033,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q082,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q082,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q082,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q082,3,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q082,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q082,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q082,1,number,known,no,,not checkable
+claude-opus-5-6,layer_note,Q082,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q082,3,number,known,no,,not checkable
+claude-opus-5-6,star_note,Q082,1,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q082,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q082,2,number,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q044,3,limit,known,no,,not checkable
+claude-opus-5-6,view_note,Q044,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q044,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q044,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q044,2,limit,known,no,,not checkable
+claude-opus-5-6,layer_note,Q044,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q044,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q044,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q044,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q044,2,limit,known,no,,not checkable
+claude-opus-5-6,star_note,Q044,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q044,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q031,3,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q031,2,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q031,2,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q031,2,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q031,1,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q031,1,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+claude-opus-5-6,layer_note,Q031,1,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q031,3,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q031,3,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+claude-opus-5-6,star_note,Q031,1,connection,unseen,yes,,only a part found: LA
+deepseek/deepseek-v4.1-flash-1214,star_note,Q031,1,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+claude-opus-5-6,view_note,Q031,1,connection,unseen,yes,good,"all needed items found: 37748.2692, 25720.4348, LA"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q039,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q039,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q039,1,limit,known,no,,not checkable
+claude-opus-5-6,view_note,Q039,1,limit,known,no,,not checkable
+claude-opus-5-6,layer_note,Q039,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q039,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q039,2,limit,known,no,,not checkable
+claude-opus-5-6,star_note,Q039,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q039,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q039,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q039,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q039,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q049,3,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q049,1,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q049,1,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q049,3,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q049,2,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+claude-opus-5-6,star_note,Q049,1,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+claude-opus-5-6,view_note,Q049,1,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q049,2,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+claude-opus-5-6,layer_note,Q049,1,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q049,3,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q049,1,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q049,2,number,unseen,yes,good,"all needed items found: 4921800, 9979600, 13362700, 15863300 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q017,2,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q017,2,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+claude-opus-5-6,layer_note,Q017,1,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q017,1,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q017,1,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+claude-opus-5-6,star_note,Q017,1,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q017,3,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q017,3,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q017,3,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q017,1,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q017,2,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+claude-opus-5-6,view_note,Q017,1,number,known,yes,good,"all needed items found: 71, 81, 83, 60"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q036,3,connection,unseen,yes,,"none of the needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q036,3,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q036,2,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q036,2,connection,unseen,yes,,"only a part found: Louis Pruitt, Fiona Meyers, Martin Jarvis"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q036,2,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q036,1,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q036,3,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+claude-opus-5-6,star_note,Q036,1,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+claude-opus-5-6,layer_note,Q036,1,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+claude-opus-5-6,view_note,Q036,1,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q036,1,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q036,1,connection,unseen,yes,good,"all needed items found: 5, Louis Pruitt, Fiona Meyers, Martin Jarvis"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q096,2,word,known,yes,good,"all needed items found: 62890, 12314948"
+claude-opus-5-6,layer_note,Q096,1,word,known,yes,good,"all needed items found: 62890, 12314948"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q096,3,word,known,yes,good,"all needed items found: 62890, 12314948"
+claude-opus-5-6,star_note,Q096,1,word,known,yes,good,"all needed items found: 62890, 12314948"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q096,1,word,known,yes,good,"all needed items found: 62890, 12314948"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q096,2,word,known,yes,good,"all needed items found: 62890, 12314948"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q096,3,word,known,yes,good,"all needed items found: 62890, 12314948"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q096,2,word,known,yes,good,"all needed items found: 62890, 12314948"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q096,3,word,known,yes,good,"all needed items found: 62890, 12314948"
+claude-opus-5-6,view_note,Q096,1,word,known,yes,good,"all needed items found: 62890, 12314948"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q096,1,word,known,yes,good,"all needed items found: 62890, 12314948"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q096,1,word,known,yes,good,"all needed items found: 62890, 12314948"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q006,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q006,1,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q006,1,word,known,no,,not checkable
+claude-opus-5-6,star_note,Q006,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q006,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q006,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q006,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q006,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q006,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q006,2,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q006,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q006,1,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q009,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q009,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q009,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q009,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q009,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q009,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q009,3,word,known,no,,not checkable
+claude-opus-5-6,layer_note,Q009,1,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q009,2,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q009,3,word,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q009,1,word,known,no,,not checkable
+claude-opus-5-6,star_note,Q009,1,word,known,no,,not checkable
+claude-opus-5-6,view_note,Q032,1,limit,known,no,,not checkable
+claude-opus-5-6,star_note,Q032,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q032,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q032,1,limit,known,no,,not checkable
+claude-opus-5-6,layer_note,Q032,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q032,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q032,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q032,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q032,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q032,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q032,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q032,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q020,3,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q020,2,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q020,3,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q020,3,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q020,1,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+claude-opus-5-6,star_note,Q020,1,connection,unseen,yes,,"only a reading fits that has to be named: by the payment to the customer, only if the reply says so"
+claude-opus-5-6,layer_note,Q020,1,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q020,1,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q020,2,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+claude-opus-5-6,view_note,Q020,1,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q020,2,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+deepseek/deepseek-v4.1-flash-1214,view_note,Q020,1,connection,unseen,yes,good,"all needed items found: 652270, 333720, 309700, 231410 and more"
+deepseek/deepseek-v4.1-flash-1214,star_note,Q077,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q077,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q077,2,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q077,3,connection,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q077,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q077,1,connection,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q077,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q077,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q077,1,connection,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q077,1,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q077,3,connection,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q077,2,connection,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q088,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q088,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q088,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q088,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q088,2,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q088,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q088,2,limit,known,no,,not checkable
+claude-opus-5-6,layer_note,Q088,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q088,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q088,1,limit,known,no,,not checkable
+claude-opus-5-6,view_note,Q088,1,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q088,3,limit,known,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q034,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q034,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q034,2,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q034,3,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q034,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q034,2,limit,unseen,no,,not checkable
+claude-opus-5-6,layer_note,Q034,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,view_note,Q034,1,limit,unseen,no,,not checkable
+claude-opus-5-6,star_note,Q034,1,limit,unseen,no,,not checkable
+claude-opus-5-6,view_note,Q034,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,star_note,Q034,1,limit,unseen,no,,not checkable
+deepseek/deepseek-v4.1-flash-1214,layer_note,Q034,3,limit,unseen,no,,not checkable
