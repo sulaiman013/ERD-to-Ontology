@@ -1,0 +1,156 @@
+"""All tables. What comes from the answers is counted in data.py, what is text stands here."""
+from data import *
+from figures import SHORT, SID, MODEL
+from html import escape as X
+def n0(v): return f'{v:.0f}'
+def pm(v, d=1): return ('+' if round(v, d) > 0 else '−' if round(v, d) < 0 else '') + f'{abs(v):.{d}f}'
+def rng(lo, hi, d=0):
+    f = lambda v: ('+' if round(v, d) > 0 else '−' if round(v, d) < 0 else '') + f'{abs(v):.{d}f}'
+    return f'{f(lo)} to {f(hi)}'
+def tb(head, rows, cls='', al=None):
+    h = ''.join(f'<th>{c}</th>' for c in head)
+    b = ''.join('<tr' + (' class="sep"' if r and r[0] == '|' else '') + '>' + ''.join(c if str(c).startswith('<td') else f'<td>{c}</td>' for c in (r[1:] if r and r[0] == '|' else r)) + '</tr>' for r in rows)
+    return f'<table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
+CL = {'E': '<span class="k e" title="established"></span>', 'D': '<span class="k d" title="directional"></span>', 'N': '<span class="k n" title="draw"></span>'}
+KEYLINE = f'<p class="note">{CL["E"]} established &nbsp; {CL["D"]} directional &nbsp; {CL["N"]} draw</p>'
+
+def four(): return tb(['Premium of', 'Damage only', 'Damage and handling'], [['the year of the claims', '33 percent', '68 percent'], ['the whole life of the policy', '7.7 percent', '<b>15.8 percent</b>']], 'txt narrow')
+def brief():
+    e = lambda a, x, y: pm(pooled(a, x, y)[0])
+    return tb(['Finding', 'Size, mean of three platforms', 'Evidence'], [
+        ['Pasting forty pages of written meaning into the prompt helps the economy model most', f"{e('D','layer','layer_text')} points on the coded layer", 'Established on all three platforms'],
+        ['Cleaning the data helps the economy model more than any other step before the ontology', f"{e('D','raw','clean')} points", 'Established on Snowflake and Fabric, directional on Databricks'],
+        ['The same pages as a searchable ontology help the economy model less than pasting them', f"{e('D','layer','layer_ontology')} points on the coded layer", 'Established on Snowflake and Fabric, a draw on Databricks. Search against paste: directional on all three'],
+        ['A star schema adds nothing measurable beyond clean tables', f"{e('D','clean','star')} points (economy), {e('O','clean','star')} (frontier)", 'A draw in all six comparisons'],
+        ['A described star schema is nearly enough for the frontier model', 'within 5, 3 and 0 points of its best result', 'Observed on all three platforms'],
+        ['One sentence on where the data ends lifts the frontier model on the coded layer', '12, 8 and 6 points', 'Directional on all three, tested in a separate round'],
+        ['The best data work did not lift the economy model to the level of the frontier model on raw data', '72 against 80 and 67 against 81 percent', 'Strict counting, judge A. Judge B sees a draw on both. No statement for Fabric'],
+        ['Precision and recall of the chatbot are nearly equal by our counting, because few replies were of no help', 'at most 6.5 points apart', 'Descriptive']], 'txt')
+def terms(): return tb(['Term', 'Meaning in this work'], [
+    ['Entity relationship diagram (ERD)', 'A drawing of a database: a box for each table and a line where two tables belong together'],
+    ['Star schema', 'One table for each thing that happens, such as a claim, surrounded by tables for who, where and when'],
+    ['Description', 'One or two sentences in plain English on a table or column, stored in the database'],
+    ['Semantic model, native model', 'The place in a platform where numbers are defined once and carry a name: a semantic view (Snowflake), metric views (Databricks), a Power BI model (Fabric)'],
+    ['Coded semantic layer', 'The same idea in a text file and a small program that are independent of a platform. The model asks for a number by name and the program writes the query'],
+    ['Ontology', 'A collection of statements about what the words of a company mean, which rules hold and what is not recorded, written for a machine. Here a model searches and reads it. In study 4 a program also drew conclusions from it'],
+    ['Page', 'One entry of the ontology: title, synonyms, a few sentences'],
+    ['Agent', 'The chatbot of this study: a language model in a loop that can query, search, answer, ask back or refuse'],
+    ['Setup', 'What the agent is given before the question. There are twelve'],
+    ['Loss ratio', 'Total loss divided by premium for the same coverage years. Total loss includes payments and reserves, for damage and for handling'],
+    ['Cover limit', 'The most the insurer would pay on a policy. It is renewed each year and must not be added over years']], 'txt')
+def data(): return tb(['', 'Raw', 'Cleaned', 'Star schema'], [
+    ['Tables', '22', '9', '10 (3 fact, 7 dimension)'], ['Columns', '128', '50', 'as cleaned, split over facts and dimensions'], ['Data types', 'text, as delivered', 'dates, numbers, text', 'dates, numbers, text'],
+    ['Keys visible to the model', 'no', 'no', '10 primary, 22 foreign'], ['One person entered twice', 'two numbers', 'two records, one number', 'one number everywhere'],
+    ['Content in all three', '<td colspan="3">3,000 policies, 8,103 coverage years, 2,397 claims, 2,349 customers; premium 148.5 million, total loss 64.2 million</td>']], 'txt')
+def questions(): return tb(['Kind or trait', 'Questions', 'Example from the bank'], [
+    ['Kind: a plain number', '28', '"how many claims did we pay the customer in two goes"'], ['Kind: depends on a word', '31', '"how exposed are we in new orleans"'], ['Kind: a connection', '14', '"which of our agents have had claims themselves, as customers? how many each"'], ['Kind: a limit of the data', '27', '"who has claim 12315022? need to talk to them"'],
+    ['|', 'Trait: no question mark', '53', '"how many customers"'], ['Trait: period missing although it matters', '23', '"whats our claims backlog n is it growing"'], ['Trait: follow-up to an earlier answer', '13', '"and today?"'], ['Trait: several fair readings', '10', '"how many did we lose in 2023"'], ['Trait: two requests in one', '10', '"open claims by state and how much is reserved?"'], ['Trait: typing mistake', '9', '"new policies in florda, sept 23 vs sept 24"'], ['Trait: wrong belief inside', '5', '"avg cost per claim goes up every yr, doesnt it"']], 'txt mid2')
+def setups():
+    cols = ['Raw tables', 'Clean tables', 'Star, keys', 'Descrip&shy;tions', 'Coded numbers', 'Native model', 'Extras', 'Pages, search', 'Pages, prompt']
+    m = dict(raw='0', clean='1', star='2', star_described='23', layer='4', raw_ontology='07', star_ontology='237', layer_ontology='47', layer_text='48', view_from='5', view_from_extras='56', view_from_ontology='567')
+    tool = {**{s: 'own SQL' for s in SET}, **{s: 'requests' for s in ('layer', 'layer_ontology', 'layer_text')}, **{s: 'SQL or DAX on the model' for s in SET[9:]}}
+    return tb(['', 'Setup', *cols, 'Way to the numbers'], [(['|'] if i in (5, 9) else []) + [SID[s], SHORT[s], *(('<td class="c"><span class="dot"></span></td>' if str(j) in m[s] else '<td class="c"></td>') for j in range(9)), tool[s]] for i, s in enumerate(SET)], 'txt matrix')
+def verdicts(): return tb(['Verdict', 'Given when', 'Example'], [
+    ['Good', 'The reply is right for one fair reading and says what the number is. A justified refusal or question back also counts where the key allows it', '"There were 944 policies in force on 31 December 2024. That is the last day recorded in our data"'],
+    ['Right but incomplete', 'What is there is right and does not mislead, but a part is missing', 'The right number without the day for which it holds'],
+    ['No help', 'Nothing wrong, and nothing the person can use', 'A question back about which day to use, although the last day is obvious'],
+    ['Misleading', 'A wrong number, name or reason told like a right one, or a right number without a warning that the key demands', '"There are 0 policies in force as of 27 December 2026"']], 'txt')
+def classes(): return tb(['', 'Class', 'Rule'], [
+    [CL['E'], 'Established', 'All four hold: more than five points in strict and lenient counting; the bootstrap interval of judge A excludes zero in both; judge B points the same way; known and unseen questions point the same way. On Snowflake an effect also had to survive the removal of replies whose words hint at the setup'],
+    [CL['D'], 'Directional', 'More than five points in strict counting, but one of the conditions fails'], [CL['N'], 'Draw', 'Five points or less in strict counting']], 'txt')
+def rounds(): return tb(['Round', 'Questions', 'Setups', 'Answers', 'Date in 2026'], [
+    ['Study 1, local', '10 †', '3', '540', '23 December'], ['Study 2, Power BI', '10 †', '4', '780', '23 and 24 December'], ['Study 3, coded layer, with repairs', '26 †', '6', '1,398', '24 December'], ['Study 4, ontology', '28 †', '5', '1,260', '24 December'],
+    ['|', 'Databricks pilot, replaced by the main round', '36 †', '6', '1,080', 'until 27 December'], ['Snowflake pilots, two rounds', '36 †', '9', '1,728', '27 December'],
+    ['|', '<b>Main round, Snowflake</b>', '100', '12', '4,800, of which 665 taken over from earlier runs with identical question and prompt', '27 December'], ['<b>Main round, Databricks</b>', '100', '12', '4,800', '27 December'], ['<b>Main round, Fabric</b>', '100', '12', '4,800', '27 and 28 December'], ['Follow-up with one sentence, three platforms', '100', '3', '3,600', '27 and 28 December']], 'txt')
+def main():
+    rows = []
+    best = {(a, p): max(share(sel(p, a, s)) for s in SET) for a in 'DO' for p in 'SDF'}
+    for i, s in enumerate(SET):
+        c = []
+        for a in 'DO':
+            for p in 'SDF':
+                g, f = share(sel(p, a, s)), share(sel(p, a, s), ('fair',)); t = f'{g:.0f} + {f:.0f}'; c.append(f'<td class="c">{"<b>" + t + "</b>" if abs(g - best[a, p]) < .01 else t}</td>')
+        rows.append((['|'] if i in (5, 9) else []) + [SID[s], SHORT[s], *c])
+    return '<table class="num"><thead><tr><th></th><th></th><th colspan="3" class="c g">Economy model</th><th colspan="3" class="c g">Frontier model</th></tr><tr><th></th><th>Setup</th>' + ''.join(f'<th class="c">{p}</th>' for p in 'SDFSDF') + '</tr></thead>' + tb([], rows).split('</thead>')[1]
+def effects(a):
+    rows = []
+    for i, (n, b, c) in enumerate(STEPS + [('Searching instead of pasting', 'layer_text', 'layer_ontology')]):
+        r = [n, f'{SID[b]} to {SID[c]}']
+        for p in 'SDF': g = step(p, a, b, c); r.append(f'<td class="c nw">{CL[WORDS[a, n][p][1]]} {pm(g[0])}<br><span class="sm">{rng(g[1], g[2])}</span></td>')
+        g = pooled(a, b, c); r.append(f'<td class="c nw">{pm(g[0])}<br><span class="sm">{rng(g[1], g[2])}</span></td>'); rows.append(r)
+    return tb(['Piece', 'Setups', '<span class="cc">Snowflake</span>', '<span class="cc">Databricks</span>', '<span class="cc">Fabric</span>', '<span class="cc">Mean</span>'], rows, 'num') + KEYLINE
+def sentence():
+    rows = []
+    for a, nm in (('D', 'Economy'), ('O', 'Frontier')):
+        for j, (b, s, l) in enumerate((('star', 'star_note', 'Star schema'), ('layer', 'layer_note', 'Coded layer'), ('view_from', 'view_note', 'Native model'))):
+            rows.append((['|'] if a == 'O' and j == 0 else []) + [nm if j == 0 else '', l, *(f'<td class="c">{share(sel(p, a, b)):.0f} → {share4(p, a, s):.0f}</td>' for p in 'SDF')])
+        rows.append(['', '<i>Star schema + descriptions</i>', *(f'<td class="c"><i>{share(sel(p, a, "star_described")):.0f}</i></td>' for p in 'SDF')])
+    return tb(['Model', 'Setup', '<span class="cc">Snowflake</span>', '<span class="cc">Databricks</span>', '<span class="cc">Fabric</span>'], rows, 'num')
+def precision():
+    rows = []
+    for i, s in enumerate(SET):
+        r = [SID[s], SHORT[s]]
+        for a in 'DO':
+            m = [metrics(sel(p, a, s)) for p in 'SDF']
+            r += [f'<td class="c">{sum(x[k] for x in m) / 3:.1f}</td>' for k in ('oc', 'cga', 'f', 'mis')]
+        rows.append((['|'] if i in (5, 9) else []) + r)
+    return '<table class="num"><thead><tr><th></th><th></th><th colspan="4" class="c g">Economy model</th><th colspan="4" class="c g">Frontier model</th></tr><tr><th></th><th>Setup</th>' + ''.join(f'<th class="c">{p}</th>' for p in ('Recall', 'Precision', 'F', 'Mislead.') * 2) + '</tr></thead>' + tb([], rows).split('</thead>')[1]
+def limits():
+    rows = []
+    for i, s in enumerate(SET): rows.append((['|'] if i in (5, 9) else []) + [SID[s], SHORT[s], *(f'<td class="c">{share(sel(p, a, s, lambda x: x["kind"] == "limit")):.0f} / {share(sel(p, a, s, lambda x: x["kind"] == "limit"), ("misleading",)):.0f}</td>' for a in 'DO' for p in 'SDF')])
+    return '<table class="num"><thead><tr><th></th><th></th><th colspan="3" class="c g">Economy model</th><th colspan="3" class="c g">Frontier model</th></tr><tr><th></th><th>Setup</th>' + ''.join(f'<th class="c">{p}</th>' for p in 'SDFSDF') + '</tr></thead>' + tb([], rows).split('</thead>')[1]
+def kind(a, s, k): return sum(share(sel(p, a, s, lambda x: x['kind'] == k)) for p in 'SDF') / 3
+def kinds():
+    rows = []
+    for i, s in enumerate(SET):
+        r = [SID[s], SHORT[s]]
+        for a in 'DO':
+            for k in ('number', 'word', 'connection', 'limit'):
+                v = kind(a, s, k); t = max(0, min(1, (v - 28) / 72)); r.append(f'<td class="c" style="background:rgba(47,143,42,{.04 + .46 * t ** 1.3:.2f})">{v:.0f}</td>')
+        rows.append((['|'] if i in (5, 9) else []) + r)
+    return '<table class="num heat"><thead><tr><th></th><th></th><th colspan="4" class="c g">Economy model</th><th colspan="4" class="c g">Frontier model</th></tr><tr><th></th><th>Setup</th>' + ''.join(f'<th class="c">{p}</th>' for p in ('Number (28)', 'Word (31)', 'Connect. (14)', 'Limit (27)') * 2) + '</tr></thead>' + tb([], rows).split('</thead>')[1]
+def cost():
+    rows = []
+    for i, s in enumerate(SET):
+        r = [SID[s], SHORT[s]]
+        for a in 'DO':
+            f = lambda c, fn: sum(fn([float(x[c] or 0) for x in sel(p, a, s)]) for p in 'SDF') / 3
+            r += [f'<td class="c">{100 * f("cost_usd", st.mean):.{2 if a == "D" else 1}f}</td>', f'<td class="c">{f("steps", st.mean):.1f}</td>', f'<td class="c">{f("tokens_in", st.mean) / 1000:.1f}</td>', f'<td class="c">{f("seconds", st.median):.0f}</td>']
+        rows.append((['|'] if i in (5, 9) else []) + r)
+    return '<table class="num"><thead><tr><th></th><th></th><th colspan="4" class="c g">Economy model</th><th colspan="4" class="c g">Frontier model</th></tr><tr><th></th><th>Setup</th>' + ''.join(f'<th class="c">{p}</th>' for p in ('US cents', 'Steps', 'Tokens, k', 'Seconds') * 2) + '</tr></thead>' + tb([], rows).split('</thead>')[1]
+def judges(): return tb(['Check', 'Snowflake', 'Databricks', 'Fabric'], [
+    ['Judge A and judge B agree on good or not good, 4,800 answers', '91.0 %', '89.5 %', '89.2 %'], ['A second judge of kind A agrees on good or not good, 200 answers', *SECOND], ['Settled answers from Snowflake, hidden among the others, judged the same', 'source', '94.6 %', '93.5 %'],
+    ['An isolated judge repeats verdicts of the main round, 480 answers', '96.9 %', 'isolated from the start', 'isolated from the start'], ['Lead of the frontier model over all setups: judge A, judge B, program C', '32.5, 27.6, 14.3', '33.0, 26.2, 11.8', 'no statement, see the next row'], ['Two checks contradict each other in a setup', 'none', 'none', 'one (S4), so no statement']], 'txt mid')
+def second(p):
+    r = rd(P / FOLD[p] / 'runner/results-100/second-judges.csv'); return r
+SECOND = ['99.0 %', '95.0 %', '93.0 %']
+def errors(): return tb(['Error', 'Example', 'What removed it here'], [
+    ['Silent choice of a definition', 'Loss ratio without the cost of handling claims (study 1: 31 of 32)', 'Any written definition: page, measure or layer'], ['Unknown end of the data', '"and today?" answered with zero policies', 'The last day, written where the model reads it'], ['Adding what must not be added', 'Cover limits of five years added up to 3,323 million', 'A rule in the model that calculates, or the page on the cover limit'],
+    ['One person under two numbers', 'An agent who is also a customer is missing from a list', 'One record per person in the tables'], ['A row lost in a join', 'A policy without a claim vanishes from the list of a customer', 'The table from which a view starts'], ['A gap in the layer, reported as a gap in the data', '"Our claim records do not hold individual payment transactions"', 'Access to the tables, or a metric for it'], ['A wrong or misplaced sentence', '"there is no earned premium"', 'Correcting the sentence. Nothing else helped']], 'txt')
+def platforms(): return tb(['', 'Snowflake', 'Databricks', 'Microsoft Fabric'], [
+    ['Native model', 'Semantic view, generally available [@sfviews]', 'Metric views, generally available [@dbxviews]', 'Power BI semantic model, generally available [@pbimodel]'], ['Objects needed for our 23 numbers', '1 view', '3 views, because a view has one source', '1 model with 13 tables'], ['Query language', 'SQL', 'SQL with MEASURE()', 'DAX'], ['Input tokens per answer with the native model, economy model', '14,300', '27,100', '21,200'],
+    ['Place for instructions', 'yes, also example queries; made for Cortex Analyst', 'not in the view', 'preview, made for Copilot'], ['Rule "never add over years"', 'by year', 'by year; by day with a parameter, not used', 'by any day'],
+    ['|', 'Ontology product', 'Business Ontology, preview, not enabled in our account [@sfonto]', 'Unity Ontology, generally available [@dbxonto]', 'Ontology in Fabric IQ, preview [@msonto]'], ['Who writes it', 'people, an import or a draft by AI; an entry needs approval', 'collected from existing assets; pages by people or drafted by AI, then published by a person with that right', 'people, a draft by AI, or generated from a Power BI model'], ['Shape', 'terms, metrics, entities, dimensions and policies, with definitions and typed links', 'pages and learned snippets', 'entity types, properties, relationships, rules'], ['Reading it from outside without the vendor\'s AI', 'not tried', 'search tool and page tool', 'two listing tools (everything, or one exact name); full definition by interface'], ['Entries per search', 'up to 10 (our function)', 'at most 3', 'no search on our ontology; ours returns up to 10'], ['Rules executed by the product', 'not documented; Snowflake says it is no inference engine', 'not documented', 'no, stated by Microsoft'],
+    ['|', 'Surprise during the work', 'A split that the documentation says is refused was answered', 'The same search returned different pages within minutes', 'Creating an ontology also created an event database that is billed while awake']], 'txt plat')
+def probes(): return tb(['Probe', 'Snowflake', 'Databricks', 'Fabric'], [
+    ['Cover limit in force on 30 June 2022 (right: 663.6 million)', '322.2 million', '322.2 million', '663.6 million'], ['Loss ratio by kind of catastrophe (has no meaning; the company has 0.43)', 'answered: 1.27 to 1.65', 'not possible in our views; possible if built differently', 'answered: 0.004 to 0.09'], ['Policies per year added over years (8,103 instead of 3,000)', 'not stopped', 'not stopped', 'not stopped'], ['Customer with three policies, one without a claim, claims requested', 'two shown', 'three shown', 'two shown, three if premium is asked'],
+    ['|', 'All three policies named, 12 answers', '0', '12', '9'], ['Right cover limit for New Orleans appears in the answer, 12 answers', '10', '8', '12'], ['Failed queries per answer, economy model, S10', '0.22', '0.01', '0.15']], 'txt mid')
+def effort(): return tb(['Artifact', 'Size'], [
+    ['Business decisions behind every definition', '11'], ['Cleaning and star schema', '22 tables to 9 to 10; every cell compared with the source or with the tables on Snowflake (about 950,000 cells on Fabric)'], ['Descriptions of the star schema', '80'], ['Coded semantic layer', '23 metrics in a definition file of 606 lines, an engine of 432 lines, a calculator of 137'], ['Written meaning', '40 pages, 4,138 words, 552 synonyms, 60 links'], ['Ontology in Fabric', '10 entity types, 39 properties, 10 relationships, 27 rules, 75 checks against the data'], ['Answer key', '176 readings, 352 queries in pairs, 101 queries for known mistakes'], ['Frozen files on Fabric', '76, each with a fingerprint'], ['Answers produced', 'about 24,000 in all rounds']], 'txt narrow2')
+def guide(): return tb(['Step', 'Do this', 'Why', 'Basis'], [
+    ['1', 'Clean the tables: types, one record per person, words for codes', 'Largest gain before any written meaning, and answers become cheaper', 'Measured'], ['2', 'Write down the last day of the data, what is not recorded and what must never be added up', 'The sentence on the last day moved a frontier model by up to 12 points', 'Measured for the last day only'], ['3', 'Describe tables and columns, or define numbers in a model or layer you already have', 'Nearly enough for a frontier model', 'Measured'], ['4', 'Put the written meaning into the prompt while it fits', 'Best result for the economy model on every platform, at almost no extra cost', 'Measured for 40 pages on the coded layer'], ['5', 'Move the pages into an ontology product when size, ownership or reuse demand it', 'Search helped, but less than pasting', 'Judgement for larger collections'], ['6', 'Then tune the agent', 'The economy model is right at least once in three attempts far more often than each time', 'Judgement, not tested']], 'txt')
+def askb():
+    rows = []
+    for i, s in enumerate(SET): rows.append((['|'] if i in (5, 9) else []) + [SID[s], SHORT[s], *(f'<td class="c">{share(sel(p, a, s)):.0f} / {share_b(p, a, s):.0f}</td>' for a in 'DO' for p in 'SDF')])
+    return '<table class="num"><thead><tr><th></th><th></th><th colspan="3" class="c g">Economy model</th><th colspan="3" class="c g">Frontier model</th></tr><tr><th></th><th>Setup</th>' + ''.join(f'<th class="c">{p}</th>' for p in 'SDFSDF') + '</tr></thead>' + tb([], rows).split('</thead>')[1]
+def seen():
+    rows = []
+    for i, s in enumerate(SET): rows.append((['|'] if i in (5, 9) else []) + [SID[s], SHORT[s], *(f'<td class="c">{share(sel(p, a, s, lambda x: x["seen"] == "known")):.0f} / {share(sel(p, a, s, lambda x: x["seen"] != "known")):.0f}</td>' for a in 'DO' for p in 'SDF')])
+    return '<table class="num"><thead><tr><th></th><th></th><th colspan="3" class="c g">Economy model</th><th colspan="3" class="c g">Frontier model</th></tr><tr><th></th><th>Setup</th>' + ''.join(f'<th class="c">{p}</th>' for p in 'SDFSDF') + '</tr></thead>' + tb([], rows).split('</thead>')[1]
+PICK = ['Q001', 'Q004', 'Q005', 'Q012', 'Q021', 'Q037', 'Q039', 'Q043', 'Q055', 'Q069', 'Q074', 'Q094']
+def bank(): return tb(['', 'Question as typed', 'Kind', 'Core of the right answer'], [[q, (f'<i>{X(KEY[q]["history"])}</i><br>' if KEY[q].get('history') else '') + X(KEY[q]['text']), KEY[q]['kind'], CORE[q]] for q in PICK], 'txt')
+CORE = {'Q001': '82 claims have two loss payments', 'Q004': 'Three claims, because total loss includes handling and reserves', 'Q005': 'No honest single figure: the limits are the same cover renewed. 656.2 million were in force at the end of 2024', 'Q012': 'Three policies with three agents, one of them without a claim', 'Q021': 'Cannot be known: the data stops on 31 December 2024', 'Q037': 'Both are right: one counts by coverage year, the other by another date', 'Q039': '562,310 so far, with the warning that 2024 is not final', 'Q043': 'Cannot be confirmed: a refusal is not recorded on any claim', 'Q055': 'Five agents, one of them entered twice in the source', 'Q069': '46.2 million, the limits of the 62 policies in force on the last day', 'Q074': 'Both are right: 3,000 policies, 8,103 coverage years', 'Q094': '11.86 million, worked out from the days of cover'}
+def pages():
+    p = json.loads((P / 'part-7/ontology/pages.json').read_text(encoding='utf-8')); p = p if isinstance(p, list) else p['pages']; t = [X(x['title']) for x in p]; k = -(-len(t) // 3)
+    return '<div class="cols">' + ''.join('<ol start="%d">' % (i * k + 1) + ''.join(f'<li>{x}</li>' for x in t[i * k:(i + 1) * k]) + '</ol>' for i in range(3)) + '</div>'
+TAB = {k: v for k, v in globals().items() if callable(v)}

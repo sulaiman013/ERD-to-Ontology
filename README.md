@@ -18,6 +18,8 @@ It is the code behind a blog series on [sulaimanahmed.dev](https://sulaimanahmed
 | [7](part-7) | Every piece of data work alone and mixed, in Snowflake, with 100 questions | good answers of 100, cheap model and expensive model: raw data 44 and 80, cleaned data 55 and 88, star schema with descriptions 59 and 92, with the ontology 69 and 97 | [read](https://sulaimanahmed.dev/blog/snowflake-chatbot-data-model-semantic-layer-ontology) |
 | [8](fabric-100) | Every piece of data work alone and mixed, in Microsoft Fabric, with an ontology of things, lines and rules | good answers of 100, cheap model: raw data 40, cleaned data 55, my layer 52, with the ontology 61, with the same pages as text 70. Expensive model: 82, 89, 85, 84, 95 | [read](https://sulaimanahmed.dev/blog/microsoft-fabric-ontology-chatbot) |
 
+**[The ebook](https://sulaimanahmed.dev/ebook/from-erd-to-ontology)** puts all parts into one report, as a free PDF. The programs that count its numbers are in [ebook](ebook).
+
 **[The 100 questions](question%20bank.md)**, with their answers and four levels. **[How the test works](METHODOLOGY.md)**, with its weak spots.
 
 Do not compare the parts with each other: the questions get harder and the models change. The exception is Parts 6, 7 and 8. They got the same 100 questions, and up to five points between them mean nothing. All three side by side: [fabric-100](fabric-100).
@@ -31,6 +33,7 @@ Do not compare the parts with each other: the questions get harder and the model
 | `questions`, `answer_key` | The ten questions of Parts 1 and 2, their right answers, and 55 typical wrong ones, so that a mistake can be traced to its cause |
 | `question bank.md`, `questions-100` | The 100 questions of Parts 6, 7 and 8, to read and as a file for a program |
 | `part-1` to `part-4`, `part-6`, `databricks-100`, `part-7`, `fabric-100` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
+| `ebook` | The programs that count the tables and figures of the ebook, and a check against the published results |
 | `raw-answers.zip` in each of them | Every single answer, with the query, the rows that came back, the time and the cost |
 
 ## Set it up
