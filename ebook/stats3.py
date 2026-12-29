@@ -1,0 +1,82 @@
+"""Phase III, counted from the saved verdicts of Part 9 (folder part-9/answers) into stats3.json:   python stats3.py
+Same way of counting as in the results files of Part 9: every attempt counts once, and the ranges come from 5,000 draws of whole questions (whole conversations in the local exam).
+Three things cannot be counted from that folder and stand below with their source: the second company, program C on the known questions, and price and time."""
+import json, sys
+from collections import defaultdict
+from pathlib import Path
+import numpy as np
+from data import P, rd, END
+sys.stdout.reconfigure(encoding='utf-8')
+HERE = Path(__file__).resolve().parent; A9 = P / 'part-9/answers'
+VEN = {'S': 'snowflake', 'D': 'databricks', 'F': 'fabric'}; DS, OP = 'DeepSeek V4.1 Flash', 'Opus 5.6'
+OLD, NEW, FORM, LONG = 'old desk', 'repaired desk', 'repaired desk, order slip', 'old desk, longest thinking'
+R = {k: rd(A9 / f) for k, f in dict(known='the-100-questions.csv', opus='opus-at-the-repaired-desk.csv', long='control-longer-thinking.csv', words='in-new-words.csv', unseen='new-questions.csv', new75='75-new-questions.csv').items()}
+for x in R['unseen']: x.update(AI=DS, platform='local')
+for x in R['new75']: x.update(desk=FORM if x['way of asking'] == 'order slip' else NEW, program={'yes': 'good', 'no': 'not', '': ''}[x['right numbers in the reply (program)']])
+COL = {'A': 'verdict', 'B': 'second judge', 'C': 'program'}; GOOD, MILD, MIS = ('good',), ('good', 'fair'), ('misleading',)
+def rows(exam, ai, desk, p=None): return [x for x in R[exam] if x['AI'] == ai and x['desk'] == desk and (p is None or x['platform'] == VEN[p])]
+def level(some, j='A', ok=GOOD): v = [x[COL[j]] in ok for x in some if x[COL[j]]]; return 100 * sum(v) / len(v)
+def shift(one, other, j='A', ok=GOOD, times=5000):
+    """other minus one, in points, with the middle 95 percent"""
+    d = defaultdict(lambda: ([], []))
+    for side, some in enumerate((other, one)):
+        for x in some:
+            if x[COL[j]]: d[x['question']][side].append(x[COL[j]] in ok)
+    s = np.array([[sum(a), len(a), sum(b), len(b)] for _, (a, b) in sorted(d.items()) if a and b], float)
+    w = s[np.random.default_rng(2).integers(0, len(s), (times, len(s)))].sum(1); g = np.sort(100 * (w[:, 0] / w[:, 1] - w[:, 2] / w[:, 3])); t = s.sum(0)
+    return [float(100 * (t[0] / t[1] - t[2] / t[3])), float(g[int(.025 * times)]), float(g[int(.975 * times)])]
+def always(some):
+    d = defaultdict(list)
+    for x in some: d[x['question']].append(x['verdict'] == 'good')
+    return sum(all(v) for v in d.values())
+Z = dict(levels={}, effects={}, always={}, kinds={}, count={k: len(v) for k, v in R.items()})
+def lev(name, exam, ai, desk, js='AB'):
+    a = rows(exam, ai, desk); Z['levels'][name] = {**{j: level(a, j) for j in js}, **{j + 'L': level(a, j, MILD) for j in js if j != 'C'}, **{j + 'M': level(a, j, MIS) for j in js if j != 'C'}, 'n': len(a)}
+    if exam in ('known', 'opus'): Z['levels'][name] |= {j + p: level(rows(exam, ai, desk, p), j) for j in js for p in 'SDF'} | {'AM' + p: level(rows(exam, ai, desk, p), 'A', MIS) for p in 'SDF'}
+def eff(name, one, other, js='AB', each=False):
+    a, b = rows(*one), rows(*other); Z['effects'][name] = {**{j: shift(a, b, j) for j in js}, **{j + 'L': shift(a, b, j, MILD) for j in js if j != 'C'}, 'AM': shift(a, b, 'A', MIS), **({'BM': shift(a, b, 'B', MIS)} if 'B' in js else {})}
+    if each: Z['effects'][name] |= {j + p: shift(rows(*one, p), rows(*other, p), j) for j in js for p in 'SDF'}
+k, o, l, w, u, n = 'known', 'opus', 'long', 'words', 'unseen', 'new75'
+for a in ((OLD, 'old'), (NEW, 'new'), (FORM, 'form')): lev(f'known {a[1]}', k, DS, a[0]); lev(f'unseen {a[1]}', u, DS, a[0]); Z['always'][a[1]] = {p: always(rows(k, DS, a[0], p)) for p in 'SDF'}
+lev('known opus old', k, OP, OLD); lev('known opus new', o, OP, NEW, 'A'); lev('words form', w, DS, FORM); lev('words opus', w, OP, NEW)
+for name, x, y in (('desk', OLD, NEW), ('form', NEW, FORM)): Z.setdefault('rest', {})[name] = {j: shift([z for z in rows(k, DS, x) if z['question'] not in END], [z for z in rows(k, DS, y) if z['question'] not in END], j) for j in 'AB'}
+Z['three'] = {q: {b: [sum(z['verdict'] == 'good' for z in rows(e, a, d) if z['question'] == q), sum(z['question'] == q for z in rows(e, a, d))] for b, e, a, d in (('old', k, DS, OLD), ('new', k, DS, NEW), ('form', k, DS, FORM), ('opus old', k, OP, OLD), ('opus new', o, OP, NEW))} for q in ('Q094', 'Q001', 'Q063')}
+asked = {(x['platform'], x['question']) for x in R['words']}; keep = lambda r: [x for x in r if (x['platform'], x['question']) in asked]
+R['oldwords'] = keep(rows(k, DS, FORM)) + keep(rows(o, OP, NEW)); lev('oldwords form', 'oldwords', DS, FORM); lev('oldwords opus', 'oldwords', OP, NEW, 'A')
+eff('desk', (k, DS, OLD), (k, DS, NEW), each=True); eff('form', (k, DS, NEW), (k, DS, FORM), each=True); eff('both', (k, DS, OLD), (k, DS, FORM), each=True); eff('form against opus old', (k, OP, OLD), (k, DS, FORM), each=True)
+eff('opus desk', (o, OP, OLD), (o, OP, NEW), 'A', True); eff('form against opus new', (o, OP, NEW), (o, DS, FORM), 'A', True)
+eff('thinking', (l, DS, OLD), (l, DS, LONG), 'A'); eff('desk after thinking', (l, DS, LONG), (l, DS, NEW), 'A')
+eff('unseen desk', (u, DS, OLD), (u, DS, NEW)); eff('unseen form', (u, DS, NEW), (u, DS, FORM)); eff('unseen both', (u, DS, OLD), (u, DS, FORM))
+eff('words', ('oldwords', DS, FORM), (w, DS, FORM)); eff('words opus', ('oldwords', OP, NEW), (w, OP, NEW), 'A'); eff('words form against opus', (w, OP, NEW), (w, DS, FORM))
+for ai, a in ((DS, 'cheap'), (OP, 'opus')):
+    for d, b in ((NEW, 'loop'), (FORM, 'form')): lev(f'75 {a} {b}', n, ai, d, 'ABC'); Z['kinds'][f'{a} {b}'] = {q: [sum(x['verdict'] == 'good' for x in rows(n, ai, d) if x['kind'] == q), sum(x['kind'] == q for x in rows(n, ai, d))] for q in sorted({x['kind'] for x in R[n]})}
+for name, x, y in (('75 form against opus loop', (n, OP, NEW), (n, DS, FORM)), ('75 both form', (n, OP, FORM), (n, DS, FORM)), ('75 both loop', (n, OP, NEW), (n, DS, NEW)), ('75 form cheap', (n, DS, NEW), (n, DS, FORM)), ('75 form opus', (n, OP, NEW), (n, OP, FORM))): eff(name, x, y, 'ABC')
+Z['count']['questions 75'] = len({x['question'] for x in R[n]}); Z['count']['program 75'] = len({x['question'] for x in R[n] if x['program']}); Z['count']['always 75'] = always(rows(n, DS, FORM)); Z['count']['unseen messages'] = len(rows(u, DS, OLD))
+Z['count']['agree'] = {e: [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in R[e] if x['second judge']), sum(bool(x['second judge']) for x in R[e])] for e in (k, w, u, n)}
+# ---- the conversation of five messages that the step-by-step agent with repaired definitions did not finish (left out of the 295)
+# as if it counted: five times no help there; in an earlier judging (order-slip/exam-3) both judges had 4 of 5 good with the original definitions and 5 of 5 with the form-based agent
+def with_lost(one, other, a, b, j):
+    x = lambda desk, good: rows(u, DS, desk) + [{'question': 'lost', 'verdict': 'good' if i < good else 'useless', 'second judge': 'good' if i < good else 'useless'} for i in range(5)]
+    return shift(x(one, a), x(other, b), j)
+Z['lost'] = {'desk': {j: with_lost(OLD, NEW, 4, 0, j) for j in 'AB'}, 'form': {j: with_lost(NEW, FORM, 0, 5, j) for j in 'AB'}}
+# ---- not in part-9/answers: [number, low, high] or plain, with the file it comes from
+Z['fixed'] = {
+ 'second company (second-company/exam/RESULT.md)': dict(messages=200, orders=99421, loop=90.5, form=90.0, A=[-0.5, -5.4, 4.4], loopB=87.0, formB=84.7, Blow=-6.6, Bhigh=1.8, loopM=5.5, formM=4.0),
+ 'program C, 31 known questions (final-three/check_c.py)': dict(old=79, new=80, form=72, opusold=89, desk=[0.7, -10.8, 12.9], step=[-7.9, -20.1, 2.5], against=[-17.6, -33.0, -2.5], opusnew=[2.2, -6.5, 11.8], againstnew=[-19.7, -34.1, -7.2]),
+ 'price in cents for 100 answers, seconds of the middle answer (final-three/RESULT.md)': dict(old=[7.4, 7.7, 6.9], form=[7.5, 7.9, 7.4], opus=[416, 442, 423], formsec=[9, 9, 9], opussec=[10, 11, 10]),
+ 'local exam, cents for 100 answers and seconds of the slowest tenth (order-slip/exam-5/RESULT.md)': dict(cents=[13.2, 9.6, 6.6], slow=[64, 35, 22])}
+(HERE / 'stats3.json').write_text(json.dumps(Z, indent=1), encoding='utf-8', newline='\n')
+# ---- the same as published?
+f = lambda v: '{:+.1f} ({:+.1f} to {:+.1f})'.format(*v); E = Z['effects']; bad = 0
+WANT = {('desk', 'A'): '+18.2 (+11.6 to +25.3)', ('desk', 'B'): '+15.1 (+8.1 to +22.5)', ('form', 'A'): '+7.9 (+1.3 to +14.6)', ('form', 'B'): '+4.6 (-0.9 to +10.0)', ('form against opus old', 'A'): '-0.8 (-7.3 to +5.7)', ('form against opus old', 'B'): '-4.2 (-10.4 to +2.0)',
+ ('opus desk', 'A'): '+6.0 (+2.0 to +10.7)', ('form against opus new', 'A'): '-8.3 (-14.0 to -3.7)', ('form', 'AD'): '+10.3 (+3.7 to +17.0)', ('form', 'AS'): '+5.3 (-2.0 to +12.7)', ('form', 'AF'): '+8.0 (+1.0 to +15.0)', ('thinking', 'A'): '+6.0 (+0.0 to +12.3)', ('desk after thinking', 'A'): '+13.3 (+5.3 to +21.7)',
+ ('unseen desk', 'A'): '+8.1 (+3.0 to +13.4)', ('unseen desk', 'B'): '+10.2 (+4.5 to +16.0)', ('unseen form', 'A'): '+2.7 (-1.0 to +6.5)', ('words', 'A'): '+1.6 (-2.0 to +5.5)', ('words', 'B'): '-0.8 (-5.0 to +3.1)', ('words form against opus', 'A'): '-6.4 (-11.4 to -2.3)',
+ ('75 form against opus loop', 'A'): '-16.7 (-24.3 to -9.5)', ('75 form against opus loop', 'B'): '-9.9 (-16.7 to -3.6)', ('75 both form', 'A'): '-11.3 (-19.4 to -3.2)', ('75 both form', 'B'): '-8.6 (-15.3 to -1.8)'}
+for (a, b), want in WANT.items():
+    got = f(E[a][b])
+    if got != want: bad += 1; print('DIFFERS', a, b, 'now', got, '| published', want)
+print(len(WANT), 'effects compared with the published ones, different:', bad)
+if '-v' in sys.argv:
+    for a, v in Z['levels'].items(): print(a, {x: round(y, 1) for x, y in v.items()})
+    for a, v in E.items(): print(a, {x: f(y) for x, y in v.items()})
+    print(Z['lost']); print(Z['rest'], Z['three']); print(Z['always'], Z['count']); [print(a, v) for a, v in Z['kinds'].items()]

@@ -16,20 +16,26 @@ KEYLINE = f'<p class="note">{CL["E"]} supported &nbsp; {CL["D"]} directional &nb
 
 def four(): return tb(['Premium of', 'Damage only', 'Damage and handling'], [['the year of the claims', '33 percent', '68 percent'], ['the whole life of the policy', '7.7 percent', '<b>15.8 percent</b>']], 'txt narrow')
 Z = json.loads((Path(__file__).resolve().parent / 'stats.json').read_text(encoding='utf-8'))
+Z3 = json.loads((Path(__file__).resolve().parent / 'stats3.json').read_text(encoding='utf-8'))
 def zz(a, x, y, v, ci=False):
     e = Z['effects'][f'{a} {x} {y}'][v]; s = pm(e[0]); s = f'<b>{s}</b>' if e[1] > 0 or e[2] < 0 else s
     return s + (f'<br><span class="sm">{rng(e[1], e[2])}</span>' if ci else '')
+def b3(n, j, w='effects'):
+    e = Z3[w][n][j]; return f'<b>{pm(e[0])}</b>' if e[1] > 0 or e[2] < 0 else pm(e[0])
 def brief():
     z = lambda a, x, y: [zz(a, x, y, v) for v in ('A', 'B', 'AR')]; n = lambda j: f"<b>{pm(Z['note'][f'O layer {j}']['mean'][0])}</b>"
-    return tb(['Finding', 'Judge A', 'Judge B', 'Without date questions', 'How firm'], [
-        ['<b>Data preparation</b> raises the economy model', *z('D', 'raw', 'clean'), 'Holds in every count'],
-        ['<b>Business definitions in the prompt</b> raise the economy model on the coded layer', *z('D', 'layer', 'layer_text'), 'Holds in every count. Three quarters arose on the date questions'],
-        ['<b>One missing sentence</b>, added to the coded layer, raises the frontier model', n('A'), n('B'), pm(Z['note']['O layer A']['rest'][0]), 'Same direction under both judges, directional by our rules'],
-        ['<b>The same definitions behind a search</b> raise the economy model on the coded layer', *z('D', 'layer', 'layer_ontology'), 'Holds under both judges, not without the date questions'],
-        ['<b>A searchable ontology on raw data</b> raises the frontier model', *z('O', 'raw', 'raw_ontology'), 'Holds under both judges, not without the date questions'],
-        ['<b>A star schema</b> on prepared tables, economy model', *z('D', 'clean', 'star'), 'No clear difference, equality not shown'],
-        ['<b>A star schema</b> on prepared tables, frontier model', *z('O', 'clean', 'star'), 'No clear difference, equality not shown'],
-        ['<b>A coded layer</b> in place of the described star schema, frontier model', *z('O', 'star_described', 'layer'), 'Depends on the judge and on one fact']], 'txt briefer') + '<p class="note">Bold figures: the 95 percent interval excludes zero.</p>'
+    return tb(['Finding', 'Judge&nbsp;A', 'Judge&nbsp;B', 'No dates', 'How firm'], [
+        ['<b>Data preparation</b>, economy model', *z('D', 'raw', 'clean'), 'Holds in every count'],
+        ['<b>Business definitions in the prompt</b>, economy model', *z('D', 'layer', 'layer_text'), 'Holds in every count'],
+        ['<b>One missing sentence</b> in the coded layer, frontier model', n('A'), n('B'), pm(Z['note']['O layer A']['rest'][0]), 'Directional by our rules'],
+        ['<b>The same definitions behind a search</b>, economy model', *z('D', 'layer', 'layer_ontology'), 'Both judges, not without dates'],
+        ['<b>A searchable ontology on raw data</b>, frontier model', *z('O', 'raw', 'raw_ontology'), 'Both judges, not without dates'],
+        ['<b>A star schema</b> on prepared tables, economy model', *z('D', 'clean', 'star'), 'No clear difference'],
+        ['<b>A star schema</b> on prepared tables, frontier model', *z('O', 'clean', 'star'), 'No clear difference'],
+        ['<b>A coded layer</b> in place of the described star schema, frontier model', *z('O', 'star_described', 'layer'), 'Depends on judge and one fact'],
+        ['|', '<b>Repaired definitions</b>, economy, known questions', b3('desk', 'A'), b3('desk', 'B'), b3('desk', 'A', 'rest'), 'Both judges, partly reasoning'],
+        ['<b>Repaired definitions</b>, economy, 295 new questions', b3('unseen desk', 'A'), b3('unseen desk', 'B'), '', 'Holds under both judges'],
+        ['<b>A form-based agent</b>, economy, 295 new questions', b3('unseen form', 'A'), b3('unseen form', 'B'), '', 'No clear difference']], 'txt briefer') + '<p class="note">Bold figures: the 95 percent interval excludes zero.</p>'
 def survive():
     h = '<table class="num"><thead><tr><th></th><th colspan="4" class="c g">Economy model</th><th colspan="4" class="c g">Frontier model</th></tr><tr><th></th>' + '<th class="c" colspan="2">All questions</th><th class="c" colspan="2">Rest (71)</th>' * 2 + '</tr><tr><th>Intervention</th>' + '<th class="c">Judge A</th><th class="c">Judge B</th>' * 4 + '</tr></thead>'
     return h + tb([], [[n, *(f'<td class="c">{zz(a, b, c, v)}</td>' for a in 'DO' for v in ('A', 'B', 'AR', 'BR'))] for n, b, c in STEPS + [('Search instead of prompt', 'layer_text', 'layer_ontology')]]).split('</thead>')[1]
@@ -40,6 +46,45 @@ def tests(a):
         rows.append([n, *(f'<td class="c nw">{x}</td>' for x in (f'{pm(e[0])}<br><span class="sm">{rng(e[1], e[2], 1)}</span>', f(q[0]), f(q[2]), f(q[1]), f(w[2]), g(Z['glmm']['A'][k]), g(Z['glmm']['B'][k])))])
     return tb(['Intervention', '<span class="nw">Mean, 90 %</span>', 'p, judge A', 'BH, judge A', 'Holm, judge A', 'BH, judge B', 'Odds ratio, judge A', 'Odds ratio, judge B'], rows, 'num')
 def lenient(): return '<table class="num"><thead><tr><th></th><th colspan="2" class="c g">Economy model</th><th colspan="2" class="c g">Frontier model</th></tr><tr><th>Intervention</th>' + '<th class="c">Judge A</th><th class="c">Judge B</th>' * 2 + '</tr></thead>' + tb([], [[n, *(f'<td class="c nw">{zz(a, b, c, v)} <span class="sm">({rng(*Z["effects"][f"{a} {b} {c}"][v][1:])})</span></td>' for a in 'DO' for v in ('AL', 'BL'))] for n, b, c in STEPS + [('Search instead of prompt', 'layer_text', 'layer_ontology')]]).split('</thead>')[1]
+FIX = {k.split(' (')[0]: v for k, v in Z3['fixed'].items()}
+def p3tests(): return tb(['Test', 'Questions', 'What it compares', 'Replies judged'], [
+    ['1. Known questions', 'the 100 of Phase II', 'definitions, then the agent; economy and frontier model', '3,400, of which 1,200 from Phase II'],
+    ['2. Other words', '150: three sets of 50, rewritten', 'wording; economy against frontier model', '600'],
+    ['3. New questions', '295 messages, on a local copy', 'definitions, then the agent; economy model', '885'],
+    ['4. Second company', '200 messages, on a local copy', 'the agent only; economy model', '400'],
+    ['5. New, both models', '75 questions, 74 counted', 'economy against frontier model; both agents', '444']], 'txt mid')
+def p3causes(): return tb(['What would have prevented the error', 'Answers', 'Example'], [
+    ['A fact in the definitions: missing, unclear or wrong', '108', '"There is no earned premium"'], ['A note that a program can write', '81', 'No word on the day for which a count of open claims holds'], ['Nothing, the verdict is too strict', '28', 'Both rates are there, the wording is short'],
+    ['A check by a program', '20', 'A sum in the text that does not match the rows above it'], ['A better reading of the question', '17', '"Who has claim 12315022? need to talk to them" read as whose claim it is'], ['A metric that the layer lacks', '9', 'Claims with two loss payments'], ['Not asking back', '9', 'A question back over one wrong letter in a name'], ['|', '<b>All</b>', '<b>272</b>', '62 of the 100 questions']], 'txt')
+def p3desks(): return tb(['', 'Original definitions (S9)', 'Repaired definitions'], [['Pages in the prompt', '40', '41: 34 changed, 6 unchanged, 1 new'], ['Metrics in the coded layer', '23', '43'], ['Details to split or filter by', '42', '52'],
+    ['The page on premium', '"We do not spread premium over the months it covers, so there is no earned premium."', '"<code>earned_premium</code> is another number: the premium spread evenly over all days of cover, up to 31 December 2024. [...] Take it when somebody says earned."']], 'txt')
+def _p3(n, j, p): v = Z3['levels'][n]; return f"{v[j + p]:.0f}" if j + p in v else '–'.replace('–', 'not read')
+def p3levels():
+    L3 = [('Economy', 'Original definitions, step-by-step agent', 'known old'), ('', 'Repaired definitions, same agent', 'known new'), ('', 'Repaired definitions, form-based agent', 'known form'), ('|Frontier', 'Original definitions, step-by-step agent', 'known opus old'), ('', 'Repaired definitions, same agent', 'known opus new')]
+    rows = [(['|'] if m[:1] == '|' else []) + [m.strip('|'), t, *(f'<td class="c nw">{_p3(n, "A", p)} / {_p3(n, "B", p)}</td>' if 'B' in Z3['levels'][n] else f'<td class="c nw">{_p3(n, "A", p)}</td>' for p in 'SDF'), *(f'<td class="c">{Z3["levels"][n]["AM" + p]:.0f}</td>' for p in 'SDF')] for m, t, n in L3]
+    return '<table class="num"><thead><tr><th></th><th></th><th colspan="3" class="c g">Good, judge A / judge B</th><th colspan="3" class="c g">Misleading, judge A</th></tr><tr><th>Model</th><th>Setup</th>' + ''.join(f'<th class="c">{p}</th>' for p in 'SDFSDF') + '</tr></thead>' + tb([], rows).split('</thead>')[1]
+def p3three():
+    T3 = [('Q094', '"earned premium 2017 pls, not written"', 'a wrong sentence on a page'), ('Q001', '"how many claims did we pay the customer in two goes"', 'a missing metric'), ('Q063', '"Which agents grew the most in new policies from 2022 to 2023? top 3 is enough"', 'a silent choice: the query stopped at three rows and hid five agents who tie for third place')]
+    return tb(['Question', 'Cause', 'Economy: original', 'repaired', 'form-based', 'Frontier: original', 'repaired'], [[q, c, *(f'<td class="c nw">{{}} of {{}}</td>'.format(*Z3['three'][i][k]) for k in ('old', 'new', 'form', 'opus old', 'opus new'))] for i, q, c in T3], 'txt')
+def p3both():
+    rows = []
+    for t, n in (('Economy, step-by-step agent', '75 cheap loop'), ('Economy, form-based agent', '75 cheap form'), ('Frontier, step-by-step agent', '75 opus loop'), ('Frontier, form-based agent', '75 opus form')):
+        v = Z3['levels'][n]; rows.append([t, *(f'<td class="c">{v[k]:.0f}</td>' for k in ('A', 'B', 'AL', 'BL', 'AM', 'BM', 'C'))])
+    return '<table class="num"><thead><tr><th></th><th colspan="2" class="c g">Good</th><th colspan="2" class="c g">Good or incomplete</th><th colspan="2" class="c g">Misleading</th><th class="c g">Right numbers</th></tr><tr><th>Model and agent</th>' + '<th class="c">Judge A</th><th class="c">Judge B</th>' * 3 + '<th class="c">Program</th></tr></thead>' + tb([], rows).split('</thead>')[1]
+def p3kinds():
+    K = Z3['kinds']; q = sorted(K['cheap form'], key=lambda k: (K['cheap form'][k][0] / K['cheap form'][k][1], k)); nice = {'one case': 'one policy or claim', 'people': 'people and names', 'kind of money': 'kinds of money', 'no ready number': 'a number the layer does not have', 'meaning': 'what a word means'}
+    f = lambda b, k: '<td class="c nw">{} of {}</td>'.format(*K[b][k]); half = -(-len(q) // 2); rows = []
+    for i in range(half):
+        r = [nice.get(q[i], q[i]).capitalize(), f('cheap form', q[i]), f('opus loop', q[i])]; k = q[i + half] if i + half < len(q) else None
+        rows.append(r + ([nice.get(k, k).capitalize(), f('cheap form', k), f('opus loop', k)] if k else ['', '', '']))
+    return tb(['Kind of question', '<span class="cc">Economy</span>', '<span class="cc">Frontier</span>'] * 2, rows, 'num')
+def p3effects():
+    S3 = [('Repaired definitions, economy', 'desk', 'known'), ('', 'unseen desk', 'new, 295'), ('|Repaired definitions, frontier', 'opus desk', 'known'), ('|Form-based agent, economy', 'form', 'known'), ('', 'unseen form', 'new, 295'), ('', 'shop', 'second company'), ('', '75 form cheap', 'new, 74'), ('|Form-based agent, frontier', '75 form opus', 'new, 74'),
+          ('|Economy (form) minus frontier (step by step)', 'form against opus new', 'known'), ('', 'words form against opus', 'other words'), ('', '75 form against opus loop', 'new, 74'), ('|Economy minus frontier, both with the form', '75 both form', 'new, 74'), ('Economy minus frontier, both step by step', '75 both loop', 'new, 74'),
+          ('|Economy, repaired and with the form, minus frontier with original definitions', 'form against opus old', 'known')]
+    s = FIX['second company']; E3 = {**Z3['effects'], 'shop': {'A': s['A'], 'B': [s['formB'] - s['loopB'], s['Blow'], s['Bhigh']]}}; pc = FIX['program C, 31 known questions']; E3['desk'] = {**E3['desk'], 'C': pc['desk']}; E3['form'] = {**E3['form'], 'C': pc['step']}; E3['form against opus old'] = {**E3['form against opus old'], 'C': pc['against']}; E3['opus desk'] = {**E3['opus desk'], 'C': pc['opusnew']}; E3['form against opus new'] = {**E3['form against opus new'], 'C': pc['againstnew']}
+    c = lambda e, k: f'<td class="c nw">{"<b>" + pm(e[k][0]) + "</b>" if e[k][1] > 0 or e[k][2] < 0 else pm(e[k][0])}<br><span class="sm">{rng(e[k][1], e[k][2], 1)}</span></td>' if k in e else '<td class="c">not counted</td>'
+    return tb(['Comparison', 'Questions', *(f'<span class="cc">{x}</span>' for x in ('Judge A', 'Judge B', 'Judge A, lenient', 'Program C'))], [(['|'] if n[:1] == '|' else []) + [n.strip('|'), q, *(c(E3[k], j) for j in ('A', 'B', 'AL', 'C'))] for n, k, q in S3], 'num') + '<p class="note">Bold figures: the 95 percent interval excludes zero. In the known questions the first row also contains longer reasoning, see Section 8.4.</p>'
 def confound(): return tb(['', 'Search (S8)', 'Prompt (S9)'], [['When the text is there', 'only after the model decides to search', 'always'], ['What it uses up', 'steps, of which there are eight', 'input tokens'], ['How much the model sees', 'the entries it finds and opens', 'all forty pages'], ['What can go wrong', 'no search, a poor search word, the wrong entry', 'the right sentence is overlooked in a long text'], ['Content', 'the same sentences; on Fabric 13 percent more text', 'the same sentences']], 'txt')
 def terms(): return tb(['Term', 'Meaning in this work'], [
     ['Entity relationship diagram (ERD)', 'A drawing of a database: a box for each table and a line where two tables belong together'],
@@ -52,7 +97,8 @@ def terms(): return tb(['Term', 'Meaning in this work'], [
     ['Ontology', 'A collection of statements about what the words of a company mean, which rules hold and what is not recorded, written for a machine. Here a model searches and reads it. In study 4 a program also drew conclusions from it'],
     ['Page', 'One entry of the ontology: title, synonyms, a few sentences'],
     ['Agent', 'The chatbot of this study: a language model in a loop that can query, search, answer, ask back or refuse'],
-    ['Setup', 'What the agent is given before the question. There are twelve'],
+    ['Step-by-step agent, form-based agent', 'The two versions of the agent in Phase III. The first writes requests in a loop. In the second the model fills in one form and a program calculates'],
+    ['Setup', 'What the agent is given before the question. There are twelve in Phase II'],
     ['Loss ratio', 'Total loss divided by premium for the same coverage years. Total loss includes payments and reserves, for damage and for handling'],
     ['Cover limit', 'The most the insurer would pay on a policy. It is renewed each year and must not be added over years']], 'txt')
 def data(): return tb(['', 'Raw', 'Prepared', 'Star schema'], [
@@ -78,7 +124,8 @@ def classes(): return tb(['', 'Class', 'Rule'], [
 def rounds(): return tb(['Round', 'Questions', 'Setups', 'Answers', 'Date in 2026'], [
     ['Study 1, local', '10 †', '3', '540', '23 December'], ['Study 2, Power BI', '10 †', '4', '780', '23 and 24 December'], ['Study 3, coded layer, with repairs', '26 †', '6', '1,398', '24 December'], ['Study 4, ontology', '28 †', '5', '1,260', '24 December'],
     ['|', 'Databricks pilot, replaced by the main round', '36 †', '6', '1,080', 'until 27 December'], ['Snowflake pilots, two rounds', '36 †', '9', '1,728', '27 December'],
-    ['|', '<b>Main round, Snowflake</b>', '100', '12', '4,800, of which 665 taken over from earlier runs with identical question and prompt', '27 December'], ['<b>Main round, Databricks</b>', '100', '12', '4,800', '27 December'], ['<b>Main round, Fabric</b>', '100', '12', '4,800', '27 and 28 December'], ['Follow-up with one sentence, three platforms', '100', '3', '3,600', '27 and 28 December']], 'txt')
+    ['|', '<b>Main round, Snowflake</b>', '100', '12', '4,800, of which 665 taken over from earlier runs with identical question and prompt', '27 December'], ['<b>Main round, Databricks</b>', '100', '12', '4,800', '27 December'], ['<b>Main round, Fabric</b>', '100', '12', '4,800', '27 and 28 December'], ['Follow-up with one sentence, three platforms', '100', '3', '3,600', '27 and 28 December'],
+    ['|', '<b>Phase III</b>, five tests with a repaired chatbot', '100, and new ones †', '2 to 6', '5,729 judged, of which 1,200 come from Phase II', '29 and 30 December']], 'txt')
 def mild():
     rows = []
     best = {(a, p): max(share(sel(p, a, s)) for s in SET) for a in 'DO' for p in 'SDF'}
@@ -144,7 +191,7 @@ def second(p):
 SECOND = ['99.0 %', '95.0 %', '93.0 %']
 def errors(): return tb(['Error', 'Example', 'What removed it here'], [
     ['Silent choice of a definition', 'Loss ratio without the cost of handling claims (study 1: 31 of 32)', 'A written definition, best one that is enforced: a measure or a layer'], ['Unknown end of the data', '"and today?" answered with zero policies', 'The last day, written where the model reads it'], ['Adding what must not be added', 'Cover limits of five years added up to 3,323 million', 'A rule in the model that calculates, or the page on the cover limit'],
-    ['One person under two numbers', 'An agent who is also a customer is missing from a list', 'One record per person in the tables'], ['A row lost in a join', 'A policy without a claim vanishes from the list of a customer', 'The table from which a view starts'], ['A gap in the layer, reported as a gap in the data', '"Our claim records do not hold individual payment transactions"', 'Access to the tables, or a metric for it'], ['A wrong or misplaced sentence', '"there is no earned premium"', 'Not tested. A corrected sentence should help']], 'txt')
+    ['One person under two numbers', 'An agent who is also a customer is missing from a list', 'One record per person in the tables'], ['A row lost in a join', 'A policy without a claim vanishes from the list of a customer', 'The table from which a view starts'], ['A gap in the layer, reported as a gap in the data', '"Our claim records do not hold individual payment transactions"', 'Access to the tables, or a metric for it (Phase III)'], ['A wrong or misplaced sentence', '"there is no earned premium"', 'A corrected page and a metric (Phase III)']], 'txt')
 def platforms(): return tb(['', 'Snowflake', 'Databricks', 'Microsoft Fabric'], [
     ['Native model', 'Semantic view, generally available [@sfviews]', 'Metric views, generally available [@dbxviews]', 'Power BI semantic model, generally available [@pbimodel]'], ['Objects needed for our 23 numbers', '1 view', '3 views, because a view has one source', '1 model with 13 tables'], ['Query language', 'SQL', 'SQL with MEASURE()', 'DAX'], ['Input tokens per answer with the native model, economy model', '14,300', '27,100', '21,200'],
     ['Place for instructions', 'yes, also example queries; made for Cortex Analyst', 'not in the view', 'preview, made for Copilot'], ['Rule "never add over years"', 'by year', 'by year; by day with a parameter, not used', 'by any day'],
@@ -154,14 +201,15 @@ def probes(): return tb(['Probe', 'Snowflake', 'Databricks', 'Fabric'], [
     ['Cover limit in force on 30 June 2022 (right: 663.6 million)', '322.2 million', '322.2 million', '663.6 million'], ['Loss ratio by kind of catastrophe (has no meaning; the company has 0.43)', 'answered: 1.27 to 1.65', 'not possible in our views; possible if built differently', 'answered: 0.004 to 0.09'], ['Policies per year added over years (8,103 instead of 3,000)', 'not stopped', 'not stopped', 'not stopped'], ['Customer with three policies, one without a claim, claims requested', 'two shown', 'three shown', 'two shown, three if premium is asked'],
     ['|', 'All three policies named, 12 answers', '0', '12', '9'], ['Right cover limit for New Orleans appears in the answer, 12 answers', '10', '8', '12'], ['Failed queries per answer, economy model, S10', '0.22', '0.01', '0.15']], 'txt mid')
 def effort(): return tb(['Artifact', 'Size'], [
-    ['Business decisions behind every definition', '11'], ['Data preparation and star schema', '22 tables to 9 to 10; every cell compared with the source or with the tables on Snowflake (about 950,000 cells on Fabric)'], ['Descriptions of the star schema', '80'], ['Coded semantic layer', '23 metrics in a definition file of 606 lines, an engine of 432 lines, a calculator of 137'], ['Business definitions', '40 pages, 4,138 words, 552 synonyms, 60 links'], ['Ontology in Fabric', '10 entity types, 39 properties, 10 relationships, 27 rules, 75 checks against the data'], ['Answer key', '176 readings, 352 queries in pairs, 101 queries for known mistakes'], ['Frozen files on Fabric', '76, each with a fingerprint'], ['Answers produced', 'about 24,000 in all rounds']], 'txt narrow2')
+    ['Business decisions behind every definition', '11'], ['Data preparation and star schema', '22 tables to 9 to 10; every cell compared with the source or with the tables on Snowflake (about 950,000 cells on Fabric)'], ['Descriptions of the star schema', '80'], ['Coded semantic layer', '23 metrics in a definition file of 606 lines, an engine of 432 lines, a calculator of 137 (148 in study 3)'], ['Business definitions', '40 pages, 4,138 words, 552 synonyms, 60 links'], ['Ontology in Fabric', '10 entity types, 39 properties, 10 relationships, 27 rules, 75 checks against the data'], ['Answer key', '176 readings, 352 queries in pairs, 101 queries for known mistakes'], ['Frozen files on Fabric', '76, each with a fingerprint'], ['Answers produced', 'about 28,600 in the rounds of this document']], 'txt narrow2')
 def guide(): return tb(['Step', 'Do this', 'Why', 'How firm'], [
     ['1', 'Prepare the tables: types, one number per person, words for codes, fewer tables', 'Raised the economy model in every count, and made answers cheaper', 'Measured, holds under both judges'],
     ['2', 'Write down the last day of the data, what is not recorded and what must never be added up', 'The sentence on the last day raised the frontier model by 6 to 12 points (judge A) or 3 to 11 (judge B)', 'Measured for the last day only. Same direction under both judges'],
     ['3', 'Agree on the definitions of the metrics that people ask for, and enforce them in a model or layer', 'With tables and descriptions alone, the frontier model often chose its own definition of a loss', 'Observed. Whether it counts as an error depends on your rule'],
     ['4', 'Put the business definitions into the prompt while they fit', 'Best result for the economy model on every platform for judge A, best or within a point of it for judge B, at almost no extra cost', 'Measured for 40 pages on the coded layer, holds under both judges'],
-    ['5', 'Move them into an ontology product when size, ownership or reuse demand it', 'Search helped, but less than the prompt. Others found the reverse', 'Judgement for larger collections'],
-    ['6', 'Then tune the agent', 'The economy model is right at least once in three attempts far more often than each time', 'Judgement, not tested']], 'txt')
+    ['5', 'Read the wrong answers, and repair the pages and metrics that they point to', 'Raised the economy model by 8 to 10 points on new questions, with the same agent (18 on known ones, partly through longer reasoning)', 'Measured in Phase III, holds under both judges'],
+    ['6', 'Move them into an ontology product when size, ownership or reuse demand it', 'Search helped, but less than the prompt. Others found the reverse', 'Judgement for larger collections'],
+    ['7', 'Change the agent last', 'A form-based agent brought no measurable gain in good answers on new questions. It was cheaper with one economy model and dearer with another', 'Measured in Phase III for one agent']], 'txt')
 def main():
     A, Bj = ({(a, p): max(Z['levels'][f'{a} {s}'][j][p] for s in SET) for a in 'DO' for p in 'SDF'} for j in 'AB'); f = lambda v, m: f'<b>{v:.0f}</b>' if abs(v - m) < .01 else f'{v:.0f}'; rows = []
     for i, s in enumerate(SET): rows.append((['|'] if i in (5, 9) else []) + [SID[s], SHORT[s], *(f'<td class="c">{f(Z["levels"][f"{a} {s}"]["A"][p], A[a, p])} / {f(Z["levels"][f"{a} {s}"]["B"][p], Bj[a, p])}</td>' for a in 'DO' for p in 'SDF')])

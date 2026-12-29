@@ -3,7 +3,7 @@
 **Question:** how far apart are the cheap and the expensive AI on questions that nobody who worked on the chatbot has seen? Until now Opus was only asked the hundred questions that the pages know.
 
 - **75 new questions, 15 aspects with 5 each:** (1) plain numbers, (2) lists and rankings with ties, (3) comparisons, (4) shares, rates and growth, (5) months, quarters, single days, (6) typical values: median, spread, largest, (7) people: names, two roles, typing errors, (8) one case on the phone, (9) kinds of money, (10) numbers that nobody has ready, (11) what a word means and which number to use, (12) not recorded or outside the data, (13) a wrong belief in the question, (14) unclear questions, (15) follow-ups and changes of topic, with what was said before.
-- **Writers:** three fresh AIs with the brief of the earlier exams. Typed by DeepSeek and Luna, half each. Solved blind by another writer, an arbiter decides where key and solver differ. The person who built the chatbot reads no question before all answers are in.
+- **Writers:** three fresh AIs with the brief of the earlier exams. Typed by two cheap AIs, DeepSeek and GPT-6 Luna, half each. Solved blind by another writer, an arbiter decides where key and solver differ. The person who built the chatbot reads no question before all answers are in.
 - **Where:** 25 questions on each vendor, every aspect spread over the three. The queries run there.
 - **Who answers:**
   - **DeepSeek V4.1 Flash as tuned** (repaired pages and measures, order slip), three tries. Main comparison.

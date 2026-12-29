@@ -47,7 +47,10 @@ def overview():
     for x, big, t in ((14, '100', ['questions, frozen', 'before the run', '58 unseen']), (130, '12', ['setups, from raw', 'tables to a', 'native model']), (246, '2', ['language models:', 'economy (3 runs),', 'frontier (1 run)']), (358, '3', ['platforms:', 'Snowflake, Fabric,', 'Databricks']), (474, '3', ['checks: judge A,', 'judge B, and a', 'program'])):
         o += T(x, 152, big, 21, INK, weight=700) + lines(x, 169, t, 8.2, MUT, 12)
     o += T(W / 2, 223, '14,400 answers in the main round, and 3,600 in a follow-up that adds one sentence', 9, MUT, 'middle', 600)
-    return svg(230, o, 'Overview of the two phases of the study')
+    o += T(0, 252, 'PHASE III  The best setup of the economy model, repaired and tested again', 8.5, LEAF, weight=700); bw, g = 104, 15.5
+    for i, (h, t) in enumerate([('Known', ['100 questions,', 'three platforms']), ('Other words', ['150 rewritten,', 'three platforms']), ('New', ['295 messages,', 'local copy']), ('Second firm', ['200 messages,', 'marketplace']), ('New, both', ['74 questions,', 'both models'])]):
+        x = i * (bw + g); o += R(x, 261, bw, 52, '#f1f7ec', 6, '#c7dabb') + T(x + 9, 279, h, 10, INK, weight=700) + lines(x + 9, 293, t, lh=12)
+    return svg(317, o, 'Overview of the three phases of the study')
 
 def pipeline():
     o = DEFS
@@ -79,10 +82,60 @@ def main_dots():
     o += T(lab + pw / 2, h - 3, 'Good answers, percent of 100 questions (the axis starts at 35)', 8.5, MUT, 'middle')
     return svg(h, o, 'Good answers for twelve setups, two models and three platforms')
 
+def p3agents():
+    """The two agents of Phase III, one above the other."""
+    o = DEFS
+    def box(x, y, w, h, title, t, c='#ffffff', s='#c7dabb'): return R(x, y, w, h, c, 6, s) + T(x + 9, y + 16, title, 9, INK, weight=700) + lines(x + 9, y + 30, t, 8, lh=11.5)
+    AIC = '#f1f7ec'
+    o += T(0, 10, 'STEP-BY-STEP AGENT (Phase II)', 8, LEAF, weight=700) + R(W - 196, 2, 12, 10, AIC, 2, '#8fbf7f') + T(W - 180, 11, 'language model', 8, MUT) + R(W - 86, 2, 12, 10, '#ffffff', 2, '#c7dabb') + T(W - 70, 11, 'program', 8, MUT)
+    o += box(0, 20, 168, 56, 'Writes a request', ['and decides after each result', 'what to do next'], AIC, '#8fbf7f') + box(207, 20, 168, 56, 'Runs it', ['and returns the rows', 'or an error']) + box(414, 20, 168, 56, 'Writes the answer', ['adds, compares and words it', 'in its head'], AIC, '#8fbf7f')
+    o += arrow(170, 38, 205, 38) + arrow(205, 58, 170, 58) + T(187.5, 88, 'up to 8 steps', 8, MUT, 'middle') + arrow(377, 48, 412, 48)
+    o += T(0, 122, 'FORM-BASED AGENT (Phase III)', 8, LEAF, weight=700)
+    o += box(0, 132, 168, 70, 'Fills in one form', ['metrics, split, filters,', 'period, comparison,', 'ranking'], AIC, '#8fbf7f') + box(207, 132, 168, 70, 'Checks and calculates', ['names, ties and sums;', 'writes notes on what', 'each number covers']) + box(414, 132, 168, 70, 'Words the answer', ['one to four sentences', 'from the numbers and', 'the notes'], AIC, '#8fbf7f')
+    o += arrow(170, 167, 205, 167) + arrow(377, 167, 412, 167)
+    return svg(208, o, 'The step-by-step agent of Phase II and the form-based agent of Phase III')
+
+def _z3(): return json.loads((Path(__file__).resolve().parent / 'stats3.json').read_text(encoding='utf-8'))
+def p3steps():
+    """Left the known questions, a line for each platform. Right the new ones, a line for each judge."""
+    Z = _z3()['levels']; top, ph = 40, 168; h = top + ph + 40; lo, hi = 60, 100; y = lambda v: top + ph * (hi - v) / (hi - lo); o = ''
+    xl = [62, 172, 282]; xr = [402, 474, 546]; st = [('Original', 'definitions'), ('Repaired', 'definitions'), ('plus form-', 'based agent')]
+    o += T(30, 14, 'The 100 known questions, three platforms', 9.5, INK, weight=700) + T(380, 14, '295 new questions', 9.5, INK, weight=700)
+    for v in (60, 70, 80, 90, 100): o += L(30, y(v), 330, y(v)) + L(380, y(v), W, y(v)) + T(24, y(v) + 3, v, 8.2, SUB, 'end') + T(374, y(v) + 3, v, 8.2, SUB, 'end')
+    for xs in (xl, xr):
+        for x, t in zip(xs, st): o += lines(x, top + ph + 16, t, 8.2, MUT, 11, 'middle')
+    for p in 'SDF':
+        a = [Z[n]['A' + p] for n in ('known old', 'known new', 'known form')]; f = [Z[n]['A' + p] for n in ('known opus old', 'known opus new')]; off = {'S': -5, 'D': 0, 'F': 5}[p]
+        o += ''.join(L(xl[i] + off, y(a[i]), xl[i + 1] + off, y(a[i + 1]), PC[p], 1.8) for i in (0, 1)) + L(xl[0] + off, y(f[0]), xl[1] + off, y(f[1]), PC[p], 1.6, '4 3') + ''.join(M(p, xl[i] + off, y(v), 4.4) for i, v in enumerate(a)) + ''.join(M(p, xl[i] + off, y(v), 4.4) for i, v in enumerate(f))
+    o += T(xl[1] + 16, y(97.2), 'frontier model', 8.4, INK, weight=600) + T(xl[0] + 20, y(66) + 12, 'economy model', 8.4, INK, weight=600)
+    for j, d, c in (('A', '', LEAF), ('B', '4 3', MUT)):
+        a = [Z[n][j] for n in ('unseen old', 'unseen new', 'unseen form')]
+        o += ''.join(L(xr[i], y(a[i]), xr[i + 1], y(a[i + 1]), c, 1.8, d) for i in (0, 1)) + ''.join(f'<circle cx="{xr[i]}" cy="{y(v):.1f}" r="4.6" fill="{c if j == "A" else SURF}" stroke="{SURF if j == "A" else c}" stroke-width="{1.4 if j == "A" else 2}"/>' + T(xr[i], y(v) + (-9 if j == 'A' else 17), f'{v:.0f}', 8.6, INK, 'middle', 600) for i, v in enumerate(a))
+    o += T(xr[0] + 14, y(80.3) - 22, 'judge A', 8.2, MUT, 'end') + T(xr[0] + 14, y(74.2) + 30, 'judge B', 8.2, MUT, 'end')
+    return svg(h, o + ''.join(M(p, 116 + i * 74, 27, 4) + T(124 + i * 74, 30, NAME[p], 8.4, MUT) for i, p in enumerate('SDF')), 'Good answers after each change, on known and on new questions')
+
+def p3holds():
+    Z = _z3(); E = Z['effects']; s = next(v for k, v in Z['fixed'].items() if k.startswith('second company')); pc = next(v for k, v in Z['fixed'].items() if k.startswith('program C')); E['desk']['C'] = pc['desk']; E['form']['C'] = pc['step']; E['form against opus new']['C'] = pc['againstnew']; E['shop'] = dict(A=s['A'], B=[s['formB'] - s['loopB'], s['Blow'], s['Bhigh']])
+    G = [('Repaired definitions, same agent', [('100 known questions', 'desk'), ('295 new questions', 'unseen desk')]), ('Form-based agent, same definitions', [('100 known questions', 'form'), ('295 new questions', 'unseen form'), ('200 at a second company', 'shop'), ('74 new questions', '75 form cheap')]), ('Economy minus frontier model, same definitions', [('100 known questions', 'form against opus new'), ('150 in other words', 'words form against opus'), ('74 new questions', '75 form against opus loop')])]
+    lab, pw, rh, top = 190, W - 190 - 14, 28, 30; lo, hi = -35, 28; f = lambda v: lab + pw * (v - lo) / (hi - lo); y = top; o = ''; body = ''
+    for g, rs in G:
+        body += T(0, y + 15, g, 9.6, INK, weight=700); y += 21
+        for n, k in rs:
+            c = y + rh / 2; body += T(lab - 12, c + 3.5, n, 9, INK, 'end'); m = [j for j in 'ABC' if j in E[k]]
+            for i, j in enumerate(m):
+                e = E[k][j]; cy = c + (i - (len(m) - 1) / 2) * 8.8; col = PC['D'] if j == 'C' else LEAF; body += L(f(max(e[1], lo)), cy, f(min(e[2], hi)), cy, col, 2)
+                body += f'<circle cx="{f(e[0]):.1f}" cy="{cy:.1f}" r="4.8" fill="{LEAF}" stroke="{SURF}" stroke-width="1.2"/>' if j == 'A' else f'<circle cx="{f(e[0]):.1f}" cy="{cy:.1f}" r="4" fill="{SURF}" stroke="{LEAF}" stroke-width="2"/>' if j == 'B' else f'<rect x="{f(e[0]) - 4:.1f}" y="{cy - 4:.1f}" width="8" height="8" fill="{col}" stroke="{SURF}" stroke-width="1"/>'
+            y += rh
+        y += 5; body += L(0, y - 2, W, y - 3, '#e4eadd', .8)
+    o += R(f(-5), top - 6, f(5) - f(-5), y - top, '#eef3e9')
+    for v in (-30, -20, -10, 0, 10, 20): o += L(f(v), top - 6, f(v), y - 6, MUT if v == 0 else GRID) + T(f(v), y + 9, f'{v:+d}'.replace('-', '−') if v else '0', 8.4, SUB, 'middle')
+    o += f'<circle cx="{lab + 6}" cy="9" r="5" fill="{LEAF}"/>' + T(lab + 16, 12.5, 'judge A', 8.8, INK) + f'<circle cx="{lab + 80}" cy="9" r="4.3" fill="{SURF}" stroke="{LEAF}" stroke-width="2"/>' + T(lab + 90, 12.5, 'judge B', 8.8, INK) + R(lab + 150, 5, 8, 8, PC['D']) + T(lab + 164, 12.5, 'program without AI', 8.8, INK)
+    return svg(y + 30, o + body + T(lab + pw / 2, y + 26, 'Difference in good answers, percentage points', 8.8, MUT, 'middle'), 'What carries over from known to new questions')
+
 KEYS = [('Data preparation', 'raw', 'clean'), ('Star schema with keys', 'clean', 'star'), ('Descriptions', 'star', 'star_described'), ('Coded layer, not the star', 'star_described', 'layer'), ('One sentence added', 'layer', 'note'),
         ('Ontology on raw data', 'raw', 'raw_ontology'), ('Ontology on coded layer', 'layer', 'layer_ontology'), ('Definitions in the prompt', 'layer', 'layer_text')]
 def keyfig(names=('Economy model', 'Frontier model')):
-    Z = json.loads((Path(__file__).resolve().parent / 'stats.json').read_text(encoding='utf-8')); lab, pw, gap, rh, top = 168, 192, 22, 41, 52; h = top + rh * len(KEYS) + 34; lo, hi = -20, 28; o = ''
+    Z = json.loads((Path(__file__).resolve().parent / 'stats.json').read_text(encoding='utf-8')); lab, pw, gap, rh, top = 168, 192, 22, 36, 52; h = top + rh * len(KEYS) + 34; lo, hi = -20, 28; o = ''
     a0 = lab + 2; o += f'<circle cx="{a0}" cy="8" r="5" fill="{LEAF}"/>' + T(a0 + 10, 11.5, 'judge A', 8.8, INK) + f'<circle cx="{a0 + 72}" cy="8" r="4.3" fill="{SURF}" stroke="{LEAF}" stroke-width="2"/>' + T(a0 + 82, 11.5, 'judge B', 8.8, INK) + f'<path d="M{a0 + 140} 8 l5.5 -5.5 l5.5 5.5 l-5.5 5.5 Z" fill="{PC["D"]}"/>' + T(a0 + 156, 11.5, 'judge A, without the 29 date questions', 8.8, INK)
     for k, a in enumerate('DO'):
         x0 = lab + k * (pw + gap); f = lambda v: x0 + pw * (v - lo) / (hi - lo)
@@ -91,9 +144,9 @@ def keyfig(names=('Economy model', 'Frontier model')):
         for i, (n, b, c) in enumerate(KEYS):
             y = top + rh * i + rh / 2
             if k == 0: o += T(lab - 10, y + 3.5, n, 9.2, INK, 'end', 600)
-            e = [(Z['note'][f'{a} layer A']['mean'], 'a'), (Z['note'][f'{a} layer B']['mean'], 'b')] if c == 'note' else [(Z['effects'][f'{a} {b} {c}'][v], m) for v, m in (('A', 'a'), ('B', 'b'), ('AR', 'r'))]
+            e = [(Z['note'][f'{a} layer A']['mean'], 'a'), (Z['note'][f'{a} layer B']['mean'], 'b'), (Z['note'][f'{a} layer A']['rest'], 'r')] if c == 'note' else [(Z['effects'][f'{a} {b} {c}'][v], m) for v, m in (('A', 'a'), ('B', 'b'), ('AR', 'r'))]
             for q, (g, m) in enumerate(e):
-                cy = y + (q - (len(e) - 1) / 2) * 11; col = PC['D'] if m == 'r' else LEAF; u = f(g[0]); o += L(f(max(g[1], lo)), cy, f(min(g[2], hi)), cy, col, 2)
+                cy = y + (q - (len(e) - 1) / 2) * 10; col = PC['D'] if m == 'r' else LEAF; u = f(g[0]); o += L(f(max(g[1], lo)), cy, f(min(g[2], hi)), cy, col, 2)
                 o += f'<circle cx="{u:.1f}" cy="{cy:.1f}" r="4.8" fill="{LEAF}" stroke="{SURF}" stroke-width="1.2"/>' if m == 'a' else f'<circle cx="{u:.1f}" cy="{cy:.1f}" r="4" fill="{SURF}" stroke="{LEAF}" stroke-width="2"/>' if m == 'b' else f'<path d="M{u - 5.2:.1f} {cy:.1f} l5.2 -5.2 l5.2 5.2 l-5.2 5.2 Z" fill="{col}" stroke="{SURF}" stroke-width="1"/>'
     for i in range(1, len(KEYS)): o += L(0, top + rh * i, W, top + rh * i, '#e4eadd', .8)
     o += T(lab + pw + gap / 2, h - 4, 'Change in good answers, percentage points, mean of three platforms', 8.8, MUT, 'middle')
@@ -205,7 +258,7 @@ def ontology_map():
     o += R(0, 6, W, 46, '#ffffff', 6, '#c7dabb') + T(10, 22, '27 rules in plain sentences, each linked to the things it is about', 9.2, INK, weight=700) + T(10, 38, '"2024 is not final"   "Person with two roles"   "Zero, none and not known"   "Which year is meant"   ...', 8.2, MUT)
     return svg(268, o, 'The ontology in Microsoft Fabric: ten entity types and ten relationships')
 
-FIG = dict(overview=overview, keyfig=keyfig, pipeline=pipeline, main=main_dots, forest=forest, verdicts=verdicts, end=end_of_data, cost=cost, headroom=headroom, phase1=phase1, map=ontology_map)
+FIG = dict(overview=overview, keyfig=keyfig, pipeline=pipeline, main=main_dots, forest=forest, verdicts=verdicts, end=end_of_data, cost=cost, headroom=headroom, phase1=phase1, map=ontology_map, p3agents=p3agents, p3steps=p3steps, p3holds=p3holds)
 if __name__ == '__main__':
     import sys
     out = Path(sys.argv[1]); css = "<link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap' rel='stylesheet'>"

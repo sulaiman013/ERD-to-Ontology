@@ -34,8 +34,9 @@ Do not compare the parts with each other: the questions get harder and the model
 | `questions`, `answer_key` | The ten questions of Parts 1 and 2, their right answers, and 55 typical wrong ones, so that a mistake can be traced to its cause |
 | `question bank.md`, `questions-100` | The 100 questions of Parts 6, 7 and 8, to read and as a file for a program |
 | `part-1` to `part-4`, `part-6`, `databricks-100`, `part-7`, `fabric-100` | The runners, the scorers, the models and layers, the texts that the AI reads, the guesses written before each run, the results |
+| `part-9` | The repaired pages and layer, the rules, the new questions, and every answer with its verdict as CSV files |
 | `ebook` | The programs that count the tables and figures of the ebook, and a check against the published results |
-| `raw-answers.zip` in each of them | Every single answer, with the query, the rows that came back, the time and the cost |
+| `raw-answers.zip` in Parts 1 to 8 | Every single answer, with the query, the rows that came back, the time and the cost |
 
 ## Set it up
 
@@ -54,6 +55,8 @@ The last command takes a few seconds and builds `data/pilot.duckdb`. It must end
 
 ### Try these three without any AI model or key
 
+Use Git Bash or the old command prompt. PowerShell reads the quotes in the first two differently.
+
 ```
 cd part-3/layer
 python engine.py "{\"metrics\": [\"loss_ratio\"], \"group_by\": [\"year\"]}"
@@ -63,11 +66,11 @@ python engine.py "{\"metrics\": [\"loss_ratio\"], \"group_by\": [\"catastrophe\"
 The first one gives you ten loss ratios. The second one says no, and tells you why.
 
 ```
-cd part-4/ontology
+cd ../../part-4/ontology
 python build.py both
 ```
 
-This turns the database into 177,944 small facts and lets a machine conclude 79,295 more. It finds two agents who sold a policy to themselves.
+This turns the database into 177,944 small facts and lets a machine conclude 79,295 more (the screen shows 89,288, because it adds what the hand-written rules conclude). It takes about three minutes. It finds two agents who sold a policy to themselves.
 
 ### For Power BI (Parts 2 to 4)
 
@@ -85,7 +88,7 @@ Expect other numbers than mine. AI models do not give the same answer twice.
 
 ### To score the saved answers again
 
-Unpack `raw-answers.zip` inside its part, then run the scorer named in the README of that part.
+Unpack `raw-answers.zip` inside its part, then run the scorer named in the README of that part. Do not start a scorer before: without the answers it writes empty result files.
 
 ### For Databricks (Part 6)
 
@@ -97,7 +100,7 @@ You need a workspace of your own on a paid capacity, with a lakehouse. The ontol
 
 ## How far you can trust this
 
-It is a pilot, not a benchmark. One tidy, made-up company, 10 to 100 questions per part, one builder for each form. The questions, the layers and the verdicts of Parts 3 and 4 were made with AI models. The judges were not told which setup an answer came from, and a second judge agreed on more than 90 percent. The guesses in the `PREDICTIONS.md` files were written before the runs, and about half of them were wrong. Every `RESULTS.md` ends with what to be careful with.
+It is a pilot, not a benchmark. One tidy, made-up company, and a second one with real orders in Part 9, 10 to 100 questions per part, more in Part 9, one builder for each form. The questions, the layers and the verdicts of Parts 3 and 4 were made with AI models. The judges were not told which setup an answer came from, and a second judge agreed on more than 90 percent. The guesses in the `PREDICTIONS.md` files were written before the runs, and about half of them were wrong. Every `RESULTS.md` ends with what to be careful with.
 
 If you find a mistake, please open an issue.
 

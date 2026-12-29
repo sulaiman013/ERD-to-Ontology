@@ -6,7 +6,7 @@ For readers of the blog who were not there. An AI wrote this page for me, the au
 
 The blog series tests one chatbot step by step. **Part 6** does it on Databricks, **Part 7** on Snowflake, **Part 8** on Microsoft Fabric, all three with the same 100 questions. **Part 9** closes the series. Part 6 had 36 other questions at first (folder `part-6`), and was asked again with these (folder `databricks-100`).
 
-**Where it stands:** Snowflake, Databricks and Fabric are done, with 100 questions and twelve setups each. **Part 9**, the last one, repairs what the bad answers showed and asks the same questions again on all three: section 13. The results are in `part-7/RESULTS.md`, `databricks-100/RESULTS.md` and `fabric-100/RESULTS.md`, this page explains how they came about. It tells the test as it was on Snowflake, where it began. What was different on the other two stands in section 9.
+**Where it stands:** Snowflake, Databricks and Fabric are done, with 100 questions and twelve setups each. **Part 9**, the last one, repairs what the bad answers showed and asks the same questions again on all three: section 13. The results are in `part-7/RESULTS.md`, `databricks-100/RESULTS.md`, `fabric-100/RESULTS.md` and `part-9/RESULTS.md`, this page explains how they came about. It tells the test as it was on Snowflake, where it began. What was different on the other two stands in section 9.
 
 Six words used below:
 - **Cleaned data:** the same facts in fewer tables that one can read. What exactly was done: section 3.
@@ -116,7 +116,7 @@ Almost all the work was done by AIs. Tests and separation are there because of t
 | Judge B, DeepSeek V4.1 Flash | one verdict per answer, each answer alone | the same | the same, and what judge A said |
 | Program C, no AI | confirms right answers, on the questions whose answer a program can check | the same | everything else |
 
-Five things you may hold against it:
+What you may hold against it:
 - **No person has checked the verdicts.** I do not have the time, so I asked for checks that do not depend on each other. That is what A, B and C above are for.
 - **Judge A is the same AI as one of the two chatbots.** Before anybody judges, a program takes bold, bullets, dashes, line breaks and greetings out of every answer. **That does not hide the author:** told the two names, a fresh Opus guessed 58 of 60 right on such answers, and 59 of 60 before (`part-7/judging/guess-the-author/`). The judges are not told who wrote what, but one who wanted to know could tell. In the result judge A gives the answers of Opus 4.0 points more than judge B does, and those of DeepSeek 0.9 less. Between the two AIs lie 28 to 33 points. So a sentence about DeepSeek against Opus stands in the blog only if judge A, judge B and program C point the same way. We also show how much kinder each judge is to its own kind.
 - **Judge A could read more than it should.** The judges were AIs inside the project, so notes of the project were in their prompt: the name of the series, both AIs, and that I prefer my own layer. In round 4 they also got messages that said what the round hoped to show. A judge noticed it and said so. Then an isolated judge, the same AI with nothing but the rules, the key and the answers, took 480 answers of round 3 by chance. It agreed on good or not good in 96.9 percent and showed no lean towards my layer or the ontology, so the count stands (`part-7/runner/results-100/isolated-judge.md`). Round 4 was judged again by it completely, before anybody looked at a verdict.
@@ -125,7 +125,7 @@ Five things you may hold against it:
 - **The code has tests, but no person has checked it line by line.**
 - **The setup shows through now and then.** The judges do not see it, but 297 of the 4,800 replies (6 percent) hold a word that hints at it, such as "the view", "query" or the name of a column (`part-7/judging/hints.py`). Two setups stand out: raw data with 60 of 400 and raw data with the ontology with 49. The view has 37, cleaned data and star 30 each, the others 7 to 19. So everything was counted a second time without these replies. Two steps lost their "proven" that way, and they are not called proven.
 - **How steady judge A is:** a second judge gave the same verdict on 194 of 200 answers in the large round. On the ten questions with two judges they differed 31 times in 480. Earlier, two judges agreed on 140 of 150 answers in round 1. In round 2, 60 old answers were hidden among the new ones, and 59 got the same verdict (`part-7/RESULTS.md`).
-- **The builder also wrote up the results,** and I prefer a layer of my own to a vendor's. So the view was made from my layer by a program, with the same numbers and descriptions, and every number was compared with the layer (`part-7/views/test_view.py`). Every answer and every verdict is in the repository so that you can check.
+- **The builder also wrote up the results,** and I prefer a layer of my own to a vendor's. So the view was made from my layer by a program, with the same numbers and descriptions, and every number was compared with the layer (`part-7/views/test_view.py`). Every answer and every verdict of Parts 6 to 8 is in the repository so that you can check. What is missing for Part 9 stands at the end of section 13.
 - **The pages and the answer key go back to the same decisions** (`part-1/DECISIONS.md`), such as "a renewal is the same policy". So a setup with the pages has an advantage by design. The test shows whether a chatbot finds and uses what a company has written down, not whether the company is right.
 
 ## 7. The 100 questions
@@ -148,7 +148,7 @@ All of them, with answers, are in [question bank.md](question%20bank.md).
 | from Part 7 | one thing: the way the view is asked (round 2, section 8). Nothing in the data, the layer, the ontology or the view |
 | the 58 unseen ones | nothing. Everything was fixed before |
 
-Since round 2 all setups are locked. A program compares fingerprints of all texts, data and settings and stops if one differs (`python part-7/runner/runner.py --check`). A fingerprint is a short code worked out from a file. Change one letter and the code is another one.
+Since round 2 all setups are locked. A program compares fingerprints of all texts, data and settings and stops if one differs (`python part-7/runner/runner.py --check`, it needs a Snowflake account and `pip install snowflake-connector-python`). A fingerprint is a short code worked out from a file. Change one letter and the code is another one.
 
 That is why every result is shown for the known and the unseen questions separately.
 
@@ -241,7 +241,7 @@ Then a fresh AI sent 35 remarks: 5 questions were replaced, 10 got a more natura
 
 ## 9. Comparing platforms
 
-The same 100 questions were asked on Snowflake first, then on Databricks, then on Microsoft Fabric. A local computer is still open.
+The same 100 questions were asked on Snowflake first, then on Databricks, then on Microsoft Fabric.
 
 - **The same everywhere:** questions, data, my layer, the 40 pages, the texts for the chatbot, the models, the judging. The list with fingerprints is `four-platforms-version.json`.
 - **Cannot be the same:** each platform's own semantic model, its SQL, and the ontology. On Databricks and on Fabric it is their product. **On Snowflake it is my own, in ordinary tables,** because Snowflake's Business Ontology is a preview and not switched on in my account.
@@ -306,11 +306,13 @@ Snowflake's view has one line for such a rule, and this line cannot say everythi
 - The chatbot is told that today is 27 December 2026, on every platform.
 - Time: round 1 took 27 minutes, round 2 took 6, round 3 about 100, with a stop because the account for DeepSeek was empty.
 
-**Not tested:** more than eight steps (with the ontology on raw data DeepSeek used up all eight in 126 of 300 answers), Snowflake's own AI, its Business Ontology, other models, larger or messier data, real users, several questions in one conversation (13 follow-up questions come with one sentence about what was said before).
+**Not tested in Parts 6 to 8:** more than eight steps (with the ontology on raw data DeepSeek used up all eight in 126 of 300 answers), Snowflake's own AI, its Business Ontology, other models, larger or messier data, real users, several questions in one conversation (13 follow-up questions come with one sentence about what was said before).
 
 ## 13. The last round: the same chatbot, repaired (Part 9)
 
-Part 9 asks what happens when the bad answers of Parts 6 to 8 are read one by one, and what they show is repaired. No model was trained or fine-tuned.
+Part 9 asks what happens when the bad answers of Parts 6 to 8 are read one by one, and what they show is repaired. No model was trained or fine-tuned. Rules, results, questions and every verdict that is public: the folder `part-9`.
+
+**Four words used here.** *Desk* means what lies in front of the chatbot, the pages and the layer. *Old way:* the AI writes each request itself, up to eight steps, as in Parts 6 to 8. *Order slip:* the AI fills in one form, and a program does the rest. The *main judge* is judge A of section 6. The *second judge* is another AI in this part, Qwen4.
 
 **What the 272 bad answers showed.** These are the answers of DeepSeek with my layer and the pages pasted in, over all three platforms, that were not judged good. An AI sorted them by what would have prevented them: a fact on a page that was missing, unclear or wrong (108), a note that a program can write (81), a verdict that was too strict (28), a check by a program (20), a question that was misread (17), a missing number in the layer (9), a needless question back (9).
 
@@ -326,7 +328,7 @@ The worst sentence stood on the page "Premium": "We do not spread premium over t
 
 **The 100 questions again, on all three platforms**
 
-- DeepSeek three times for each desk and platform, with the longest thinking. Every query ran on the platform itself. Before that, 198 queries of the repaired layer gave the same rows on all three as on my PC.
+- DeepSeek three times for both repaired desks on each platform, with the longest thinking. The answers of the old desk are those of Parts 6 to 8, without it. Every query ran on the platform itself. Before that, 198 queries of the repaired layer gave the same rows on all three as on my PC.
 - **Judged again, side by side:** all replies to a question, the old ones of Parts 6 to 8 included, lay in front of the same isolated judge (Opus 5.6, the brief and the key of sections 5 and 7). It was a little stricter than before: 65, 68 and 67 for the old desk, where Parts 6 to 8 say 67, 72 and 70. Each reply was judged once. The second judge was Qwen4 this time. It read 2,417 of the 3,000 replies, picked by chance, then the money was used up. The two agree on good or not good in 2,207 of them.
 - **These questions are known.** The pages were repaired after reading the bad answers to exactly them. So the gains are flattering.
 - **Longer thinking:** in Parts 6 to 8 DeepSeek ran without a setting for it. A control on Snowflake, one try: the old desk with the longest thinking gains 6 points, the repaired desk 13 on top of that. So about a third of the first step is thinking.
@@ -341,13 +343,13 @@ The worst sentence stood on the page "Premium": "We do not spread premium over t
 | Opus, old desk | 93 | 93 | 94 |
 | Opus, repaired desk | 100 | 99 | 99 |
 
-The repaired desk is proven on all three. The order slip is proven on Databricks and Fabric, on Snowflake not. (Here "proven" means: the range of chance of the main judge stays above zero, and the second judge points the same way.)
+The step from the old to the repaired desk, with the longer thinking in it, is proven on all three. That the desk helps by itself is shown by the control on Snowflake and by the 295 new questions below. The order slip is proven on Databricks and Fabric, on Snowflake not. (Here "proven" means: the range of chance of the main judge stays above zero, and the second judge points the same way.)
 
 **The same questions in other words.** Three sets of 50 from the hundred, one for each platform, each question written completely anew by a fresh AI and checked by another one (25 of 150 were repaired before the run). A program counted: 31 percent of the old content words are left. DeepSeek with the order slip has 92.9 percent good answers with the new words and 91.3 with the old ones, Opus at the repaired desk 99.3 and 99.3. So the results do not hang on the wording. The subjects are the same, though, and the pages know them. The three sets hold different questions, so the platforms cannot be compared here.
 
-**Cheap against expensive, the third check.** The program without AI of section 5 can check 31 of the hundred questions. It confirms 72 percent of DeepSeek's answers with the order slip and 89 percent of Opus' answers at the old desk. It calls nearly as few wrong (2 and 3 percent), but the short answers with the order slip often give the main number and leave out details that the key names, and then the program cannot say "right". It does not see the steps of DeepSeek either: 79 percent confirmed at the old desk, 80 at the repaired one, 72 with the order slip. It compares only numbers and names, not what is said about them. So the three checks do not agree, and I do not say that the two are level. "Proven" in this section means the two judges, as fixed before the run. Pages and layer were repaired together, so nobody can say which did more.
+**Cheap against expensive, the third check.** The program without AI of section 6 can check 31 of the hundred questions. It confirms 72 percent of DeepSeek's answers with the order slip and 89 percent of Opus' answers at the old desk. It does not call more of them wrong (2.5 percent for DeepSeek, 3.2 for Opus, and its "wrong" is weak, see section 6). But the short answers with the order slip often give the main number and leave out details that the key names, and then the program cannot say "right". It does not see the steps of DeepSeek either: 79 percent confirmed at the old desk, 80 at the repaired one, 72 with the order slip. It compares only numbers and names, not what is said about them. So the three checks do not agree, and I do not say that the two are level. For the hundred questions and the four exams below, "proven" means the two judges, as fixed before the run. For the 75 questions at the end the rule was stricter: all three checks. Pages and layer were repaired together, so nobody can say which did more.
 
-**New questions.** Known questions flatter, so there were four exams with questions that nobody who worked on the chatbot had seen. Fresh AIs wrote questions and key, cheap models typed them the way people type, other AIs solved them blind, and an arbiter decided where key and solver differed. Rules and programs were frozen before each exam. In these exams both ways of asking got the whole conversation, all ran on my PC, and DeepSeek always had the longest thinking.
+**New questions.** Known questions flatter, so there were four exams with questions that nobody who worked on the chatbot had seen. Fresh AIs wrote questions and key, cheap models typed them the way people type, other AIs solved them blind, and an arbiter decided where key and solver differed. Rules and programs were frozen before each exam. In these exams both ways of asking got the whole conversation, all ran on my PC, and DeepSeek always had the longest thinking. The table shows good answers of 100, main judge.
 
 | Exam | Questions | Old way | Order slip | |
 |---|---|---|---|---|
@@ -356,9 +358,9 @@ The repaired desk is proven on all three. The order slip is proven on Databricks
 | 3 | 100 | 87 | 92 | can be chance, old desk for the old way |
 | 4, a second company | 200 | 90.5 | 90.0 | **a draw, both with the same desk** |
 
-**What made the difference?** The old way of asking got the repaired desk and the questions of exams 2 and 3 (295, one conversation did not finish): 80.3 with the old desk, 88.5 with the repaired one, 91.2 with the order slip. The desk is proven (plus 8.1, range 3.0 to 13.4), the order slip is not (plus 2.7, range minus 1.0 to 6.5).
+**What made the difference?** The old way of asking also got the repaired desk, on the 300 messages of exams 2 and 3. One conversation of five messages did not finish there within ten minutes, so it is left out for all three, and 295 count. (This test is older than the rule that no answer counts as no answer.) Fresh judges read all three answers to a message side by side, so the numbers differ a little from the table. Old desk 80.3, repaired desk 88.5, order slip 91.2. The desk is proven (plus 8.1, range 3.0 to 13.4), the order slip is not (plus 2.7, range minus 1.0 to 6.5). If the lost conversation counts as five times no help (the other two had 4 and 5 of 5 good in an earlier judging), the repaired desk has 87.0. The desk then brings 6.7 points (range 0.4 to 12.5) and the order slip 4.3 (range 0.0 to 9.3). Both statements stay the same, the second one only just.
 
-**75 more new questions, for both AIs (30 December 2026).** Until then Opus had only seen the hundred known questions. So 75 completely new ones were written, 15 kinds with 5 each, 25 questions on each platform, with the same rules as the exams above. One was left out because nobody could know which place it meant, so 74 count. All had the repaired desk.
+**75 more new questions, for both AIs (30 December 2026).** Until then Opus had only seen the hundred known questions. So 75 completely new ones were written, 15 kinds with 5 each, 25 questions on each platform, written and checked like the exams above. DeepSeek, one of the two AIs in this test, also typed half of them the way people type. One was left out because nobody could know which place it meant, so 74 count. All had the repaired desk.
 
 | | DeepSeek, order slip | Opus, old way | Opus, order slip | DeepSeek, old way |
 |---|---|---|---|---|
@@ -369,9 +371,11 @@ The repaired desk is proven on all three. The order slip is proven on Databricks
 
 Both judges see Opus ahead of DeepSeek with the order slip (main judge 16.7 points, range 9.5 to 24.3, second judge 9.9, range 3.6 to 16.7). The program does not see it, because the right numbers are there equally often. The rule wanted all three, so by the rule this is not proven. With the same way of asking for both (the order slip), all three see Opus ahead. DeepSeek fell behind on beliefs in the question that are wrong (9 of 15 tries good), on follow-ups and changes of topic (9 of 15) and on single cases (10 of 15). The order slip brought no more good answers here either. The 83 cannot be compared with the 91 above: other questions, more traps, a stricter judge.
 
-**The second company** is an online marketplace: the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), 99,421 orders, licence CC BY-NC-SA 4.0. It got its own layer and pages, 88 percent of the program stayed the same.
+**The second company** is an online marketplace: the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), 99,421 orders (20 after August 2018 are left out), licence CC BY-NC-SA 4.0. It got its own layer and pages, 88 percent of the program stayed the same.
 
 **What stays weak:** questions that can mean two things, a needed warning that is left out, and a check of names that is too strict (it refuses "bed & bath" for the category "Bed bath table"). Questions, keys, repairs and verdicts all come from AIs, most of them from the same family as Opus. No person checked the verdicts.
+
+**What you cannot check here:** the answers of exams 1 and 4, the first verdicts of exams 2 and 3, how the 272 bad answers were sorted, the queries behind each answer of Part 9, the program of the order slip, and prices and times. Everything else you can count from `part-9/answers`.
 
 ## 14. Do it yourself
 
@@ -383,5 +387,9 @@ Both judges see Opus ahead of DeepSeek with the order slip (main judge 16.7 poin
 | every verdict with its reason | `part-7/runner/results-100/results.csv` (judge A), `results-b.csv`, `results-c.csv`, rounds 1 and 2 in `results/` |
 | where judge A and judge B differ | `part-7/runner/results-100/a-and-b-differ.csv` |
 | what holds and what does not | `part-7/RESULTS.md` |
+| every answer and verdict of Part 9 that is public | `part-9/answers/` |
+| to count Part 9 again | `ebook/stats3.py`, needs `numpy` |
+
+The folders `runs-hundred` and `runs-sealed` are in `part-7/raw-answers.zip`. Unpack it inside `part-7` before you start a scorer: without the answers the scorer writes empty result files. (`git checkout` brings the old ones back.)
 
 **Found a mistake?** Open an issue in this repository with the question, the setup and the file. If it changes a result, the result is corrected here, with a note about what was wrong.

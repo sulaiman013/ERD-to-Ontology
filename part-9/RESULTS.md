@@ -23,9 +23,9 @@ Published in Parts 6 to 8 for the first line: 67, 72, 70, and for Opus 94, 95, 9
 | New way of asking | **+10.3** (3.7 to 17.0) | +5.3 (-2.0 to 12.7) | +8.0 (1.0 to 15.0) | **+7.9** (1.3 to 14.6) | +4.6 (-0.9 to 10.0) |
 | Tuned against the old Opus | 0.0 | -1.0 | -1.3 | -0.8 (-7.3 to 5.7) | -4.2 (-10.4 to 2.0) |
 | Opus: repaired pages against old | +7 | +6 | +5 | +6.0 (2.0 to 10.7) | not judged |
-| Tuned against Opus with the repaired pages | -7 | -10 | -8 | -8.3 (-14.0 to -3.7) | not judged |
+| Tuned against Opus with the repaired pages (only the first try of the cheap AI, judged again beside Opus) | -7 | -10 | -8 | -8.3 (-14.0 to -3.7) | not judged |
 
-1. **The data work is proven on all three vendors.**
+1. **The data work, with longer thinking in it, is proven on all three vendors.** The control below takes the thinking out, on Snowflake. The 295 new questions show the data work alone.
 2. **The new way is proven on Databricks and Fabric, on Snowflake not** (range includes zero).
 3. **The tuned cheap AI comes close to Opus as it was in Parts 6 to 8, but "level" is not proven.** Main judge: at most 1.3 points apart. Second judge: 4 points behind. **Third check, a program without AI (run afterwards): 18 points behind** (range 3 to 33), on the 31 questions that it can check. It confirms 72 percent of the tuned answers and 89 percent of the old ones of Opus. It does not call more of them wrong (2 and 3 percent), it cannot confirm them: the main number is there, details that the key also names are missing. The rule of the series is that all three checks have to agree, and they do not. **The program does not see the two steps of the cheap AI either:** 79 percent confirmed at the old desk, 80 at the repaired one (plus 0.7, range minus 10.8 to plus 12.9), 72 with the order slip (minus 7.9, range minus 20.1 to plus 2.5). It compares only numbers and names, not what is said about them, and only on 31 questions. "Proven" above means what the rules said before the run: the range of the main judge free of zero and the second judge the same direction. **Against Opus on the repaired pages** it is 8 points behind for the main judge and 20 for the program.
 4. Vendors are not ranked. They are at most two points apart.
@@ -63,7 +63,7 @@ Still not good in any tuned try: Q041, Q073, Q074. Mostly right but not complete
 
 ## How sure
 
-- **These 100 questions are known.** The pages were repaired after reading the bad answers to them. So the new numbers flatter, for both AIs, and most of all the 99 and 100. **On 295 new questions the same steps gave 80, 88 and 91** (on one PC, main judge, see [METHODOLOGY.md](../METHODOLOGY.md)). On 75 more new questions the cheap AI had 83 and the expensive one 100, see [new-questions-75](new-questions-75/RESULTS.md). Opus was not asked those.
+- **These 100 questions are known.** The pages were repaired after reading the bad answers to them. So the new numbers flatter, for both AIs, and most of all the 99 and 100. **On 295 new questions the same steps gave 80, 88 and 91** (on one PC, main judge, only the cheap AI was asked, see [METHODOLOGY.md](../METHODOLOGY.md)). On 75 more new questions both were asked: the cheap AI had 83 and the expensive one 100, see [new-questions-75](new-questions-75/RESULTS.md).
 - At a second company with real orders the new way brought nothing over the old one with the same pages (90.0 and 90.5).
 - The same kind of AI (Claude) wrote the questions, repaired the pages, and judged. No person checked the answers.
 - Opus with the repaired pages and the control on Snowflake were added after the first count and are marked so.

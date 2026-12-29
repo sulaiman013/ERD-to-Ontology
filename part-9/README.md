@@ -11,6 +11,6 @@ The last part of the series: [Better Data or a Better AI? What Finally Helped My
 | the 150 questions in very different words, with the old ones beside them | `questions-in-new-words/` |
 | the 75 completely new questions for both AIs, with right answers, rules and result | [new-questions-75](new-questions-75/RESULTS.md) |
 
-Not here: the program behind the order slip, and the data of the shop (it belongs to Olist, see section 13 of [METHODOLOGY.md](../METHODOLOGY.md)).
+Not here: the program behind the order slip, and the data, questions and answers of the shop (the data belongs to Olist). What else is missing stands at the end of section 13 of [METHODOLOGY.md](../METHODOLOGY.md). To count the numbers again: `../ebook/stats3.py`.
 
 AIs wrote the questions, answered and judged. No person checked the verdicts.
