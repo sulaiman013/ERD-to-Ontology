@@ -63,7 +63,7 @@ Still not good in any tuned try: Q041, Q073, Q074. Mostly right but not complete
 
 ## How sure
 
-- **These 100 questions are known.** The pages were repaired after reading the bad answers to them. So the new numbers flatter, for both AIs, and most of all the 99 and 100. **On 295 new questions the same steps gave 80, 88 and 91** (on one PC, main judge, see [METHODOLOGY.md](../METHODOLOGY.md)). Opus was not asked those.
+- **These 100 questions are known.** The pages were repaired after reading the bad answers to them. So the new numbers flatter, for both AIs, and most of all the 99 and 100. **On 295 new questions the same steps gave 80, 88 and 91** (on one PC, main judge, see [METHODOLOGY.md](../METHODOLOGY.md)). On 75 more new questions the cheap AI had 83 and the expensive one 100, see [new-questions-75](new-questions-75/RESULTS.md). Opus was not asked those.
 - At a second company with real orders the new way brought nothing over the old one with the same pages (90.0 and 90.5).
 - The same kind of AI (Claude) wrote the questions, repaired the pages, and judged. No person checked the answers.
 - Opus with the repaired pages and the control on Snowflake were added after the first count and are marked so.

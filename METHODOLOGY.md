@@ -358,6 +358,17 @@ The repaired desk is proven on all three. The order slip is proven on Databricks
 
 **What made the difference?** The old way of asking got the repaired desk and the questions of exams 2 and 3 (295, one conversation did not finish): 80.3 with the old desk, 88.5 with the repaired one, 91.2 with the order slip. The desk is proven (plus 8.1, range 3.0 to 13.4), the order slip is not (plus 2.7, range minus 1.0 to 6.5).
 
+**75 more new questions, for both AIs (30 December 2026).** Until then Opus had only seen the hundred known questions. So 75 completely new ones were written, 15 kinds with 5 each, 25 questions on each platform, with the same rules as the exams above. One was left out because nobody could know which place it meant, so 74 count. All had the repaired desk.
+
+| | DeepSeek, order slip | Opus, old way | Opus, order slip | DeepSeek, old way |
+|---|---|---|---|---|
+| Good, main judge (Opus) | 83.3 | 100 | 94.6 | 83.8 |
+| Good, second judge (Qwen4) | 87.4 | 97.3 | 95.9 | 85.1 |
+| Misleading, main judge | 11.3 | 0 | 1.4 | 14.9 |
+| Right numbers in the reply, program without AI (59 questions) | 86 | 85 | 95 | 80 |
+
+Both judges see Opus ahead of DeepSeek with the order slip (main judge 16.7 points, range 9.5 to 24.3, second judge 9.9, range 3.6 to 16.7). The program does not see it, because the right numbers are there equally often. The rule wanted all three, so by the rule this is not proven. With the same way of asking for both (the order slip), all three see Opus ahead. DeepSeek fell behind on beliefs in the question that are wrong (9 of 15 tries good), on follow-ups and changes of topic (9 of 15) and on single cases (10 of 15). The order slip brought no more good answers here either. The 83 cannot be compared with the 91 above: other questions, more traps, a stricter judge.
+
 **The second company** is an online marketplace: the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), 99,421 orders, licence CC BY-NC-SA 4.0. It got its own layer and pages, 88 percent of the program stayed the same.
 
 **What stays weak:** questions that can mean two things, a needed warning that is left out, and a check of names that is too strict (it refuses "bed & bath" for the category "Bed bath table"). Questions, keys, repairs and verdicts all come from AIs, most of them from the same family as Opus. No person checked the verdicts.

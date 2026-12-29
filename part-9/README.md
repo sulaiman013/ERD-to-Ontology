@@ -6,9 +6,10 @@ The last part of the series: [Better Data or a Better AI? What Finally Helped My
 |---|---|
 | what came out | [RESULTS.md](RESULTS.md) |
 | the rules, fixed before the run, with everything that was added later | [RULES.md](RULES.md) |
-| every answer with its verdict and the reason | `answers/`: the hundred questions, Opus at the repaired desk, the control of the longer thinking, the questions in very different words, and `new-questions.csv` with the 295 questions that nobody had seen |
+| every answer with its verdict and the reason | `answers/`: the hundred questions, Opus at the repaired desk, the control of the longer thinking, the questions in very different words, `new-questions.csv` with the 295 questions that nobody had seen (only the cheap AI), and `75-new-questions.csv` with 75 more for both AIs |
 | the repaired pages and the repaired semantic layer | `repaired-desk/`, the old ones are in `../part-7/ontology` and `../part-7/layer` |
 | the 150 questions in very different words, with the old ones beside them | `questions-in-new-words/` |
+| the 75 completely new questions for both AIs, with right answers, rules and result | [new-questions-75](new-questions-75/RESULTS.md) |
 
 Not here: the program behind the order slip, and the data of the shop (it belongs to Olist, see section 13 of [METHODOLOGY.md](../METHODOLOGY.md)).
 
