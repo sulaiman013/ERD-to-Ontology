@@ -8,14 +8,16 @@ Rules: `RULES.md`, fixed before a question was written. Questions with their rig
 | Good, second judge (Qwen4) | 87.4 % | 97.3 % | 95.9 % | 85.1 % |
 | Misleading, main judge | 11.3 % | 0 % | 1.4 % | 14.9 % |
 | Misleading, second judge | 7.2 % | 0 % | 1.4 % | 14.9 % |
-| Right numbers in the reply, program without AI (59 questions) | 86 % | 85 % | 95 % | 80 % |
+| Right numbers in the reply, program without AI (58 questions) | 88 % | 86 % | 97 % | 81 % |
 
 All four had the same repaired pages and measures.
 
+Corrected on 30 December 2026: the program had also counted the question that was left out (59 questions, 86, 85, 95 and 80 percent). Without it there are 58.
+
 ## By the rules
 
-- **Main comparison, DeepSeek with the order slip against Opus with the old way: both judges see Opus clearly ahead** (16.7 points, chance 9.5 to 24.3; second judge 9.9, chance 3.6 to 16.7). The third check does not see it (plus 1.7 for DeepSeek, chance minus 8.5 to plus 13.0). The rule wants all three, so in the strict sense this comparison is "not proven".
-- **Only the AI different, both with the order slip: Opus is ahead, all three checks agree** (11.3 points, chance 3.2 to 19.4; second judge 8.6, 1.8 to 15.3; program 8.5, 1.1 to 16.4). By the rule: proven.
+- **Main comparison, DeepSeek with the order slip against Opus with the old way: both judges see Opus clearly ahead** (16.7 points, chance 9.5 to 24.3; second judge 9.9, chance 3.6 to 16.7). The third check does not see it (plus 1.7 for DeepSeek, chance minus 9.2 to plus 12.6). The rule wants all three, so in the strict sense this comparison is "not proven".
+- **Only the AI different, both with the order slip: Opus is ahead, all three checks agree** (11.3 points, chance 3.2 to 19.4; second judge 8.6, 1.8 to 15.3; program 8.6, 1.1 to 16.7). By the rule: proven.
 - **Why the program sees less:** it looks whether the right numbers stand in the reply, and there DeepSeek is as good as Opus. The difference is in what is said about the numbers.
 - **The order slip brought no more good answers here either:** 83.3 against 83.8 for DeepSeek, and Opus is better without it (100 against 94.6). For DeepSeek it takes some misleading answers away (second judge minus 7.7, chance minus 14.4 to minus 1.8, main judge minus 3.6, can be chance).
 

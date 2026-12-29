@@ -365,7 +365,7 @@ The repaired desk is proven on all three. The order slip is proven on Databricks
 | Good, main judge (Opus) | 83.3 | 100 | 94.6 | 83.8 |
 | Good, second judge (Qwen4) | 87.4 | 97.3 | 95.9 | 85.1 |
 | Misleading, main judge | 11.3 | 0 | 1.4 | 14.9 |
-| Right numbers in the reply, program without AI (59 questions) | 86 | 85 | 95 | 80 |
+| Right numbers in the reply, program without AI (58 questions) | 88 | 86 | 97 | 81 |
 
 Both judges see Opus ahead of DeepSeek with the order slip (main judge 16.7 points, range 9.5 to 24.3, second judge 9.9, range 3.6 to 16.7). The program does not see it, because the right numbers are there equally often. The rule wanted all three, so by the rule this is not proven. With the same way of asking for both (the order slip), all three see Opus ahead. DeepSeek fell behind on beliefs in the question that are wrong (9 of 15 tries good), on follow-ups and changes of topic (9 of 15) and on single cases (10 of 15). The order slip brought no more good answers here either. The 83 cannot be compared with the 91 above: other questions, more traps, a stricter judge.
 
