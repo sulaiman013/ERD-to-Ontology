@@ -7,15 +7,15 @@ FOLD = {'S': 'part-7', 'D': 'databricks-100', 'F': 'fabric-100'}
 NAME = {'S': 'Snowflake', 'D': 'Databricks', 'F': 'Fabric'}
 SET = ['raw', 'clean', 'star', 'star_described', 'layer', 'raw_ontology', 'star_ontology',
        'layer_ontology', 'layer_text', 'view_from', 'view_from_extras', 'view_from_ontology']
-STEPS = [('Cleaning', 'raw', 'clean'), ('Star schema with keys', 'clean', 'star'),
-         ('Descriptions', 'star', 'star_described'), ('Coded semantic layer', 'star_described', 'layer'),
+STEPS = [('Data preparation', 'raw', 'clean'), ('Star schema with keys', 'clean', 'star'),
+         ('Descriptions', 'star', 'star_described'), ('Coded layer in place of the star', 'star_described', 'layer'),
          ('Ontology on raw data', 'raw', 'raw_ontology'),
          ('Ontology on described star', 'star_described', 'star_ontology'),
          ('Ontology on coded layer', 'layer', 'layer_ontology'),
          ('Ontology on native model', 'view_from_extras', 'view_from_ontology'),
-         ('Native semantic model', 'star_described', 'view_from'),
+         ('Native model in place of the star', 'star_described', 'view_from'),
          ('Extras of the native model', 'view_from', 'view_from_extras'),
-         ('Pages pasted in, on coded layer', 'layer', 'layer_text')]
+         ('Definitions in the prompt', 'layer', 'layer_text')]
 
 def rd(p):
     with open(p, encoding='utf-8-sig', newline='') as f:
@@ -71,12 +71,12 @@ def pooled(a, one, other, ok=GOOD):
 
 # ---- the word for every step, read from the record of Fabric, which lists all three platforms
 WORD = {'proven, better': 'E', 'proven, worse': 'E', 'points that way, not proven': 'D', 'a draw': 'N'}
-PIECE = {'Cleaning': 'Cleaning', 'Star schema, with its connections': 'Star schema with keys', 'Descriptions': 'Descriptions',
-         'My own semantic layer': 'Coded semantic layer', 'Ontology on raw data': 'Ontology on raw data',
+PIECE = {'Cleaning': 'Data preparation', 'Star schema, with its connections': 'Star schema with keys', 'Descriptions': 'Descriptions',
+         'My own semantic layer': 'Coded layer in place of the star', 'Ontology on raw data': 'Ontology on raw data',
          'Ontology on the described star': 'Ontology on described star', 'Ontology on my layer': 'Ontology on coded layer',
-         "Ontology on the platform's model": 'Ontology on native model', "The platform's model": 'Native semantic model',
-         'Its extras': 'Extras of the native model', 'The pages pasted in, on my layer': 'Pages pasted in, on coded layer',
-         'Searching instead of pasting': 'Searching instead of pasting'}
+         "Ontology on the platform's model": 'Ontology on native model', "The platform's model": 'Native model in place of the star',
+         'Its extras': 'Extras of the native model', 'The pages pasted in, on my layer': 'Definitions in the prompt',
+         'Searching instead of pasting': 'Search instead of prompt'}
 def words():
     t = (P / 'fabric-100/RESULTS.md').read_text(encoding='utf-8'); out = {}
     for a, h in (('D', '## What each piece adds, DeepSeek'), ('O', '## What each piece adds, Opus')):
