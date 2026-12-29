@@ -17,12 +17,13 @@ It is the code behind a blog series on [sulaimanahmed.dev](https://sulaimanahmed
 | [6](databricks-100) | Every piece of data work alone and mixed, in Databricks, with 100 questions ([first test](part-6) with 36 others) | good answers of 100, cheap model and expensive model: raw data 43 and 81, cleaned data 53 and 91, star schema with descriptions 58 and 93, with the ontology 62 and 96 | [read](https://sulaimanahmed.dev/blog/databricks-ontology-chatbot) |
 | [7](part-7) | Every piece of data work alone and mixed, in Snowflake, with 100 questions | good answers of 100, cheap model and expensive model: raw data 44 and 80, cleaned data 55 and 88, star schema with descriptions 59 and 92, with the ontology 69 and 97 | [read](https://sulaimanahmed.dev/blog/snowflake-chatbot-data-model-semantic-layer-ontology) |
 | [8](fabric-100) | Every piece of data work alone and mixed, in Microsoft Fabric, with an ontology of things, lines and rules | good answers of 100, cheap model: raw data 40, cleaned data 55, my layer 52, with the ontology 61, with the same pages as text 70. Expensive model: 82, 89, 85, 84, 95 | [read](https://sulaimanahmed.dev/blog/microsoft-fabric-ontology-chatbot) |
+| [9](part-9) | The last part: the bad answers read one by one, the pages and the layer repaired, the same 100 questions again on all three platforms, and 150 of them in very different words | good answers of 100 on Databricks, Snowflake and Fabric, cheap model: 65, 68 and 67 before, 83, 87 and 85 with the repaired pages and layer, 93, 92 and 93 with a new way of asking. Expensive model: 93, 93 and 94 before, 100, 99 and 99 after. These questions are known to the pages: on new ones the cheap model had 80, 88 and 91 | [read](https://sulaimanahmed.dev/blog/better-data-or-better-ai-chatbot) |
 
 **[The ebook](https://sulaimanahmed.dev/ebook/from-erd-to-ontology)** puts all parts into one report, as a free PDF. The programs that count its numbers are in [ebook](ebook).
 
 **[The 100 questions](question%20bank.md)**, with their answers and four levels. **[How the test works](METHODOLOGY.md)**, with its weak spots.
 
-Do not compare the parts with each other: the questions get harder and the models change. The exception is Parts 6, 7 and 8. They got the same 100 questions, and up to five points between them mean nothing. All three side by side: [fabric-100](fabric-100).
+Do not compare the parts with each other: the questions get harder and the models change. The exception is Parts 6, 7 and 8. They got the same 100 questions, and up to five points between them mean nothing. Part 9 asked them again and had the old answers judged again beside the new ones. All three side by side: [fabric-100](fabric-100).
 
 ## What is in here
 

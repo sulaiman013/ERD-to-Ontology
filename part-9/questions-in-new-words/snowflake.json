@@ -1,0 +1,252 @@
+[
+ {
+  "id": "Q001",
+  "old": "how many claims did we pay the customer in two goes",
+  "new": "Sometimes the money goes to the customer in two separate payments. On how many claims did that happen?"
+ },
+ {
+  "id": "Q003",
+  "old": "open claims by state and how much is reserved?",
+  "new": "State by state please: what have we not finished yet on the claims side, and how much money is put aside for it?"
+ },
+ {
+  "id": "Q004",
+  "old": "only the ones over 50k please",
+  "new": "you can throw out everything up to 50k"
+ },
+ {
+  "id": "Q005",
+  "old": "sum of all cover limits 2020 to 2024 for the file, one figure",
+  "new": "I need a single number for my records: take every insurance limit we had from 2020 through 2024 and add them all together."
+ },
+ {
+  "id": "Q007",
+  "old": "2022 losses by cat type, biggest first",
+  "new": "Rank the kinds of catastrophe by the losses they brought us in 2022, with the worst at the top."
+ },
+ {
+  "id": "Q008",
+  "old": "when did dorothy dixon report the flood damage to us? need the date for the letter",
+  "new": "I'm in the middle of writing to Dorothy Dixon and must put in the day they told us what the flood had done. Which day was that?"
+ },
+ {
+  "id": "Q009",
+  "old": "whats our claims backlog n is it growing",
+  "new": "is the pile of unfinished claims getting bigger? and how big is it rigth now"
+ },
+ {
+  "id": "Q011",
+  "old": "Claims closed without payment have gone up every year since 2021. Please explain the main factors.",
+  "new": "More and more claims get shut with nothing paid out, every single year since 2021. What is mainly behind that?"
+ },
+ {
+  "id": "Q012",
+  "old": "oscar norris on the line. which policies w us, whos the agent for each n is any claim still open",
+  "new": "Quick, I have Oscar Norris holding. I need every contract they have here, the agent on each one, and whether something they claimed for isn't finished yet."
+ },
+ {
+  "id": "Q014",
+  "old": "how many customers",
+  "new": "My boss wants a client count from me, what do I say?"
+ },
+ {
+  "id": "Q017",
+  "old": "new policies per quarter 2024 pls",
+  "new": "Split 2024 into its four quarters and tell me how many contracts were brand new in each one."
+ },
+ {
+  "id": "Q019",
+  "old": "so thats how many alltogether",
+  "new": "ok n all in all how many are we talking about"
+ },
+ {
+  "id": "Q022",
+  "old": "how many claims did we close w/o paying (cwp)",
+  "new": "cwp count? i mean the ones that are over and done with but we never paid on them"
+ },
+ {
+  "id": "Q023",
+  "old": "What counts as closed? And are those all paid?",
+  "new": "It's my first week here. When do you call a claim closed, and has every one of them been paid?"
+ },
+ {
+  "id": "Q025",
+  "old": "premium 2022: new business vs renewals?",
+  "new": "Take the 2022 premium apart for me: what came from contracts in their first term, and what from the ones that were extended for another?"
+ },
+ {
+  "id": "Q027",
+  "old": "how has our premium developed over the years?",
+  "new": "Are we bringing in more premium than we used to, or less? Go through it year after year."
+ },
+ {
+  "id": "Q028",
+  "old": "how many policies were active at year end, for every year? PIF i think its called",
+  "new": "What number of contracts did we have running when the year ended? I want that for each year there is. A colleague says the word for it is PIF."
+ },
+ {
+  "id": "Q030",
+  "old": "How many claims came in last month?",
+  "new": "The month before this one, what was the number of fresh claims landing on our desks?"
+ },
+ {
+  "id": "Q032",
+  "old": "are we closing claims faster in 2024 than in 2022?",
+  "new": "Did a claim take us less time from start to finish in 2024 than it did back in 2022?"
+ },
+ {
+  "id": "Q034",
+  "old": "What's our LR, and how does that compare with the industry?",
+  "new": "Other insurers, are they doing better than us on LR or worse? And tell me where we are ourselves."
+ },
+ {
+  "id": "Q037",
+  "old": "Total loss for 2021 is 13,167,510 in one report and 10,212,540 in another. Please explain the difference.",
+  "new": "Two papers on my desk talk about the same year, 2021. One puts the total loss at 10,212,540, the other at 13,167,510. How can that be?"
+ },
+ {
+  "id": "Q041",
+  "old": "Why did our written premium go down in 2022?",
+  "new": "What happened in 2022 that made us write less premium than the year before?"
+ },
+ {
+  "id": "Q042",
+  "old": "benjamin shaffer is in my list 2x, typo or 2 ppl?",
+  "new": "There are two lines with the name Benjamin Shaffer in what I have here. Did somebody make a mistake typing it in, or are these different persons?"
+ },
+ {
+  "id": "Q054",
+  "old": "Of the 2,400 or so claims we ever had, about 180 are still open. Is that correct?",
+  "new": "Somewhere I picked up that roughly 180 claims are not closed yet, from around 2,400 since we started. Can you confirm?"
+ },
+ {
+  "id": "Q055",
+  "old": "which of our agents have had claims themselves, as customers? how many each",
+  "new": "People who sell our policies as agents can be insured with us too. Who of them has ever made a claim on their own policy, and what is the count per person?"
+ },
+ {
+  "id": "Q056",
+  "old": "Policyholder count for the file, please.",
+  "new": "An empty field in my paperwork asks for the number of insureds. What goes in there?"
+ },
+ {
+  "id": "Q058",
+  "old": "and lousiana?",
+  "new": "now louisianna pls"
+ },
+ {
+  "id": "Q059",
+  "old": "whats our retention for 2023",
+  "new": "How well did we hold on to our business in 2023, in percent?"
+ },
+ {
+  "id": "Q060",
+  "old": "I have to explain 2021 to the board on Thursday. How did our loss ratio get so much worse that year compared with 2020, and what drove it?",
+  "new": "On Thursday the directors will want to hear from me what went wrong in 2021. A much bigger part of every premium dollar was eaten up by losses than in 2020. How did it come to that, and what was behind it?"
+ },
+ {
+  "id": "Q062",
+  "old": "whats the status of barbara molinas claim",
+  "new": "Barbara Molina is asking how far along we are with their claim. What can I answer?"
+ },
+ {
+  "id": "Q067",
+  "old": "avg cost per claim goes up every yr, doesnt it",
+  "new": "Everybody here says the average claim gets more expensive with each year that passes. That's true, isn't it?"
+ },
+ {
+  "id": "Q069",
+  "old": "If every property we insure in New Orleans was a total loss, what is the most we would have to pay?",
+  "new": "Imagine New Orleans is wiped out, everything we cover there completely destroyed. How big could our bill get at the very most?"
+ },
+ {
+  "id": "Q070",
+  "old": "paid vs incurred cov yr 2022, amounts + %",
+  "new": "Coverage year 2022: how much money has really left us for claims so far, and how does that compare with incurred? Dollars and percent."
+ },
+ {
+  "id": "Q071",
+  "old": "Number and percentage of claims closed without payment, out of all closed claims.",
+  "new": "Look only at the claims that are closed. How many of them ended without a payment, and what share is that?"
+ },
+ {
+  "id": "Q073",
+  "old": "Why are so many 2024 claims still open?",
+  "new": "Lots of the claims from 2024 are still lying around unfinished. How come?"
+ },
+ {
+  "id": "Q074",
+  "old": "why do some reports say 3000 policies n others 8103? which one is right",
+  "new": "Depending on which report I open, we have 8103 policies or 3000. What number can I trust, and how does this happen?"
+ },
+ {
+  "id": "Q075",
+  "old": "same for 2024 pls, high to low",
+  "new": "2024 too please, the state with the most on top and the one with the least at the bottom"
+ },
+ {
+  "id": "Q077",
+  "old": "which claims in huston have been open for more than a year? need customer and reserve",
+  "new": "Houston: give me everything on the claims side we have been sitting on for longer than one year without closing it, with the name of the insured and what is set aside."
+ },
+ {
+  "id": "Q079",
+  "old": "Any duplicate claims in there?",
+  "new": "Has somebody put the same claim into the system twice? Please check."
+ },
+ {
+  "id": "Q081",
+  "old": "claim 12314795, was the policy still running on the date of loss?",
+  "new": "Was the customer still insured with us when the damage happened, or had the contract run out by then? It's about claim 12314795."
+ },
+ {
+  "id": "Q082",
+  "old": "premium 2023 vs 2022, diff in $ and %",
+  "new": "By how much did premium change from 2022 to 2023? I need both totals, the gap in dollars and the gap as a percentage."
+ },
+ {
+  "id": "Q084",
+  "old": "premium history of the policy ending in 336 pls",
+  "new": "need to know what premium we charged on a policy, year after year. its number stops with 336"
+ },
+ {
+  "id": "Q086",
+  "old": "claims w total loss over 100k, coverage yrs 2018 to 2020. how many + claim numbers",
+  "new": "From coverage years 2018, 2019 and 2020 I need our big ones, total loss above 100,000. List each claim number and tell me how many there are."
+ },
+ {
+  "id": "Q088",
+  "old": "hows texas doing this yr vs last",
+  "new": "Texas, is this year going better for us than the last one or worse"
+ },
+ {
+  "id": "Q089",
+  "old": "we went from 13.4m premium in 2017 to 17.4m in 2023, so thats 23% more, right?",
+  "new": "Can I leave this on my slide: premium grew by 23%, from 13.4 million in 2017 to 17.4 million in 2023?"
+ },
+ {
+  "id": "Q090",
+  "old": "why fewer new policies in q4 24 than in q3?",
+  "new": "Sales of brand new contracts dropped in the last quarter of 2024 against the one before. What was the reason?"
+ },
+ {
+  "id": "Q091",
+  "old": "Can I see that per quarter instead?",
+  "new": "Too many lines. Put three months together each time so that I have four."
+ },
+ {
+  "id": "Q092",
+  "old": "Same thing without cat, please.",
+  "new": "And what does it look like once you leave out the catastrophes?"
+ },
+ {
+  "id": "Q095",
+  "old": "ok and gwp for kansas",
+  "new": "thx, i need the gross written number for kansas too"
+ },
+ {
+  "id": "Q099",
+  "old": "what do we have about claims in the data? just so i know what i can ask",
+  "new": "Before I start with my questions, tell me what kind of information about claims is stored here at all."
+ }
+]

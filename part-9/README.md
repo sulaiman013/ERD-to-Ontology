@@ -1,0 +1,15 @@
+# Part 9: the same chatbot, repaired
+
+The last part of the series: [Better Data or a Better AI? What Finally Helped My Chatbot](https://sulaimanahmed.dev/blog/better-data-or-better-ai-chatbot)
+
+| You want | Look here |
+|---|---|
+| what came out | [RESULTS.md](RESULTS.md) |
+| the rules, fixed before the run, with everything that was added later | [RULES.md](RULES.md) |
+| every answer with its verdict and the reason | `answers/`: the hundred questions, Opus at the repaired desk, the control of the longer thinking, the questions in very different words, and `new-questions.csv` with the 295 questions that nobody had seen |
+| the repaired pages and the repaired semantic layer | `repaired-desk/`, the old ones are in `../part-7/ontology` and `../part-7/layer` |
+| the 150 questions in very different words, with the old ones beside them | `questions-in-new-words/` |
+
+Not here: the program behind the order slip, and the data of the shop (it belongs to Olist, see section 13 of [METHODOLOGY.md](../METHODOLOGY.md)).
+
+AIs wrote the questions, answered and judged. No person checked the verdicts.

@@ -4,9 +4,9 @@
 
 For readers of the blog who were not there. An AI wrote this page for me, the author of the blog, so "I" is me. Section 6 says who did what.
 
-The blog series tests one chatbot step by step. **Part 6** does it on Databricks, **Part 7** on Snowflake, **Part 8** on Microsoft Fabric, all three with the same 100 questions. Part 6 had 36 other questions at first (folder `part-6`), and was asked again with these (folder `databricks-100`).
+The blog series tests one chatbot step by step. **Part 6** does it on Databricks, **Part 7** on Snowflake, **Part 8** on Microsoft Fabric, all three with the same 100 questions. **Part 9** closes the series. Part 6 had 36 other questions at first (folder `part-6`), and was asked again with these (folder `databricks-100`).
 
-**Where it stands:** Snowflake, Databricks and Fabric are done, with 100 questions and twelve setups each. The results are in `part-7/RESULTS.md`, `databricks-100/RESULTS.md` and `fabric-100/RESULTS.md`, this page explains how they came about. It tells the test as it was on Snowflake, where it began. What was different on the other two stands in section 9.
+**Where it stands:** Snowflake, Databricks and Fabric are done, with 100 questions and twelve setups each. **Part 9**, the last one, repairs what the bad answers showed and asks the same questions again on all three: section 13. The results are in `part-7/RESULTS.md`, `databricks-100/RESULTS.md` and `fabric-100/RESULTS.md`, this page explains how they came about. It tells the test as it was on Snowflake, where it began. What was different on the other two stands in section 9.
 
 Six words used below:
 - **Cleaned data:** the same facts in fewer tables that one can read. What exactly was done: section 3.
@@ -308,7 +308,61 @@ Snowflake's view has one line for such a rule, and this line cannot say everythi
 
 **Not tested:** more than eight steps (with the ontology on raw data DeepSeek used up all eight in 126 of 300 answers), Snowflake's own AI, its Business Ontology, other models, larger or messier data, real users, several questions in one conversation (13 follow-up questions come with one sentence about what was said before).
 
-## 13. Do it yourself
+## 13. The last round: the same chatbot, repaired (Part 9)
+
+Part 9 asks what happens when the bad answers of Parts 6 to 8 are read one by one, and what they show is repaired. No model was trained or fine-tuned.
+
+**What the 272 bad answers showed.** These are the answers of DeepSeek with my layer and the pages pasted in, over all three platforms, that were not judged good. An AI sorted them by what would have prevented them: a fact on a page that was missing, unclear or wrong (108), a note that a program can write (81), a verdict that was too strict (28), a check by a program (20), a question that was misread (17), a missing number in the layer (9), a needless question back (9).
+
+**What was changed**
+
+| | Old desk | Repaired desk | Repaired desk with the order slip |
+|---|---|---|---|
+| Pages | the 40 of Parts 6 to 8 | 34 of them repaired, one new | the same |
+| Layer | 23 numbers, 42 details | 43 numbers, 52 details | the same |
+| Way of asking | up to eight steps, the AI writes each request | the same, word for word | the AI fills in one form, a program looks up, calculates, checks names and ties and writes notes, the AI writes one to four sentences |
+
+The worst sentence stood on the page "Premium": "We do not spread premium over the months it covers, so there is no earned premium." It can be worked out from the days and the amounts. In Parts 6 to 8 Opus had the question about it (Q094) right in all 30 tries without the pages and in none of 15 with them.
+
+**The 100 questions again, on all three platforms**
+
+- DeepSeek three times for each desk and platform, with the longest thinking. Every query ran on the platform itself. Before that, 198 queries of the repaired layer gave the same rows on all three as on my PC.
+- **Judged again, side by side:** all replies to a question, the old ones of Parts 6 to 8 included, lay in front of the same isolated judge (Opus 5.6, the brief and the key of sections 5 and 7). It was a little stricter than before: 65, 68 and 67 for the old desk, where Parts 6 to 8 say 67, 72 and 70. Each reply was judged once. The second judge was Qwen4 this time. It read 2,417 of the 3,000 replies, picked by chance, then the money was used up. The two agree on good or not good in 2,207 of them.
+- **These questions are known.** The pages were repaired after reading the bad answers to exactly them. So the gains are flattering.
+- **Longer thinking:** in Parts 6 to 8 DeepSeek ran without a setting for it. A control on Snowflake, one try: the old desk with the longest thinking gains 6 points, the repaired desk 13 on top of that. So about a third of the first step is thinking.
+- **No answer after ten minutes counts as no answer.** That happened with Q092 at the repaired desk with the old way of asking, in nine of nine tries. Why, I do not know.
+- **Added after I had seen the first results:** Opus at the repaired desk (one try for each platform), and the control above.
+
+| Good answers of 100 | Databricks | Snowflake | Fabric |
+|---|---|---|---|
+| DeepSeek, old desk | 65 | 68 | 67 |
+| DeepSeek, repaired desk | 83 | 87 | 85 |
+| DeepSeek, repaired desk with the order slip | 93 | 92 | 93 |
+| Opus, old desk | 93 | 93 | 94 |
+| Opus, repaired desk | 100 | 99 | 99 |
+
+The repaired desk is proven on all three. The order slip is proven on Databricks and Fabric, on Snowflake not. (Here "proven" means: the range of chance of the main judge stays above zero, and the second judge points the same way.)
+
+**The same questions in other words.** Three sets of 50 from the hundred, one for each platform, each question written completely anew by a fresh AI and checked by another one (25 of 150 were repaired before the run). A program counted: 31 percent of the old content words are left. DeepSeek with the order slip has 92.9 percent good answers with the new words and 91.3 with the old ones, Opus at the repaired desk 99.3 and 99.3. So the results do not hang on the wording. The subjects are the same, though, and the pages know them. The three sets hold different questions, so the platforms cannot be compared here.
+
+**Cheap against expensive, the third check.** The program without AI of section 5 can check 31 of the hundred questions. It confirms 72 percent of DeepSeek's answers with the order slip and 89 percent of Opus' answers at the old desk. It calls nearly as few wrong (2 and 3 percent), but the short answers with the order slip often give the main number and leave out details that the key names, and then the program cannot say "right". It does not see the steps of DeepSeek either: 79 percent confirmed at the old desk, 80 at the repaired one, 72 with the order slip. It compares only numbers and names, not what is said about them. So the three checks do not agree, and I do not say that the two are level. "Proven" in this section means the two judges, as fixed before the run. Pages and layer were repaired together, so nobody can say which did more.
+
+**New questions.** Known questions flatter, so there were four exams with questions that nobody who worked on the chatbot had seen. Fresh AIs wrote questions and key, cheap models typed them the way people type, other AIs solved them blind, and an arbiter decided where key and solver differed. Rules and programs were frozen before each exam. In these exams both ways of asking got the whole conversation, all ran on my PC, and DeepSeek always had the longest thinking.
+
+| Exam | Questions | Old way | Order slip | |
+|---|---|---|---|---|
+| 1 | 209 | 85.6 | 79.4 | the order slip could not calculate on its own yet. Can be chance, old desk for the old way |
+| 2 | 200 | 79.5 | 91.0 | more than chance, but the old way had the old desk |
+| 3 | 100 | 87 | 92 | can be chance, old desk for the old way |
+| 4, a second company | 200 | 90.5 | 90.0 | **a draw, both with the same desk** |
+
+**What made the difference?** The old way of asking got the repaired desk and the questions of exams 2 and 3 (295, one conversation did not finish): 80.3 with the old desk, 88.5 with the repaired one, 91.2 with the order slip. The desk is proven (plus 8.1, range 3.0 to 13.4), the order slip is not (plus 2.7, range minus 1.0 to 6.5).
+
+**The second company** is an online marketplace: the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), 99,421 orders, licence CC BY-NC-SA 4.0. It got its own layer and pages, 88 percent of the program stayed the same.
+
+**What stays weak:** questions that can mean two things, a needed warning that is left out, and a check of names that is too strict (it refuses "bed & bath" for the category "Bed bath table"). Questions, keys, repairs and verdicts all come from AIs, most of them from the same family as Opus. No person checked the verdicts.
+
+## 14. Do it yourself
 
 | You want | Look here |
 |---|---|

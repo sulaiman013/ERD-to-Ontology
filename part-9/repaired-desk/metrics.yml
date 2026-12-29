@@ -1,0 +1,893 @@
+# What our numbers mean.
+#
+# This file is the semantic layer. It holds every number we agreed on, everything
+# a number may be split by, and the tables of the star they come from. engine.py
+# reads it and writes the SQL for Snowflake. ../views/make_view.py makes a semantic view
+# of it. To change what a word means, change it here, once.
+#
+# The same file as in Part 7, plus what step 3 of the order slip added on 2026-12-29. Everything
+# added there is marked STEP 3. The contract for it is ../SPEC.md, section 6.
+#
+#   1. metrics      the numbers: what they mean and how they are added up
+#   2. splits       which details a number may be split by
+#   3. dimensions   the details themselves: agent, state, year and so on
+#   4. dates        which day puts a number on the calendar
+#   5. tables       the tables of the star, and how they are joined
+#
+# "Decision 7" points to our list of decisions, ../../part-1/DECISIONS.md.
+
+
+# ------------------------------------------------------------------ 1. metrics
+#
+#   means     one or two sentences for people
+#   table     the one table this number is added up on
+#   value     how it is added up there
+#   formula   for a number made of two other metrics, instead of table and value
+#   split_by  one of the lists under "splits"
+#   because   the reason we give when somebody asks for a split that has no meaning
+#   instead   what to ask for in that case
+#   adds_up   no: the parts of a split do not add up to the total
+#   last_state NEW. First and last day of a promise that is renewed. It is never added up over
+#             renewals: each group shows what held on the last first day in it
+#   date      which entry of "dates" puts it on the calendar. Without it, the first day of the coverage year
+#   why       the reason for a choice we made
+#
+# A sum or a count of nothing is zero, so a policy without claims stays in a list
+# with a total loss of zero (decision 8). An average of nothing is empty.
+
+metrics:
+
+  # Premium and policies
+
+  total_premium:
+    means: What customers pay for their cover. It is not the most we would pay out.
+    why: >-
+      Decision 3. The most we would pay out stands next to it in the same table,
+      and it is about 38 times as large.
+    table: fact_coverage_year
+    value: SUM(fact_coverage_year.premium)
+    split_by: everything except claim details
+    because: Premium is paid for a year of cover, not for a claim.
+    instead: total_loss
+
+  total_coverage_limit:
+    means: >-
+      The most we would pay out. It is not premium. It is one promise that is
+      renewed every year, so it is never added up over coverage years: each group
+      shows its last state.
+    why: >-
+      NEW. Part 6 added it up over the renewals and gave 388.4 million for New
+      Orleans. The promise at the end of 2024 is 46.2 million.
+    table: fact_coverage_year
+    value: SUM(fact_coverage_year.coverage_limit)
+    last_state: [fact_coverage_year.coverage_start_date, fact_coverage_year.coverage_end_date]
+    adds_up: no
+    split_by: everything except claim details
+    because: The limit belongs to a year of cover, not to a claim.
+    instead: total_loss
+
+  policy_count:
+    means: >-
+      Number of policies. A renewed policy counts once, and ended policies count.
+      In a year, it is the policies with a coverage year that starts in that year.
+      Split by a detail of a claim, it is the policies that have such a claim.
+    why: Decision 1. A renewal is the same policy.
+    table: fact_coverage_year
+    value: COUNT(DISTINCT fact_coverage_year.policy_key)
+    split_by: everything
+    adds_up: no     # a policy of five years counts in each of them
+
+  coverage_year_count:
+    means: >-
+      Number of coverage years, the single years of cover within policies.
+      Split by a detail of a claim, it is the years that have such a claim.
+    table: fact_coverage_year
+    value: COUNT(*)
+    split_by: everything
+
+  average_policy_size:
+    means: >-
+      Average premium a policy brings in over its whole life. If you choose a
+      year, it takes the policies with cover in that year and still counts their
+      whole life.
+    why: Decision 4. The size of a policy is everything it brings in.
+    table: dim_policy
+    value: AVG(dim_policy.whole_life_premium)
+    split_by: everything except claim details
+    because: Premium is paid for a year of cover, not for a claim.
+    instead: average_loss_per_claim
+    adds_up: no
+
+  average_premium_per_coverage_year:
+    means: Average premium of one single year of cover. It is not the policy size.
+    table: fact_coverage_year
+    value: AVG(fact_coverage_year.premium)
+    split_by: everything except claim details
+    because: Premium is paid for a year of cover, not for a claim.
+    instead: average_loss_per_claim
+    adds_up: no
+
+  # STEP 3. People, and what holds on a day
+
+  customer_count:
+    means: >-
+      Number of different customers (policy holders). Without a period it is everybody
+      who ever bought a policy, also those whose cover has ended. In a year, it is the
+      customers with a coverage year that starts in it.
+    table: fact_coverage_year
+    value: COUNT(DISTINCT fact_coverage_year.policy_holder_key)
+    split_by: everything
+    adds_up: no     # a customer can be in more than one year and more than one state
+
+  agent_count:
+    means: Number of different agents who sold the policies.
+    table: fact_coverage_year
+    value: COUNT(DISTINCT fact_coverage_year.agent_key)
+    split_by: everything
+    adds_up: no
+
+  active_policies_on_day:
+    means: >-
+      Policies in force: number of policies with cover on the last day of the period.
+      Without a period, on 31 December 2024. By year, it is the state at each year end.
+    table: fact_coverage_year
+    value: COUNT(DISTINCT fact_coverage_year.policy_key)
+    date: cover on a day
+    split_by: everything except claim details
+    because: Cover holds for a policy, not for a claim.
+    instead: open_claims_on_day
+    adds_up: no
+
+  active_customers_on_day:
+    means: >-
+      Number of customers with cover on the last day of the period. Without a period,
+      on 31 December 2024.
+    table: fact_coverage_year
+    value: COUNT(DISTINCT fact_coverage_year.policy_holder_key)
+    date: cover on a day
+    split_by: everything except claim details
+    because: Cover holds for a policy, not for a claim.
+    instead: open_claims_on_day
+    adds_up: no
+
+  cover_limit_on_day:
+    means: >-
+      The most we would pay out for all cover in force on the last day of the period.
+      Without a period, on 31 December 2024. Ended policies are not in it.
+    why: >-
+      total_coverage_limit shows the last state of each group, also when all its cover has
+      ended. For an agent without active policies this one is zero.
+    table: fact_coverage_year
+    value: SUM(fact_coverage_year.coverage_limit)
+    date: cover on a day
+    split_by: everything except claim details
+    because: The limit belongs to a year of cover, not to a claim.
+    instead: total_loss
+    adds_up: no
+
+  earned_premium:
+    means: >-
+      Premium spread evenly over the days of cover, for the days that lie in the period.
+      Days after 31 December 2024 are not earned yet and never count.
+    table: fact_coverage_year
+    value: SUM(fact_coverage_year.premium / fact_coverage_year.days_of_cover)
+    date: every day of cover
+    split_by: everything except claim details
+    because: Premium is paid for a year of cover, not for a claim.
+    instead: total_loss
+
+  # STEP 3. Renewals. A coverage year that ends on 31 December 2024 or later is left out:
+  # its renewal would start after the end of the data.
+
+  ended_coverage_years:
+    means: >-
+      Number of coverage years that ran out, on the calendar by their last day. Only those
+      that ended before 31 December 2024, because for later ones nobody can know yet
+      whether they were renewed.
+    table: fact_coverage_year
+    value: COUNT_IF(fact_coverage_year.was_renewed != 'Not known yet')
+    date: cover end
+    split_by: everything except claim details
+    because: A renewal belongs to a policy, not to a claim.
+    instead: claim_count
+
+  renewed_coverage_years:
+    means: Those of the ended coverage years that were followed by another year of the same policy.
+    table: fact_coverage_year
+    value: COUNT_IF(fact_coverage_year.was_renewed = 'Yes')
+    date: cover end
+    split_by: everything except claim details
+    because: A renewal belongs to a policy, not to a claim.
+    instead: claim_count
+
+  policies_not_renewed:
+    means: >-
+      Lost policies: policies that ran out and were not renewed, on the calendar by their
+      last day. The reason is not recorded.
+    formula: ended_coverage_years - renewed_coverage_years
+    split_by: everything except claim details
+    because: A renewal belongs to a policy, not to a claim.
+    instead: claim_count
+
+  renewal_rate:
+    means: >-
+      Retention: renewed coverage years divided by ended ones, on the calendar by the day
+      they ended. 0.68 means that 68 of 100 went on.
+    formula: renewed_coverage_years / ended_coverage_years
+    split_by: everything except claim details
+    because: A renewal belongs to a policy, not to a claim.
+    instead: claim_count
+    adds_up: no
+
+  # Claims
+
+  claim_count:
+    means: >-
+      Number of claims, in the coverage year they are recorded against. Split by
+      type of amount, a claim counts once under each type it has.
+    why: Decision 5. The dates of the claim itself do not move it to another year.
+    table: fact_claim
+    value: COUNT(*)
+    split_by: everything
+
+  open_claim_count:
+    means: Number of claims that have no closed date.
+    why: The status column in the source is empty, so the closed date decides.
+    table: fact_claim
+    value: COUNT_IF(fact_claim.claim_status = 'Open')
+    split_by: everything
+
+  open_claims_on_day:     # STEP 3
+    means: >-
+      The pile of open claims (backlog) at the end of the last day of the period: opened
+      by then and not closed by then. Without a period, on 31 December 2024. By year, it is
+      the pile at each year end. open_claim_count for a year is something else: claims
+      recorded against that coverage year that are still open now.
+    table: fact_claim
+    value: COUNT(*)
+    date: claim on a day
+    split_by: everything
+    adds_up: no
+
+  claims_outside_coverage_dates:
+    means: >-
+      Number of claims where it happened before the first day or after the last
+      day of the coverage year they are recorded against. Both days are covered.
+    why: Decision 11. The day it happened counts, not the day the claim was opened.
+    table: fact_claim
+    value: COUNT_IF(fact_claim.is_outside_coverage_dates)
+    split_by: everything
+
+  policies_with_claims:
+    means: >-
+      Number of policies with at least one claim. A policy with several claims
+      counts once. In a year, it is the policies with a claim recorded against
+      that year.
+    table: fact_claim
+    value: COUNT(DISTINCT fact_claim.policy_key)
+    split_by: everything
+    adds_up: no     # a policy can have a claim in more than one year
+
+  policies_without_claims:
+    means: >-
+      Number of policies with no claim. With no year chosen, that is no claim in
+      their whole life. In a year, it is no claim recorded against that year.
+    formula: policy_count - policies_with_claims
+    split_by: everything except claim details
+    because: A policy without claims has no claim to take details from.
+    instead: policies_with_claims
+    adds_up: no
+
+  claims_per_coverage_year:
+    means: >-
+      Number of claims divided by number of coverage years. It shows how often a
+      year of cover leads to a claim.
+    formula: claim_count / coverage_year_count
+    split_by: everything except claim details
+    because: A year of cover without a claim has no claim details, so it would drop out.
+    instead: claim_count
+    adds_up: no
+
+  average_days_to_close:
+    means: >-
+      Average number of days from the day a claim was opened to the day it was
+      closed. Claims that are still open are left out.
+    table: fact_claim
+    value: AVG(fact_claim.days_to_close)
+    split_by: everything
+    adds_up: no
+
+  median_days_to_close:     # STEP 3
+    means: >-
+      The middle value of the days from opening to closing. Half of the closed claims were
+      faster. Claims that are still open are left out.
+    table: fact_claim
+    value: MEDIAN(fact_claim.days_to_close)
+    split_by: everything
+    adds_up: no
+
+  closing_ratio:     # STEP 3
+    means: >-
+      Claims closed in the period divided by claims opened in the same period. Below 1 the
+      pile of open claims grows.
+    formula: claims_by_closed_date / claims_by_opened_date
+    split_by: everything
+    adds_up: no
+
+  # Losses
+
+  total_loss:
+    means: >-
+      Loss payments, loss reserves, expense payments and expense reserves
+      together. A policy without claims has a total loss of zero.
+    why: >-
+      Decision 6. A reserve is money we expect to pay, so it counts. A missing
+      amount is zero, and several amounts of one kind all count.
+    table: fact_claim_amount
+    value: SUM(fact_claim_amount.amount)
+    split_by: everything
+
+  loss_payments:
+    means: Money paid out for what happened. One of the four parts of total loss.
+    table: fact_claim_amount
+    value: >-
+      SUM(CASE WHEN dim_amount_type.amount_type = 'Loss payment'
+      THEN fact_claim_amount.amount END)
+    split_by: everything
+
+  loss_reserves:
+    means: Money set aside for what happened. One of the four parts of total loss.
+    table: fact_claim_amount
+    value: >-
+      SUM(CASE WHEN dim_amount_type.amount_type = 'Loss reserve'
+      THEN fact_claim_amount.amount END)
+    split_by: everything
+
+  expense_payments:
+    means: Money paid for handling claims. One of the four parts of total loss.
+    table: fact_claim_amount
+    value: >-
+      SUM(CASE WHEN dim_amount_type.amount_type = 'Expense payment'
+      THEN fact_claim_amount.amount END)
+    split_by: everything
+
+  expense_reserves:
+    means: Money set aside for handling claims. One of the four parts of total loss.
+    table: fact_claim_amount
+    value: >-
+      SUM(CASE WHEN dim_amount_type.amount_type = 'Expense reserve'
+      THEN fact_claim_amount.amount END)
+    split_by: everything
+
+  # STEP 3. Paid and reserved, each as one number, and single claims
+
+  total_paid:
+    means: Money already paid on claims, for the damage and for handling. Paid part of total loss.
+    table: fact_claim_amount
+    value: >-
+      SUM(CASE WHEN dim_amount_type.paid_or_reserved = 'Paid'
+      THEN fact_claim_amount.amount END)
+    split_by: everything
+
+  total_reserved:
+    means: Money set aside on claims and not paid, for the damage and for handling. The other part of total loss.
+    table: fact_claim_amount
+    value: >-
+      SUM(CASE WHEN dim_amount_type.paid_or_reserved = 'Reserved'
+      THEN fact_claim_amount.amount END)
+    split_by: everything
+
+  loss_payment_count:
+    means: Number of single payments to customers. A claim can have more than one.
+    table: fact_claim_amount
+    value: COUNT_IF(dim_amount_type.amount_type = 'Loss payment')
+    split_by: everything
+
+  median_loss_per_claim:
+    means: The middle value of the total loss of a claim. Half of the claims cost less.
+    table: fact_claim
+    value: MEDIAN(fact_claim.claim_loss)
+    split_by: everything
+    adds_up: no
+
+  largest_claim_loss:
+    means: Total loss of the most expensive single claim.
+    table: fact_claim
+    value: MAX(fact_claim.claim_loss)
+    split_by: everything
+    adds_up: no
+
+  average_loss_per_claim:
+    means: Total loss divided by the number of claims. Empty where there are no claims.
+    formula: total_loss / claim_count
+    split_by: everything
+    adds_up: no
+
+  loss_ratio:
+    means: >-
+      Total loss divided by premium, for the same coverage years. 0.43 means 43
+      percent. With no year chosen, it covers the whole life of the policies. A
+      policy without claims has a loss ratio of zero.
+    why: >-
+      Decision 7. For a group it is the total loss of the group over the total
+      premium of the group. The average of the separate ratios would let a small
+      policy weigh as much as a large one.
+    formula: total_loss / total_premium
+    split_by: everything except claim details
+    because: Premium is paid for a year of cover, not for a claim.
+    instead: loss_ratio_from_chosen_claims
+    adds_up: no
+
+  premium_left_after_claims:     # STEP 3
+    means: >-
+      Premium minus total loss of the same coverage years. It is not profit: salaries,
+      commissions and all other costs are not in the data.
+    formula: total_premium - total_loss
+    split_by: everything except claim details
+    because: Premium is paid for a year of cover, not for a claim.
+    instead: total_loss
+
+  loss_ratio_from_chosen_claims:     # STEP 3
+    means: >-
+      The part of the loss ratio that comes from the chosen claims, for example without
+      catastrophes or fire only: their total loss divided by the whole premium. The parts
+      of all kinds of catastrophe add up to the loss ratio.
+    formula: total_loss / total_premium
+    whole_premium: yes     # filters and splits by claim details never touch the premium. Worked out in ../slip/calculate.py
+    split_by: everything
+    adds_up: no
+
+  # Claims on the calendar. Only these three go by the dates of the claim itself.
+
+  claims_by_event_date:
+    means: Number of claims, on the calendar by the day it happened.
+    table: fact_claim
+    value: COUNT(fact_claim.event_date)
+    date: event
+    split_by: everything
+
+  claims_by_opened_date:
+    means: Number of claims, on the calendar by the day the claim was opened.
+    table: fact_claim
+    value: COUNT(fact_claim.opened_date)
+    date: opened
+    split_by: everything
+
+  claims_by_closed_date:
+    means: >-
+      Number of closed claims, on the calendar by the day the claim was closed.
+      Claims that are still open are left out.
+    table: fact_claim
+    value: COUNT(fact_claim.closed_date)
+    date: closed
+    split_by: everything
+
+
+# ------------------------------------------------------------------- 2. splits
+
+splits:
+  everything:
+    [policy, policy holder, agent, place, coverage year, calendar, claim, claim amount]
+
+  # Why there is a second list: a premium is paid for a whole year of cover. There
+  # is no premium for fire alone. We would have to put the same premium under every
+  # kind of catastrophe, and every loss ratio would look far too low.
+  everything except claim details:
+    [policy, policy holder, agent, place, coverage year, calendar]
+
+
+# --------------------------------------------------------------- 3. dimensions
+#
+#   from        the column it comes from. "the_fact" is the fact table in use, because
+#               all three carry the first day of the coverage year
+#   type        number or date. Without it, text
+#   in_order    yes: a text that can be compared, such as 2019-06
+#   only_with   this detail cannot stand alone, see "because"
+
+dimensions:
+
+  policy:
+    policy_number:
+      means: The number on the contract. It stays the same when the policy is renewed.
+      from: dim_policy.policy_number
+    policy_start_date:
+      means: First day of the first coverage year of the policy.
+      from: dim_policy.policy_start_date
+      type: date
+    policy_end_date:
+      means: Last day of the last coverage year of the policy.
+      from: dim_policy.policy_end_date
+      type: date
+    number_of_coverage_years:
+      means: How many coverage years the policy has in its whole life. 1 means never renewed.
+      from: dim_policy.number_of_coverage_years
+      type: number
+    has_claims:
+      means: Yes if the policy ever had a claim, in its whole life. No if it never had one.
+      from: dim_policy.has_claims
+
+  policy holder:
+    policy_holder:
+      means: >-
+        The person who bought the policy, first and last name. When two people
+        share both names, the birth date is added, as in Ann Lee (born 1970-01-31).
+      from: dim_policy_holder.unique_name
+    policy_holder_first_name:
+      means: First name of the policy holder. It needs policy_holder under group_by.
+      from: dim_policy_holder.first_name
+      only_with: policy_holder     # decision 10
+      because: People who share a first name are different people, and each one is shown.
+    policy_holder_last_name:
+      means: Last name of the policy holder. It needs policy_holder under group_by.
+      from: dim_policy_holder.last_name
+      only_with: policy_holder
+      because: People who share a last name are different people, and each one is shown.
+    policy_holder_birth_date:
+      means: Birth date of the policy holder. Empty for one person.
+      from: dim_policy_holder.birth_date
+      type: date
+    policy_holder_person_id:
+      means: >-
+        Number of the person who bought the policy. The same number as
+        agent_person_id means the same person.
+      from: dim_policy_holder.person_number
+      type: number
+    policy_holder_is_also_agent:
+      means: Yes if this person also sold at least one policy. No if not.
+      from: dim_policy_holder.sold_a_policy
+
+  agent:
+    agent:
+      means: >-
+        The person who sold the policy, first and last name. When two people
+        share both names, the birth date is added, as in Ann Lee (born 1970-01-31).
+      from: dim_agent.unique_name
+    agent_first_name:
+      means: First name of the agent. It needs agent under group_by.
+      from: dim_agent.first_name
+      only_with: agent     # decision 10
+      because: People who share a first name are different people, and each one is shown.
+    agent_last_name:
+      means: Last name of the agent. It needs agent under group_by.
+      from: dim_agent.last_name
+      only_with: agent
+      because: People who share a last name are different people, and each one is shown.
+    agent_birth_date:
+      means: Birth date of the agent. Empty for one person.
+      from: dim_agent.birth_date
+      type: date
+    agent_person_id:
+      means: >-
+        Number of the person who sold the policy. The same number as
+        policy_holder_person_id means the same person.
+      from: dim_agent.person_number
+      type: number
+    agent_is_also_policy_holder:
+      means: Yes if this person also bought at least one policy. No if not.
+      from: dim_agent.bought_a_policy
+
+  place:
+    city:
+      means: City of the insured property.
+      from: dim_location.city
+    state:
+      means: Full name of the US state of the insured property, for example Texas.
+      from: dim_location.state
+    state_code:
+      means: Two letter code of the same state, for example TX.
+      from: dim_location.state_code
+    street_address:
+      means: Street address of the insured property. Empty for almost all policies.
+      from: dim_location.street_address
+    postal_code:
+      means: Postal code of the street address. Empty for almost all policies.
+      from: dim_location.postal_code
+
+  coverage year:
+    coverage_year:
+      means: >-
+        The calendar year the coverage year starts in. June 2019 to May 2020 is 2019.
+      from: YEAR(the_fact.coverage_start_date)     # decision 2
+      type: number
+    coverage_start_date:
+      means: First day of the coverage year. This day is covered.
+      from: the_fact.coverage_start_date
+      type: date
+    coverage_end_date:
+      means: Last day of the coverage year. This day is covered.
+      from: fact_coverage_year.coverage_end_date
+      type: date
+    policy_year_number:
+      means: Which year of its policy this is. 1 is the first year, 2 the first renewal.
+      from: fact_coverage_year.policy_year_number
+      type: number
+    # STEP 3
+    new_or_renewal:
+      means: First year for a new policy, Renewal for every later year.
+      from: CASE WHEN fact_coverage_year.policy_year_number = 1 THEN 'First year' ELSE 'Renewal' END
+    was_renewed:
+      means: >-
+        Yes if another year of the same policy followed, No if not. Not known yet if the
+        coverage year ends on 31 December 2024 or later.
+      from: fact_coverage_year.was_renewed
+    coverage_limit:
+      means: The cover limit of the coverage year, the most we would pay out.
+      from: fact_coverage_year.coverage_limit
+      type: number
+      unit: money
+
+  # The calendar. dim_date is joined on a different day for some metrics, see "dates".
+  calendar:
+    date:
+      means: The day.
+      from: dim_date.calendar_date
+      type: date
+    year:
+      means: The calendar year.
+      from: dim_date.year
+      type: number
+    quarter:
+      means: The quarter of any year, Q1 to Q4.
+      from: CONCAT('Q', dim_date.quarter)
+      in_order: yes
+    month:
+      means: The name of the month, of any year, for example January.
+      from: dim_date.month_name
+      sort_by: POSITION(LEFT(month, 3) IN 'JanFebMarAprMayJunJulAugSepOctNovDec')     # January first, not April
+    year_month:
+      means: Year and month together, for example 2019-06.
+      from: dim_date.year_month
+      in_order: yes
+
+  claim:
+    claim_number:
+      means: The number of the claim.
+      from: fact_claim.claim_number
+    catastrophe:
+      means: >-
+        The kind of catastrophe that caused the claim: Hurricane, Tornado, Flood
+        or Fire. No catastrophe means the claim is not linked to one.
+      from: dim_catastrophe.catastrophe
+    event_date:
+      means: The day it happened.
+      from: fact_claim.event_date
+      type: date
+    reported_date:     # NEW. The sentence is the comment of the column in Snowflake
+      means: >-
+        The day the claim was reported to us. It was never recorded: the column is
+        empty in every row. The day a claim was opened is not the day it was reported.
+      from: fact_claim.reported_date
+      type: date
+    opened_date:
+      means: The day the claim was opened.
+      from: fact_claim.opened_date
+      type: date
+    closed_date:
+      means: The day the claim was closed. Empty while the claim is open.
+      from: fact_claim.closed_date
+      type: date
+    claim_status:
+      means: Open if the claim has no closed date. Closed if it has one.
+      from: fact_claim.claim_status
+    outside_coverage_dates:
+      means: >-
+        Yes if it happened before the first day or after the last day of the
+        coverage year the claim is recorded against. No if not.
+      from: CASE WHEN fact_claim.is_outside_coverage_dates THEN 'Yes' WHEN NOT fact_claim.is_outside_coverage_dates THEN 'No' END
+    # STEP 3
+    days_to_close:
+      means: Days from opening to closing the claim. Empty while it is open.
+      from: fact_claim.days_to_close
+      type: number
+      usual_bands: [30, 60, 90, 180]
+    days_open:
+      means: For an open claim, the days from its opening to 31 December 2024. Empty for closed claims.
+      from: fact_claim.days_open
+      type: number
+      usual_bands: [30, 60, 90, 180, 365]
+    claim_loss:
+      means: Total loss of this one claim, paid and reserved, handling included.
+      from: fact_claim.claim_loss
+      type: number
+      unit: money
+      usual_bands: [5000, 10000, 25000, 50000, 100000]
+    event_year:
+      means: The calendar year the damage happened.
+      from: YEAR(fact_claim.event_date)
+      type: number
+    opened_year:
+      means: The calendar year the claim was opened.
+      from: YEAR(fact_claim.opened_date)
+      type: number
+    closed_year:
+      means: The calendar year the claim was closed. Empty while it is open. Use it to compare how fast claims were closed.
+      from: YEAR(fact_claim.closed_date)
+      type: number
+    loss_payments_made:
+      means: How many payments the customer got on this claim. 0 means closed or open without a payment to the customer.
+      from: fact_claim.loss_payments_made
+      type: number
+
+  claim amount:
+    amount_type:
+      means: Loss payment, Loss reserve, Expense payment or Expense reserve.
+      from: dim_amount_type.amount_type
+    paid_or_reserved:
+      means: Paid for the two payments. Reserved for the two reserves, money set aside.
+      from: dim_amount_type.paid_or_reserved
+    loss_or_expense:
+      means: Loss for what happened. Expense for the cost of handling the claim.
+      from: dim_amount_type.loss_or_expense
+
+
+# -------------------------------------------------------------------- 4. dates
+#
+# Every number needs one day that puts it on the calendar. The first one here is
+# the usual one. Loss and premium both use it, so a loss ratio for 2019 compares
+# the premium of 2019 with the losses of the same cover (decisions 2, 5 and 7).
+
+dates:
+  coverage start: {from: the_fact.coverage_start_date, means: the first day of the coverage year}
+  event:          {from: fact_claim.event_date,         means: the day it happened}
+  opened:         {from: fact_claim.opened_date,        means: the day the claim was opened}
+  closed:         {from: fact_claim.closed_date,        means: the day the claim was closed}
+  # STEP 3. From here on "from" is a test on the day, not one day.
+  #   days        every: each day of cover counts. last: only the last day in each group of the calendar
+  #   began       what has to be true for a row with zero: it had started by then
+  #   goes_with   measures with the same word here may share a period
+  cover end:      {from: fact_coverage_year.coverage_end_date, means: the last day of the coverage year}
+  every day of cover:
+    from: fact_coverage_year.coverage_start_date <= dim_date.calendar_date AND fact_coverage_year.coverage_end_date >= dim_date.calendar_date
+    days: every
+    means: each day of cover
+  cover on a day:
+    from: dim_date.calendar_date >= fact_coverage_year.coverage_start_date AND dim_date.calendar_date <= fact_coverage_year.coverage_end_date
+    began: fact_coverage_year.coverage_start_date <= dim_date.calendar_date
+    days: last
+    goes_with: on a day
+    means: the last day of the period
+  claim on a day:
+    from: fact_claim.opened_date <= dim_date.calendar_date AND (fact_claim.closed_date IS NULL OR fact_claim.closed_date > dim_date.calendar_date)
+    began: fact_coverage_year.coverage_start_date <= dim_date.calendar_date
+    days: last
+    goes_with: on a day
+    means: the last day of the period
+
+# STEP 3. Nothing before the first and nothing after the last day is recorded.
+data_begins: 2015-01-01
+data_ends: 2024-12-31
+
+
+# ------------------------------------------------------------------- 5. tables
+#
+# The star of ../data/3_star.sql: three fact tables around shared dimensions.
+#
+#   key         one number for each row
+#   belongs_to  the only way the engine may join: from many rows to one, in one step
+#   built_from  tables of this list that the sql reads. They stand further up
+#   sql         only where the star does not hold what we need as it is
+#
+# Every fact carries the keys of policy, policy holder, agent, place and first day of
+# the coverage year. So premium and losses are split by the same tables, and never
+# joined to each other. A join from many rows to one can never repeat an amount.
+#
+# The keys in the facts settle decisions 5, 9 and 10: a claim has the keys of the
+# coverage year it is recorded against, and one real person has one number.
+
+tables:
+
+  shared_names:
+    one_row_is: one name that two real people share
+    # Both get their birth date behind their name. One of them can be an agent and the
+    # other a policy holder, so both tables are read here.
+    sql: |
+      SELECT full_name
+      FROM (SELECT full_name, birth_date FROM acme_star.dim_agent
+            UNION SELECT full_name, birth_date FROM acme_star.dim_policy_holder) AS people
+      GROUP BY full_name
+      HAVING COUNT(DISTINCT birth_date) > 1
+
+  dim_date:
+    one_row_is: one day
+    key: calendar_date
+
+  dim_policy:
+    one_row_is: one policy, renewals included
+    key: policy_key
+    # The size of a policy is its premium over all its coverage years (decision 4).
+    sql: |
+      SELECT policy.*, whole_life.whole_life_premium,
+             CASE WHEN policy.policy_key IN (SELECT policy_key FROM acme_star.fact_claim)
+                  THEN 'Yes' ELSE 'No' END AS has_claims
+      FROM acme_star.dim_policy AS policy
+      JOIN (SELECT policy_key, SUM(premium) AS whole_life_premium
+            FROM acme_star.fact_coverage_year
+            GROUP BY policy_key) AS whole_life ON whole_life.policy_key = policy.policy_key
+
+  dim_policy_holder:
+    one_row_is: one real person who bought a policy
+    key: policy_holder_key
+    built_from: [shared_names]
+    sql: |
+      SELECT holder.*,
+             CASE WHEN holder.full_name IN (SELECT full_name FROM shared_names)
+                  THEN CONCAT(holder.full_name, ' (born ', CAST(holder.birth_date AS STRING), ')')
+                  ELSE holder.full_name END AS unique_name,
+             CASE WHEN holder.person_number IN (SELECT person_number FROM acme_star.dim_agent)
+                  THEN 'Yes' ELSE 'No' END AS sold_a_policy
+      FROM acme_star.dim_policy_holder AS holder
+
+  dim_agent:
+    one_row_is: one real person who sold a policy
+    key: agent_key
+    built_from: [shared_names]
+    sql: |
+      SELECT agent.*,
+             CASE WHEN agent.full_name IN (SELECT full_name FROM shared_names)
+                  THEN CONCAT(agent.full_name, ' (born ', CAST(agent.birth_date AS STRING), ')')
+                  ELSE agent.full_name END AS unique_name,
+             CASE WHEN agent.person_number IN (SELECT person_number FROM acme_star.dim_policy_holder)
+                  THEN 'Yes' ELSE 'No' END AS bought_a_policy
+      FROM acme_star.dim_agent AS agent
+
+  dim_location:
+    one_row_is: one place, a city or a street address in it
+    key: location_key
+
+  dim_catastrophe:
+    one_row_is: one kind of catastrophe, or none
+    key: catastrophe_key
+
+  dim_amount_type:
+    one_row_is: one of the four kinds of claim amount
+    key: amount_type_key
+
+  fact_coverage_year:
+    one_row_is: one year of cover within a policy
+    key: coverage_year_key
+    # STEP 3. The length of the year of cover, and whether another one followed
+    sql: |
+      SELECT cover.*, cover.coverage_end_date - cover.coverage_start_date + 1 AS days_of_cover,
+             CASE WHEN cover.coverage_end_date >= DATE '2024-12-31' THEN 'Not known yet'
+                  WHEN LEAD(cover.coverage_start_date) OVER (PARTITION BY cover.policy_key ORDER BY cover.coverage_start_date) IS NULL
+                  THEN 'No' ELSE 'Yes' END AS was_renewed
+      FROM acme_star.fact_coverage_year AS cover
+    belongs_to:
+      dim_policy: policy_key
+      dim_policy_holder: policy_holder_key
+      dim_agent: agent_key
+      dim_location: location_key
+
+  fact_claim:
+    one_row_is: one claim
+    key: claim_key
+    # STEP 3. What one claim costs in all, how often the customer was paid, and how long it has been open
+    sql: |
+      SELECT claim.*, COALESCE(money.claim_loss, 0) AS claim_loss, COALESCE(money.loss_payments_made, 0) AS loss_payments_made,
+             CASE WHEN claim.closed_date IS NULL THEN DATE '2024-12-31' - claim.opened_date END AS days_open
+      FROM acme_star.fact_claim AS claim
+      LEFT JOIN (SELECT amount.claim_key, SUM(amount.amount) AS claim_loss, COUNT_IF(kind.amount_type = 'Loss payment') AS loss_payments_made
+                 FROM acme_star.fact_claim_amount AS amount
+                 JOIN acme_star.dim_amount_type AS kind ON kind.amount_type_key = amount.amount_type_key
+                 GROUP BY amount.claim_key) AS money ON money.claim_key = claim.claim_key
+    belongs_to:
+      dim_policy: policy_key
+      dim_policy_holder: policy_holder_key
+      dim_agent: agent_key
+      dim_location: location_key
+      dim_catastrophe: catastrophe_key
+      # A policy has one coverage year for each first day, so the two name one row.
+      fact_coverage_year: [policy_key, coverage_start_date]
+
+  fact_claim_amount:
+    one_row_is: one amount of one claim
+    key: claim_amount_key
+    belongs_to:
+      dim_policy: policy_key
+      dim_policy_holder: policy_holder_key
+      dim_agent: agent_key
+      dim_location: location_key
+      dim_catastrophe: catastrophe_key
+      dim_amount_type: amount_type_key
+      fact_coverage_year: [policy_key, coverage_start_date]
+      fact_claim: claim_key

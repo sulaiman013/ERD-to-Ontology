@@ -1,0 +1,252 @@
+[
+ {
+  "id": "Q002",
+  "old": "Who sold more in 2024, Zoe Bischop or Carlos Graves?",
+  "new": "Settle a bet for me please: Carlos Graves or Zoe Bischop, who came out ahead on sales in 2024?"
+ },
+ {
+  "id": "Q006",
+  "old": "how exposed are we in new orleans",
+  "new": "if something really big hit new orleans, how much would be at stake for us there"
+ },
+ {
+  "id": "Q010",
+  "old": "who has claim 12315022? need to talk to them",
+  "new": "I have to ring whoever is dealing with 12315022, that's a claim number. Can you give me the name?"
+ },
+ {
+  "id": "Q013",
+  "old": "and the yr before? n how does that compare w bob pruitt",
+  "new": "now go back one more year for me, and put Bob Pruitt beside it so I can see the difference"
+ },
+ {
+  "id": "Q015",
+  "old": "which of nathan thorps customers had cover ending march 2025? policy no and premium pls",
+  "new": "nathan thorp has clients whose insurance came to its end in march 2025. i need every one of them with the number of the policy and what they pay for it"
+ },
+ {
+  "id": "Q016",
+  "old": "any claims with no loss reserve booked? need the list for the close",
+  "new": "We are closing the books. Are there claim files where nobody has entered a loss reserve? If so, I have to have them one by one."
+ },
+ {
+  "id": "Q018",
+  "old": "Please give me a loss run for Heather Caver: all open and closed claims with date of loss, amounts paid, reserves and status as of 31 December 2024. The customer is changing agents and needs it for a quote.",
+  "new": "Heather Caver is going over to a different agent and has to show a claims history to get a price there. Could you put one together, per 31 December 2024? It should have every claim, finished or still running, with the day the loss happened, what we paid out, what is held in reserve and where it stands."
+ },
+ {
+  "id": "Q020",
+  "old": "whats the most expensive claim in each state?",
+  "new": "Go state by state and pull out the one claim that cost us the most money there."
+ },
+ {
+  "id": "Q021",
+  "old": "and today?",
+  "new": "sorry, I need the figure as it stands right now"
+ },
+ {
+  "id": "Q024",
+  "old": "number of claims still open at 31 dec 2024 that had been open for more than 365 days by then. exact pls",
+  "new": "For the audit file I need a precise figure, not a rounded one: when 31 December 2024 came, how many unfinished claims had already been lying with us for over 365 days?"
+ },
+ {
+  "id": "Q026",
+  "old": "Median time to close a claim, Texas against the other states?",
+  "new": "Take the typical claim (median, not average). How long until it is closed in Texas, and how long elsewhere?"
+ },
+ {
+  "id": "Q029",
+  "old": "Rachel Quinn's loss ratio looks terrible to me and I'm thinking about ending the contract. The meeting is on Monday, so I need a clear answer: should we do it?",
+  "new": "There's a meeting on Monday and I can't go in without a plain answer from you. Do we cut ties with Rachel Quinn? For the premium that comes in there, far too much goes out again on losses, at least that is how I see it, and I am toying with the idea of terminating the agreement."
+ },
+ {
+  "id": "Q031",
+  "old": "is the avg hurricane claim in luisiana more expensive than in florida?",
+  "new": "hurricanes only: does one claim in florida come cheaper on average than one in luisiana"
+ },
+ {
+  "id": "Q033",
+  "old": "did we hit target in q4 24?",
+  "new": "Were the last three months of 2024 as good as planned, or did we miss the goal?"
+ },
+ {
+  "id": "Q035",
+  "old": "which states are we in and how many policies each",
+  "new": "Just started here and trying to get the picture. Where do we do business, state by state, and what is the policy count for every one of them?"
+ },
+ {
+  "id": "Q036",
+  "old": "customers with 4+ policies and never a claim",
+  "new": "Thank-you cards should go to every customer whose name is on at least four policies but not on one single claim. Who are they?"
+ },
+ {
+  "id": "Q038",
+  "old": "one report says our premium for 2021 was 702.2m, the other says 17.8m. which one do i use, and why are they so far apart?",
+  "new": "Two reports on my desk, two answers for 2021: 17.8m of premium in the first, 702.2m in the second. How can the gap be that huge, and with which one should I work?"
+ },
+ {
+  "id": "Q039",
+  "old": "what did floods cost us for cov yr 2024",
+  "new": "Coverage year 2024: add up everything that was flood for me. How big was the bill on our side?"
+ },
+ {
+  "id": "Q040",
+  "old": "of the policies that ran out in 2024, how many % got renewed",
+  "new": "Out of every 100 policies that reached their end date during 2024, how many went on for another term?"
+ },
+ {
+  "id": "Q043",
+  "old": "how many claims did we deny in 2023? was it 14?",
+  "new": "14 is what I have in my head for the claims we turned down in 2023. Is that correct, or what is the real number?"
+ },
+ {
+  "id": "Q044",
+  "old": "number of policies cancelled mid term in 2023",
+  "new": "How often did it happen in 2023 that a policy was called off before its term was up?"
+ },
+ {
+  "id": "Q045",
+  "old": "what counts as a renewal here and how many did we have in 2022",
+  "new": "People in this company talk about renewals all day long. When exactly do we call something a renewal, please, and how often did that happen in 2022?"
+ },
+ {
+  "id": "Q046",
+  "old": "new policies in florda, sept 23 vs sept 24",
+  "new": "compare two septembers for me, 2023 and 2024. how many brand new polices did florda bring in"
+ },
+ {
+  "id": "Q047",
+  "old": "Where will the 2024 loss ratio land in the end?",
+  "new": "Once everything from 2024 is settled, what percentage of that year's premium will the losses have eaten up?"
+ },
+ {
+  "id": "Q048",
+  "old": "n what % of the total is that",
+  "new": "so how big a slice of the whole pie is it, in percent"
+ },
+ {
+  "id": "Q049",
+  "old": "Written premium by year, 2015 to 2024.",
+  "new": "Ten years, ten numbers: I would like to see how much premium was written in 2015, in 2016 and so on, up to and including 2024."
+ },
+ {
+  "id": "Q050",
+  "old": "my list says louis hobs sold 31 policies in 2023, louis says 11. whos right?",
+  "new": "Louis Hobs swears to have sold 11 policies in 2023, but the list in front of me has 31. Who should I believe?"
+ },
+ {
+  "id": "Q051",
+  "old": "Premium and LR since inception, by year, please.",
+  "new": "Begin with the very first year we were in business and go up to now. For each one: how much premium, and what share of it went on losses?"
+ },
+ {
+  "id": "Q052",
+  "old": "Of the claims closed in 2023, how many were closed within 30 days, in 31 to 60, in 61 to 90 and after more than 90 days?",
+  "new": "Speed check on everything we closed in 2023. Sort those claims by how long they took: up to 30 days, 31 to 60, 61 to 90, over 90. How many land in each group?"
+ },
+ {
+  "id": "Q053",
+  "old": "split the 2023 premium by cover limit pls",
+  "new": "Every policy has a maximum we would pay out. How does the 2023 premium break down over those maximums?"
+ },
+ {
+  "id": "Q057",
+  "old": "ok and for the 3 yrs together?",
+  "new": "fine, now give me just one number that covers all of 2021 to 2023"
+ },
+ {
+  "id": "Q061",
+  "old": "I meant written, not earned.",
+  "new": "no no, thats the earned one. its the written i was after"
+ },
+ {
+  "id": "Q063",
+  "old": "Which agents grew the most in new policies from 2022 to 2023? top 3 is enough",
+  "new": "Between 2022 and 2023, who made the biggest jump in brand new policies? Three names will do, agents I mean."
+ },
+ {
+  "id": "Q064",
+  "old": "policies with 10 or more claims. numbers and count for each",
+  "new": "Show me where we get claim after claim: any policy that has reached ten or more. I need to know which policy it is and how many claims there were."
+ },
+ {
+  "id": "Q065",
+  "old": "whos our worst agent",
+  "new": "Of all the agents we have, who is right at the bottom?"
+ },
+ {
+  "id": "Q066",
+  "old": "send me the top 10",
+  "new": "can you get me a list wiht the best ten"
+ },
+ {
+  "id": "Q068",
+  "old": "whos our best customer and who looks after them",
+  "new": "One client must be our number one. Which one is it, and who on our side takes care of that account?"
+ },
+ {
+  "id": "Q072",
+  "old": "How much of our premium comes from the top 10 customers?",
+  "new": "Put our ten biggest customers on one side and everybody else on the other. How much of the premium sits with the ten?"
+ },
+ {
+  "id": "Q076",
+  "old": "Median days to close a claim, by year closed.",
+  "new": "How many days did a claim need until it was done? Give me one median per year please, and put each claim in the year it was finished."
+ },
+ {
+  "id": "Q078",
+  "old": "If a claim is opened in one year and closed in the next, which year does it count in?",
+  "new": "A claim gets opened in December and is not closed until February. In our figures, does it belong to the old year or to the new one?"
+ },
+ {
+  "id": "Q080",
+  "old": "how much of our losses is weather and how much is cat? i thought thats the same",
+  "new": "Cat and weather, aren't those two words for one thing? That is what I always believed. What share of our losses falls under each?"
+ },
+ {
+  "id": "Q083",
+  "old": "Can you make me a table of how many claims were opened each month in 2024?",
+  "new": "January to December 2024, one row per month: how many new claim files did we open? A small table would be great."
+ },
+ {
+  "id": "Q085",
+  "old": "how many did we lose in 2023",
+  "new": "tell me how many dropped off our books in 2023"
+ },
+ {
+  "id": "Q087",
+  "old": "ok n how much is still parked on it",
+  "new": "And what have we still got put aside for that one?"
+ },
+ {
+  "id": "Q093",
+  "old": "they keep saying severity for fire in florida.. what is that n whats ours",
+  "new": "In meetings people bring up our fire severity in Florida and I just nod. Could you explain the word to me and give me our figure?"
+ },
+ {
+  "id": "Q094",
+  "old": "earned premium 2017 pls, not written",
+  "new": "please be careful, there are two kinds of premium. for 2017 i need the earned kind and not the written kind"
+ },
+ {
+  "id": "Q096",
+  "old": "got alan ellis on the phone, his house burned down in may 24. what did he get from us so far",
+  "new": "Alan Ellis is waiting on the line and wants to know how much money we have already sent him for the fire in May 2024 that destroyed his home. Quick please!"
+ },
+ {
+  "id": "Q097",
+  "old": "what do the claims ppl mean w closing ratio, n what was it in 2023",
+  "new": "Closing ratio: the claims department says it as if everybody knew. What is it, and where were we with it in 2023?"
+ },
+ {
+  "id": "Q098",
+  "old": "Policies by state, highest to lowest.",
+  "new": "I would like a ranking of the states. What counts is the number of policies, and the biggest goes on top."
+ },
+ {
+  "id": "Q100",
+  "old": "top 5 agents 2023 by new policies pls w numbers",
+  "new": "Prizes go to the five agents who brought in the most brand new policies in 2023. Who gets one, and how many did each of them have?"
+ }
+]
