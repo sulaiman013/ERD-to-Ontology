@@ -83,11 +83,11 @@ def gap(j, times=5000):
 Z['effects']['indep gap'] = {j: gap(j) for j in 'AB'}
 Z['count'] |= {'indep questions': len({x['question'] for x in I6}), 'indep replies': len(I6), 'indep read by B': sum(bool(x['second judge']) for x in I6), 'indep program': len({x['question'] for x in I6 if x['program']})}
 Z['count']['agree']['indep'] = [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in I6 if x['second judge']), sum(bool(x['second judge']) for x in I6)]
-# ---- test 7: the steps of Study 1 on the 240 independent questions, both models, original definitions
+# ---- the main steps (Section 4 of the paper): the steps of Study 1 on the 240 independent questions, both models, original definitions
 I7 = rd(A9 / '240-independent-questions-step-by-step.csv'); BACK = lambda x: {'yes': 'good', 'no': 'not', '': ''}[x['right numbers in the reply (program)']]
 for x in I7: x['set'] = ('F ' if x['AI'] == OP else '') + x['setup']; x['program'] = BACK(x); x['day'] = x['depends on the last day of the data'] == 'yes'
 def steps7(weight, j='A', ok=GOOD, day=None, times=5000):
-    """the same way of counting as crossed(), over the eight setups of test 7"""
+    """the same way of counting as crossed(), over the eight setups of the main steps"""
     c = defaultdict(lambda: defaultdict(list))
     for x in I7:
         if x[COL[j]] and (day is None or x['day'] == day): c[x['question']][x['set']].append(x[COL[j]] in ok)
@@ -100,7 +100,7 @@ for s in SETS7:
 for s, (a, b) in STEP7.items(): Z['effects']['step ' + s] = {m: steps7({a: 1, b: -1}, *v) for m, v in MODES.items()} | {j + 'R': steps7({a: 1, b: -1}, j, GOOD, False) for j in 'ABC'}
 Z['count'] |= {'step replies': len(I7), 'step read by B': sum(bool(x['second judge']) for x in I7), 'step day questions': len({x['question'] for x in I7 if x['day']})}
 Z['count']['agree']['steps'] = [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in I7 if x['second judge']), sum(bool(x['second judge']) for x in I7)]
-# ---- test 8: 240 questions whose writers had read the repaired definitions, everything else as in test 6. Both sets were judged side by side in the same way
+# ---- test 7: 240 questions whose writers had read the repaired definitions, everything else as in test 6. Both sets were judged side by side in the same way
 I8 = rd(A9 / '240-informed-and-240-independent-questions.csv')
 for x in I8: x['set'] = 'informed' if 'repaired' in x['writers had read'] else 'again'; x['program'] = BACK(x)
 def gains8(name, j, ok, need=None):

@@ -29,7 +29,7 @@ DIMENSIONS = {name: {**dimension, "group": group}
 
 USUAL_DATE = DATES["coverage start"]["from"]
 
-# Step 3: measures that hold on a day, or on every day of cover. Their "from" is a test on the day.
+# measures that hold on a day, or on every day of cover. Their "from" is a test on the day.
 FIRST_DAY, LAST_DAY = (f"DATE '{DEFINITIONS[one].isoformat()}'" for one in ("data_begins", "data_ends"))
 DAYS = {date[side]: date["days"] for date in DATES.values() if "days" in date for side in ("from", "began") if side in date}
 BEGAN = {date["from"]: date["began"] for date in DATES.values() if "began" in date}
@@ -100,7 +100,7 @@ def read_request(request):
 
 
 def check_bands(ask):
-    """Step 3: {"days_to_close": [30, 60, 90]} puts a number detail of group_by into groups."""
+    """{"days_to_close": [30, 60, 90]} puts a number detail of group_by into groups."""
     if not isinstance(ask["bands"], dict):
         raise Refused("Bands are written as {detail: [upper limits]}.")
     for name, limits in ask["bands"].items():
@@ -337,7 +337,7 @@ def list_groups(ask):
 
 
 def last_days(ask):
-    """Step 3: the last day in the period, one for each group of the calendar in the answer."""
+    """the last day in the period, one for each group of the calendar in the answer."""
     tests = [f"dim_date.calendar_date <= {LAST_DAY}"]
     tests += [condition(item, DIMENSIONS[item["field"]]["from"]) for item in ask["filters"]
               if DIMENSIONS.get(item["field"], {}).get("group") == "calendar"]
@@ -349,7 +349,7 @@ def last_days(ask):
 def list_values(name, the_date):
     """Every value of one dimension that is in the data."""
     source = DIMENSIONS[name]["from"]
-    if "dim_date" in source:           # step 3: every day of the data is a day, also one on which nothing happened
+    if "dim_date" in source:           # every day of the data is a day, also one on which nothing happened
         return f"SELECT DISTINCT {source} AS {name}\n  FROM {in_star('dim_date')}\n  WHERE dim_date.calendar_date BETWEEN {FIRST_DAY} AND {LAST_DAY}"
     tables = set(tables_in(source)) - {"dim_date"}
     if not tables:     # a day, or something made of a day, belongs to the fact that carries it
@@ -446,7 +446,7 @@ def splits_in_sql(ask):
 
 
 def split_source(name, ask):
-    """The column of a detail, or the band its number falls into (step 3)."""
+    """The column of a detail, or the band its number falls into."""
     source, limits = DIMENSIONS[name]["from"], ask["bands"].get(name)
     if not limits:
         return source

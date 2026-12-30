@@ -15,7 +15,7 @@ The replies of the three setups, the verdicts of both judges and the reasons of 
 | `kind`, `person` | what kind of question it is, and who asks |
 | `typed by` | the model that typed the message the way people type. DeepSeek V4.1 Flash is also the model that answered |
 | `text`, `wish` | the message as the agents got it, and what the person really wants, in one clear sentence |
-| `needs` | the group of Table 5, see below |
+| `needs` | the group in Table 7 of the paper, see below |
 | `key.readings` | every accepted reading in words. `found in` says if the coded layer has the number, if it needs an own calculation (then with `sql`), if the right reply holds no number, or if the arbiter added the reading later (then with `why`). `metrics` names the metrics of the repaired layer it uses. `added by the repair` names every metric, dimension and date path in it that the original layer did not have |
 | `key.right_answer` | the right answer in words, with its numbers. **This text is what the judges saw** |
 | `key.numbers` | the numbers of that text, read out by a program for convenience. Days, years and the numbers of claims and policies are left out |
@@ -23,7 +23,7 @@ The replies of the three setups, the verdicts of both judges and the reasons of 
 | `key.ask_ok`, `key.refuse_ok` | whether a question back, or a no with a true reason, is good too |
 | `key.incomplete`, `key.would_mislead` | what is right but only a part, and the typical wrong answer |
 
-## The groups of Table 5
+## The groups of Table 7 (Table 5 in an earlier version)
 
 They were made **after the results were known,** by a program that looks at the readings:
 

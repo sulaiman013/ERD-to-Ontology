@@ -11,7 +11,7 @@ An earlier version of the paper listed some things that were not public. This fo
 | [study-2-judge-b](study-2-judge-b/README.md) | the verdicts of judge B in Study 2, with the reasons |
 | [study-2-requests-price-time](study-2-requests-price-time/README.md) | every request of the loop agent in tests 1, 2, 3 and 5, and price and time of both agents |
 
-`python check_material.py` counts that table (it calls it Table 5, its number in the earlier version), the causes, the results of test 4 and of the earlier test, and the prices again, from the files of this folder alone.
+`python check_material.py` counts that table (it calls it Table 5, its number in an earlier version), the causes, the results of test 4 and of the earlier test, and the prices again, from the files of this folder alone.
 
 ## Two sets of names
 
@@ -29,7 +29,7 @@ The paper and the older files of this repository use different words for the sam
 
 - **The program of the form agent,** its instruction and the forms it filled in. Its final replies are here, with verdict, price and time.
 - **The forms inside the keys.** The writers of tests 3 and 4 and of the earlier test stored each accepted reading as a filled form. Here it stands in words, with the names of the metrics it needs.
-- **The program of the coded layer of the second company.** Its metrics are here, and the program is close to `../repaired-desk/engine.py`.
+- **The first verdicts of tests 1 to 3.** For the paper the replies were judged again side by side, and only those verdicts are here.
 - The original files of the second company. Its folder says where to get them.
 
 AI agents wrote the questions and the keys, solved them, sorted the failed answers and judged the replies. No person checked the questions, the keys, the sorting or the verdicts.

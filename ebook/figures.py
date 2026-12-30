@@ -133,18 +133,18 @@ def p3holds():
     return svg(y + 30, o + body + T(lab + pw / 2, y + 26, 'Difference in good answers, percentage points', 8.8, MUT, 'middle'), 'What carries over from known to new and independent questions')
 
 def p3ladder():
-    """Test 7: good answers on the 240 independent questions at every step, with the mean of Study 1 (Phase II) as a grey line beside them."""
-    Z = _z3(); L1 = json.loads((Path(__file__).resolve().parent / 'stats.json').read_text(encoding='utf-8'))['levels']; V = Z['levels']; mean = lambda k: sum(L1[k]['A'][p] for p in 'SDF') / 3
+    """The main steps: good answers on the 240 independent questions at every step. The levels of Study 1 are not in it on purpose: other questions, other thinking, other databases."""
+    Z = _z3(); V = Z['levels']
     G = [('Economy model', [('Raw data', 'step S1', 'D raw'), ('Prepared tables', 'step S2', 'D clean'), ('Star schema, described', 'step S4', 'D star_described'), ('Coded layer', 'step S5', 'D layer'), ('Coded layer + definitions', 'step S9', 'D layer_text')]), ('Frontier model', [('Raw data', 'step F S1', 'O raw'), ('Coded layer + definitions', 'step F S9', 'O layer_text')])]
     lab, pw, rh, top = 168, W - 168 - 14, 31, 30; f = lambda v: lab + pw * (v - 30) / 70; y = top; o = body = ''
     for g, rs in G:
         body += T(0, y + 15, g, 9.6, INK, weight=700); y += 20
         for n, k, k1 in rs:
-            c = y + rh / 2; v = V[k]; x1 = f(mean(k1)); body += T(lab - 12, c + 3.5, n, 9, INK, 'end') + L(x1, c - 11, x1, c + 11, SUB, 2.4)
+            c = y + rh / 2; v = V[k]; body += T(lab - 12, c + 3.5, n, 9, INK, 'end')
             body += f'<circle cx="{f(v["A"]):.1f}" cy="{c - 8.8:.1f}" r="4.8" fill="{LEAF}" stroke="{SURF}" stroke-width="1.2"/><circle cx="{f(v["B"]):.1f}" cy="{c:.1f}" r="4" fill="{SURF}" stroke="{LEAF}" stroke-width="2"/>' + R(f(v['C']) - 4, c + 4.8, 8, 8, PC['D'], s=SURF); y += rh; body += L(lab, y, W - 14, y, '#eef1ea', .8)
         y += 6
     for v in range(30, 101, 10): o += L(f(v), top - 4, f(v), y - 6, GRID) + T(f(v), y + 8, str(v), 8.4, SUB, 'middle')
-    a = lab + 4; o += f'<circle cx="{a}" cy="9" r="5" fill="{LEAF}"/>' + T(a + 10, 12.5, 'judge A', 8.8, INK) + f'<circle cx="{a + 66}" cy="9" r="4.3" fill="{SURF}" stroke="{LEAF}" stroke-width="2"/>' + T(a + 76, 12.5, 'judge B', 8.8, INK) + R(a + 128, 5, 8, 8, PC['D']) + T(a + 142, 12.5, 'program, 170 of them', 8.8, INK) + L(a + 256, 2, a + 256, 16, SUB, 2.2) + T(a + 264, 12.5, 'Study 1, judge A', 8.8, INK)
+    a = lab + 4; o += f'<circle cx="{a}" cy="9" r="5" fill="{LEAF}"/>' + T(a + 10, 12.5, 'judge A', 8.8, INK) + f'<circle cx="{a + 66}" cy="9" r="4.3" fill="{SURF}" stroke="{LEAF}" stroke-width="2"/>' + T(a + 76, 12.5, 'judge B', 8.8, INK) + R(a + 128, 5, 8, 8, PC['D']) + T(a + 142, 12.5, 'program, 170 of them', 8.8, INK)
     return svg(y + 28, o + body + T(lab + pw / 2, y + 24, 'Good answers in percent of 240 independent questions', 8.8, MUT, 'middle'), 'Good answers of both models at each step on the independent questions')
 
 KEYS = [('Data preparation', 'raw', 'clean'), ('Star schema with keys', 'clean', 'star'), ('Descriptions', 'star', 'star_described'), ('Coded layer, not the star', 'star_described', 'layer'), ('One sentence added', 'layer', 'note'),

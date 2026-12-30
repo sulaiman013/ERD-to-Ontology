@@ -41,6 +41,7 @@
 | File | What it holds |
 |---|---|
 | `../answers/240-independent-questions-step-by-step.csv` | all 3,360 replies with the verdicts of both judges, the reason of the main judge, the result of the program, price and time |
+| `judge-b.csv` | the verdicts of the second judge on the new replies, with its reasons |
 | `raw-answers.zip` | every step of the 2,400 new answers, with every query |
 | `../independent-questions-240/questions.json` | the questions with their keys |
 | `date-questions.json` | the 49 questions that depend on the last day of the data, sorted out before any new answer |
