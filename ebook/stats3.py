@@ -68,6 +68,19 @@ MODES = {'A': ('A', GOOD), 'B': ('B', GOOD), 'C': ('C', GOOD), 'AL': ('A', MILD)
 for s in SETS: Z['levels']['indep ' + s] = {m: crossed({s: 1}, *v, times=40)[0] for m, v in MODES.items()} | {'n': sum(x['set'] == s for x in I6)}
 for s, w in STEP6.items(): Z['effects'][s] = {m: crossed(w, *v) for m, v in MODES.items()}
 Z['needs'] = {k: len({x['question'] for x in I6 if x['needs'] == k}) for k in sorted({x['needs'] for x in I6})}
+NEED = {'enough': 'the original metrics suffice', 'added': 'a repaired metric', 'none': 'no ready number in either layer', 'words': 'no number: an explanation, a no or a question back'}
+Z['indep split'] = {k: {'n': len({x['question'] for x in I6 if x['needs'] == v}), **{j: dict(old=crossed({'old': 1}, j, GOOD, v, 40)[0], new=crossed({'new': 1}, j, GOOD, v, 40)[0], gain=crossed(STEP6['indep desk'], j, GOOD, v)) for j in 'AB'}} for k, v in NEED.items()}
+def gap(j, times=5000):
+    """the gain on the 295 messages minus the gain on the 240 questions; both sets are drawn anew, whole conversations and whole questions"""
+    d = defaultdict(lambda: [0, 0, 0, 0]); c = defaultdict(lambda: defaultdict(list)); r = np.random.default_rng(2)
+    for x in R['unseen']:
+        if x['desk'] in (OLD, NEW): i = 0 if x['desk'] == NEW else 2; d[x['question']][i] += x[COL[j]] == 'good'; d[x['question']][i + 1] += 1
+    for x in I6:
+        if x[COL[j]] and x['set'] in ('old', 'new'): c[x['question']][x['set']].append(x[COL[j]] == 'good')
+    s = np.array([d[q] for q in sorted(d)], float); v = np.array([sum(c[q]['new']) / len(c[q]['new']) - sum(c[q]['old']) / len(c[q]['old']) for q in sorted(c)]); f = lambda w: 100 * (w[..., 0] / w[..., 1] - w[..., 2] / w[..., 3])
+    g = np.sort(f(s[r.integers(0, len(s), (times, len(s)))].sum(1)) - 100 * v[r.integers(0, len(v), (times, len(v)))].mean(1))
+    return [float(f(s.sum(0)) - 100 * v.mean()), float(g[int(.025 * times)]), float(g[int(.975 * times)])]
+Z['effects']['indep gap'] = {j: gap(j) for j in 'AB'}
 Z['count'] |= {'indep questions': len({x['question'] for x in I6}), 'indep replies': len(I6), 'indep read by B': sum(bool(x['second judge']) for x in I6), 'indep program': len({x['question'] for x in I6 if x['program']})}
 Z['count']['agree']['indep'] = [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in I6 if x['second judge']), sum(bool(x['second judge']) for x in I6)]
 # ---- the conversation of five messages that the step-by-step agent with repaired definitions did not finish (left out of the 295)

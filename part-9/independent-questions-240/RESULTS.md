@@ -19,9 +19,11 @@ The cheap AI gives **about nine good answers out of ten** on questions whose wri
 
 By the rules nothing here is proven for the repair: the range of the main judge includes zero.
 
-## Why the earlier test showed more
+## Why the earlier test probably showed more
 
-On 295 new messages the same repair had brought 8.1 points for the main judge and 10.2 for the second. The writers of those messages had read the repaired pages, and 115 of the 295 need something that the repair had added. Here it is 16 of 240.
+On 295 new messages the same repair had brought 8.1 points for the main judge and 10.2 for the second. The writers of those messages had read the repaired pages, and 115 of the 295 need something that the repair had added. Here it is 16 of 240. That is the most likely reason, not a proven one: the gap between the two gains is 6.1 points for the main judge (range -0.1 to 12.5) and 9.1 for the second (2.4 to 15.8), and the tests also differ in other ways (whole conversations, one try, a lower start).
+
+The split below was promised in the rules. It does not repeat the pattern of the 295 messages: the 16 questions that need a repaired measure were at 94 before the repair already.
 
 | What the key needs | Questions | Main judge, nothing repaired to both | Second judge |
 |---|---|---|---|

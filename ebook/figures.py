@@ -47,8 +47,8 @@ def overview():
     for x, big, t in ((14, '100', ['questions, frozen', 'before the run', '58 unseen']), (130, '12', ['setups, from raw', 'tables to a', 'native model']), (246, '2', ['language models:', 'economy (3 runs),', 'frontier (1 run)']), (358, '3', ['platforms:', 'Snowflake, Fabric,', 'Databricks']), (474, '3', ['checks: judge A,', 'judge B, and a', 'program'])):
         o += T(x, 152, big, 21, INK, weight=700) + lines(x, 169, t, 8.2, MUT, 12)
     o += T(W / 2, 223, '14,400 answers in the main round, and 3,600 in a follow-up that adds one sentence', 9, MUT, 'middle', 600)
-    o += T(0, 252, 'PHASE III  The best setup of the economy model, repaired and tested again', 8.5, LEAF, weight=700); bw, g = 104, 15.5
-    for i, (h, t) in enumerate([('Known', ['100 questions,', 'three platforms']), ('Other words', ['150 rewritten,', 'three platforms']), ('New', ['295 messages,', 'local copy']), ('Second firm', ['200 messages,', 'marketplace']), ('New, both', ['74 questions,', 'both models'])]):
+    o += T(0, 252, 'PHASE III  The best setup of the economy model, repaired and tested again', 8.5, LEAF, weight=700); bw = 88; g = (W - 6 * bw) / 5
+    for i, (h, t) in enumerate([('Known', ['100 questions,', 'three platforms']), ('Other words', ['150 rewritten,', 'three platforms']), ('New', ['295 messages,', 'local copy']), ('Second firm', ['200 messages,', 'marketplace']), ('New, both', ['74 questions,', 'both models']), ('Independent', ['240 questions,', 'local copy'])]):
         x = i * (bw + g); o += R(x, 261, bw, 52, '#f1f7ec', 6, '#c7dabb') + T(x + 9, 279, h, 10, INK, weight=700) + lines(x + 9, 293, t, lh=12)
     return svg(317, o, 'Overview of the three phases of the study')
 

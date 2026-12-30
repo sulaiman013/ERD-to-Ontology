@@ -384,9 +384,9 @@ Both judges see Opus ahead of DeepSeek with the order slip (main judge 16.7 poin
 | Right numbers, program without AI (170 questions) | 81.5 | 78.2 | 82.4 | 84.4 | +2.9 (-0.9 to 6.8) |
 | Misleading, main judge | 8.1 | 10.6 | 8.8 | 6.2 | -1.9 (-4.8 to 1.0) |
 
-**So on independent questions the gain from the repair is not proven.** All three checks point upwards, and each can be chance. Only 16 of the 240 questions need a repaired measure. The old pages were already enough for most of the others: the cheap AI gives about nine good answers out of ten with them. The repair helps the questions it was made for. Neither the pages nor the measures show a proven gain of their own. Repaired pages without the new measures come out last for the main judge and the program: they name 20 measures which that chatbot does not have.
+**So on independent questions the gain from the repair is not proven.** All three checks point upwards, and each can be chance. The cheap AI gives about nine good answers out of ten with the old pages already. Only 16 of the 240 questions need a repaired measure, and even those had 94 good answers of 100 before the repair, so the pattern of the 295 messages does not return here. Neither the pages nor the measures show a proven gain of their own. Repaired pages without the new measures come out last for the main judge and the program: they name 20 measures which that chatbot does not have.
 
-The plus 8.1 above stays what it is: the gain on questions whose writers knew the repair. Everything of this test is public: [independent-questions-240](part-9/independent-questions-240/RESULTS.md).
+The plus 8.1 above stays what it is: the gain on questions whose writers knew the repair. It is 6.1 points larger than here for the main judge (range -0.1 to 12.5) and 9.1 for the second (2.4 to 15.8). What the writers had read is the most likely reason, but no test changed only the writers. Everything of this test is public: [independent-questions-240](part-9/independent-questions-240/RESULTS.md).
 
 **The second company** is an online marketplace: the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), 99,421 orders (20 after August 2018 are left out), licence CC BY-NC-SA 4.0. It got its own layer and pages, 88 percent of the program stayed the same.
 

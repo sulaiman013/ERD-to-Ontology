@@ -79,6 +79,11 @@ def p3cross():
     c = lambda e: f'<td class="c nw">{"<b>" + pm(e[0]) + "</b>" if e[1] > 0 or e[2] < 0 else pm(e[0])}<br><span class="sm">{rng(e[1], e[2], 1)}</span></td>'
     rows += [(['|'] if i == 0 else []) + [n, *(c(Z3['effects'][k][j]) for j in J)] for i, (n, k) in enumerate((('Both repaired minus none', 'indep desk'), ('Pages', 'indep pages'), ('Metrics', 'indep metrics')))]
     return '<table class="num"><thead><tr><th></th><th colspan="2" class="c g">Good</th><th colspan="2" class="c g">Misleading</th><th class="c g">Right numbers</th></tr><tr><th>Setup</th>' + ''.join(f'<th class="c">{x}</th>' for x in ('Judge A', 'Judge B', 'Judge A', 'Judge B', 'Program C')) + '</tr></thead>' + tb([], rows).split('</thead>')[1] + '<p class="note">Two attempts for each question and setup. Small figures: 95 percent intervals. Bold: the interval excludes zero. The program can check 170 of the questions.</p>'
+def p3crosssplit():
+    c = lambda e: f'<td class="c nw">{pm(e[0])} <span class="sm">({rng(e[1], e[2], 1)})</span></td>'; rows = []
+    for k, n in (('enough', 'The original metrics suffice'), ('added', 'A repaired metric'), ('words', 'An explanation, a no or a question back'), ('none', 'No ready number in either layer')):
+        v = Z3['indep split'][k]; rows.append([n, f'<td class="c">{v["n"]}</td>', *(x for j in 'AB' for x in (f'<td class="c nw">{v[j]["old"]:.0f} to {v[j]["new"]:.0f}</td>', c(v[j]['gain'])))])
+    return tb(['What the key needs', '<span class="cc">Questions</span>', '<span class="cc">Judge A, good</span>', '<span class="cc">Gain</span>', '<span class="cc">Judge B, good</span>', '<span class="cc">Gain</span>'], rows, 'num')
 def p3kinds():
     K = Z3['kinds']; q = sorted(K['cheap form'], key=lambda k: (K['cheap form'][k][0] / K['cheap form'][k][1], k)); nice = {'one case': 'one policy or claim', 'people': 'people and names', 'kind of money': 'kinds of money', 'no ready number': 'a number the layer does not have', 'meaning': 'what a word means'}
     f = lambda b, k: '<td class="c nw">{} of {}</td>'.format(*K[b][k]); half = -(-len(q) // 2); rows = []
@@ -215,7 +220,7 @@ def guide(): return tb(['Step', 'Do this', 'Why', 'How firm'], [
     ['2', 'Write down the last day of the data, what is not recorded and what must never be added up', 'The sentence on the last day raised the frontier model by 6 to 12 points (judge A) or 3 to 11 (judge B)', 'Measured for the last day only. Same direction under both judges'],
     ['3', 'Agree on the definitions of the metrics that people ask for, and enforce them in a model or layer', 'With tables and descriptions alone, the frontier model often chose its own definition of a loss', 'Observed. Whether it counts as an error depends on your rule'],
     ['4', 'Put the business definitions into the prompt while they fit', 'Best result for the economy model on every platform for judge A, best or within a point of it for judge B, at almost no extra cost', 'Measured for 40 pages on the coded layer, holds under both judges'],
-    ['5', 'Read the wrong answers, and repair the pages and metrics that they point to', 'Repairs the questions that hit the gap. On independent questions, few of which did, the average did not move measurably', 'Measured in Phase III: 8 to 10 points where the writers knew the repair, 1 to 2 where they did not'],
+    ['5', 'Read the wrong answers, and repair the pages and metrics that they point to', 'Repairs the questions that hit the gap. On independent questions the share of good answers did not move measurably', 'Measured in Phase III: 8 to 10 points where the writers knew the repair, 1 to 2 where they did not'],
     ['6', 'Move them into an ontology product when size, ownership or reuse demand it', 'Search helped, but less than the prompt. Others found the reverse', 'Judgement for larger collections'],
     ['7', 'Change the agent last', 'A form-based agent brought no measurable gain in good answers on new questions. It was cheaper with one economy model and dearer with another', 'Measured in Phase III for one agent']], 'txt')
 def main():
