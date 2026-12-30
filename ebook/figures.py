@@ -47,10 +47,10 @@ def overview():
     for x, big, t in ((14, '100', ['questions, frozen', 'before the run', '58 unseen']), (130, '12', ['setups, from raw', 'tables to a', 'native model']), (246, '2', ['language models:', 'economy (3 runs),', 'frontier (1 run)']), (358, '3', ['platforms:', 'Snowflake, Fabric,', 'Databricks']), (474, '3', ['checks: judge A,', 'judge B, and a', 'program'])):
         o += T(x, 152, big, 21, INK, weight=700) + lines(x, 169, t, 8.2, MUT, 12)
     o += T(W / 2, 223, '14,400 answers in the main round, and 3,600 in a follow-up that adds one sentence', 9, MUT, 'middle', 600)
-    o += T(0, 252, 'PHASE III  The best setup of the economy model, repaired and tested again', 8.5, LEAF, weight=700); bw = 88; g = (W - 6 * bw) / 5
-    for i, (h, t) in enumerate([('Known', ['100 questions,', 'three platforms']), ('Other words', ['150 rewritten,', 'three platforms']), ('New', ['295 messages,', 'local copy']), ('Second firm', ['200 messages,', 'marketplace']), ('New, both', ['74 questions,', 'both models']), ('Independent', ['240 questions,', 'local copy'])]):
-        x = i * (bw + g); o += R(x, 261, bw, 52, '#f1f7ec', 6, '#c7dabb') + T(x + 9, 279, h, 10, INK, weight=700) + lines(x + 9, 293, t, lh=12)
-    return svg(317, o, 'Overview of the three phases of the study')
+    o += T(0, 252, 'PHASE III  The best setup of the economy model repaired, and the main steps repeated', 8.5, LEAF, weight=700)
+    for i, (h, t) in enumerate([('Known', ['100 questions,', 'three platforms']), ('Other words', ['150 rewritten,', 'three platforms']), ('New', ['295 messages,', 'local copy']), ('Second company', ['200 messages,', 'marketplace']), ('New, both models', ['74 questions,', 'three platforms']), ('Independent', ['240 questions, writers', 'saw only the tables']), ('Informed writers', ['240 questions, writers', 'knew the repair']), ('The main steps', ['the 240 independent', 'ones, both models'])]):
+        x = i % 4 * (bw + g); y = 261 + i // 4 * 60; o += R(x, y, bw, 52, '#f1f7ec', 6, '#c7dabb') + T(x + 10, y + 18, h, 10, INK, weight=700) + lines(x + 10, y + 32, t, lh=12)
+    return svg(377, o, 'Overview of the three phases of the study')
 
 def pipeline():
     o = DEFS
@@ -117,13 +117,13 @@ def p3steps():
 def p3holds():
     Z = _z3(); E = Z['effects']; s = next(v for k, v in Z['fixed'].items() if k.startswith('second company')); pc = next(v for k, v in Z['fixed'].items() if k.startswith('program C')); E['desk']['C'] = pc['desk']; E['form']['C'] = pc['step']; E['form against opus new']['C'] = pc['againstnew']; E['shop'] = dict(A=s['A'], B=[s['formB'] - s['loopB'], s['Blow'], s['Bhigh']])
     G = [('Repaired definitions, same agent', [('100 known questions', 'desk'), ('295 new, given mix', 'unseen desk'), ('240 independent questions', 'indep desk'), ('240, writers knew the repair', 'informed desk')]), ('Form-based agent, same definitions', [('100 known questions', 'form'), ('295 new questions', 'unseen form'), ('200 at a second company', 'shop'), ('74 new questions', '75 form cheap')]), ('Economy minus frontier model, same definitions', [('100 known questions', 'form against opus new'), ('150 in other words', 'words form against opus'), ('74 new questions', '75 form against opus loop')])]
-    lab, pw, rh, top = 190, W - 190 - 14, 28, 30; lo, hi = -35, 28; f = lambda v: lab + pw * (v - lo) / (hi - lo); y = top; o = ''; body = ''
+    lab, pw, rh, top = 190, W - 190 - 14, 31, 30; lo, hi = -35, 28; f = lambda v: lab + pw * (v - lo) / (hi - lo); y = top; o = ''; body = ''
     for g, rs in G:
         body += T(0, y + 15, g, 9.6, INK, weight=700); y += 21
         for n, k in rs:
             c = y + rh / 2; body += T(lab - 12, c + 3.5, n, 9, INK, 'end'); m = [j for j in 'ABC' if j in E[k]]
             for i, j in enumerate(m):
-                e = E[k][j]; cy = c + (i - (len(m) - 1) / 2) * 8.8; col = PC['D'] if j == 'C' else LEAF; body += L(f(max(e[1], lo)), cy, f(min(e[2], hi)), cy, col, 2)
+                e = E[k][j]; cy = c + (i - (len(m) - 1) / 2) * 8.4; col = PC['D'] if j == 'C' else LEAF; body += L(f(max(e[1], lo)), cy, f(min(e[2], hi)), cy, col, 2)
                 body += f'<circle cx="{f(e[0]):.1f}" cy="{cy:.1f}" r="4.8" fill="{LEAF}" stroke="{SURF}" stroke-width="1.2"/>' if j == 'A' else f'<circle cx="{f(e[0]):.1f}" cy="{cy:.1f}" r="4" fill="{SURF}" stroke="{LEAF}" stroke-width="2"/>' if j == 'B' else f'<rect x="{f(e[0]) - 4:.1f}" y="{cy - 4:.1f}" width="8" height="8" fill="{col}" stroke="{SURF}" stroke-width="1"/>'
             y += rh
         y += 5; body += L(0, y - 2, W, y - 3, '#e4eadd', .8)

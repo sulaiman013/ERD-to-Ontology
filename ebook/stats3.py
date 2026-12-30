@@ -1,6 +1,6 @@
 """Phase III, counted from the saved verdicts of Part 9 (folder part-9/answers) into stats3.json:   python stats3.py
 Same way of counting as in the results files of Part 9: every attempt counts once, and the ranges come from 5,000 draws of whole questions (whole conversations in the local exam).
-Three things cannot be counted from that folder and stand below with their source: the second company, program C on the known questions, and price and time."""
+Four things cannot be counted from that folder and stand below with their source: the second company, program C on the known questions, price and time, and the 295 messages by what their keys need."""
 import json, sys
 from collections import defaultdict
 from pathlib import Path
@@ -108,15 +108,16 @@ def gains8(name, j, ok, need=None):
     for x in I8:
         if x['set'] == name and x[COL[j]] and (need is None or x['needs'] == need): c[x['question']][x['definitions']].append(x[COL[j]] in ok)
     return np.array([100 * (sum(v['repaired']) / len(v['repaired']) - sum(v['original']) / len(v['original'])) for _, v in sorted(c.items())]), {d: 100 * float(np.mean([sum(v[d]) / len(v[d]) for v in c.values()])) for d in ('original', 'repaired')}
-def draw8(v, seed): return v[np.random.default_rng(seed).integers(0, len(v), (5000, len(v)))].mean(1)
-def span8(value, g): g = np.sort(g); return [float(value), float(g[125]), float(g[4875])]
+def draw8(v, seed, times=5000): return v[np.random.default_rng(seed).integers(0, len(v), (times, len(v)))].mean(1)
+def span8(value, g): g = np.sort(g); return [float(value), float(g[int(.025 * len(g))]), float(g[int(.975 * len(g))])]
 for m, (j, ok) in MODES.items():
     (a, la), (b, lb) = gains8('informed', j, ok), gains8('again', j, ok); da, db = draw8(a, 2), draw8(b, 3)
     for s, l in (('informed', la), ('again', lb)):
         for d, w in (('original', 'old'), ('repaired', 'new')): Z['levels'].setdefault(f'{s} {w}', {})[m] = l[d]
     for s, v in (('informed desk', span8(a.mean(), da)), ('again desk', span8(b.mean(), db)), ('informed gap', span8(a.mean() - b.mean(), da - db)), ('free desk', span8(np.concatenate([a, b]).mean(), draw8(np.concatenate([a, b]), 2)))): Z['effects'].setdefault(s, {})[m] = v
 Z['needs informed'] = {k: len({x['question'] for x in I8 if x['set'] == 'informed' and x['needs'] == v}) for k, v in NEED.items()}
-Z['informed split'] = {k: {j: span8(gains8('informed', j, GOOD, v)[0].mean(), draw8(gains8('informed', j, GOOD, v)[0], 2)) for j in 'AB'} for k, v in NEED.items()}
+Z['informed split'] = {k: {j: span8((g := gains8('informed', j, GOOD, v)[0]).mean(), draw8(g, 2, 1000000 if len(g) < 20 else 5000)) for j in 'AB'}      # few questions: 5,000 draws would leave the end of the range to the seed
+    for k, v in NEED.items()}
 Z['count'] |= {'informed replies': sum(x['set'] == 'informed' for x in I8), 'informed read by B': sum(bool(x['second judge']) for x in I8 if x['set'] == 'informed'), 'informed program': len({x['question'] for x in I8 if x['set'] == 'informed' and x['program']})}
 Z['count']['agree']['informed'] = [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in I8 if x['second judge']), sum(bool(x['second judge']) for x in I8)]
 def kappa(some):
@@ -133,6 +134,7 @@ Z['fixed'] = {
  'second company (second-company/exam/RESULT.md)': dict(messages=200, orders=99421, loop=90.5, form=90.0, A=[-0.5, -5.4, 4.4], loopB=87.0, formB=84.7, Blow=-6.6, Bhigh=1.8, loopM=5.5, formM=4.0),
  'program C, 31 known questions (final-three/check_c.py)': dict(old=79, new=80, form=72, opusold=89, desk=[0.7, -10.8, 12.9], step=[-7.9, -20.1, 2.5], against=[-17.6, -33.0, -2.5], opusnew=[2.2, -6.5, 11.8], againstnew=[-19.7, -34.1, -7.2]),
  'price in cents for 100 answers, seconds of the middle answer (final-three/RESULT.md)': dict(old=[7.4, 7.7, 6.9], form=[7.5, 7.9, 7.4], opus=[416, 442, 423], formsec=[9, 9, 9], opussec=[10, 11, 10]),
+ 'the 295 messages by what their keys need (part-9/study-2-material/test-3-full-keys)': dict(n={'original': 101, 'added': 115, 'words': 53, 'none': 26}, gain={'original A': [0.0, -2.7778, 3.0303], 'original B': [0.0, -5.814, 5.3191], 'added A': [12.1739, 1.626, 23.0088], 'added B': [16.5217, 5.5556, 27.8689], 'words A': [13.2075, 1.8868, 24.5283], 'words B': [15.0943, 3.7736, 26.4151], 'none A': [11.5385, -3.8462, 26.9231], 'none B': [11.5385, -3.8462, 26.9231]}),
  'local exam, cents for 100 answers and seconds of the slowest tenth (order-slip/exam-5/RESULT.md)': dict(cents=[13.2, 9.6, 6.6], slow=[64, 35, 22])}
 (HERE / 'stats3.json').write_text(json.dumps(Z, indent=1), encoding='utf-8', newline='\n')
 # ---- the same as published?

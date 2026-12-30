@@ -2427,7 +2427,7 @@
    ],
    "B": [
     27.77777777777778,
-    5.555555555555555,
+    0.0,
     55.55555555555556
    ]
   },
@@ -2561,6 +2561,56 @@
     11,
     10
    ]
+  },
+  "the 295 messages by what their keys need (part-9/study-2-material/test-3-full-keys)": {
+   "n": {
+    "original": 101,
+    "added": 115,
+    "words": 53,
+    "none": 26
+   },
+   "gain": {
+    "original A": [
+     0.0,
+     -2.7778,
+     3.0303
+    ],
+    "original B": [
+     0.0,
+     -5.814,
+     5.3191
+    ],
+    "added A": [
+     12.1739,
+     1.626,
+     23.0088
+    ],
+    "added B": [
+     16.5217,
+     5.5556,
+     27.8689
+    ],
+    "words A": [
+     13.2075,
+     1.8868,
+     24.5283
+    ],
+    "words B": [
+     15.0943,
+     3.7736,
+     26.4151
+    ],
+    "none A": [
+     11.5385,
+     -3.8462,
+     26.9231
+    ],
+    "none B": [
+     11.5385,
+     -3.8462,
+     26.9231
+    ]
+   }
   },
   "local exam, cents for 100 answers and seconds of the slowest tenth (order-slip/exam-5/RESULT.md)": {
    "cents": [
