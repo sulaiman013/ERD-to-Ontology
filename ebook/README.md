@@ -24,11 +24,13 @@ python stats3.py
 | `tables.py` | the tables of the ebook |
 | `figures.py` | the figures, as SVG |
 | `stats.py`, `stats.json` | the checks of version 1.1 and their results |
-| `stats3.py`, `stats3.json` | the five tests of Phase III and their results |
+| `stats3.py`, `stats3.json` | the six tests of Phase III and their results |
 
 The averages over the three platforms and everything in `stats.py` were worked out after the results were known.
 
-**What is new in version 1.2:** Phase III. The wrong answers were read, the pages and metrics behind them repaired, and the chatbot tested again on known questions, on the same ones in other words, on new ones, at a second company, and against the expensive AI on new questions. The numbers of Phases I and II are the same as before.
+**What is new in version 1.3:** a sixth test in Phase III, with 240 questions whose writers had seen only the tables. It corrects version 1.2, which had said that the gain from the repair carries over to new questions. On independent ones it is 1 to 2 points and can be chance. All earlier numbers are the same.
+
+**What was new in version 1.2:** Phase III. The wrong answers were read, the pages and metrics behind them repaired, and the chatbot tested again on known questions, on the same ones in other words, on new ones, at a second company, and against the expensive AI on new questions. The numbers of Phases I and II are the same as before.
 
 **What version 1.1 corrected:** version 1.0 said that a star schema with descriptions is nearly enough for the expensive AI, and that it loses with a coded semantic layer. Both hold for judge A only. Judge B does not see them.
 

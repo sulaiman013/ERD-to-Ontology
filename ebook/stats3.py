@@ -53,6 +53,23 @@ for ai, a in ((DS, 'cheap'), (OP, 'opus')):
 for name, x, y in (('75 form against opus loop', (n, OP, NEW), (n, DS, FORM)), ('75 both form', (n, OP, FORM), (n, DS, FORM)), ('75 both loop', (n, OP, NEW), (n, DS, NEW)), ('75 form cheap', (n, DS, NEW), (n, DS, FORM)), ('75 form opus', (n, OP, NEW), (n, OP, FORM))): eff(name, x, y, 'ABC')
 Z['count']['questions 75'] = len({x['question'] for x in R[n]}); Z['count']['program 75'] = len({x['question'] for x in R[n] if x['program']}); Z['count']['always 75'] = always(rows(n, DS, FORM)); Z['count']['unseen messages'] = len(rows(u, DS, OLD))
 Z['count']['agree'] = {e: [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in R[e] if x['second judge']), sum(bool(x['second judge']) for x in R[e])] for e in (k, w, u, n)}
+# ---- test 6: 240 questions whose writers had seen only the tables. Pages and metrics, each original or repaired, two attempts
+I6 = rd(A9 / '240-independent-questions.csv'); SETS = {'old': ('original', 'original'), 'pages only': ('repaired', 'original'), 'metrics only': ('original', 'repaired'), 'new': ('repaired', 'repaired')}
+for x in I6: x['set'] = next(k for k, v in SETS.items() if v == (x['pages'], x['metrics'])); x['program'] = {'yes': 'good', 'no': 'not', '': ''}[x['right numbers in the reply (program)']]
+def crossed(weight, j='A', ok=GOOD, need=None, times=5000):
+    """a weighted sum of the four setups, in points, with the range from draws of whole questions"""
+    c = defaultdict(lambda: defaultdict(list))
+    for x in I6:
+        if x[COL[j]] and (need is None or x['needs'] == need): c[x['question']][x['set']].append(x[COL[j]] in ok)
+    v = 100 * np.array([sum(w * sum(c[q][s]) / len(c[q][s]) for s, w in weight.items()) for q in sorted(c)]); g = np.sort(v[np.random.default_rng(2).integers(0, len(v), (times, len(v)))].mean(1))
+    return [float(v.mean()), float(g[int(.025 * times)]), float(g[int(.975 * times)])]
+STEP6 = {'indep desk': {'new': 1, 'old': -1}, 'indep pages': {'pages only': .5, 'new': .5, 'old': -.5, 'metrics only': -.5}, 'indep metrics': {'metrics only': .5, 'new': .5, 'old': -.5, 'pages only': -.5}, 'indep mix': {'new': 1, 'old': 1, 'pages only': -1, 'metrics only': -1}}
+MODES = {'A': ('A', GOOD), 'B': ('B', GOOD), 'C': ('C', GOOD), 'AL': ('A', MILD), 'BL': ('B', MILD), 'AM': ('A', MIS), 'BM': ('B', MIS)}
+for s in SETS: Z['levels']['indep ' + s] = {m: crossed({s: 1}, *v, times=40)[0] for m, v in MODES.items()} | {'n': sum(x['set'] == s for x in I6)}
+for s, w in STEP6.items(): Z['effects'][s] = {m: crossed(w, *v) for m, v in MODES.items()}
+Z['needs'] = {k: len({x['question'] for x in I6 if x['needs'] == k}) for k in sorted({x['needs'] for x in I6})}
+Z['count'] |= {'indep questions': len({x['question'] for x in I6}), 'indep replies': len(I6), 'indep read by B': sum(bool(x['second judge']) for x in I6), 'indep program': len({x['question'] for x in I6 if x['program']})}
+Z['count']['agree']['indep'] = [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in I6 if x['second judge']), sum(bool(x['second judge']) for x in I6)]
 # ---- the conversation of five messages that the step-by-step agent with repaired definitions did not finish (left out of the 295)
 # as if it counted: five times no help there; in an earlier judging (order-slip/exam-3) both judges had 4 of 5 good with the original definitions and 5 of 5 with the form-based agent
 def with_lost(one, other, a, b, j):
@@ -71,6 +88,7 @@ f = lambda v: '{:+.1f} ({:+.1f} to {:+.1f})'.format(*v); E = Z['effects']; bad =
 WANT = {('desk', 'A'): '+18.2 (+11.6 to +25.3)', ('desk', 'B'): '+15.1 (+8.1 to +22.5)', ('form', 'A'): '+7.9 (+1.3 to +14.6)', ('form', 'B'): '+4.6 (-0.9 to +10.0)', ('form against opus old', 'A'): '-0.8 (-7.3 to +5.7)', ('form against opus old', 'B'): '-4.2 (-10.4 to +2.0)',
  ('opus desk', 'A'): '+6.0 (+2.0 to +10.7)', ('form against opus new', 'A'): '-8.3 (-14.0 to -3.7)', ('form', 'AD'): '+10.3 (+3.7 to +17.0)', ('form', 'AS'): '+5.3 (-2.0 to +12.7)', ('form', 'AF'): '+8.0 (+1.0 to +15.0)', ('thinking', 'A'): '+6.0 (+0.0 to +12.3)', ('desk after thinking', 'A'): '+13.3 (+5.3 to +21.7)',
  ('unseen desk', 'A'): '+8.1 (+3.0 to +13.4)', ('unseen desk', 'B'): '+10.2 (+4.5 to +16.0)', ('unseen form', 'A'): '+2.7 (-1.0 to +6.5)', ('words', 'A'): '+1.6 (-2.0 to +5.5)', ('words', 'B'): '-0.8 (-5.0 to +3.1)', ('words form against opus', 'A'): '-6.4 (-11.4 to -2.3)',
+ ('indep desk', 'A'): '+2.1 (-1.2 to +5.4)', ('indep desk', 'B'): '+1.0 (-2.3 to +4.4)', ('indep desk', 'C'): '+2.9 (-0.9 to +6.8)', ('indep pages', 'A'): '-0.3 (-2.9 to +2.2)', ('indep metrics', 'A'): '+2.4 (-0.1 to +5.0)', ('indep metrics', 'C'): '+3.5 (+0.3 to +6.9)', ('indep mix', 'A'): '+5.2 (+0.4 to +10.2)',
  ('75 form against opus loop', 'A'): '-16.7 (-24.3 to -9.5)', ('75 form against opus loop', 'B'): '-9.9 (-16.7 to -3.6)', ('75 both form', 'A'): '-11.3 (-19.4 to -3.2)', ('75 both form', 'B'): '-8.6 (-15.3 to -1.8)'}
 for (a, b), want in WANT.items():
     got = f(E[a][b])

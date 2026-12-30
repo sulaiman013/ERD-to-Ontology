@@ -116,7 +116,7 @@ def p3steps():
 
 def p3holds():
     Z = _z3(); E = Z['effects']; s = next(v for k, v in Z['fixed'].items() if k.startswith('second company')); pc = next(v for k, v in Z['fixed'].items() if k.startswith('program C')); E['desk']['C'] = pc['desk']; E['form']['C'] = pc['step']; E['form against opus new']['C'] = pc['againstnew']; E['shop'] = dict(A=s['A'], B=[s['formB'] - s['loopB'], s['Blow'], s['Bhigh']])
-    G = [('Repaired definitions, same agent', [('100 known questions', 'desk'), ('295 new questions', 'unseen desk')]), ('Form-based agent, same definitions', [('100 known questions', 'form'), ('295 new questions', 'unseen form'), ('200 at a second company', 'shop'), ('74 new questions', '75 form cheap')]), ('Economy minus frontier model, same definitions', [('100 known questions', 'form against opus new'), ('150 in other words', 'words form against opus'), ('74 new questions', '75 form against opus loop')])]
+    G = [('Repaired definitions, same agent', [('100 known questions', 'desk'), ('295 new, writers knew the repair', 'unseen desk'), ('240 independent questions', 'indep desk')]), ('Form-based agent, same definitions', [('100 known questions', 'form'), ('295 new questions', 'unseen form'), ('200 at a second company', 'shop'), ('74 new questions', '75 form cheap')]), ('Economy minus frontier model, same definitions', [('100 known questions', 'form against opus new'), ('150 in other words', 'words form against opus'), ('74 new questions', '75 form against opus loop')])]
     lab, pw, rh, top = 190, W - 190 - 14, 28, 30; lo, hi = -35, 28; f = lambda v: lab + pw * (v - lo) / (hi - lo); y = top; o = ''; body = ''
     for g, rs in G:
         body += T(0, y + 15, g, 9.6, INK, weight=700); y += 21
@@ -130,7 +130,7 @@ def p3holds():
     o += R(f(-5), top - 6, f(5) - f(-5), y - top, '#eef3e9')
     for v in (-30, -20, -10, 0, 10, 20): o += L(f(v), top - 6, f(v), y - 6, MUT if v == 0 else GRID) + T(f(v), y + 9, f'{v:+d}'.replace('-', '−') if v else '0', 8.4, SUB, 'middle')
     o += f'<circle cx="{lab + 6}" cy="9" r="5" fill="{LEAF}"/>' + T(lab + 16, 12.5, 'judge A', 8.8, INK) + f'<circle cx="{lab + 80}" cy="9" r="4.3" fill="{SURF}" stroke="{LEAF}" stroke-width="2"/>' + T(lab + 90, 12.5, 'judge B', 8.8, INK) + R(lab + 150, 5, 8, 8, PC['D']) + T(lab + 164, 12.5, 'program without AI', 8.8, INK)
-    return svg(y + 30, o + body + T(lab + pw / 2, y + 26, 'Difference in good answers, percentage points', 8.8, MUT, 'middle'), 'What carries over from known to new questions')
+    return svg(y + 30, o + body + T(lab + pw / 2, y + 26, 'Difference in good answers, percentage points', 8.8, MUT, 'middle'), 'What carries over from known to new and independent questions')
 
 KEYS = [('Data preparation', 'raw', 'clean'), ('Star schema with keys', 'clean', 'star'), ('Descriptions', 'star', 'star_described'), ('Coded layer, not the star', 'star_described', 'layer'), ('One sentence added', 'layer', 'note'),
         ('Ontology on raw data', 'raw', 'raw_ontology'), ('Ontology on coded layer', 'layer', 'layer_ontology'), ('Definitions in the prompt', 'layer', 'layer_text')]
