@@ -386,13 +386,26 @@ Both judges see Opus ahead of DeepSeek with the order slip (main judge 16.7 poin
 
 **So on independent questions the gain from the repair is not proven.** All three checks point upwards, and each can be chance. The cheap AI gives about nine good answers out of ten with the old pages already. Only 16 of the 240 questions need a repaired measure, and even those had 94 good answers of 100 before the repair, so the pattern of the 295 messages does not return here. Neither the pages nor the measures show a proven gain of their own. Repaired pages without the new measures come out last for the main judge and the program: they name 20 measures which that chatbot does not have.
 
-The plus 8.1 above stays what it is: the gain on questions whose writers knew the repair. It is 6.1 points larger than here for the main judge (range -0.1 to 12.5) and 9.1 for the second (2.4 to 15.8). What the writers had read is the most likely reason, but no test changed only the writers. Everything of this test is public: [independent-questions-240](part-9/independent-questions-240/RESULTS.md).
+The plus 8.1 above stays what it is: the gain on that set of questions. It is 6.1 points larger than here for the main judge (range -0.1 to 12.5) and 9.1 for the second (2.4 to 15.8). Everything of this test is public: [independent-questions-240](part-9/independent-questions-240/RESULTS.md).
+
+**Why did the 295 messages show more?** My first explanation was that their writers had read the repaired pages. So I had the test of the 240 questions made once more, with one change: four new writers read the repaired pages and measures before they wrote. The rules said beforehand that I take the explanation back if this does not matter. **It does not matter measurably.** With informed writers the repair brings +2.9 (-1.2 to 7.1) for the main judge and +0.8 (-3.1 to 4.8) for the second. The two gains differ by +2.1 (-3.1 to 7.5) and -0.2 (-5.4 to 5.0). What is left is the way the 295 were put together: the rules asked for a mix of kinds (rare measures, look-alikes, limits ...), and the writers had to write each key with the repaired measures. So 39 percent of them need something repaired, against 7 and 4 percent when the writers were free. With the mix of the independent questions the gain on the 295 would be about 4 and 5 points, so the mix explains about half of the difference (counted afterwards). Everything is public: [informed-writers-240](part-9/informed-writers-240/RESULTS.md).
+
+**Do the steps of Part 7 hold on independent questions?** The hundred questions and the pages came from the same decisions about the business. So the 240 independent questions also went to raw data, prepared tables, the described star schema and the layer without pages, and to Opus on raw data and with the layer and the pages. All with the old pages, on a local copy of the data.
+
+| Good answers of 100 | Raw data | Prepared tables | Described star | Layer | Layer with the pages |
+|---|---|---|---|---|---|
+| DeepSeek, main judge | 55.0 | 71.9 | 80.6 | 71.7 | 88.8 |
+| DeepSeek, second judge | 57.9 | 71.5 | 78.1 | 73.8 | 87.5 |
+| Opus, main judge | 87.1 | | | | 99.2 |
+| Opus, second judge | 83.3 | | | | 98.8 |
+
+**Both main steps hold,** for both judges and for the program without AI: preparing the tables brings +16.9 (11.5 to 22.3) and +13.5 (8.3 to 18.5), the pages in the prompt +17.1 (11.9 to 22.3) and +13.8 (8.8 to 18.8). The cheap AI with the data work comes out about level with the expensive one on raw data. With the same data work the expensive one is clearly ahead. Everything is public: [main-steps-240](part-9/main-steps-240/RESULTS.md).
 
 **The second company** is an online marketplace: the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), 99,421 orders (20 after August 2018 are left out), licence CC BY-NC-SA 4.0. It got its own layer and pages, 88 percent of the program stayed the same.
 
 **What stays weak:** questions that can mean two things, a needed warning that is left out, and a check of names that is too strict (it refuses "bed & bath" for the category "Bed bath table"). Questions, keys, repairs and verdicts all come from AIs, most of them from the same family as Opus. No person checked the verdicts.
 
-**What you cannot check here:** the answers of exams 1 and 4, the first verdicts of exams 2 and 3, how the 272 bad answers were sorted, the queries behind each answer of Part 9 (for the 240 independent questions they are there), the program of the order slip, and prices and times. Everything else you can count from `part-9/answers`.
+**What you cannot check here:** the program of the order slip, with its instruction and the forms it filled in. In keys that were stored as such forms, the readings stand in words. The original files of the second company are at Kaggle. Everything else of Part 9 is public since the end of December: the full keys, how the 272 bad answers were sorted, the second company, the queries of the step-by-step way, the reasons of both judges, prices and times, in `part-9/answers` and [part-9/study-2-material](part-9/study-2-material/README.md).
 
 ## 14. Do it yourself
 

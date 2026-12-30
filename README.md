@@ -106,4 +106,4 @@ If you find a mistake, please open an issue.
 
 ## Licence
 
-Apache 2.0, like the [public benchmark by data.world](https://github.com/datadotworld/cwd-benchmark-data) that the data is built on. See [NOTICE](NOTICE).
+Apache 2.0, like the [public benchmark by data.world](https://github.com/datadotworld/cwd-benchmark-data) that the data is built on. One folder is under CC BY-NC-SA 4.0, because it is made from the data of Olist: `part-9/study-2-material/test-4-second-company`. See [NOTICE](NOTICE).

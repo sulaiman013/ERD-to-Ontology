@@ -1,0 +1,624 @@
+[
+ {
+  "title": "Order",
+  "content": "An order (purchase, transaction) is what one customer bought in one go. It has one number, `order_number`. The plain number of orders is `order_count`. Canceled and unavailable orders are not in it. If somebody says \"placed\" or \"all orders, canceled too\", take `placed_order_count`.\n\nAn order is not a piece: one order can hold several pieces, see Item and basket. It is not a customer either: one person can order several times.\n\n\"Orders in May\" means placed in May. For delivered or shipped in May, see Which day is meant. The value of one order is `order_value`, without freight.",
+  "synonyms": [
+   "orders",
+   "number of orders",
+   "how many orders",
+   "purchases",
+   "orders placed",
+   "all orders",
+   "placed orders",
+   "order",
+   "order id"
+  ]
+ },
+ {
+  "title": "Canceled and unavailable orders",
+  "content": "Both count as canceled here. `canceled_order_count` is how many, `cancellation_rate` is their part of all placed orders. Both go by the day the order was placed. The day of the cancellation and the reason are not recorded.\n\n`order_status` tells Canceled and Unavailable apart. Use it with `placed_order_count` or `canceled_order_count`. `order_count` with the status Canceled gives zero, because it leaves them out, not because there are none.\n\nMore than half of these orders have no product in the records. So by category, product or seller most of them are missing, and the rate looks much too low there. Say so, or split by state or month instead. A cancellation is not a return.",
+  "synonyms": [
+   "cancellations",
+   "canceled orders",
+   "cancelled orders",
+   "lost orders",
+   "cancel rate",
+   "cancelation rate",
+   "share of canceled orders",
+   "canceled",
+   "cancelled",
+   "cancelation",
+   "cancel",
+   "unavailable",
+   "not available",
+   "cancel reason",
+   "reason for cancellation",
+   "why canceled",
+   "cancellation date"
+  ]
+ },
+ {
+  "title": "Open order (not delivered yet)",
+  "content": "Open, pending, on the way and outstanding mean: placed, not canceled, and not delivered. The number is `open_orders_on_day`. Without a day it is the state on 31 August 2018. It also works for an earlier day, but orders that were canceled by now are left out there too.\n\nIt does not matter which status they have: Shipped, Invoiced, Processing, Approved or Created. `order_status` splits them, but it is the status at the end of the data, not on earlier days. \"On the way\" in the narrow sense is Shipped only.\n\nHow long they wait is `days_open`, only for the state on 31 August 2018. Most of them have waited for more than 90 days. Whether they were lost or only never entered as delivered is not known.",
+  "synonyms": [
+   "open orders",
+   "backlog",
+   "orders in transit",
+   "undelivered orders",
+   "pending orders",
+   "orders on the way",
+   "status",
+   "age of open orders",
+   "waiting since",
+   "how long open",
+   "shipped",
+   "on the way",
+   "in transit",
+   "not delivered",
+   "open",
+   "missing"
+  ]
+ },
+ {
+  "title": "Orders with several products, sellers or categories",
+  "content": "One order can hold products of several categories and sellers. `order_count` counts it once in each of them. So orders by category, product or seller add up to more than all orders. That is no mistake. The same holds for `order_count` by `payment_type`. Eight orders that count have no pieces in the records, so they are missing in these splits.\n\n`sales`, `freight` and `item_count` do add up, because every piece has one product and one seller.\n\nFor a share of orders, divide by all orders, not by the sum of the rows, and say \"is in 9 percent of the orders\". For a share that adds up to 100 percent, take `sales`.\n\nA review and a late delivery belong to the whole order. Every seller in the order gets them.",
+  "synonyms": [
+   "orders",
+   "number of orders",
+   "how many orders",
+   "purchases"
+  ]
+ },
+ {
+  "title": "Sales (revenue, turnover, GMV)",
+  "content": "Sales, revenue and turnover mean `sales`: the price of the products, without freight, without canceled and unavailable orders.\n\n- GMV (gross merchandise value): `sales`. If freight should be in it, `sales_with_freight`.\n- \"Gross sales\" and \"what customers paid in total\": `sales_with_freight`. Say that freight is in it.\n- \"Net sales\": `sales`. Freight and canceled orders are out. Returns, discounts and taxes are not recorded, so nothing can be taken off for them.\n\nThis is the money for the goods of the sellers. What we as a marketplace earn from it, the commission, is not in the data. \"How many sales\" means orders: `order_count`. Amounts are in Brazilian reais (R$).",
+  "synonyms": [
+   "revenue",
+   "turnover",
+   "net sales",
+   "product sales",
+   "money from products",
+   "income",
+   "sales volume",
+   "gmv",
+   "gross sales",
+   "sales including shipping",
+   "total order value",
+   "sales plus freight"
+  ]
+ },
+ {
+  "title": "Freight (shipping costs)",
+  "content": "Freight, shipping costs, shipping fee and delivery fee all mean `freight`: what customers paid for shipping. It is not in `sales`. Both together are `sales_with_freight`.\n\nTo compare states or categories, take `freight_share_of_sales`: 0.17 means 17 cents of shipping for each unit of money of products. Freight per order is `freight` divided by `order_count`.\n\nWhat the carrier charged, and who the carrier was, is not recorded. So nobody can say whether money is made or lost on shipping. Offers with free shipping have no mark in the data. Freight is not a measure of time: for that see Delivery time.",
+  "synonyms": [
+   "shipping cost",
+   "shipping costs",
+   "shipping fees",
+   "delivery cost",
+   "postage",
+   "freight share",
+   "shipping share",
+   "freight ratio"
+  ]
+ },
+ {
+  "title": "Average order value",
+  "content": "`average_order_value` (AOV, average basket, average ticket) is `sales` divided by `order_count`, without freight. With freight, divide `sales_with_freight` by `order_count`, and say so.\n\nA few very expensive orders pull the average up. The typical order is clearly cheaper. Show `order_value` in bands next to it if somebody asks what customers normally spend.\n\nBy category, product or seller it is only their part of each order, not the whole order.\n\nDo not mix it up with `average_item_price`, the price of one piece, or with `sales_per_customer`, everything one person spent in the period. For a group, divide the sums. Never take the average of averages.",
+  "synonyms": [
+   "aov",
+   "basket value",
+   "average basket",
+   "average order",
+   "order value on average",
+   "size of the order",
+   "order size",
+   "average price",
+   "price per item",
+   "unit price"
+  ]
+ },
+ {
+  "title": "Item and basket",
+  "content": "An item, piece or unit is one thing in an order. Three of the same product in one order are three pieces. Their number is `item_count`. \"How many products\" means different products: `product_count`. \"How many products did we sell\" can mean both: take `product_count` and give the pieces next to it.\n\nThe basket is the order. Its size in pieces is `items_per_order`, its size in money `average_order_value`. For single orders the detail is `number_of_items`. About nine of ten orders hold just one piece.\n\nBaskets that were filled and never ordered are not recorded, so there is no rate of abandoned baskets. What is bought together can only be seen in the few orders with more than one product.",
+  "synonyms": [
+   "items",
+   "pieces",
+   "units",
+   "items sold",
+   "units sold",
+   "quantity",
+   "basket size",
+   "pieces per order",
+   "units per order",
+   "items in the order",
+   "pieces in the order"
+  ]
+ },
+ {
+  "title": "Customer",
+  "content": "A customer (buyer, client, shopper) is a real person, also with several orders. The detail is `customer`, a number such as C000123. `customer_count` counts everybody with at least one order that counts, once. People with only canceled orders are not in it.\n\nIt does not add up. Somebody who ordered in 2017 and in 2018 counts in both years, and once in the total. The same holds for months, categories and states.\n\nWhere somebody lives is the delivery address of each order, so a few people count in two states.\n\n`customer_order_count` is how many orders a person has in all years, whatever period you ask for. `sales_per_customer` is the average money per person.",
+  "synonyms": [
+   "customers",
+   "number of customers",
+   "how many customers",
+   "buyers",
+   "clients",
+   "shoppers",
+   "customer number",
+   "client",
+   "buyer",
+   "shopper",
+   "revenue per customer",
+   "spend per customer",
+   "arpu"
+  ]
+ },
+ {
+  "title": "New and returning customers",
+  "content": "New customers are people who place their first order that counts: `first_order_count`. Returning customers placed a second or later order in the period: `repeat_customer_count`.\n\nThe two do not have to add up to `customer_count`: somebody can place the first and the second order in the same month.\n\n`first_or_repeat` splits orders, not people. With it you can split `sales` into first and repeat orders.\n\nThe day of the first order that counts is `customer_first_order_date`. It is empty for people with only canceled orders.\n\nOur data starts in September 2016. Who bought before is not known, so in the first months everybody looks new. A customer without an order for a long time has not \"left\": nobody signs off here.",
+  "synonyms": [
+   "new customers",
+   "first orders",
+   "first time buyers",
+   "acquired customers",
+   "returning customers",
+   "repeat customers",
+   "repeat buyers",
+   "loyal customers",
+   "new or returning",
+   "new against returning",
+   "first or repeat",
+   "new customer",
+   "first order",
+   "new",
+   "first"
+  ]
+ },
+ {
+  "title": "Repeat purchase and loyalty",
+  "content": "Repeat means the second or a later order of the same person that counts, also on the same day. Orders: `repeat_order_count`, and `repeat_order_share` as their part of all orders. People: `repeat_customer_count`. The share of people who came back is `repeat_customer_count` divided by `customer_count`. Say whether you speak of orders or of people.\n\nOnly about 3 of 100 customers ordered more than once. More than a quarter of the repeat orders were placed on the same day as the order before, so not every one is a return.\n\nWe have no fixed meaning for loyal, retention or churn. Take the repeat numbers as the nearest thing. A loyalty program or membership is not in the data. Late customers had less time to come back.",
+  "synonyms": [
+   "repeat orders",
+   "reorders",
+   "repeat purchases",
+   "repeat rate",
+   "repeat share",
+   "repurchase rate",
+   "loyalty rate",
+   "returning customers",
+   "repeat customers",
+   "repeat buyers",
+   "loyal customers",
+   "repeat",
+   "returning",
+   "returning customer",
+   "repeat order",
+   "second"
+  ]
+ },
+ {
+  "title": "Seller",
+  "content": "We are a marketplace: other shops sell here. Seller, shop, merchant, vendor, dealer and supplier all mean `seller`, a number such as S0123. Names are not recorded.\n\n`seller_count` is how many different sellers sold something in the period. That is also the best reading of \"active sellers\". Sellers who offered something and never sold it are not in the data. `sales_per_seller` is the average.\n\nWhen a seller joined or left is not recorded. The nearest thing is the first or the last order with a product of this seller.\n\n`seller_count` does not add up over months or categories. Where a seller is: `seller_state`, not `state`. Contracts, fees and contact persons are not recorded.",
+  "synonyms": [
+   "sellers",
+   "number of sellers",
+   "merchants",
+   "shops",
+   "active sellers",
+   "vendors",
+   "revenue per seller",
+   "seller number",
+   "merchant",
+   "vendor",
+   "shop"
+  ]
+ },
+ {
+  "title": "Best seller and top product",
+  "content": "Two things sound alike:\n- \"Best seller\", \"top seller\": here the shop that sells most. Detail `seller`.\n- \"Bestselling product\", \"top product\", \"bestseller list\": the product. Detail `product`, or `category` if groups are enough.\n\nIf the words leave it open, take the seller, say so, and name the top product in one line.\n\n\"Most\" is `sales` first. Put `order_count` next to it for sellers, and `item_count` for products. They often point to different ones: the seller with the highest sales does not have the most orders, and the product with the highest sales does not have the most pieces.\n\nProducts have only numbers. Show the category with each, or nobody can use the list.",
+  "synonyms": [
+   "seller number",
+   "sellers",
+   "merchant",
+   "vendor",
+   "shop",
+   "product number",
+   "products",
+   "sku",
+   "article"
+  ]
+ },
+ {
+  "title": "Product and category",
+  "content": "A product is one offer with its own number: `product`, such as P00123. A category (product group, department, range) is the group it belongs to: `category`, such as Health beauty. Every product has one category. Names, brands, colors and descriptions are not recorded.\n\n\"What do we sell most\" is best answered by category.\n\n`product_count` counts different products that were sold. Offers that never sold are not in the data. Stock is not recorded either: orders that ended as Unavailable are the nearest thing.\n\n\"No category\" means that the seller gave none. It is a rest: keep it in totals, and do not call it the best or worst category. `product_weight_g` and `product_photos` are the only other details. Several sellers can sell the same product.",
+  "synonyms": [
+   "products",
+   "number of products",
+   "skus",
+   "assortment",
+   "product number",
+   "sku",
+   "article",
+   "categories",
+   "product group",
+   "product category",
+   "department",
+   "segment",
+   "stock",
+   "inventory",
+   "out of stock",
+   "warehouse",
+   "stock level"
+  ]
+ },
+ {
+  "title": "Words for categories",
+  "content": "There is no level above `category`. For a broad word, take all names that belong to it, and list them in the answer:\n- Furniture: Furniture decor, Furniture living room, Furniture bedroom, Furniture mattress and upholstery, Office furniture, Kitchen dining laundry garden furniture\n- Fashion: every name with Fashion, and Fashio female clothing\n- Books: Books general interest, Books technical, Books imported\n- Food and drinks: Food, Drinks, Food drink\n\nSome names are written wrongly in the data, such as Home confort, Fashio female clothing and Costruction tools garden. Use them as they stand. Home appliances and Home appliances 2 are two categories.\n\nElectronics is only one category. Computers, Computers accessories and Telephony are not in it. \"Phones\" is Telephony, and Fixed telephony is apart.",
+  "synonyms": [
+   "categories",
+   "product group",
+   "product category",
+   "department",
+   "segment"
+  ]
+ },
+ {
+  "title": "Place (state, city, region)",
+  "content": "There are two places, and they are not the same:\n- Where the order goes: `state`, `state_code`, `city`, `region`. This is the delivery address.\n- Where the seller is: `seller_state`, `seller_city`, `seller_region`.\n\n\"Sales in Bahia\", \"orders from Bahia\" and \"customers in Bahia\" mean the delivery address. Only when the words point to the seller, as in \"sellers in Bahia\" or \"shipped from Bahia\", take the place of the seller.\n\nAll of it is in Brazil. There are five regions: North, Northeast, Central-West, Southeast and South. Every state has orders, but not every state has a seller. Streets, postal codes and distances are not in the numbers. How many people live in a state is not there either.",
+  "synonyms": [
+   "states",
+   "customer state",
+   "delivery state",
+   "where",
+   "regions",
+   "area",
+   "part of the country",
+   "cities",
+   "town",
+   "customer city",
+   "southeast",
+   "south east",
+   "northeast",
+   "north east",
+   "central-west",
+   "central west",
+   "midwest",
+   "center west"
+  ]
+ },
+ {
+  "title": "Names that exist twice",
+  "content": "A city name can exist in several states. Then `city` carries the state: Santa Maria (RS), Santa Maria (DF). If somebody says only Santa Maria, show each one and do not add them up.\n\nSao Paulo and Rio de Janeiro are a state and a city. If nothing says which, take `state`, say so, and give the city next to it. Goias, Parana and Tocantins are states, and also names of small cities. Names have no accents: Sao Paulo, Ceara.\n\n`seller_city` works the same way: Curitiba (PR) and Curitiba (SP). For a few sellers the city is Not known, and a few names are written wrongly. For a safe answer take `seller_state`.\n\nComputers, Toys or Baby are categories, never single products.",
+  "synonyms": [
+   "cities",
+   "town",
+   "customer city",
+   "states",
+   "customer state",
+   "delivery state",
+   "where"
+  ]
+ },
+ {
+  "title": "Which day is meant",
+  "content": "An order has several days. Each number has its usual one:\n- ordered: sales, orders, customers, payments, cancellations\n- shipped (handed to the carrier): `average_days_to_ship`\n- delivered: `delivered_order_count`, `late_delivery_rate`, `average_delivery_days`\n- reviewed: `average_review_score`, `bad_review_share`\n\nSo \"orders in May\" and \"delivered in May\" are different groups, and one cannot be divided by the other. Name the day in the answer when it is not the day of the order.\n\n\"Of the orders placed in May, how many came late?\" needs a filter on `purchase_month` or `purchase_date`. Of the orders placed in August 2018 only 106 had not arrived when the data ends. For orders shipped in May, filter `shipped_date`.",
+  "synonyms": [
+   "deliveries",
+   "delivered orders",
+   "orders delivered",
+   "arrived",
+   "delivered",
+   "complete",
+   "completed"
+  ]
+ },
+ {
+  "title": "Last week, last month, this year",
+  "content": "Today is Saturday, 1 September 2018. The data ends the day before.\n- yesterday: 31 August. This week: 27 to 31 August. Last week: 20 to 26 August (`week` starts on Monday)\n- last month: August 2018. This month, September: no data yet, which is not zero. Give August\n- this quarter: July and August. Last quarter: April to June\n- this year: January to August 2018. Last year: 2017\n- last 12 months: September 2017 to August 2018\n- now: the state on 31 August 2018\n\nOrders are missing from 22 August on. So yesterday, this week, last week and last month are too low in orders, sales and customers. Give the number, say this, and add the last complete week, 13 to 19 August.",
+  "synonyms": [
+   "weeks",
+   "by week"
+  ]
+ },
+ {
+  "title": "Where our data begins and ends",
+  "content": "The first order is from 4 September 2016, the last day is 31 August 2018. For a time before or after, the answer is \"we have no data for that\", not zero. There are no forecasts.\n\n2016 is only a start: 296 orders that count, nearly all from October, none from November. 2017 is the only full year. 2018 has eight months.\n\nThe last days are not complete. Until 21 August 2018 there are about 200 to 300 orders a day, from 22 August on fewer and fewer, on 31 August one, and it was canceled. That is missing data and no fall in business. It touches all numbers by the day of the order: orders, sales, customers, payments. Deliveries stay normal until 30 August, reviews until the end.",
+  "synonyms": []
+ },
+ {
+  "title": "Growth and trends",
+  "content": "Compare the same months: January to August 2018 against January to August 2017. Never set the eight months of 2018 against the full year 2017. Growth against 2016 means nothing, that year is only a start.\n\nAugust 2018 is not complete, see Where our data begins and ends. A drop in August, or at the end of any line, is missing data and no fall. Say so whenever August is compared. Fair are 1 to 21 August of both years, or January to July.\n\nFor a trend, split by `year_month`, not by `month`. Orders rose during 2017. From January to July 2018 they stay on one level, between about 6,100 and 7,200 a month.\n\nTargets and budgets are not in the data.",
+  "synonyms": [
+   "months",
+   "by month",
+   "target",
+   "targets",
+   "budget",
+   "goal",
+   "plan",
+   "forecast",
+   "prediction"
+  ]
+ },
+ {
+  "title": "Seasons and Black Friday",
+  "content": "Black Friday was on 24 November 2017. It is the day with the most orders in the data: 1,166 that count, more than twice as many as any other day. November 2017 is also the month with the most orders and the highest sales.\n\nSay what the numbers show, not why. Holidays, campaigns and special offers are not marked in the data. There is only one Black Friday to look at: November 2016 has no orders.\n\nOver all days, Monday has the most orders and Saturday the fewest: `weekday`.\n\nTwo years are too short to prove a season. `month` puts all years together. January to August then hold two years and the other months hardly more than one, so do not rank months with it. Take `year_month`.",
+  "synonyms": [
+   "months",
+   "by month",
+   "day of the week",
+   "weekdays"
+  ]
+ },
+ {
+  "title": "Delivery time",
+  "content": "How long customers wait: `average_delivery_days`, or `median_delivery_days` for the middle value. Both count calendar days from the order to the delivery, weekends too, and go by the day of delivery. For one order it is `days_to_deliver`.\n\nA few orders take very long and pull the average up. For \"how long does it normally take\", give the middle value next to it.\n\nOrders that have not arrived are not in it. Most of them are old orders that never got a day of delivery.\n\nIt is not the time of the seller, see Shipping time of the seller. Fast is not the same as on time. The carrier is not recorded.",
+  "synonyms": [
+   "delivery time",
+   "days to deliver",
+   "lead time",
+   "average delivery time",
+   "typical delivery time",
+   "median delivery time",
+   "delivery days",
+   "carrier",
+   "courier",
+   "logistics partner",
+   "who delivers",
+   "delivery company",
+   "tracking"
+  ]
+ },
+ {
+  "title": "Late and on time",
+  "content": "Late means delivered after the promised day. The same day is still on time, and so is every day before. `late_order_count` is how many, `late_delivery_rate` is their part of all orders that arrived, by the day of delivery. \"On time\" is the rest of these. For single orders the detail is `delivered_late`: Yes, No or Not delivered.\n\nAn order that has not arrived is neither late nor on time, even if the promised day is over. Those are not in the rate. \"Overdue\" means exactly them: `open_orders_on_day` with a `promised_date` before 31 August 2018. Give them next to the rate.\n\nWhy an order was late, and whether seller or carrier caused it, is not recorded.",
+  "synonyms": [
+   "late orders",
+   "late deliveries",
+   "delays",
+   "delayed orders",
+   "late rate",
+   "delay rate",
+   "share of late deliveries",
+   "late",
+   "late or on time",
+   "on time",
+   "delayed",
+   "too late",
+   "punctual",
+   "in time",
+   "early or on time",
+   "yes",
+   "no"
+  ]
+ },
+ {
+  "title": "Promised day",
+  "content": "The promised day (estimated delivery date, deadline) is the day by which the delivery was promised: `promised_date`. Early, late and on time are always measured against it.\n\n`average_days_after_promise` is the average distance to it. Below zero means earlier than promised, and that is the normal case: most orders arrive many days before. Write \"12 days earlier than promised\", not \"minus 12 days late\". For one order it is `days_after_promise`.\n\nHow many days late the late orders are: the same measure, only with `delivered_late` Yes.\n\nA low late rate does not mean fast delivery, because the promise may be generous. Some promised days lie after 31 August 2018. They are promises, not data from September. How the day is worked out is not recorded.",
+  "synonyms": [
+   "days early",
+   "days late on average",
+   "delivery against promise"
+  ]
+ },
+ {
+  "title": "Shipping time of the seller",
+  "content": "How fast sellers send things: `average_days_to_ship`, the days from the order until the seller handed it to the carrier, by the day of the handover. Handling time and dispatch time mean the same. For one order it is `days_to_ship`.\n\n\"Shipping time\" has a second fair reading: how long the customer waits. That is `average_delivery_days`. Take the time of the seller, name it, and give the wait of the customer next to it.\n\nThe time on the road is not a measure of its own. In an order with several sellers there is only one day of handover, for all of them. Canceled orders are not in it, nor orders that were not handed over yet.",
+  "synonyms": [
+   "shipping time",
+   "handling time",
+   "days to ship",
+   "dispatch time"
+  ]
+ },
+ {
+  "title": "Review score",
+  "content": "Satisfaction, rating, stars and feedback mean `average_review_score`, from 1 (bad) to 5 (good), by the day of the review. For one order it is `review_score`.\n\nEach order has one review at most, the last one the customer wrote. Nearly every order has one, also canceled orders and orders that never arrived, and they are in the average. To leave canceled orders out, filter `order_status`. Reviews written after 31 August 2018 are left out, so some orders from August have none yet.\n\nA review is for the whole order. It is not a score for one product or one seller, though they can be compared by it. Some reviews were written before the order arrived.\n\nAlways give `review_count` with a score. There is no NPS.",
+  "synonyms": [
+   "reviews",
+   "number of reviews",
+   "ratings",
+   "review score",
+   "rating",
+   "stars",
+   "satisfaction",
+   "average rating",
+   "csat",
+   "score",
+   "good review",
+   "good reviews",
+   "happy",
+   "positive"
+  ]
+ },
+ {
+  "title": "Bad reviews",
+  "content": "Bad is 1 or 2 stars: `bad_review_count`, and `bad_review_share` as their part of all reviews. 3 is neither good nor bad. Good is 4 or 5: use `review_score` with `review_count`.\n\nWhat a review says is not in the data, only whether it has a text: `review_has_comment`. So the reasons cannot be read. Complaints, calls and tickets are not recorded either. Bad reviews are the nearest thing, and that has to be said.\n\nLate orders have far lower scores than orders on time, and orders that have not arrived have the lowest. The two go together. That does not prove that the delay is the reason in each case.\n\nTo compare sellers or categories, take the share, not the number.",
+  "synonyms": [
+   "bad reviews",
+   "negative reviews",
+   "complaints",
+   "share of bad reviews",
+   "dissatisfaction rate",
+   "bad review",
+   "unhappy",
+   "negative",
+   "review text",
+   "what they wrote",
+   "comments",
+   "comment text"
+  ]
+ },
+ {
+  "title": "Payment types (boleto, card, voucher)",
+  "content": "`payment_type` is how a customer paid: Credit card, Boleto, Voucher, Debit card or Not known. A boleto is a bank slip, common in Brazil. It is not a card and has no installments here. Not known is two payments of zero.\n\n\"Most used\" has two readings: most money, `payment_value`, or most orders, `order_count`. Credit card is first in both.\n\nOne order can be paid in two ways, for example voucher and card. Then it counts in both, so the orders by payment type add up to more than all orders. `payment_count` counts single payments: several vouchers for one order are several payments.\n\nSales by payment type do not exist, see Payment value and sales.",
+  "synonyms": [
+   "payment method",
+   "way of payment",
+   "how they paid",
+   "payment types",
+   "number of payments",
+   "credit card",
+   "card",
+   "cc",
+   "credit",
+   "credit cards",
+   "boleto",
+   "boletos",
+   "bank slip",
+   "slip",
+   "bank transfer",
+   "voucher",
+   "vouchers",
+   "gift card",
+   "coupon",
+   "debit card",
+   "debit",
+   "debit cards"
+  ]
+ },
+ {
+  "title": "Installments",
+  "content": "Installments are monthly parts in which a payment is made: `installments`. 1 means at once. Only credit card payments have more than one here, so `average_installments` looks at credit cards only.\n\n\"How many customers pay in installments\" is best read as orders: `order_count` with `installments` above 1, against all orders paid by credit card. Say that you count orders.\n\n`payment_value` is the whole amount, not one monthly part. It stands on the day of the order, not on the day each part is due. Whether a part was paid, came late or carried interest is not recorded. Two card payments have 0 installments. What that means is not known.",
+  "synonyms": [
+   "installments on average",
+   "number of installments",
+   "parts"
+  ]
+ },
+ {
+  "title": "Payment value and sales",
+  "content": "`payment_value` is what customers paid: products, freight, and also canceled and unavailable orders. `sales` is only the products of orders that count. So `payment_value` is always the higher one in a total. That is no mistake.\n\nTo bring them close, compare `sales_with_freight` with `payment_value` without the statuses Canceled and Unavailable. Then only a very small difference is left.\n\nTake `sales` for every question about sales. Take `payment_value` only when it goes by `payment_type` or `installments`, because sales cannot be split by them. Say that it is another number.\n\n`payment_value` cannot be split by product, category or seller: a payment is for the whole order.",
+  "synonyms": [
+   "payments",
+   "money paid",
+   "paid amount",
+   "amount paid",
+   "total paid"
+  ]
+ },
+ {
+  "title": "Profit and costs",
+  "content": "Profit, margin and earnings cannot be calculated from our data. We know what customers paid for goods and freight. We do not know what the goods cost the sellers, what the carriers charged, our commission, or what staff, advertising and systems cost.\n\nSay plainly what is missing, and give the nearest number in the same answer: `sales`. Never call it profit or income of ours. It is the money for the goods of the sellers.\n\n\"What does shipping cost\" can be answered from the side of the customer: `freight`. Do not take `sales` minus `freight`, because freight is not in sales at all. \"Most profitable category\" becomes \"category with the highest sales\", and that has to be said.",
+  "synonyms": [
+   "profit",
+   "margin",
+   "margins",
+   "cost of goods",
+   "costs",
+   "commission",
+   "commissions",
+   "ebit",
+   "net income",
+   "earnings",
+   "take rate",
+   "contribution"
+  ]
+ },
+ {
+  "title": "Returns, refunds and discounts",
+  "content": "None of the three is recorded. We cannot say how many goods came back, how much money was given back, or what a product cost before a discount.\n\nThe nearest things, each as what it is:\n- returns: `canceled_order_count` and `cancellation_rate`. A canceled order is not a return.\n- dissatisfied customers: `bad_review_share`\n- discounts: payments by voucher, `payment_value` with `payment_type` Voucher. A voucher is a way to pay. Whether it was a gift, a refund or a discount is not known.\n\n\"There were no returns\" is wrong. Right is \"returns are not recorded\". The price of a product can differ from order to order. Why is not known.",
+  "synonyms": [
+   "returns",
+   "refund",
+   "refunds",
+   "return rate",
+   "returned",
+   "chargeback",
+   "exchange",
+   "discount",
+   "discounts",
+   "promotion",
+   "promotions",
+   "promo",
+   "campaign",
+   "sale price",
+   "list price"
+  ]
+ },
+ {
+  "title": "What we do not know about people, sellers and products",
+  "content": "Of a customer we know a number, the delivery addresses as city and state, orders, payments and reviews. Not name, age, gender, e-mail, phone, income or family.\n\nOf a seller we know a number, the place and what was sold. Not name, size, owner, contract or the day of joining.\n\nOf a product we know a number, the category, the weight and how many photos the offer has. Not name, brand, color, size or stock.\n\nSo \"how many women ordered\" or \"how many iPhones were sold\" cannot be answered. Say it first, then give the nearest thing as what it is: customers by state, or the category Telephony. Do not guess age or gender from the category.",
+  "synonyms": [
+   "person",
+   "phone",
+   "email",
+   "name of a customer",
+   "customer name",
+   "age",
+   "gender",
+   "birthday",
+   "demographics",
+   "seller name",
+   "shop name",
+   "name of the seller",
+   "name of the shop",
+   "product name",
+   "name of the product",
+   "brand",
+   "brands",
+   "title",
+   "color",
+   "size of the product"
+  ]
+ },
+ {
+  "title": "Marketing, visits and conversion",
+  "content": "Visits, clicks, searches, campaigns, advertising costs, newsletters, app or website, and where a customer came from: none of it is in the data. So there is no conversion rate, no cost for each new customer and no return on advertising.\n\nSay that, and give what is there: `first_order_count` for new customers, `order_count` by day, and `purchase_hour` and `weekday` for when people order.\n\n\"Did the campaign work\" cannot be answered. If the days are known, show orders and new customers in those days against the weeks before. That is a before and after, no proof.\n\nOther marketplaces and the market as a whole are not in the data, so there is no market share.",
+  "synonyms": [
+   "traffic",
+   "visits",
+   "visitors",
+   "clicks",
+   "conversion",
+   "conversion rate",
+   "sessions",
+   "page views",
+   "abandoned carts",
+   "ad spend",
+   "marketing",
+   "cac",
+   "channel",
+   "hour",
+   "time of day",
+   "hour of the day",
+   "day of the week",
+   "weekdays"
+  ]
+ },
+ {
+  "title": "Best and worst",
+  "content": "Which measure fits depends on the thing asked about:\n- State, city, category, product, seller, month: `sales` first, with `order_count` next to it.\n- Delivery: `late_delivery_rate`, lowest is best.\n- Satisfaction: `average_review_score`.\n\nPut the measure into the answer: \"the best by sales\". There is no fixed amount from which something counts as big: show the highest ones.\n\n\"Worst seller\" by sales says nothing, because hundreds of sellers sold only one or two pieces. There take the lowest `average_review_score` among sellers with at least 50 orders, name this limit, and give the late rate too.\n\nDo not rank No category. The months of 2016 and the days from 22 August 2018 on are not complete, so none of them is \"the worst\".",
+  "synonyms": [
+   "best",
+   "worst",
+   "top performer",
+   "big",
+   "large",
+   "small",
+   "major"
+  ]
+ },
+ {
+  "title": "Few cases (small sellers, small states)",
+  "content": "A rate or an average over few orders jumps. With five orders, one late delivery is already 20 percent. More than half of the sellers have fewer than ten orders. Roraima, Amapa and Acre have fewer than a hundred each. Many products were sold only once.\n\nSo always give the number of cases with a rate: `delivered_order_count` for late orders, `review_count` for scores, `order_count` for the rest.\n\nFor a ranking by a rate or average, leave out those with few cases, for example under 50 orders, and write the limit into the answer. Without a limit the first places are nearly always tiny ones with 5.0 stars or 100 percent.\n\nFor sums such as `sales` no limit is needed.",
+  "synonyms": [
+   "deliveries",
+   "delivered orders",
+   "orders delivered",
+   "reviews",
+   "number of reviews",
+   "ratings"
+  ]
+ },
+ {
+  "title": "Zero, none and not known",
+  "content": "- Zero: recorded, and there is none, such as a seller without a late order.\n- Not recorded: we never kept it, for example returns.\n- Outside our time: before 4 September 2016 or after 31 August 2018.\n- Missing: `order_count` is zero for 30 and 31 August 2018, because the last days are not complete.\n- Left out by the measure: `order_count` for canceled orders is zero, because it never counts them. Take `placed_order_count`.\n\nSay which one it is. \"There are none\" is wrong when we just do not know.\n\nEmpty is not zero: `days_to_deliver` is empty for an order that has not arrived. An empty result can also come from another spelling, such as Fashio female clothing.",
+  "synonyms": [
+   "orders placed",
+   "all orders",
+   "placed orders",
+   "delivery days"
+  ]
+ }
+]

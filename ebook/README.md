@@ -1,6 +1,6 @@
 # The numbers behind the ebook
 
-**[From ERD to Ontology: What Each Layer of Data Work Adds to a Chatbot on Company Data](https://sulaimanahmed.dev/ebook/from-erd-to-ontology)** is a free PDF, 71 pages, version 1.2. It puts Parts 0 to 9 into one report, with a four-page summary beside it.
+**[From ERD to Ontology: What Each Layer of Data Work Adds to a Chatbot on Company Data](https://sulaimanahmed.dev/ebook/from-erd-to-ontology)** is a free PDF, 73 pages, version 1.3. It puts Parts 0 to 9 into one report, with a four-page summary beside it.
 
 This folder holds the programs that count its tables and figures from the verdicts in `part-7`, `databricks-100`, `fabric-100` and `part-9/answers`. They need Python 3.13. Only `stats.py` (`numpy` and `scipy`) and `stats3.py` (`numpy`) need more, and their results are saved in `stats.json` and `stats3.json`.
 
@@ -16,7 +16,7 @@ python stats3.py
 - `check_data.py` compares 72 effects and 216 table cells with the published results of the three platforms. It must end without a wrong one.
 - `show.py` writes `tables-and-figures.html`, a page with every table and figure that is counted from the 14,400 answers of Parts 6 to 8 and from the answers of Part 9. It takes about fifteen seconds.
 - `stats.py` repeats the checks that version 1.1 added: every effect for a second judge, under lenient counting and without the 29 questions about the last day of the data, permutation tests with the corrections of Holm and of Benjamini and Hochberg, equivalence, a logistic regression, Cohen's kappa, and runs that did and did not look into the ontology. It takes about two minutes.
-- `stats3.py` counts Phase III, new in version 1.2, and compares 23 differences with the published ones. The second company, the program without AI on the known questions, and prices and times cannot be counted from this repository. They are typed in, with their source.
+- `stats3.py` counts Phase III and compares 30 differences with the published ones. It also counts two later tests that are in the paper and not yet in the ebook: the main steps on the independent questions, and the questions of informed writers. The second company, the program without AI on the known questions, and prices and times cannot be counted from this repository. They are typed in, with their source.
 
 | File | What it does |
 |---|---|
@@ -24,7 +24,7 @@ python stats3.py
 | `tables.py` | the tables of the ebook |
 | `figures.py` | the figures, as SVG |
 | `stats.py`, `stats.json` | the checks of version 1.1 and their results |
-| `stats3.py`, `stats3.json` | the six tests of Phase III and their results |
+| `stats3.py`, `stats3.json` | the six tests of Phase III, the two later tests, and their results |
 
 The averages over the three platforms and everything in `stats.py` were worked out after the results were known.
 

@@ -4,3 +4,5 @@ Copyright 2026 Sulaiman Ahmed
 The folder upstream/ holds files of the "Chat with your Data" benchmark, ACME Insurance, by data.world,
 Apache License 2.0: https://github.com/datadotworld/cwd-benchmark-data
 The folder data/ is a synthetic extension of that benchmark. What was changed is listed in data/NOTICE.txt.
+The folder part-9/study-2-material/test-4-second-company/ is not under the Apache License. It is made from the Brazilian E-Commerce
+Public Dataset by Olist and stands under CC BY-NC-SA 4.0, see the LICENSE.md in that folder.

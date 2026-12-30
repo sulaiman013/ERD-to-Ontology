@@ -1,0 +1,351 @@
+# The semantic layer of the marketplace. engine.py reads it and writes the SQL. The decisions are in DECISIONS.md.
+star: shop_star
+main_table: fact_order          # one row for each thing that happens here: an order
+usual_date: purchase
+data_begins: 2016-09-04
+data_ends: 2018-08-31
+
+metrics:
+  # ---- Sales
+  sales:
+    means: Money for products sold, without freight. Canceled and unavailable orders are not in it.
+    table: fact_order_item
+    value: SUM(fact_order_item.sold_price)
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its products do not belong to one of them.
+    instead: payment_value
+  freight:
+    means: What customers paid for shipping. Canceled and unavailable orders are not in it.
+    table: fact_order_item
+    value: SUM(fact_order_item.sold_freight)
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its freight does not belong to one of them.
+    instead: payment_value
+  sales_with_freight:
+    means: Sales and freight together, what the orders cost the customers.
+    formula: sales + freight
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its products do not belong to one of them.
+    instead: payment_value
+  freight_share_of_sales:
+    means: Freight divided by sales. 0.17 means 17 cents of shipping for each unit of money of products.
+    formula: freight / sales
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its freight does not belong to one of them.
+    instead: payment_value
+  average_order_value:
+    means: Sales divided by the number of orders, without freight. By category or seller it is only their part of each order.
+    formula: sales / order_count
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its products do not belong to one of them.
+    instead: payment_value
+  item_count:
+    means: Number of pieces sold. Three of the same product in one order are three pieces.
+    table: fact_order_item
+    value: COUNT(fact_order_item.sold_price)
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its pieces do not belong to one of them.
+    instead: order_count
+  average_item_price:
+    means: Sales divided by pieces sold, the average price of one piece without freight.
+    formula: sales / item_count
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its pieces do not belong to one of them.
+    instead: payment_value
+  items_per_order:
+    means: Pieces sold divided by the number of orders.
+    formula: item_count / order_count
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its pieces do not belong to one of them.
+    instead: order_count
+  # ---- Orders
+  order_count:
+    means: Number of orders without the canceled and unavailable ones. An order with two categories or sellers counts in both.
+    table: fact_order
+    value: COUNT(fact_order.counted_order)
+    split_by: everything
+  placed_order_count:
+    means: Number of all orders that were placed, canceled and unavailable ones too.
+    table: fact_order
+    value: COUNT(fact_order.order_key)
+    split_by: everything
+  canceled_order_count:
+    means: Orders that ended as canceled or unavailable, by the day they were placed. The day of the cancellation is not recorded. Most of them have no product or seller recorded, so a split by category, product or seller misses more than half.
+    table: fact_order
+    value: COUNT(fact_order.canceled_order)
+    split_by: everything
+  cancellation_rate:
+    means: Canceled and unavailable orders divided by all orders placed. By category, product or seller it looks far too low, because most canceled orders have none recorded.
+    formula: canceled_order_count / placed_order_count
+    split_by: everything
+  open_orders_on_day:
+    means: Orders placed by that day and not delivered yet, whatever their status, without canceled and unavailable ones. Without a period it is the last day of the data.
+    table: fact_order
+    value: COUNT(fact_order.counted_order)
+    date: order on a day
+    adds_up: no
+    split_by: everything except payment
+    because: This is a state on a day, kept for orders and not for payments.
+    instead: order_count
+  # ---- Customers, sellers, products
+  customer_count:
+    means: Number of different people with at least one order that counts. Somebody with three orders counts once.
+    table: fact_order
+    value: COUNT(DISTINCT fact_order.counted_customer)
+    adds_up: no
+    split_by: everything
+  first_order_count:
+    means: Number of first orders, which is the number of new customers in a period.
+    table: fact_order
+    value: COUNT(fact_order.first_order)
+    split_by: everything
+  repeat_order_count:
+    means: Orders of people who had ordered before, their second or a later one.
+    table: fact_order
+    value: COUNT(fact_order.repeat_order)
+    split_by: everything
+  repeat_order_share:
+    means: Repeat orders divided by all orders that count.
+    formula: repeat_order_count / order_count
+    split_by: everything
+  repeat_customer_count:
+    means: Number of different people who placed a second or later order in the period.
+    table: fact_order
+    value: COUNT(DISTINCT fact_order.repeat_customer)
+    adds_up: no
+    split_by: everything
+  sales_per_customer:
+    means: Sales divided by the number of different customers.
+    formula: sales / customer_count
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its products do not belong to one of them.
+    instead: payment_value
+  seller_count:
+    means: Number of different sellers who sold something. Orders that count only.
+    table: fact_order_item
+    value: COUNT(DISTINCT fact_order_item.sold_seller)
+    adds_up: no
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its sellers do not belong to one of them.
+    instead: order_count
+  sales_per_seller:
+    means: Sales divided by the number of sellers who sold something.
+    formula: sales / seller_count
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its sellers do not belong to one of them.
+    instead: payment_value
+  product_count:
+    means: Number of different products sold. Orders that count only.
+    table: fact_order_item
+    value: COUNT(DISTINCT fact_order_item.sold_product)
+    adds_up: no
+    split_by: everything except payment
+    because: One order can be paid in two ways, so its products do not belong to one of them.
+    instead: order_count
+  # ---- Delivery, by the day of delivery
+  delivered_order_count:
+    means: Orders that arrived, by the day of delivery.
+    table: fact_order
+    value: COUNT(fact_order.delivered_date)
+    date: delivered
+    split_by: everything
+  late_order_count:
+    means: Orders that arrived after the promised day, by the day of delivery.
+    table: fact_order
+    value: COUNT(fact_order.late_order)
+    date: delivered
+    split_by: everything
+  late_delivery_rate:
+    means: Late orders divided by all orders that arrived, by the day of delivery.
+    formula: late_order_count / delivered_order_count
+    split_by: everything
+  average_delivery_days:
+    means: Average days from the order to the delivery, by the day of delivery. Orders that have not arrived are left out.
+    table: fact_order
+    value: AVG(fact_order.days_to_deliver)
+    date: delivered
+    split_by: everything
+  median_delivery_days:
+    means: The middle number of days from the order to the delivery. Half of the orders arrived faster.
+    table: fact_order
+    value: MEDIAN(fact_order.days_to_deliver)
+    date: delivered
+    split_by: everything
+  average_days_after_promise:
+    means: Average days between the promised day and the delivery. Below zero means earlier than promised.
+    table: fact_order
+    value: AVG(fact_order.days_after_promise)
+    date: delivered
+    split_by: everything
+  average_days_to_ship:
+    means: Average days from the order until the seller handed it to the carrier, by the day of the handover.
+    table: fact_order
+    value: AVG(fact_order.days_to_ship)
+    date: shipped
+    split_by: everything
+  # ---- Reviews, by the day of the review
+  review_count:
+    means: Number of orders with a review, by the day the customer wrote it. Reviews of canceled orders are in it.
+    table: fact_order
+    value: COUNT(fact_order.review_score)
+    date: reviewed
+    split_by: everything
+  average_review_score:
+    means: Average score of the reviews from 1 (bad) to 5 (good), by the day of the review.
+    table: fact_order
+    value: AVG(fact_order.review_score)
+    date: reviewed
+    split_by: everything
+  bad_review_count:
+    means: Reviews with 1 or 2 stars, by the day of the review.
+    table: fact_order
+    value: COUNT(fact_order.bad_review)
+    date: reviewed
+    split_by: everything
+  bad_review_share:
+    means: Reviews with 1 or 2 stars divided by all reviews.
+    formula: bad_review_count / review_count
+    split_by: everything
+  # ---- Payments
+  payment_value:
+    means: Money paid, with freight, canceled orders too. The only money that can be split by the way of payment.
+    table: fact_payment
+    value: SUM(fact_payment.payment_value)
+    split_by: everything except product and seller
+    because: A payment is for the whole order, not for one product or seller.
+    instead: sales
+  payment_count:
+    means: Number of single payments. An order paid with a card and a voucher has two.
+    table: fact_payment
+    value: COUNT(fact_payment.payment_key)
+    split_by: everything except product and seller
+    because: A payment is for the whole order, not for one product or seller.
+    instead: order_count
+  average_installments:
+    means: Average number of monthly installments of the credit card payments.
+    table: fact_payment
+    value: AVG(fact_payment.card_installments)
+    split_by: everything except product and seller
+    because: A payment is for the whole order, not for one product or seller.
+    instead: order_count
+
+splits:
+  everything: [order, customer, place, seller, product, payment, calendar, days]
+  everything except payment: [order, customer, place, seller, product, calendar, days]
+  everything except product and seller: [order, customer, place, payment, calendar, days]
+
+dimensions:
+  order:
+    order_number: {means: "The number of the order, such as O000123.", from: fact_order.order_number}
+    order_status: {means: "Where the order stands: Delivered, Shipped, Invoiced, Processing, Created, Approved, Canceled or Unavailable.", from: fact_order.order_status}
+    first_or_repeat: {means: "First order or Repeat order of this person. Empty for canceled orders.", from: fact_order.first_or_repeat}
+    number_of_items: {means: How many pieces are in the order., from: fact_order.number_of_items, type: number}
+    order_value: {means: "Price of all products of the order, without freight.", from: fact_order.order_price, type: number, unit: money, usual_bands: [50, 100, 200, 500]}
+    delivered_late: {means: "Yes, No, or Not delivered.", from: fact_order.delivered_late}
+    days_to_deliver: {means: "Days from the order to the delivery. Empty if it has not arrived.", from: fact_order.days_to_deliver, type: number, usual_bands: [7, 14, 21, 30]}
+    days_after_promise: {means: "Days between the promised day and the delivery. Above zero is late, below zero is early.", from: fact_order.days_after_promise, type: number, usual_bands: [0, 3, 7, 14]}
+    days_to_ship: {means: Days from the order to the handover to the carrier. Empty for canceled orders., from: fact_order.days_to_ship, type: number, usual_bands: [1, 3, 7]}
+    days_open: {means: "How many days an order that has not arrived has been waiting on 31 August 2018. Empty for all others.", from: fact_order.days_open, type: number, usual_bands: [7, 14, 30, 90]}
+    review_score: {means: "Stars of the review, 1 (bad) to 5 (good). Empty without a review.", from: fact_order.review_score, type: number}
+    review_has_comment: {means: "Yes if the review has a text, No if it has only stars.", from: fact_order.has_comment}
+    purchase_hour: {means: "Hour of the day of the order, 0 to 23.", from: fact_order.purchase_hour, type: number, usual_bands: [5, 11, 17]}
+  customer:
+    customer: {means: "The number of a person who ordered, such as C000123. Names are not recorded.", from: dim_customer.customer_number}
+    customer_order_count: {means: How many orders that count this person has in all years., from: dim_customer.number_of_orders, type: number}
+    customer_first_order_date: {means: The day of the first order of this person that counts., from: dim_customer.first_order_date, type: date}
+  place:
+    region: {means: "Region of the delivery address: North, Northeast, Central-West, Southeast or South.", from: dim_place.region}
+    state: {means: "State of the delivery address, such as Sao Paulo.", from: dim_place.state}
+    state_code: {means: "Two letters of the state of the delivery address, such as SP.", from: dim_place.state_code}
+    city: {means: "City of the delivery address. A name that exists in several states carries the state, as in Santa Maria (RS).", from: dim_place.unique_city}
+  seller:
+    seller: {means: "The number of a seller, such as S0123. Names are not recorded.", from: dim_seller.seller_number}
+    seller_state: {means: State where the seller is., from: dim_seller.seller_state}
+    seller_city: {means: "City where the seller is. A name that exists in several states carries the state. Not known for a few sellers.", from: dim_seller.unique_city}
+    seller_region: {means: Region where the seller is., from: dim_seller.seller_region}
+  product:
+    category: {means: "Product group, such as Health beauty. No category if the seller gave none.", from: dim_product.category}
+    product: {means: "The number of a product, such as P00123. Names are not recorded.", from: dim_product.product_number}
+    product_weight_g: {means: Weight of the product in grams., from: dim_product.weight_g, type: number, usual_bands: [500, 2000, 10000]}
+    product_photos: {means: Number of photos in the offer., from: dim_product.number_of_photos, type: number}
+  payment:
+    payment_type: {means: "Credit card, Boleto (a bank slip), Voucher, Debit card or Not known.", from: fact_payment.payment_type}
+    installments: {means: In how many monthly parts a payment is made. 1 means at once., from: fact_payment.installments, type: number}
+  calendar:
+    date: {means: One day., from: dim_date.calendar_date, type: date}
+    week: {means: "A week, named by its Monday.", from: dim_date.week_start, type: date}
+    year_month: {means: "Year and month, such as 2018-03.", from: dim_date.year_month, in_order: yes}
+    month: {means: "Name of the month, all years together.", from: dim_date.month_name, sort_by: month}
+    quarter: {means: "Quarter 1 to 4, all years together.", from: dim_date.quarter, type: number}
+    year: {means: Calendar year., from: dim_date.year, type: number}
+    weekday: {means: "Day of the week, Monday to Sunday.", from: dim_date.weekday}
+  days:
+    purchase_date: {means: The day the order was placed., from: the_fact.purchase_date, type: date}
+    purchase_year: {means: The year the order was placed., from: YEAR(the_fact.purchase_date), type: number}
+    purchase_month: {means: "Year and month in which the order was placed, such as 2018-03.", from: "STRFTIME(the_fact.purchase_date, '%Y-%m')", in_order: yes}
+    shipped_date: {means: The day the order was handed to the carrier., from: fact_order.shipped_date, type: date}
+    promised_date: {means: The day by which the delivery was promised., from: fact_order.promised_date, type: date}
+    delivered_date: {means: The day the order arrived., from: fact_order.delivered_date, type: date}
+    delivered_month: {means: "Year and month in which the order arrived.", from: "STRFTIME(fact_order.delivered_date, '%Y-%m')", in_order: yes}
+    review_date: {means: The day of the review., from: fact_order.review_date, type: date}
+
+dates:
+  purchase:  {from: the_fact.purchase_date,      means: the day the order was placed}
+  delivered: {from: fact_order.delivered_date,   means: the day of delivery}
+  shipped:   {from: fact_order.shipped_date,     means: the day of the handover to the carrier}
+  reviewed:  {from: fact_order.review_date,      means: the day of the review}
+  order on a day:
+    from: fact_order.purchase_date <= dim_date.calendar_date AND (fact_order.delivered_date IS NULL OR fact_order.delivered_date > dim_date.calendar_date)
+    began: fact_order.purchase_date <= dim_date.calendar_date
+    days: last
+    goes_with: on a day
+    means: the last day of the period
+
+tables:
+  dim_date: {one_row_is: one day, key: calendar_date}
+  dim_customer: {one_row_is: one person who ordered, key: customer_key}
+  dim_place:
+    one_row_is: one city in one state
+    key: place_key
+    sql: |
+      SELECT place.*, CASE WHEN COUNT(*) OVER (PARTITION BY place.city) > 1 THEN place.city || ' (' || place.state_code || ')' ELSE place.city END AS unique_city
+      FROM shop_star.dim_place AS place
+  dim_seller:
+    one_row_is: one seller
+    key: seller_key
+    sql: |
+      SELECT shop.*, CASE WHEN shop.seller_city <> 'Not known' AND MIN(shop.seller_state_code) OVER (PARTITION BY shop.seller_city) <> MAX(shop.seller_state_code) OVER (PARTITION BY shop.seller_city)
+                          THEN shop.seller_city || ' (' || shop.seller_state_code || ')' ELSE shop.seller_city END AS unique_city
+      FROM shop_star.dim_seller AS shop
+  dim_product: {one_row_is: one product, key: product_key}
+  fact_order:
+    one_row_is: one order
+    key: order_key
+    sql: |
+      SELECT one.*, CASE WHEN one.counts_as_order = 'Yes' THEN one.order_key END AS counted_order,
+             CASE WHEN one.counts_as_order = 'No' THEN one.order_key END AS canceled_order,
+             CASE WHEN one.counts_as_order = 'Yes' THEN one.customer_key END AS counted_customer,
+             CASE WHEN one.order_sequence = 1 THEN one.order_key END AS first_order,
+             CASE WHEN one.order_sequence > 1 THEN one.order_key END AS repeat_order,
+             CASE WHEN one.order_sequence > 1 THEN one.customer_key END AS repeat_customer,
+             CASE WHEN one.order_sequence = 1 THEN 'First order' WHEN one.order_sequence > 1 THEN 'Repeat order' END AS first_or_repeat,
+             CASE WHEN one.delivered_late = 'Yes' THEN one.order_key END AS late_order,
+             CASE WHEN one.review_score <= 2 THEN one.order_key END AS bad_review,
+             CASE WHEN one.counts_as_order = 'Yes' AND one.delivered_date IS NULL THEN DATE '2018-08-31' - one.purchase_date END AS days_open
+      FROM shop_star.fact_order AS one
+    belongs_to: {dim_customer: customer_key, dim_place: place_key}
+  fact_order_item:
+    one_row_is: one piece in an order
+    key: order_item_key
+    sql: |
+      SELECT piece.*, CASE WHEN piece.counts_as_order = 'Yes' THEN piece.price END AS sold_price, CASE WHEN piece.counts_as_order = 'Yes' THEN piece.freight END AS sold_freight,
+             CASE WHEN piece.counts_as_order = 'Yes' THEN piece.seller_key END AS sold_seller, CASE WHEN piece.counts_as_order = 'Yes' THEN piece.product_key END AS sold_product
+      FROM shop_star.fact_order_item AS piece
+    belongs_to: {dim_customer: customer_key, dim_place: place_key, dim_product: product_key, dim_seller: seller_key, fact_order: order_key}
+  fact_payment:
+    one_row_is: one payment for an order
+    key: payment_key
+    sql: |
+      SELECT pay.*, CASE WHEN pay.payment_type = 'Credit card' THEN pay.installments END AS card_installments
+      FROM shop_star.fact_payment AS pay
+    belongs_to: {dim_customer: customer_key, dim_place: place_key, fact_order: order_key}

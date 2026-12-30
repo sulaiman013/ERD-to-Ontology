@@ -83,6 +83,45 @@ def gap(j, times=5000):
 Z['effects']['indep gap'] = {j: gap(j) for j in 'AB'}
 Z['count'] |= {'indep questions': len({x['question'] for x in I6}), 'indep replies': len(I6), 'indep read by B': sum(bool(x['second judge']) for x in I6), 'indep program': len({x['question'] for x in I6 if x['program']})}
 Z['count']['agree']['indep'] = [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in I6 if x['second judge']), sum(bool(x['second judge']) for x in I6)]
+# ---- test 7: the steps of Study 1 on the 240 independent questions, both models, original definitions
+I7 = rd(A9 / '240-independent-questions-step-by-step.csv'); BACK = lambda x: {'yes': 'good', 'no': 'not', '': ''}[x['right numbers in the reply (program)']]
+for x in I7: x['set'] = ('F ' if x['AI'] == OP else '') + x['setup']; x['program'] = BACK(x); x['day'] = x['depends on the last day of the data'] == 'yes'
+def steps7(weight, j='A', ok=GOOD, day=None, times=5000):
+    """the same way of counting as crossed(), over the eight setups of test 7"""
+    c = defaultdict(lambda: defaultdict(list))
+    for x in I7:
+        if x[COL[j]] and (day is None or x['day'] == day): c[x['question']][x['set']].append(x[COL[j]] in ok)
+    v = 100 * np.array([sum(w * sum(c[q][s]) / len(c[q][s]) for s, w in weight.items()) for q in sorted(c)]); g = np.sort(v[np.random.default_rng(2).integers(0, len(v), (times, len(v)))].mean(1))
+    return [float(v.mean()), float(g[int(.025 * times)]), float(g[int(.975 * times)])]
+SETS7 = ('S1', 'S2', 'S4', 'S5', 'S9', 'S9 repaired', 'F S1', 'F S9'); STEP7 = {'prepare': ('S2', 'S1'), 'defs': ('S9', 'S5'), 'star': ('S4', 'S2'), 'layer': ('S5', 'S4'), 'all': ('S9', 'S1'), 'repair': ('S9 repaired', 'S9'), 'F all': ('F S9', 'F S1'), 'F over E': ('F S9', 'S9'), 'F over E raw': ('F S1', 'S1'), 'E over F raw': ('S9', 'F S1')}
+for s in SETS7:
+    cost = [float(x['US dollars']) for x in I7 if x['set'] == s and x['US dollars']]; sec = sorted(float(x['seconds']) for x in I7 if x['set'] == s and x['seconds'])
+    Z['levels']['step ' + s] = {m: steps7({s: 1}, *v, times=40)[0] for m, v in MODES.items()} | {'n': sum(x['set'] == s for x in I7), 'cents': 1e4 * sum(cost) / len(cost) if cost else None, 'middle second': sec[len(sec) // 2] if sec else None}
+for s, (a, b) in STEP7.items(): Z['effects']['step ' + s] = {m: steps7({a: 1, b: -1}, *v) for m, v in MODES.items()} | {j + 'R': steps7({a: 1, b: -1}, j, GOOD, False) for j in 'ABC'}
+Z['count'] |= {'step replies': len(I7), 'step read by B': sum(bool(x['second judge']) for x in I7), 'step day questions': len({x['question'] for x in I7 if x['day']})}
+Z['count']['agree']['steps'] = [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in I7 if x['second judge']), sum(bool(x['second judge']) for x in I7)]
+# ---- test 8: 240 questions whose writers had read the repaired definitions, everything else as in test 6. Both sets were judged side by side in the same way
+I8 = rd(A9 / '240-informed-and-240-independent-questions.csv')
+for x in I8: x['set'] = 'informed' if 'repaired' in x['writers had read'] else 'again'; x['program'] = BACK(x)
+def gains8(name, j, ok, need=None):
+    c = defaultdict(lambda: defaultdict(list))
+    for x in I8:
+        if x['set'] == name and x[COL[j]] and (need is None or x['needs'] == need): c[x['question']][x['definitions']].append(x[COL[j]] in ok)
+    return np.array([100 * (sum(v['repaired']) / len(v['repaired']) - sum(v['original']) / len(v['original'])) for _, v in sorted(c.items())]), {d: 100 * float(np.mean([sum(v[d]) / len(v[d]) for v in c.values()])) for d in ('original', 'repaired')}
+def draw8(v, seed): return v[np.random.default_rng(seed).integers(0, len(v), (5000, len(v)))].mean(1)
+def span8(value, g): g = np.sort(g); return [float(value), float(g[125]), float(g[4875])]
+for m, (j, ok) in MODES.items():
+    (a, la), (b, lb) = gains8('informed', j, ok), gains8('again', j, ok); da, db = draw8(a, 2), draw8(b, 3)
+    for s, l in (('informed', la), ('again', lb)):
+        for d, w in (('original', 'old'), ('repaired', 'new')): Z['levels'].setdefault(f'{s} {w}', {})[m] = l[d]
+    for s, v in (('informed desk', span8(a.mean(), da)), ('again desk', span8(b.mean(), db)), ('informed gap', span8(a.mean() - b.mean(), da - db)), ('free desk', span8(np.concatenate([a, b]).mean(), draw8(np.concatenate([a, b]), 2)))): Z['effects'].setdefault(s, {})[m] = v
+Z['needs informed'] = {k: len({x['question'] for x in I8 if x['set'] == 'informed' and x['needs'] == v}) for k, v in NEED.items()}
+Z['informed split'] = {k: {j: span8(gains8('informed', j, GOOD, v)[0].mean(), draw8(gains8('informed', j, GOOD, v)[0], 2)) for j in 'AB'} for k, v in NEED.items()}
+Z['count'] |= {'informed replies': sum(x['set'] == 'informed' for x in I8), 'informed read by B': sum(bool(x['second judge']) for x in I8 if x['set'] == 'informed'), 'informed program': len({x['question'] for x in I8 if x['set'] == 'informed' and x['program']})}
+Z['count']['agree']['informed'] = [sum((x['verdict'] == 'good') == (x['second judge'] == 'good') for x in I8 if x['second judge']), sum(bool(x['second judge']) for x in I8)]
+def kappa(some):
+    s = [(x['verdict'] == 'good', x['second judge'] == 'good') for x in some if x['second judge']]; n = len(s); same = sum(a == b for a, b in s) / n; a, b = sum(x for x, _ in s) / n, sum(y for _, y in s) / n; e = a * b + (1 - a) * (1 - b); return (same - e) / (1 - e)
+Z['kappa'] = {'steps': kappa(I7), 'informed': kappa(I8)}
 # ---- the conversation of five messages that the step-by-step agent with repaired definitions did not finish (left out of the 295)
 # as if it counted: five times no help there; in an earlier judging (order-slip/exam-3) both judges had 4 of 5 good with the original definitions and 5 of 5 with the form-based agent
 def with_lost(one, other, a, b, j):

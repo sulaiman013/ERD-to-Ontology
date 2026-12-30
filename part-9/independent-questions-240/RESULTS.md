@@ -21,7 +21,7 @@ By the rules nothing here is proven for the repair: the range of the main judge 
 
 ## Why the earlier test probably showed more
 
-On 295 new messages the same repair had brought 8.1 points for the main judge and 10.2 for the second. The writers of those messages had read the repaired pages, and 115 of the 295 need something that the repair had added. Here it is 16 of 240. That is the most likely reason, not a proven one: the gap between the two gains is 6.1 points for the main judge (range -0.1 to 12.5) and 9.1 for the second (2.4 to 15.8), and the tests also differ in other ways (whole conversations, one try, a lower start).
+On 295 new messages the same repair had brought 8.1 points for the main judge and 10.2 for the second. The gap between the two gains is 6.1 points for the main judge (range -0.1 to 12.5) and 9.1 for the second (2.4 to 15.8). The first version of this page said that the most likely reason was what the writers of the 295 had read: the repaired pages. **A test that changed only this did not support it,** see [informed-writers-240](../informed-writers-240/RESULTS.md). More likely it is the way the 295 were put together: 115 of them need something that the repair had added, here it is 16 of 240. The tests also differ in other ways (whole conversations, one try, a lower start).
 
 The split below was promised in the rules. It does not repeat the pattern of the 295 messages: the 16 questions that need a repaired measure were at 94 before the repair already.
 
@@ -40,7 +40,7 @@ The groups below the first are small. They are hints.
 - The one-line index of the project's notes was in the context of the AIs that wrote and solved. It names the experiments and holds no definition.
 - Both judges agree on good or not good in 1,786 of 1,918 replies (kappa 0.67). The second judge gave no valid verdict for two.
 - Four replies did not come within ten minutes and count as no help.
-- Opus and the order slip were not asked these questions.
+- The order slip was not asked these questions. Opus was asked them later, see [main-steps-240](../main-steps-240/RESULTS.md).
 - 100 answers cost 13 to 19 cents, depending on the setup.
 
 ## The files
